@@ -59,3 +59,6 @@ Replaced foundation homepage with actual responsive product landing and clearly 
 
 ## Bulk open-source acquisition
 Consolidated remaining package pins into manifest and deterministic setup script (no automatic latest upgrades). Added Tailwind/PostCSS and shadcn-style component foundation, React Hook Form/Zod, dnd-kit order, FullCalendar/date-fns real deadlines, TanStack Query refresh, unit/browser/accessibility test definitions. Provider SDKs and H5P/OCR are staged as dependencies only. Local npm registry EAI_AGAIN; no lockfile, build or browser execution verified. Existing Cloudflare deployment remains the gate. No new hosting, payments or provider credentials.
+
+## Cloudflare build recovery — 16 Dec 2026
+User supplied build log: bun installed 645 packages, all 16 Node tests passed, strict tsc failed on TS7006 in src/app/admin/moodle/page.tsx nested module map parameters m/j. OpenNext build and production deployment never started for that release. Added explicit JSDoc DTO return contracts to the legacy Moodle connector and stable numeric keys in page rendering; strict compiler settings unchanged. No new features, dependency changes, disabled checks or database mutations. Local package registry DNS unavailable. Full Cloudflare build and live deployment still require evidence from latest commit.
