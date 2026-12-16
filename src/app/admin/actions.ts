@@ -30,3 +30,31 @@ export async function updateAcademicStatus(form:FormData){
  const {data,error}=await supabase.from(kind==='course'?'ec_courses':'ec_batches').update({status}).eq('org_id',org).eq('id',id).select('id').maybeSingle();
  finish(org,!!error||!data);
 }
+
+const assignable=['admin','teacher','student','parent','finance','support','moderator'];
+async function ownerContext(form:FormData){
+ const ctx=await adminContext(form);
+ if(!ctx.organizations.some(o=>o.id===ctx.org&&o.roles.includes('owner')))redirect('/workspaces');
+ return ctx;
+}
+export async function grantMemberRole(form:FormData){
+ const {supabase,org,user}=await ownerContext(form);
+ const target=value(form,'target'),role=value(form,'role');
+ if(!uuid.test(target)||target===user.id||!assignable.includes(role))finish(org,true);
+ const {error}=await supabase.rpc('ec_grant_member_role',{p_org:org,p_user:target,p_role:role});
+ finish(org,!!error);
+}
+export async function revokeMemberRole(form:FormData){
+ const {supabase,org,user}=await ownerContext(form);
+ const target=value(form,'target'),role=value(form,'role');
+ if(!uuid.test(target)||target===user.id||!assignable.includes(role))finish(org,true);
+ const {data,error}=await supabase.from('ec_roles').delete().eq('org_id',org).eq('user_id',target).eq('role',role).select('user_id').maybeSingle();
+ finish(org,!!error||!data);
+}
+export async function setMembershipActive(form:FormData){
+ const {supabase,org,user}=await ownerContext(form);
+ const target=value(form,'target'),active=value(form,'active');
+ if(!uuid.test(target)||target===user.id||!['true','false'].includes(active))finish(org,true);
+ const {data,error}=await supabase.from('ec_memberships').update({active:active==='true'}).eq('org_id',org).eq('user_id',target).select('user_id').maybeSingle();
+ finish(org,!!error||!data);
+}
