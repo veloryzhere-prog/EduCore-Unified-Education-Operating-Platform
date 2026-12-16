@@ -34,3 +34,35 @@
 .studio a:focus-visible,.studio button:focus-visible,.studio input:focus-visible,.studio select:focus-visible{outline:2px solid #8170ea;outline-offset:2px}
 @media(max-width:900px){.studio{grid-template-columns:185px minmax(0,1fr)}.studio .studio-content{padding:20px}}
 @media(max-width:650px){.studio{grid-template-columns:1fr}.studio .studio-rail{padding:12px;overflow:visible}.studio .studio-content{padding:16px}.studio .studio-top{padding:12px 16px}.studio .studio-welcome{grid-template-columns:1fr;padding:18px}.studio .studio-rail nav a{white-space:nowrap}.studio .studio-paper{padding:15px}}
+
+
+/* Reference recording: compact PW application shell, scoped to student pages. */
+.studio.studio-reference{--studio-header:60px;--studio-sidebar:clamp(220px,15.5vw,300px);--study-accent:#5948c9;--study-ink:#202525;--study-muted:#666b70;--study-line:#e7e7e7;display:grid;grid-template-columns:var(--studio-sidebar) minmax(0,1fr);grid-template-rows:var(--studio-header) 1fr;gap:0;min-height:100svh;background:#f6f6f6;font-family:Arial,Helvetica,sans-serif}
+.studio-reference .studio-global-header{grid-column:1/-1;position:sticky;top:0;z-index:50;background:#1b2222;color:#fff;display:flex;align-items:center;gap:18px;padding:0 24px;height:var(--studio-header);border-bottom:1px solid #ffffff12}
+.studio-reference .studio-global-brand{display:flex;align-items:center;gap:11px;flex:0 0 calc(var(--studio-sidebar) - 24px);font-size:18px;color:white;letter-spacing:-.025em}
+.studio-reference .studio-brand-mark{display:grid;place-items:center;width:35px;height:35px;border:1px solid #ffffffad;border-radius:50%}
+.studio-reference .studio-global-goal{display:flex;align-items:center;gap:12px;padding:7px 13px;border:1px solid #ffffff30;border-radius:8px;color:#fff;font-size:13px;font-weight:600}
+.studio-reference .studio-global-account{margin-left:auto;min-width:0}
+.studio-reference .studio-global-account a{display:flex;align-items:center;gap:9px;color:#fff;font-size:13px}
+.studio-reference .studio-avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e6e3f3;color:#4b426d;flex:none}
+.studio-reference .studio-account-email{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio.studio-reference .studio-rail{grid-row:2;position:sticky;top:var(--studio-header);height:calc(100svh - var(--studio-header));border-right:1px solid #e0e1e3;padding:18px 0;gap:12px;overflow:auto}
+.studio-reference .studio-rail nav{display:block}
+.studio-reference .studio-nav-group{display:grid;gap:0;margin-bottom:24px}
+.studio-reference .studio-nav-label{padding:12px 23px 10px;color:#7a7e80;font-size:10px;letter-spacing:.03em;font-weight:400}
+.studio.studio-reference .studio-rail nav a{min-height:49px;border-radius:0;border-left:3px solid transparent;padding:12px 18px;gap:12px;font-size:13px;color:#353b3b;font-weight:400}
+.studio.studio-reference .studio-rail nav a[aria-current=page]{background:#d7cef9;border-left-color:#604bd6;color:#4834ae;font-weight:600}
+.studio.studio-reference .studio-rail nav a:hover:not([aria-current=page]){background:#f2effb}
+.studio-reference .studio-rail-end{padding:0 9px}
+.studio-reference .studio-main{grid-row:2}
+.studio.studio-reference .studio-top{position:sticky;top:var(--studio-header);z-index:30;height:57px;background:#fff;color:#22282a;border-bottom:1px solid #e4e4e4;padding:12px clamp(20px,4.2vw,72px);font-size:16px;font-weight:500}
+.studio-reference .studio-top a{display:flex;align-items:center;gap:8px;color:#4b4b55;font-size:12px}
+.studio.studio-reference .studio-content{max-width:1600px;padding:0 clamp(20px,4.2vw,72px) 32px}
+.studio.studio-reference .studio-welcome{margin:0 calc(-1 * clamp(20px,4.2vw,72px));padding:28px clamp(20px,4.2vw,72px);border-radius:0;background:#0e0a26;min-height:124px}
+.studio-reference .studio-welcome h1{font-size:clamp(24px,2.15vw,38px);letter-spacing:-.018em}
+.studio-reference .studio-welcome .studio-label{font-size:11px;letter-spacing:.02em;font-weight:400}
+.studio-reference .studio-section h2,.studio-reference .studio-paper h2{font-size:20px;font-weight:650}
+.studio-reference .studio-section{margin:24px 0 32px}
+.studio-reference .studio-lesson,.studio-reference .studio-paper{border-radius:8px;box-shadow:none}
+.studio-reference .studio-lesson:hover{transform:none;box-shadow:0 2px 8px #2222220a}
+@media(max-width:760px){.studio.studio-reference{--studio-header:54px;display:block}.studio-reference .studio-global-header{padding:0 12px;gap:10px}.studio-reference .studio-global-brand{flex:0 0 auto;font-size:16px}.studio-reference .studio-global-goal{display:none}.studio-reference .studio-account-email{max-width:125px}.studio.studio-reference .studio-rail{position:relative;top:auto;height:auto;overflow:visible;padding:4px 0}.studio-reference .studio-rail nav{display:flex;overflow-x:auto}.studio-reference .studio-nav-group{display:flex;gap:0;margin:0;white-space:nowrap}.studio-reference .studio-nav-label,.studio-reference .studio-rail-end{display:none}.studio.studio-reference .studio-rail nav a{min-height:42px;border-left:0;border-bottom:2px solid transparent;padding:9px 12px;font-size:12px}.studio.studio-reference .studio-rail nav a[aria-current=page]{border-bottom-color:#604bd6}.studio.studio-reference .studio-top{position:static;height:45px;padding:10px 16px}.studio.studio-reference .studio-content{padding:0 16px 24px}.studio.studio-reference .studio-welcome{margin:0 -16px;padding:20px 16px;grid-template-columns:1fr}}
