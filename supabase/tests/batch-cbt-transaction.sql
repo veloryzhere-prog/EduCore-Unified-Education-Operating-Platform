@@ -1,0 +1,24 @@
+do $t$ declare o uuid:=gen_random_uuid();c uuid:=gen_random_uuid();b uuid:=gen_random_uuid();u uuid:=gen_random_uuid();s uuid:=gen_random_uuid();x uuid:=gen_random_uuid();e uuid:=gen_random_uuid();q1 uuid:=gen_random_uuid();q2 uuid:=gen_random_uuid();q3 uuid:=gen_random_uuid();l uuid;at uuid;j jsonb;n int;begin begin
+insert into auth.users(id,email) select i,i||'@test.invalid' from unnest(array[u,s,x]) i;
+insert into public.ec_organizations(id,slug,name) values(o,'test-'||o,'CBT regression');
+insert into public.ec_courses(id,org_id,title,status) values(c,o,'Test course','published');
+insert into public.ec_batches(id,org_id,course_id,title,status) values(b,o,c,'Test batch','active');
+insert into public.ec_memberships(org_id,user_id) select o,i from unnest(array[u,s]) i;
+insert into public.ec_roles(org_id,user_id,role) values(o,u,'owner'),(o,s,'student');
+insert into public.ec_enrollments(org_id,batch_id,user_id,status) values(o,b,s,'active');
+perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'role','authenticated','aal','aal2')::text,true);execute 'set local role authenticated';
+insert into public.ec_batch_listings(org_id,batch_id,slug,title,category,price_paise,starts_on,valid_until) values(o,b,'test-'||b,'Test batch','jee',0,current_date,current_date+30) returning id into l;
+execute 'reset role';execute 'set local role anon';select count(*) into n from public.ec_batch_listings where id=l;if n<>0 then raise exception 'Draft leaked';end if;
+execute 'reset role';execute 'set local role authenticated';update public.ec_batch_listings set published=true where id=l;
+execute 'reset role';execute 'set local role anon';select count(*) into n from public.ec_batch_listings where id=l;if n<>1 then raise exception 'Published batch missing';end if;
+execute 'reset role';
+insert into public.ec_questions(id,org_id,batch_id,prompt,options,correct,points) values(q1,o,b,'Question 1',array['a','b','c','d'],0,4),(q2,o,b,'Question 2',array['a','b','c','d'],0,4),(q3,o,b,'Question 3',array['a','b','c','d'],0,4);
+insert into public.ec_exams(id,org_id,batch_id,title,duration_minutes,opens_at,closes_at,negative_marks) values(e,o,b,'CBT test',30,now()-interval '1 minute',now()+interval '1 hour',1);
+insert into public.ec_exam_slots(org_id,batch_id,exam_id,question_id,position) values(o,b,e,q1,1),(o,b,e,q2,2),(o,b,e,q3,3);
+execute 'set local role authenticated';perform public.ec_publish_exam(e);
+perform set_config('request.jwt.claims',jsonb_build_object('sub',s,'role','authenticated','aal','aal1')::text,true);at:=public.ec_start_exam(e);
+if public.ec_exam_result(e) is not null then raise exception 'Early result';end if;
+perform public.ec_answer_exam(at,q1,0);perform public.ec_answer_exam(at,q2,1);perform public.ec_answer_exam(at,q3,2);perform public.ec_clear_exam_answer(at,q3);perform public.ec_submit_exam(at);
+j:=public.ec_exam_result(e);if (j->>'score')::int<>3 or (j->>'max_score')::int<>12 or (j->>'answered')::int<>2 or j->'review'<>'null'::jsonb then raise exception 'Incorrect marking or premature review';end if;
+perform set_config('request.jwt.claims',jsonb_build_object('sub',x,'role','authenticated','aal','aal1')::text,true);if public.ec_exam_result(e) is not null then raise exception 'Result leaked';end if;
+execute 'reset role';raise exception using errcode='ZX001',message='rollback';exception when sqlstate 'ZX001' then null;end;end $t$;select 'Batch publication, +4/-1, clearing, private result and review embargo passed' result;
