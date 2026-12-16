@@ -1,0 +1,2 @@
+import type {ReactNode} from 'react';import {serverClient} from '@/lib/supabase/server';import {BoltNav,BoltFooter} from './navigation';
+export async function BoltShell({children}:{children:ReactNode}){let signedIn=false;try{const s=await serverClient();signedIn=!!(await s.auth.getUser()).data.user}catch{}return <div className="bolt-site"><BoltNav signedIn={signedIn}/><main id="main">{children}</main><BoltFooter/></div>}

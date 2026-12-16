@@ -1,0 +1,1 @@
+import {ResourcePage} from '@/components/bolt/resource-page';export const dynamic='force-dynamic';export default function Pyqs(){return <ResourcePage kind="pyqs"/>}
