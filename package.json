@@ -6,16 +6,17 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run prepare:academic && next dev",
+    "build": "npm run prepare:academic && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "setup:all": "node scripts/setup-all.mjs",
-    "cf:build": "opennextjs-cloudflare build",
+    "cf:build": "npm run prepare:academic && opennextjs-cloudflare build",
     "cf:deploy": "opennextjs-cloudflare deploy",
     "cf:preview": "opennextjs-cloudflare preview",
-    "verify": "npm test && npm run typecheck"
+    "verify": "npm test && npm run typecheck",
+    "prepare:academic": "node scripts/prepare-academic-assets.mjs"
   },
   "dependencies": {
     "next": "16.5.2",
@@ -23,7 +24,14 @@
     "react-dom": "19.3.1",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.1",
-    "lucide-react": "1.92.0"
+    "lucide-react": "1.92.0",
+    "@tiptap/core": "3.31.4",
+    "@tiptap/react": "3.31.4",
+    "@tiptap/pm": "3.31.4",
+    "@tiptap/starter-kit": "3.31.4",
+    "katex": "0.19.1",
+    "echarts": "6.1.0",
+    "pdfjs-dist": "6.5.438"
   },
   "devDependencies": {
     "typescript": "5.9.3",

@@ -13,3 +13,6 @@ coverage/
 !.dev.vars.example
 playwright-report/
 test-results/
+
+# Locally staged open-source PDF.js distribution (built from pinned npm package)
+/public/academic-assets/vendor/
