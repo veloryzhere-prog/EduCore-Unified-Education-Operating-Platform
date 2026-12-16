@@ -1,1 +1,1 @@
-import {redirect} from 'next/navigation';export default function Workspaces(){redirect('/home')}
+import {redirect} from 'next/navigation';import InstitutionWorkspaces from '@/app/institution-workspaces/page';export const dynamic='force-dynamic';export default async function Workspaces(props:{searchParams:Promise<{notice?:string;study?:string}>}){if(process.env.EDUCORE_LIVE_STUDENT_DATA==='1')return <InstitutionWorkspaces {...props}/>;redirect('/home')}

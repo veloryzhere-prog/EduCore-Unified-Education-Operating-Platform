@@ -1,3 +1,4 @@
+import {DemoBatchDetail} from '@/components/study/demo-batches';import {demoBatches} from '@/lib/ui-demo';
 import Link from 'next/link';
 import {ArrowLeft,ArrowRight,BookOpen,GraduationCap,ShieldCheck,Info,ClipboardList} from 'lucide-react';
 import {admissionAction} from '@/app/admissions/actions';
@@ -9,8 +10,8 @@ import {goalName} from '@/lib/consumer/goals';
 export const dynamic='force-dynamic';
 const panel='rounded-xl border border-[#e5e5eb] bg-white p-5 sm:p-6';
 const primary='flex w-full items-center justify-center gap-2 rounded-lg bg-[#5142c7] px-4 py-3 text-sm font-semibold text-white hover:bg-[#4033aa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5142c7]';
-export default async function Course({params}:{params:Promise<{id:string}>}){
- const {id}=await params;
+export default async function Course({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{checkout?:string}>}){
+ const {id}=await params;const demo=demoBatches.find(b=>b.slug===id);if(demo)return <DemoBatchDetail batch={demo} checkout={(await searchParams).checkout==='1'} mode="courses"/>;
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))notFound();
  const s=await serverClient();
  const r=await s.from('ec_catalog_listings').select('id,title,description,goal').eq('published',true).eq('id',id).maybeSingle();

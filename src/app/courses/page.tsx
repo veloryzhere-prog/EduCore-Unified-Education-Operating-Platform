@@ -6,9 +6,9 @@ import {goals,validGoal,goalName} from '@/lib/consumer/goals';
 import {getListings} from '@/lib/consumer/catalog';
 export const dynamic='force-dynamic';
 const colors=['bg-[#e9eefc] text-[#344a91]','bg-[#e8f4ee] text-[#246344]','bg-[#fff0dd] text-[#84501b]','bg-[#eeeaff] text-[#5142a5]'];
-export default async function Courses({searchParams}:{searchParams:Promise<{goal?:string;q?:string}>}){
+export default async function Courses({searchParams}:{searchParams:Promise<{goal?:string;q?:string;price?:string}>}){
  const p=await searchParams;
- if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoCatalogue mode="courses" query={typeof p.q==='string'?p.q.slice(0,100):''} category={typeof p.goal==='string'&&['jee','neet','class-11','class-12'].includes(p.goal)?p.goal:''}/>;
+ if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoCatalogue mode="courses" fee={p.price==='paid'||p.price==='free'?p.price:''} query={typeof p.q==='string'?p.q.slice(0,100):''} category={typeof p.goal==='string'&&['jee','neet','class-11','class-12'].includes(p.goal)?p.goal:''}/>;
  const goal=validGoal(p.goal)?p.goal:'other';
  const query=typeof p.q==='string'?p.q.slice(0,100).trim():'';
  const {items,unavailable}=await getListings(goal);
