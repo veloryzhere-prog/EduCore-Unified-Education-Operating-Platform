@@ -1,0 +1,53 @@
+/* Phase A: scoped application tokens. Keep the public landing and staff shells untouched. */
+.studio.studio-reference{
+ --ec-app-font:"Inter Variable",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --ec-app-primary:#5a4bda;--ec-app-primary-hover:#493bc2;--ec-app-header:#1b2222;--ec-app-banner:#100c27;
+ --ec-app-canvas:#f6f6f6;--ec-app-surface:#fff;--ec-app-ink:#242424;--ec-app-muted:#65656f;--ec-app-border:#e4e4e8;
+ --ec-app-selection:#d7cef9;--ec-app-success:#237b55;--ec-app-radius:8px;--ec-app-control:42px;
+ --ec-space-1:4px;--ec-space-2:8px;--ec-space-3:12px;--ec-space-4:16px;--ec-space-5:20px;--ec-space-6:24px;
+ font-family:var(--ec-app-font);font-size:14px;line-height:1.5;color:var(--ec-app-ink);background:var(--ec-app-canvas);font-synthesis:none;
+}
+.studio.studio-reference .studio-global-header{background:var(--ec-app-header)}
+.studio.studio-reference .studio-rail{align-self:start;overscroll-behavior-y:contain;scrollbar-gutter:stable;overflow-anchor:none;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#d3d3dc transparent}
+.studio.studio-reference .studio-rail nav a{font-size:14px;line-height:20px;min-height:48px;transition:background-color 120ms ease,color 120ms ease}
+.studio.studio-reference .studio-rail nav a[aria-current=page]{background:var(--ec-app-selection);border-left-color:var(--ec-app-primary)}
+.studio-reference .studio-nav-label{font-size:11px;line-height:16px;letter-spacing:.025em}
+.studio.studio-reference .studio-main{min-width:0}
+.studio.studio-reference .studio-content{min-width:0;width:100%;font-family:var(--ec-app-font)}
+.studio-reference .ec-page-heading h1{font-size:26px;font-weight:650;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px}
+.studio-reference .ec-page-heading p{font-size:14px;color:var(--ec-app-muted);line-height:1.55}
+.studio-reference .ec-student-section h2,.studio-reference .ec-surface h2,.studio-reference .ec-section-heading h2{font-size:20px;font-weight:600;line-height:1.4;letter-spacing:-.012em}
+.studio-reference .ec-batch-copy h3,.studio-reference .ec-event-card h3{font-size:16px;line-height:1.45;font-weight:600}
+.studio-reference .ec-batch-copy p,.studio-reference .ec-event-card p{font-size:13px;line-height:1.5;color:var(--ec-app-muted)}
+.studio-reference .ec-surface,.studio-reference .ec-batch-card,.studio-reference .ec-event-card,.studio-reference .ec-checkout,.studio-reference .ec-empty{background:var(--ec-app-surface);border-color:var(--ec-app-border);border-radius:var(--ec-app-radius);box-shadow:none}
+.studio-reference .ec-study-banner{background:var(--ec-app-banner)}
+.studio-reference .ec-action,.studio-reference .ec-outline{min-height:var(--ec-app-control);border-radius:6px;line-height:20px;font-weight:600;transition:background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease}
+.studio-reference .ec-action{color:white;background:var(--ec-app-primary);border-color:var(--ec-app-primary)}
+.studio-reference .ec-action:hover:not(:disabled){background:var(--ec-app-primary-hover);border-color:var(--ec-app-primary-hover)}
+.studio-reference .ec-outline{background:white;border-color:var(--ec-app-primary);color:#5142c7}
+.studio-reference .ec-outline:hover:not(:disabled){background:#f0edff}
+.studio-reference .ec-action:active:not(:disabled),.studio-reference .ec-outline:active:not(:disabled){box-shadow:inset 0 0 0 2px #00000012}
+.studio-reference :is(button,input,select,textarea){font-family:inherit}
+.studio-reference :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--ec-app-primary);outline-offset:3px}
+.studio-reference .studio-global-header a:focus-visible{outline-color:#c9bfff}
+.studio-reference :is(input,select,textarea){min-height:40px}
+.studio-reference :is(.ec-form input,.ec-form select,.ec-form textarea,.ec-catalog-search select){border-color:var(--ec-app-border);border-radius:6px;color:var(--ec-app-ink)}
+.studio-reference .ec-form input::placeholder,.studio-reference .ec-form textarea::placeholder{color:#73737d}
+.studio-reference .ec-heading-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.studio-reference .ec-tabs{scrollbar-width:thin;overscroll-behavior-inline:contain}
+.studio-reference .ec-offerings>a,.studio-reference .ec-event-card,.studio-reference .ec-batch-card{transition:border-color 140ms ease,background-color 140ms ease}
+.studio-reference .ec-offerings>a:hover{background:#faf9ff}
+.studio-reference .ec-surface details{scroll-margin-top:135px}
+.studio-reference :is(section[id],article[id]){scroll-margin-top:135px}
+.studio-reference .ec-batch-copy a.ec-action{color:white}
+@media(max-width:760px){
+ .studio.studio-reference .studio-rail{scrollbar-gutter:auto;overflow:visible}
+ .studio.studio-reference .studio-rail nav{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scroll-behavior:auto;overflow-anchor:none}
+ .studio.studio-reference .studio-rail nav a{min-height:44px;font-size:13px;border-left:0}
+ .studio.studio-reference .studio-rail nav a[aria-current=page]{border-left:0;border-bottom-color:var(--ec-app-primary)}
+ .studio-reference .ec-page-heading h1{font-size:23px}
+ .studio-reference .ec-catalog-search input{flex-basis:65%}
+ .studio-reference .ec-study-banner{flex-wrap:wrap}
+ .studio-reference .ec-card-actions{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){.studio-reference *, .studio-reference *::before,.studio-reference *::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}}

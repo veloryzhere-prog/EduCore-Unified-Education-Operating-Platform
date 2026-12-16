@@ -1,0 +1,15 @@
+import {test,expect} from '@playwright/test';
+test('student sidebar retains vertical position across navigation and reload',async({page})=>{
+ await page.setViewportSize({width:1280,height:560});await page.goto('/study');
+ const rail=page.locator('[data-ec-persistent-rail]');await expect(rail).toBeVisible();
+ await rail.evaluate(el=>{el.scrollTop=el.scrollHeight});await expect.poll(()=>rail.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
+ await expect.poll(()=>rail.evaluate(el=>Math.abs(el.scrollTop-(el.scrollHeight-el.clientHeight)))).toBeLessThan(3);
+ const before=await rail.evaluate(el=>el.scrollTop);
+ await rail.getByRole('link',{name:'Profile',exact:true}).click();await expect(page).toHaveURL(/\/profile$/);
+ await expect.poll(()=>rail.evaluate(el=>Math.abs(el.scrollTop-before))).toBeLessThan(5);
+ await page.reload();await expect.poll(()=>rail.evaluate(el=>Math.abs(el.scrollTop-before))).toBeLessThan(5);
+});
+test('logo stays in the workspace and PY has a stable URL',async({page})=>{
+ await page.goto('/study');await page.getByRole('link',{name:'EduCore home'}).click();await expect(page).toHaveURL(/\/home$/);
+ await page.locator('[data-ec-persistent-rail]').getByRole('link',{name:'Previous year papers'}).click();await expect(page).toHaveURL(/\/py$/);await expect(page.getByRole('heading',{name:'Previous Year Questions'})).toBeVisible();
+});

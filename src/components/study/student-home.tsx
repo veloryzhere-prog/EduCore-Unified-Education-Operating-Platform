@@ -5,7 +5,7 @@ import {StudyFrame} from './studio';
 import {uiSession} from '@/lib/ui-session';
 import {demoEvents,demoBatches} from '@/lib/ui-demo';
 import {price} from '@/lib/academic/batch-catalog';
-const offerings=[{title:'All Classes',href:'/video-lectures',Icon:Video,color:'#fbe8ed',ink:'#b13a56'},{title:'All Tests',href:'/tests',Icon:ClipboardList,color:'#fce8f3',ink:'#b04486'},{title:'My Doubts',href:'/ai',Icon:MessageCircle,color:'#e9edff',ink:'#565cc2'},{title:'Digital Books',href:'/resources',Icon:Library,color:'#ede7ff',ink:'#6551c8'},{title:'Community',href:'/discussions',Icon:Users,color:'#f2e8fe',ink:'#8956be'},{title:'Notes',href:'/notes',Icon:BookOpen,color:'#e6f4f0',ink:'#237f62'},{title:'PYQs',href:'/pyqs',Icon:FileText,color:'#fff3d7',ink:'#a87917'},{title:'Test Pass',href:'/mock-tests',Icon:GraduationCap,color:'#f9e6f5',ink:'#ab4a91'}];
+const offerings=[{title:'All Classes',href:'/video-lectures',Icon:Video,color:'#fbe8ed',ink:'#b13a56'},{title:'All Tests',href:'/tests',Icon:ClipboardList,color:'#fce8f3',ink:'#b04486'},{title:'My Doubts',href:'/ai',Icon:MessageCircle,color:'#e9edff',ink:'#565cc2'},{title:'Digital Books',href:'/resources',Icon:Library,color:'#ede7ff',ink:'#6551c8'},{title:'Community',href:'/discussions',Icon:Users,color:'#f2e8fe',ink:'#8956be'},{title:'Notes',href:'/notes',Icon:BookOpen,color:'#e6f4f0',ink:'#237f62'},{title:'PYQs',href:'/py',Icon:FileText,color:'#fff3d7',ink:'#a87917'},{title:'Test Pass',href:'/mock-tests',Icon:GraduationCap,color:'#f9e6f5',ink:'#ab4a91'}];
 export async function StudentHome({active}:{active:'home'|'study'}){
  const session=await uiSession();
  return <StudyFrame email={session.email} active={active} preview>
