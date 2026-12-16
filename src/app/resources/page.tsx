@@ -1,1 +1,1 @@
-import {DemoPage} from '@/components/study/demo-page';import {DemoResources} from '@/components/study/demo-learning';export default function Resources(){return <DemoPage active="library"><DemoResources kind="notes"/></DemoPage>}
+import {DemoPage} from '@/components/study/demo-page';import {AcademicHub} from '@/components/study/academic-library';export default function Page(){return <DemoPage active="library"><AcademicHub/></DemoPage>}

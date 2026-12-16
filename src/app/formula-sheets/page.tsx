@@ -1,0 +1,1 @@
+import {DemoPage} from '@/components/study/demo-page';import {RevisionTools} from '@/components/study/academic-library';export default function Page(){return <DemoPage active="library"><RevisionTools mode="formula"/></DemoPage>}

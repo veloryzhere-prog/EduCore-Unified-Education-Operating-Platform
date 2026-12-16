@@ -1,3 +1,4 @@
+import {Notes,QuestionBank} from '@/components/study/academic-library';
 import {DemoPage} from '@/components/study/demo-page';import {DemoResources} from '@/components/study/demo-learning';
 import Link from 'next/link';
 import {ArrowLeft,BookOpen,FileText,PlayCircle} from 'lucide-react';
@@ -7,7 +8,7 @@ import {resources,type Kind} from '@/lib/bolt/resources';
 import {serverClient} from '@/lib/supabase/server';
 const info={notes:{title:'Notes',description:'Chapter-wise published notes for your exam and class.',icon:BookOpen,active:'notes'},pyqs:{title:'Previous year papers',description:'Browse published question papers by exam, subject and year.',icon:FileText,active:'pyqs'},'video-lectures':{title:'All classes',description:'Explore published video lessons by subject and exam.',icon:PlayCircle,active:'lectures'}};
 export async function ResourcePage({kind}:{kind:Kind}){
- if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoPage active={info[kind].active}><DemoResources kind={kind}/></DemoPage>;
+ if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoPage active={info[kind].active}>{kind==='notes'?<Notes/>:kind==='pyqs'?<QuestionBank mode="py"/>:<DemoResources kind={kind}/>}</DemoPage>;
  const s=await serverClient();
  const [{rows,error},{data:{user}}]=await Promise.all([resources(kind),s.auth.getUser()]);
  const {title,description,icon:Icon,active}=info[kind];
