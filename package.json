@@ -10,7 +10,12 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "setup:all": "node scripts/setup-all.mjs",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:deploy": "opennextjs-cloudflare deploy",
+    "cf:preview": "opennextjs-cloudflare preview",
+    "verify": "npm test && npm run typecheck"
   },
   "dependencies": {
     "next": "16.5.2",
@@ -24,6 +29,9 @@
     "typescript": "5.9.3",
     "@types/node": "22.15.3",
     "@types/react": "19.3.4",
-    "@types/react-dom": "19.2.3"
-  }
+    "@types/react-dom": "19.2.3",
+    "@opennextjs/cloudflare": "1.20.19",
+    "wrangler": "4.173.1"
+  },
+  "packageManager": "npm@10.9.2"
 }
