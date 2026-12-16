@@ -1,3 +1,4 @@
+import {DemoPage} from '@/components/study/demo-page';import {DemoContact} from '@/components/study/demo-contact';
 import Link from 'next/link';
 import {MessageSquare,Mail,Send,CheckCircle,HelpCircle,ArrowRight,ShieldCheck} from 'lucide-react';
 import {BoltShell} from '@/components/bolt/shell';
@@ -10,6 +11,7 @@ const field='mt-2 block w-full rounded-lg border border-[#dedee5] bg-white px-3 
 const primary='inline-flex items-center justify-center gap-2 rounded-lg bg-[#5142c7] px-5 py-3 text-sm font-semibold text-white hover:bg-[#4033aa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5142c7]';
 const panel='rounded-xl border border-[#e5e5eb] bg-white p-5 sm:p-6';
 export default async function Contact({searchParams}:{searchParams:Promise<{notice?:string}>}){
+ if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoPage active="support"><DemoContact/></DemoPage>;
  const q=await searchParams,s=await serverClient();
  const {data:{user}}=await s.auth.getUser();
  return <BoltShell><div className="min-h-screen bg-[#f8f8fa] text-[#24242a]"><div className="mx-auto max-w-[1120px] px-4 py-8 sm:px-8 sm:py-12">

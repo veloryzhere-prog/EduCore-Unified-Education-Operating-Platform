@@ -1,4 +1,5 @@
 'use server';
+import {cookies} from 'next/headers';
 import {redirect} from 'next/navigation';
 import {serverClient} from '@/lib/supabase/server';
 export async function passwordSignIn(form:FormData){
@@ -13,7 +14,8 @@ export async function passwordSignIn(form:FormData){
 export async function signOut(){
  const supabase=await serverClient();
  const {error}=await supabase.auth.signOut({scope:'local'});
- if(error)redirect('/workspaces?error=signout');
+ if(error)redirect('/home?error=signout');
+ (await cookies()).delete('educore_ui_preview');
  redirect('/auth');
 }
 
