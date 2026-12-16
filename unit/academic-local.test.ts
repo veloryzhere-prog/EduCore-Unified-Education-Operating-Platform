@@ -1,0 +1,10 @@
+import {beforeEach,describe,expect,it,vi} from 'vitest';
+import {getExam,getQuestion} from '../src/lib/academic-demo';
+import {keys,history,getDraft,newDraft,saveDraft,finishDraft,recordPractice,mistakes,practiceHistory} from '../src/lib/academic-local';
+beforeEach(()=>{const store=new Map<string,string>();vi.stubGlobal('localStorage',{getItem:(k:string)=>store.get(k)??null,setItem:(k:string,v:string)=>store.set(k,v)});});
+describe('browser-local academic workflow',()=>{
+ it('persists answers and review state, submits once and rejects stale drafts',()=>{const exam=getExam('jee-mini')!;const d=newDraft(exam);d.answers.q01='12';d.marked=['q01'];expect(saveDraft(d)).toBe(true);expect(getDraft(exam.id)).toEqual(d);expect(finishDraft(d)).toBe(true);expect(finishDraft(d)).toBe(true);expect(history()).toHaveLength(1);expect(getDraft(exam.id)).toBeNull();expect(saveDraft(d)).toBe(false);const next=newDraft(exam);expect(saveDraft(next)).toBe(true);expect(finishDraft(d)).toBe(true);expect(getDraft(exam.id)?.id).toBe(next.id)});
+ it('does not allow a second attempt to replace an active attempt',()=>{const exam=getExam('jee-mini')!;const d=newDraft(exam);expect(saveDraft(d)).toBe(true);expect(saveDraft(newDraft(exam))).toBe(false);expect(getDraft(exam.id)?.id).toBe(d.id)});
+ it('ignores malformed stored attempts and recovers malformed drafts',()=>{const exam=getExam('jee-mini')!;const d=newDraft(exam);localStorage.setItem(keys.attempts,JSON.stringify([{...d,answers:{q01:2},submitted:d.started}]));localStorage.setItem(keys.drafts,JSON.stringify({[exam.id]:{...d,seconds:{q01:-1}}}));expect(history()).toEqual([]);expect(getDraft(exam.id)).toBeNull();expect(saveDraft(newDraft(exam))).toBe(true)});
+ it('tracks mistakes and clears them after a correct retry',()=>{const q=getQuestion('q01')!;expect(recordPractice(q,'1')).toBe(true);expect(mistakes()).toContain(q.id);expect(recordPractice(q,q.answer)).toBe(true);expect(mistakes()).not.toContain(q.id);expect(practiceHistory()).toHaveLength(2)});
+});
