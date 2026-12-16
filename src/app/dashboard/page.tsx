@@ -1,0 +1,1 @@
+import Workspaces from '@/app/workspaces/page';export const dynamic='force-dynamic';export default Workspaces;

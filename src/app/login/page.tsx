@@ -1,0 +1,1 @@
+import {redirect} from 'next/navigation';export default async function Login({searchParams}:{searchParams:Promise<{mode?:string}>}){const q=await searchParams;redirect(q.mode==='register'?'/auth?mode=register':q.mode==='forgot'?'/auth?mode=forgot':'/auth')}

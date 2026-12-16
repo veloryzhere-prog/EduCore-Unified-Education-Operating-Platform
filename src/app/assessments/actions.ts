@@ -22,7 +22,7 @@ export async function assessmentAction(f:FormData){
    if(!prompt||prompt.length>4000||options.some(x=>!x||x.length>1000))throw Error('Invalid question');
    ok=!(await supabase.from('ec_questions').insert({...scope,prompt,options,correct:number('correct',0,3),points:number('points',1,100)})).error;
   }else if(op==='exam'){
-   ok=!(await supabase.from('ec_exams').insert({...scope,title,duration_minutes:number('duration',1,240),opens_at:date('opens'),closes_at:date('closes')})).error;
+   ok=!(await supabase.from('ec_exams').insert({...scope,title,duration_minutes:number('duration',1,240),negative_marks:val(f,'negative')?number('negative',0,10):0,opens_at:date('opens'),closes_at:date('closes')})).error;
   }else if(op==='slot'){
    if(!uuid.test(id)||!uuid.test(val(f,'question')))throw Error('Invalid slot');
    ok=!(await supabase.from('ec_exam_slots').insert({...scope,exam_id:id,question_id:val(f,'question'),position:number('position',1,200)})).error;

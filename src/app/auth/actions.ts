@@ -8,7 +8,7 @@ export async function passwordSignIn(form:FormData){
  const supabase=await serverClient();
  const {error}=await supabase.auth.signInWithPassword({email,password});
  if(error)redirect('/auth?error=credentials');
- redirect('/workspaces');
+ redirect('/auth/continue');
 }
 export async function signOut(){
  const supabase=await serverClient();
@@ -23,7 +23,7 @@ export async function registerAccount(form:FormData){
  if(!email||email.length>254||password.length<10||password.length>128||password!==confirmation)redirect('/auth?mode=register&error=register');
  const s=await serverClient();const {data,error}=await s.auth.signUp({email,password,options:{emailRedirectTo:origin+'/auth/callback'}});
  if(error)redirect('/auth?mode=register&error=register');
- if(data.session)redirect('/workspaces');redirect('/auth?mode=login&notice=confirm');
+ if(data.session)redirect('/auth/continue');redirect('/auth?mode=login&notice=confirm');
 }
 export async function requestPasswordReset(form:FormData){
  const email=String(form.get('email')||'').trim();if(!email||email.length>254)redirect('/auth?mode=forgot&error=reset');
