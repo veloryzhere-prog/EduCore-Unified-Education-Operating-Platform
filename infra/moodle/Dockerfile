@@ -6,7 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git ca-certificates unzip libcurl4-openssl-dev libfreetype6-dev libjpeg62-turbo-dev libpng-dev \
     libicu-dev libonig-dev libpq-dev libxml2-dev libzip-dev \
  && docker-php-ext-configure gd --with-freetype --with-jpeg \
- && docker-php-ext-install -j"$(nproc)" gd intl mbstring pgsql pdo_pgsql zip soap opcache \
+ && docker-php-ext-install -j"$(nproc)" gd intl mbstring pgsql pdo_pgsql zip soap opcache exif \
  && rm -rf /var/lib/apt/lists/*
 COPY --from=composer_bin /usr/bin/composer /usr/local/bin/composer
 RUN git clone --depth 1 --branch "$MOODLE_REF" https://github.com/moodle/moodle.git /opt/moodle \
@@ -27,4 +27,7 @@ RUN a2enmod rewrite headers && a2dissite 000-default && a2ensite moodle \
  && chown -R root:root /opt/moodle \
  && chmod -R a+rX /opt/moodle
 WORKDIR /opt/moodle
+COPY railway-start.sh /usr/local/bin/railway-start
+RUN chmod 0755 /usr/local/bin/railway-start
 EXPOSE 80
+CMD ["/usr/local/bin/railway-start"]
