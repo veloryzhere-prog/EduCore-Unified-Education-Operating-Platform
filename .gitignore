@@ -6,3 +6,10 @@ out/
 coverage/
 *.tsbuildinfo
 .DS_Store
+
+.open-next/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+playwright-report/
+test-results/
