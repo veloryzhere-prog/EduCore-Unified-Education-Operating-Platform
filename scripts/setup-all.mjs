@@ -1,20 +1,11 @@
-// Explicitly acquire the reviewed library candidates in this repository, never use --force.
+// Deterministic installation from reviewed exact top-level pins; never upgrade the manifest automatically.
 import {spawnSync} from 'node:child_process';
-import {readFileSync} from 'node:fs';
-const manifest=JSON.parse(readFileSync('package.json','utf8'));
-if(manifest.name!=='educore')throw Error('Run this command from the EduCore repository root.');
+import {readFileSync,existsSync} from 'node:fs';
+const p=JSON.parse(readFileSync('package.json','utf8'));
+if(p.name!=='educore')throw Error('Run from EduCore repository root');
+for(const [name,version] of Object.entries({...p.dependencies,...p.devDependencies}))if(!/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(version))throw Error('Unpinned package: '+name);
 const npm=process.platform==='win32'?'npm.cmd':'npm';
-function run(args){const result=spawnSync(npm,args,{stdio:'inherit',shell:process.platform==='win32'});if(result.error||result.status!==0)throw Error('Stopped at npm '+args.join(' ')+'. Resolve the reported error before continuing; no peer dependency overrides.');}
-run(['install']);
-const groups=[
- ['UI foundation',['tailwindcss','@tailwindcss/postcss','postcss','radix-ui','class-variance-authority','clsx','tailwind-merge','tailwindcss-animate','@tanstack/react-table','@tanstack/react-query','react-hook-form','@hookform/resolvers','zod','motion']],
- ['Academic authoring',['@tiptap/core','@tiptap/react','@tiptap/pm','@tiptap/starter-kit','@tiptap/extension-mathematics','@excalidraw/excalidraw','katex','pdfjs-dist','tesseract.js','dompurify']],
- ['Classroom and analytics',['livekit-client','livekit-server-sdk','@livekit/components-react','@livekit/components-styles','hls.js','echarts','date-fns','web-push']],
- ['Commercial and AI',['razorpay','resend','@google/genai','groq-sdk','openai']],
-];
-for(const [name,packages] of groups){console.log('\nEduCore / '+name);run(['install','--save-exact',...packages]);}
-run(['install','--save-dev','--save-exact','shadcn','@playwright/test','vitest','@axe-core/playwright','@types/katex','@types/web-push']);
-run(['ls','--depth=0']);
-run(['run','verify']);
-run(['run','build']);
-console.log('Dependency resolution and local Next.js build passed. Commit package.json and package-lock.json after review. Module integrations and Cloudflare preview still require testing.');
+function run(args){const r=spawnSync(npm,args,{stdio:'inherit',shell:process.platform==='win32'});if(r.error||r.status!==0)throw Error('Failed: npm '+args.join(' '));}
+run(existsSync('package-lock.json')?['ci','--no-audit','--no-fund']:['install','--no-audit','--no-fund']);
+run(['run','verify:packages']);run(['run','verify']);run(['run','test:unit']);run(['run','cf:build']);
+console.log('Dependencies and Cloudflare build verified. Review and commit generated lockfile if new. Browser and configured-provider tests are separate.');

@@ -1,6 +1,7 @@
 'use server';
 import {redirect} from 'next/navigation';
 import {access} from '@/lib/access';
+import {sectionSchema} from '@/lib/academic/section-schema';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const val=(f:FormData,k:string)=>String(f.get(k)||'').trim();
 export async function learningAction(f:FormData){
@@ -14,8 +15,12 @@ export async function learningAction(f:FormData){
  const title=val(f,'title'),position=Number(val(f,'position')||0);
  if(!Number.isInteger(position)||position<0||position>100000)finish(false);
  if(op==='section'){
-  if(!title||title.length>180)finish(false);
+  if(!sectionSchema.safeParse({title,position}).success)finish(false);
   const r=await supabase.from('ec_learning_sections').insert({org_id:org,batch_id:batch,title,position}).select('id').single();finish(!r.error&&!!r.data);
+ }else if(op==='section-order'){
+  let ids:unknown;try{ids=JSON.parse(val(f,'order'))}catch{finish(false)}
+  if(!Array.isArray(ids)||!ids.length||ids.length>200||ids.some(x=>typeof x!=='string'||!uuid.test(x))||new Set(ids).size!==ids.length)finish(false);
+  const r=await supabase.rpc('ec_reorder_sections',{p_org:org,p_batch:batch,p_ids:ids});finish(!r.error);
  }else if(op==='activity'){
   const kind=val(f,'kind'),body=val(f,'body'),raw=val(f,'body_document');
   let body_document=null;if(raw){try{if(raw.length>150000)finish(false);body_document=JSON.parse(raw);if(!body_document||body_document.type!=='doc')finish(false)}catch{finish(false)}}

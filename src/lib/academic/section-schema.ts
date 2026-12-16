@@ -1,0 +1,1 @@
+import {z} from 'zod';export const sectionSchema=z.object({title:z.string().trim().min(1,'Enter a section title').max(180),position:z.number().int().min(0).max(100000)});export type SectionInput=z.infer<typeof sectionSchema>;

@@ -1,0 +1,4 @@
+import * as React from 'react';import {Slot} from 'radix-ui';import {cva,type VariantProps} from 'class-variance-authority';import {cn} from '@/lib/utils';
+// shadcn-style locally owned component using Radix Slot and CVA.
+const variants=cva('inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-50',{variants:{variant:{default:'bg-[#185841] text-white hover:bg-[#123f2f]',outline:'border border-[#dce2da] bg-white text-[#152c25] hover:bg-[#edf1e7]'}},defaultVariants:{variant:'default'}});
+export function Button({className,variant,asChild=false,...props}:React.ComponentProps<'button'>&VariantProps<typeof variants>&{asChild?:boolean}){const Comp=asChild?Slot.Root:'button';return <Comp className={cn(variants({variant}),className)} {...props}/>}

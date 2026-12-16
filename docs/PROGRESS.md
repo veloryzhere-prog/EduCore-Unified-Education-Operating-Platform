@@ -56,3 +56,6 @@ User requested remaining Moodle features and faster open-source integrations. Re
 
 ## Product interface upgrade
 Replaced foundation homepage with actual responsive product landing and clearly labeled illustrative interface preview; Radix tabs/FAQ, Motion reduced-motion, TanStack Table authorized course search/sort/pagination; upgraded sign-in, awaiting-approval screen, workspace cards, real academic navigation and shared forms/panels/mobile styling. No fabricated public enrollment or operational claims. Existing database and auth preserved. Packages pinned; full build and browser not verified. Owner role approval still pending. No new services.
+
+## Bulk open-source acquisition
+Consolidated remaining package pins into manifest and deterministic setup script (no automatic latest upgrades). Added Tailwind/PostCSS and shadcn-style component foundation, React Hook Form/Zod, dnd-kit order, FullCalendar/date-fns real deadlines, TanStack Query refresh, unit/browser/accessibility test definitions. Provider SDKs and H5P/OCR are staged as dependencies only. Local npm registry EAI_AGAIN; no lockfile, build or browser execution verified. Existing Cloudflare deployment remains the gate. No new hosting, payments or provider credentials.
