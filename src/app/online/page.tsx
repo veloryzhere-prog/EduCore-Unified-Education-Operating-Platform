@@ -1,0 +1,1 @@
+import {FormatPage} from '@/components/institution/programme-pages';export default function Page(){return <FormatPage slug="online"/>}

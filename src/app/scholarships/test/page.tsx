@@ -1,0 +1,1 @@
+import {AcademicShell} from '@/components/institution/programme-pages';import {ScholarshipTest} from '@/components/institution/admission-demo';export default function Page(){return <AcademicShell active="/scholarships" eyebrow="SCHOLARSHIP ASSESSMENT" title="Sample aptitude examination" description="Try five original practice questions."><ScholarshipTest/></AcademicShell>}

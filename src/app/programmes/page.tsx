@@ -1,0 +1,1 @@
+import {ProgrammeCatalogue} from '@/components/institution/programme-pages';export const metadata={title:'Academic programmes'};export default ProgrammeCatalogue;

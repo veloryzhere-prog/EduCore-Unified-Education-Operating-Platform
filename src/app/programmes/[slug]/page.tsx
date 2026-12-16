@@ -1,0 +1,1 @@
+import {notFound} from 'next/navigation';import {programmes} from '@/lib/programmes';import {ProgrammeDetail} from '@/components/institution/programme-pages';export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=programmes.find(x=>x.slug===slug);if(!p)notFound();return <ProgrammeDetail programme={p}/>}
