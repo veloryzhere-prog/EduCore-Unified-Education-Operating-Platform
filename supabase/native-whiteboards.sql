@@ -1,0 +1,14 @@
+begin;
+create table public.ec_whiteboards(id uuid primary key default gen_random_uuid(),org_id uuid not null,batch_id uuid not null,title text not null check(length(trim(title)) between 1 and 180),elements jsonb not null default '[]'::jsonb check(jsonb_typeof(elements)='array' and octet_length(elements::text)<=500000),published boolean not null default false,revision integer not null default 1 check(revision>=1),created_at timestamptz not null default now(),foreign key(org_id,batch_id) references public.ec_batches(org_id,id));
+create index ec_whiteboard_batch on public.ec_whiteboards(org_id,batch_id);
+alter table public.ec_whiteboards enable row level security;
+revoke all on public.ec_whiteboards from public,anon,authenticated;
+grant select,insert(org_id,batch_id,title),update(elements,published) on public.ec_whiteboards to authenticated;
+create policy whiteboard_read on public.ec_whiteboards for select to authenticated using(educore_private.can_manage_learning_batch(org_id,batch_id) or (published and educore_private.is_learning_student(org_id,batch_id)));
+create policy whiteboard_create on public.ec_whiteboards for insert to authenticated with check(not published and educore_private.can_manage_learning_batch(org_id,batch_id));
+create policy whiteboard_update on public.ec_whiteboards for update to authenticated using(educore_private.can_manage_learning_batch(org_id,batch_id)) with check(educore_private.can_manage_learning_batch(org_id,batch_id));
+create function educore_private.whiteboard_revision() returns trigger language plpgsql security invoker set search_path='' as $$begin new.revision=old.revision+1;return new;end$$;
+revoke all on function educore_private.whiteboard_revision() from public,anon,authenticated;
+create trigger ec_whiteboard_version before update on public.ec_whiteboards for each row execute function educore_private.whiteboard_revision();
+create trigger ec_whiteboard_audit after insert or update on public.ec_whiteboards for each row execute function educore_private.audit_academic_change();
+commit;
