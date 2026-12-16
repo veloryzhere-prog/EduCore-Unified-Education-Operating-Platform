@@ -3,14 +3,17 @@ test('academic store: product, wishlist, coupon, order and batch entitlement',as
  await page.goto('/store');
  await expect(page.getByRole('heading',{name:'Academic store'})).toBeVisible();
  await page.getByRole('link',{name:'View Mechanics Practice Module'}).click();
- await page.getByRole('button',{name:'Save to wishlist'}).click();
- await page.getByRole('button',{name:'Add to cart'}).click();
+ await expect(page.getByRole('heading',{level:1,name:'Mechanics Practice Module',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Save to wishlist',exact:true}).click();
+ await page.getByRole('button',{name:'Add to cart',exact:true}).click();
  await page.getByRole('link',{name:'View cart',exact:true}).click();
+ await expect(page.getByRole('heading',{level:1,name:'Your cart'})).toBeVisible();
  await page.getByRole('button',{name:'Increase Mechanics Practice Module'}).click();
  await page.getByLabel('Offer code').fill('STUDY10');
  await page.getByRole('button',{name:'Apply',exact:true}).click();
  await expect(page.getByText('₹898.2',{exact:true})).toBeVisible();
  await page.getByRole('link',{name:'Continue to checkout'}).click();
+ await expect(page.getByRole('heading',{level:1,name:'Demo checkout'})).toBeVisible();
  await page.getByRole('checkbox').check();
  await page.getByRole('button',{name:'Place demo order'}).click();
  await expect(page.getByRole('heading',{name:'Demo order saved'})).toBeVisible();
@@ -25,3 +28,4 @@ test('academic store: product, wishlist, coupon, order and batch entitlement',as
  await page.goto('/my-batches');
  await expect(page.getByText('JEE Target 2027',{exact:true}).first()).toBeVisible();
 });
+
