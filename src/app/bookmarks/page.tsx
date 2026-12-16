@@ -1,0 +1,1 @@
+import {DemoPage} from '@/components/study/demo-page';import {SavedLectures} from '@/components/study/lecture-experience';export default function Page(){return <DemoPage active="lectures"><SavedLectures/></DemoPage>}

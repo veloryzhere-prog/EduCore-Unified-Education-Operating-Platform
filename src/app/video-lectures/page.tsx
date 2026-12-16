@@ -1,1 +1,1 @@
-import {ResourcePage} from '@/components/bolt/resource-page';export const dynamic='force-dynamic';export default function Videos(){return <ResourcePage kind="video-lectures"/>}
+import {redirect} from 'next/navigation';import {ResourcePage} from '@/components/bolt/resource-page';export const dynamic='force-dynamic';export default function Videos(){if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')redirect('/lectures');return <ResourcePage kind="video-lectures"/>}

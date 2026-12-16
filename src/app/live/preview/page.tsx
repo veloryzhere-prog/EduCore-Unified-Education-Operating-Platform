@@ -1,0 +1,1 @@
+import {DemoPage} from '@/components/study/demo-page';import {LecturePlayer} from '@/components/study/lecture-experience';import {lectures} from '@/lib/student-catalog';export default function Page(){return <DemoPage active="lectures"><LecturePlayer lecture={lectures[1]} live/></DemoPage>}
