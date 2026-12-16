@@ -1,0 +1,2 @@
+import {DemoPage} from '@/components/study/demo-page';import {StoreUI} from '@/components/study/store-ui';
+export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;return <DemoPage active="store"><StoreUI mode="category" id={slug}/></DemoPage>}

@@ -1,0 +1,2 @@
+import {DemoPage} from '@/components/study/demo-page';import {StoreUI} from '@/components/study/store-ui';
+export default function Page(){return <DemoPage active="wishlist"><StoreUI mode="wishlist"/></DemoPage>}

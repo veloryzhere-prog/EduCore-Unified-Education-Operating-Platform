@@ -1,2 +1,2 @@
-import {DemoPage} from '@/components/study/demo-page';import {StudentSupport} from '@/components/study/student-support-ui';
-export default function Page(){return <DemoPage active="profile"><StudentSupport mode="orders"/></DemoPage>}
+import {DemoPage} from '@/components/study/demo-page';import {StoreUI} from '@/components/study/store-ui';
+export default function Page(){return <DemoPage active="orders"><StoreUI mode="orders"/></DemoPage>}
