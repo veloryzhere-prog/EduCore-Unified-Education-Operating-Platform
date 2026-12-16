@@ -3,7 +3,7 @@ import Link from 'next/link';
 import {BookOpen,FileCheck2,PenTool,MessagesSquare,CalendarDays,GraduationCap,ChevronDown,Compass,ShieldCheck} from 'lucide-react';
 import {Brand} from '@/components/consumer/navigation';
 import {signOut} from '@/app/auth/actions';
-const links=[{href:'/learning',label:'Courses & lessons',icon:BookOpen},{href:'/assessments',label:'Tests & assignments',icon:FileCheck2},{href:'/calendar',label:'Schedule',icon:CalendarDays},{href:'/discussions',label:'Doubts & discussions',icon:MessagesSquare},{href:'/whiteboard',label:'Whiteboards',icon:PenTool}];
+const links=[{href:'/classes',label:'Classes',icon:CalendarDays},{href:'/learning',label:'Courses & lessons',icon:BookOpen},{href:'/assessments',label:'Tests & assignments',icon:FileCheck2},{href:'/calendar',label:'Schedule',icon:CalendarDays},{href:'/discussions',label:'Doubts & discussions',icon:MessagesSquare},{href:'/whiteboard',label:'Whiteboards',icon:PenTool}];
 type Batch={id:string;title:string};
 export function WorkspaceFrame({org,batch,batches=[],active,title,description,staff=false,admin=false,children}:{org:string;batch?:string;batches?:Batch[];active:string;title:string;description:string;staff?:boolean;admin?:boolean;children:ReactNode}){
  const scope='?org='+encodeURIComponent(org)+(batch?'&batch='+encodeURIComponent(batch):'');
