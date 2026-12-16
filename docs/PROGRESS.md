@@ -73,3 +73,11 @@ Implemented supplied screenshot layout and cropped reference illustration, Unaca
 
 ## Animated reference workspace pass
 Recreated shared academic shell, actual batch navigation, metrics, interactive chapters, saved-answer palette, form pending feedback, animated responsive cards and reference-based styling across public and existing protected pages. No new packages, permissions or data changes. Internal role-specific advanced features and live deployment remain unverified.
+
+
+## Parts G–H — 17 December 2026
+- G: teacher overview and assigned-batch navigation to the native curriculum, assessment, discussion, whiteboard and scheduling engines; MFA-protected staff attendance register; parent overview, progress and recorded attendance restricted to verified links; administration shell and guardian relationship management. Fee records remain unavailable pending a verified payment ledger. No institutional roles or people seeded.
+- Database `institute_operations` applied to the EduCore development project. A rolled-back transaction passed teacher assignment, MFA, cross-tenant denial, eligible enrollment, attendance correction, verify/revoke guardian report access and audit checks. No production records created by the test.
+- H: public trust notice drafts (not approved legal policies), site directory/XML sitemap, private route robots exclusion/noindex, error/loading states, bundled font and throttled navigation persistence, motion preference application, responsive role workspace layout, regression source tests. Formal accessibility conformance, full application compilation, authenticated browser E2E, live deployment, backups and production legal approval remain release gates until independently verified.
+
+- Local verification: 31 source tests, 16 Vitest tests, full TypeScript check passed. Repaired incompatible KaTeX peer range (pinned 0.18.10), generated npm lockfile, and confirmed lockfile hash matches uploaded blob. Security advisor only flags pre-existing leaked-password protection disabled; review authentication configuration before launch.

@@ -1,0 +1,1 @@
+import {TrustPage} from '@/components/institution/trust-page';import {trustPages} from '@/lib/trust-content';export const metadata={title:trustPages['refund-policy'].title,description:trustPages['refund-policy'].intro};export default function Page(){return <TrustPage slug="refund-policy"/>}

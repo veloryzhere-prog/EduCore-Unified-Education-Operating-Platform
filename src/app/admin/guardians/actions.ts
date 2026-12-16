@@ -1,0 +1,3 @@
+'use server';
+import {redirect} from 'next/navigation';import {revalidatePath} from 'next/cache';import {instituteAccess,instituteUrl,uuid} from '@/lib/institute-access';
+export async function guardianAction(form:FormData){const v=(k:string)=>String(form.get(k)||'');const {supabase,org}=await instituteAccess('admin',v('org'));const back=instituteUrl('/admin/guardians',org.id);const g=v('guardian'),u=v('student'),op=v('op');if(!uuid.test(g)||!uuid.test(u)||g===u||!['verify','revoke'].includes(op)||v('confirm')!=='on')redirect(back+'&notice=failed');const r=await supabase.rpc('ec_set_guardian_link',{o:org.id,g,u,op});revalidatePath('/admin/guardians');revalidatePath('/parent');redirect(back+'&notice='+(!r.error&&r.data===true?'saved':'failed'))}

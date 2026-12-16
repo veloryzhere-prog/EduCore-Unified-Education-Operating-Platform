@@ -12,5 +12,8 @@ import './academic.css';
 import './academic-learning.css';
 import './student-support.css';
 import './student-store.css';
+import './institute-operations.css';
+import './trust-quality.css';
+import {MotionPreference} from '@/components/study/motion-preference';
 export const metadata:Metadata={title:{default:'EduCore',template:'%s | EduCore'},description:'Unified education operating platform'};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><a className="skip" href="#main">Skip to content</a><Suspense fallback={null}><RouteFeedback/></Suspense>{children}</body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><a className="skip" href="#main">Skip to content</a><MotionPreference/><Suspense fallback={null}><RouteFeedback/></Suspense>{children}</body></html>}

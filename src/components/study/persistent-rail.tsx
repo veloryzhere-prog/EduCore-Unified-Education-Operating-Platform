@@ -14,10 +14,10 @@ export function PersistentRail({children}:{children:ReactNode}){
   function restore(){if(desktop.matches)rail!.scrollTop=saved.top;else if(nav)nav.scrollLeft=saved.left}
   restore();
   // Store both axes independently: the desktop rail and mobile strip are different scroll containers.
-  function record(){const prev=read();persist(desktop.matches?{...prev,top:rail!.scrollTop}:{...prev,left:nav?.scrollLeft??0})}
+  let raf=0;function flush(){const prev=read();persist(desktop.matches?{...prev,top:rail!.scrollTop}:{...prev,left:nav?.scrollLeft??0})}function record(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;flush()})}
   rail.addEventListener('scroll',record,{passive:true});nav?.addEventListener('scroll',record,{passive:true});
-  rail.addEventListener('click',record,true);window.addEventListener('pagehide',record);
-  return()=>{rail.removeEventListener('scroll',record);nav?.removeEventListener('scroll',record);rail.removeEventListener('click',record,true);window.removeEventListener('pagehide',record)}
+  rail.addEventListener('click',flush,true);window.addEventListener('pagehide',flush);
+  return()=>{rail.removeEventListener('scroll',record);nav?.removeEventListener('scroll',record);rail.removeEventListener('click',flush,true);window.removeEventListener('pagehide',flush);if(raf)cancelAnimationFrame(raf)}
  },[]);
  return <aside ref={ref} className="studio-rail" data-ec-persistent-rail>{children}</aside>
 }

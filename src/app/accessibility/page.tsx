@@ -1,0 +1,1 @@
+import {TrustPage} from '@/components/institution/trust-page';import {trustPages} from '@/lib/trust-content';export const metadata={title:trustPages['accessibility'].title,description:trustPages['accessibility'].intro};export default function Page(){return <TrustPage slug="accessibility"/>}

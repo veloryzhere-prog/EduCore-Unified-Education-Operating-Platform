@@ -1,0 +1,1 @@
+import {AttendancePage} from '@/components/academic/attendance-page';export const dynamic='force-dynamic';export default function Page({searchParams}:{searchParams:Promise<{org?:string;batch?:string;session?:string;notice?:string}>}){return <AttendancePage role="teacher" searchParams={searchParams}/>}

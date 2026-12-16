@@ -1,0 +1,1 @@
+import {TrustPage} from '@/components/institution/trust-page';import {trustPages} from '@/lib/trust-content';export const metadata={title:trustPages['community-guidelines'].title,description:trustPages['community-guidelines'].intro};export default function Page(){return <TrustPage slug="community-guidelines"/>}
