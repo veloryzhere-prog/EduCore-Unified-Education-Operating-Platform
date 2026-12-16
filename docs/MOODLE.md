@@ -1,3 +1,7 @@
+# Superseded: separate Moodle connector
+
+The user chose an EduCore-owned native engine, not a separate hosted Moodle. This document records the abandoned external-connector approach only. See [NATIVE-ACADEMIC-ENGINE.md](./NATIVE-ACADEMIC-ENGINE.md) for the current architecture. Do not provision or connect additional Moodle hosting under this plan.
+
 # Moodle integration — single current milestone
 
 Uploaded source inspected: moodle-main.zip, 158936221 bytes, 79962 archive entries, SHA-256 b3177671a11dfdb96d9a2f1ae41291e119a57606df78591306d1e077cfef5a8c. public/version.php reports 6.0dev (Build: 20261215), branch 600, MATURITY_ALPHA. composer.json requires PHP >=8.3 and GPL-3.0-or-later. Archive has public/ web root, admin/cli/install.php and cron.php, no vendor/autoload.php. Do not use this development snapshot for production. Preserve archive as inspection reference; use a supported stable Moodle release for installation. No upstream code copied into this application.
