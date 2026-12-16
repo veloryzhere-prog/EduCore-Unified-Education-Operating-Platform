@@ -7,5 +7,6 @@ import './bolt.css';
 import './cbt.css';
 import './pw-reference.css';
 import './student-design.css';
+import './institution.css';
 export const metadata:Metadata={title:{default:'EduCore',template:'%s | EduCore'},description:'Unified education operating platform'};
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><a className="skip" href="#main">Skip to content</a><Suspense fallback={null}><RouteFeedback/></Suspense>{children}</body></html>}

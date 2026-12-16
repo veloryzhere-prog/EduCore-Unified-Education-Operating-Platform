@@ -1,0 +1,1 @@
+import {InstitutionShell,InstitutionContent} from '@/components/institution/institution';import {institutionPages} from '@/lib/institution-content';export const metadata={title:institutionPages['results'].eyebrow};export default function Page(){return <InstitutionShell active="/results"><InstitutionContent page={institutionPages['results']} route="results"/></InstitutionShell>}
