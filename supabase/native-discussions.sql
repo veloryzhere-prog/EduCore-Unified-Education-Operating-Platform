@@ -1,0 +1,22 @@
+begin;
+-- Moodle forum discussions/posts, adapted for institution and batch access.
+create table public.ec_discussions(id uuid primary key default gen_random_uuid(),org_id uuid not null,batch_id uuid not null,author_id uuid not null default auth.uid(),title text not null check(length(trim(title)) between 1 and 180),body text not null check(length(trim(body)) between 1 and 10000),locked boolean not null default false,created_at timestamptz not null default now(),unique(org_id,batch_id,id),foreign key(org_id,batch_id) references public.ec_batches(org_id,id),foreign key(org_id,author_id) references public.ec_memberships(org_id,user_id));
+create table public.ec_discussion_replies(id uuid primary key default gen_random_uuid(),org_id uuid not null,batch_id uuid not null,discussion_id uuid not null,author_id uuid not null default auth.uid(),body text not null check(length(trim(body)) between 1 and 10000),created_at timestamptz not null default now(),foreign key(org_id,batch_id,discussion_id) references public.ec_discussions(org_id,batch_id,id),foreign key(org_id,author_id) references public.ec_memberships(org_id,user_id));
+create index ec_discussions_scope on public.ec_discussions(org_id,batch_id,created_at desc);
+create index ec_replies_discussion on public.ec_discussion_replies(discussion_id,created_at);
+alter table public.ec_discussions enable row level security;
+alter table public.ec_discussion_replies enable row level security;
+revoke all on public.ec_discussions,public.ec_discussion_replies from public,anon,authenticated;
+grant select on public.ec_discussions,public.ec_discussion_replies to authenticated;
+grant insert(org_id,batch_id,title,body),update(locked) on public.ec_discussions to authenticated;
+grant insert(org_id,batch_id,discussion_id,body) on public.ec_discussion_replies to authenticated;
+create policy discussion_read on public.ec_discussions for select to authenticated using(educore_private.can_manage_learning_batch(org_id,batch_id) or educore_private.is_learning_student(org_id,batch_id));
+create policy discussion_create on public.ec_discussions for insert to authenticated with check(author_id=auth.uid() and (educore_private.can_manage_learning_batch(org_id,batch_id) or educore_private.is_learning_student(org_id,batch_id)));
+create policy discussion_lock on public.ec_discussions for update to authenticated using(educore_private.can_manage_learning_batch(org_id,batch_id)) with check(educore_private.can_manage_learning_batch(org_id,batch_id));
+create policy reply_read on public.ec_discussion_replies for select to authenticated using(educore_private.can_manage_learning_batch(org_id,batch_id) or educore_private.is_learning_student(org_id,batch_id));
+create policy reply_create on public.ec_discussion_replies for insert to authenticated with check(author_id=auth.uid() and (educore_private.can_manage_learning_batch(org_id,batch_id) or educore_private.is_learning_student(org_id,batch_id)) and exists(select 1 from public.ec_discussions d where d.id=discussion_id and not d.locked));
+create function educore_private.check_discussion_unlocked() returns trigger language plpgsql security definer set search_path='' as $$declare l boolean;begin select locked into l from public.ec_discussions where id=new.discussion_id and org_id=new.org_id and batch_id=new.batch_id for update;if not found or l then raise exception 'Discussion locked';end if;return new;end$$;
+revoke all on function educore_private.check_discussion_unlocked() from public,anon,authenticated;
+create trigger ec_discussion_reply_guard before insert on public.ec_discussion_replies for each row execute function educore_private.check_discussion_unlocked();
+create trigger ec_discussion_audit after insert or update on public.ec_discussions for each row execute function educore_private.audit_academic_change();
+commit;
