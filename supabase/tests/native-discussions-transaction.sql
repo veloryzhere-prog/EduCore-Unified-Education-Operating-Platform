@@ -1,0 +1,21 @@
+do $test$ declare o uuid:=gen_random_uuid();c uuid:=gen_random_uuid();b uuid:=gen_random_uuid();b2 uuid:=gen_random_uuid();s uuid:=gen_random_uuid();t uuid:=gen_random_uuid();v uuid:=gen_random_uuid();d uuid;n integer;begin begin
+insert into auth.users(id,email) values(s,s||'@test.invalid'),(t,t||'@test.invalid'),(v,v||'@test.invalid');
+insert into public.ec_organizations(id,slug,name) values(o,'test-'||o,'Forum test');
+insert into public.ec_memberships(org_id,user_id) values(o,s),(o,t),(o,v);
+insert into public.ec_roles(org_id,user_id,role) values(o,s,'student'),(o,t,'teacher'),(o,v,'student');
+insert into public.ec_courses(id,org_id,title,status) values(c,o,'Test course','published');
+insert into public.ec_batches(id,org_id,course_id,title,status) values(b,o,c,'Enrolled','active'),(b2,o,c,'Unrelated','active');
+insert into public.ec_teacher_assignments values(o,b,t);
+insert into public.ec_enrollments(org_id,batch_id,user_id,status) values(o,b,s,'active'),(o,b2,v,'active');
+perform set_config('request.jwt.claims',jsonb_build_object('sub',s,'role','authenticated','aal','aal1')::text,true);execute 'set local role authenticated';
+insert into public.ec_discussions(org_id,batch_id,title,body) values(o,b,'Question','Please explain.') returning id into d;
+insert into public.ec_discussion_replies(org_id,batch_id,discussion_id,body) values(o,b,d,'Follow up');
+perform set_config('request.jwt.claims',jsonb_build_object('sub',v,'role','authenticated','aal','aal1')::text,true);
+select count(*) into n from public.ec_discussions where id=d;if n<>0 then raise exception 'Unrelated discussion visible';end if;
+perform set_config('request.jwt.claims',jsonb_build_object('sub',t,'role','authenticated','aal','aal2')::text,true);
+update public.ec_discussions set locked=true where id=d;
+perform set_config('request.jwt.claims',jsonb_build_object('sub',s,'role','authenticated','aal','aal1')::text,true);
+begin insert into public.ec_discussion_replies(org_id,batch_id,discussion_id,body) values(o,b,d,'Denied');raise exception 'Locked reply accepted';exception when raise_exception then if sqlerrm<>'Discussion locked' then raise;end if;end;
+execute 'reset role';raise exception using errcode='ZX001',message='rollback';
+exception when sqlstate 'ZX001' then null;end;end $test$;
+select 'forum batch isolation and lock test passed' as result;
