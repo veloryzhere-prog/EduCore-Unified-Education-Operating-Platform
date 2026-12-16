@@ -1,3 +1,4 @@
+import {getExam} from '@/lib/academic-demo';import {DemoPage} from '@/components/study/demo-page';import {ExamResult} from '@/components/study/exam-results';
 import Link from 'next/link';
 import {notFound,redirect} from 'next/navigation';
 import {ArrowLeft,CheckCircle2,XCircle,MinusCircle,Target,Trophy} from 'lucide-react';
@@ -8,8 +9,8 @@ import {MathText} from '@/components/academic/lesson-content';
 import type {CbtQuestion} from '@/components/academic/cbt';
 export const dynamic='force-dynamic';
 type Result={score:number;max_score:number;correct:number;answered:number;total:number;questions:CbtQuestion[];answers:Record<string,number>;review:Record<string,number>|null};
-export default async function ResultPage({params}:{params:Promise<{testId:string}>}){
- const {testId}=await params;if(!uuid.test(testId))notFound();
+export default async function ResultPage({params,searchParams}:{params:Promise<{testId:string}>;searchParams:Promise<{attempt?:string}>}){
+ const {testId}=await params;const demo=getExam(testId);if(demo)return <DemoPage active="tests"><ExamResult exam={demo} attemptId={(await searchParams).attempt}/></DemoPage>;if(!uuid.test(testId))notFound();
  const s=await serverClient();const {data:{user}}=await s.auth.getUser();if(!user)redirect('/auth');
  const r=await s.rpc('ec_exam_result',{p_exam:testId});if(r.error)throw Error('Result unavailable');const a=r.data as Result|null;if(!a)redirect('/tests');
  const metrics=[{label:'Score',value:a.score+' / '+a.max_score,Icon:Trophy,color:'#5142c7'},{label:'Accuracy',value:a.answered?Math.round(a.correct/a.answered*100)+'%':'—',Icon:Target,color:'#5142c7'},{label:'Correct',value:a.correct,Icon:CheckCircle2,color:'#237c55'},{label:'Incorrect',value:a.answered-a.correct,Icon:XCircle,color:'#b52d42'},{label:'Unanswered',value:a.total-a.answered,Icon:MinusCircle,color:'#666674'}];
