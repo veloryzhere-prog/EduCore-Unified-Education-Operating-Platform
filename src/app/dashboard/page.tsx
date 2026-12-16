@@ -1,1 +1,1 @@
-import Workspaces from '@/app/workspaces/page';export const dynamic='force-dynamic';export default Workspaces;
+import {redirect} from 'next/navigation';export default function Dashboard(){redirect('/home')}
