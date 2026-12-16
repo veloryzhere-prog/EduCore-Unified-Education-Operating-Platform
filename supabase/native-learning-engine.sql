@@ -1,0 +1,54 @@
+-- EduCore-native curriculum, access, materials, and completion. Independently implemented from Moodle's data and lifecycle design.
+begin;
+create function educore_private.can_manage_learning_batch(o uuid,b uuid) returns boolean language sql stable security definer set search_path='' as $$
+select educore_private.has_role(o,array['owner','admin']::public.ec_role[]) or (educore_private.has_role(o,array['teacher']::public.ec_role[]) and exists(select 1 from public.ec_teacher_assignments t where t.org_id=o and t.batch_id=b and t.user_id=(select auth.uid())))$$;
+create function educore_private.is_learning_student(o uuid,b uuid) returns boolean language sql stable security definer set search_path='' as $$
+select educore_private.has_role(o,array['student']::public.ec_role[]) and exists(select 1 from public.ec_enrollments e join public.ec_batches bb on bb.org_id=e.org_id and bb.id=e.batch_id join public.ec_courses c on c.org_id=bb.org_id and c.id=bb.course_id where e.org_id=o and e.batch_id=b and e.user_id=(select auth.uid()) and e.status='active' and e.starts_at<=now() and (e.ends_at is null or e.ends_at>now()) and bb.status='active' and c.status='published')$$;
+revoke all on function educore_private.can_manage_learning_batch(uuid,uuid),educore_private.is_learning_student(uuid,uuid) from public,anon,authenticated;
+grant execute on function educore_private.can_manage_learning_batch(uuid,uuid),educore_private.is_learning_student(uuid,uuid) to authenticated;
+create table public.ec_learning_sections(id uuid primary key default gen_random_uuid(),org_id uuid not null,batch_id uuid not null,title text not null check(length(btrim(title)) between 1 and 180),position integer not null default 0 check(position>=0),visible boolean not null default false,created_at timestamptz not null default now(),unique(org_id,batch_id,id),foreign key(org_id,batch_id) references public.ec_batches(org_id,id));
+create table public.ec_learning_activities(id uuid primary key default gen_random_uuid(),org_id uuid not null,batch_id uuid not null,section_id uuid not null,title text not null check(length(btrim(title)) between 1 and 180),kind text not null check(kind in ('lesson','pdf')),body text not null default '' check(length(body)<=30000),position integer not null default 0 check(position>=0),visible boolean not null default false,created_at timestamptz not null default now(),unique(org_id,batch_id,id),foreign key(org_id,batch_id,section_id) references public.ec_learning_sections(org_id,batch_id,id));
+create table public.ec_learning_completion(id uuid primary key default gen_random_uuid(),org_id uuid not null,batch_id uuid not null,activity_id uuid not null,user_id uuid not null default auth.uid(),completed_at timestamptz not null default now(),unique(org_id,batch_id,activity_id,user_id),foreign key(org_id,batch_id,activity_id) references public.ec_learning_activities(org_id,batch_id,id),foreign key(org_id,user_id) references public.ec_memberships(org_id,user_id));
+create index ec_sections_batch on public.ec_learning_sections(org_id,batch_id,position);
+create index ec_activities_section on public.ec_learning_activities(org_id,batch_id,section_id,position);
+create index ec_completion_user on public.ec_learning_completion(user_id,org_id,batch_id);
+create index ec_enrollment_expiration on public.ec_enrollments(ends_at) where status='active' and ends_at is not null;
+do $$declare t text;begin foreach t in array array['ec_learning_sections','ec_learning_activities','ec_learning_completion'] loop execute format('alter table public.%I enable row level security',t);execute format('revoke all on public.%I from public,anon,authenticated',t);execute format('grant select on public.%I to authenticated',t);end loop;end$$;
+grant insert(org_id,batch_id,title,position),update(title,position,visible) on public.ec_learning_sections to authenticated;
+grant insert(org_id,batch_id,section_id,title,kind,body,position),update(title,body,position,visible) on public.ec_learning_activities to authenticated;
+grant insert(org_id,batch_id,activity_id) on public.ec_learning_completion to authenticated;
+create policy ec_section_read on public.ec_learning_sections for select to authenticated using(educore_private.can_manage_learning_batch(org_id,batch_id) or (visible and educore_private.is_learning_student(org_id,batch_id)));
+create policy ec_section_create on public.ec_learning_sections for insert to authenticated with check(not visible and educore_private.can_manage_learning_batch(org_id,batch_id));
+create policy ec_section_edit on public.ec_learning_sections for update to authenticated using(educore_private.can_manage_learning_batch(org_id,batch_id)) with check(educore_private.can_manage_learning_batch(org_id,batch_id));
+create policy ec_activity_read on public.ec_learning_activities for select to authenticated using(educore_private.can_manage_learning_batch(org_id,batch_id) or (visible and educore_private.is_learning_student(org_id,batch_id) and exists(select 1 from public.ec_learning_sections s where s.org_id=ec_learning_activities.org_id and s.batch_id=ec_learning_activities.batch_id and s.id=ec_learning_activities.section_id and s.visible)));
+create policy ec_activity_create on public.ec_learning_activities for insert to authenticated with check(not visible and educore_private.can_manage_learning_batch(org_id,batch_id));
+create policy ec_activity_edit on public.ec_learning_activities for update to authenticated using(educore_private.can_manage_learning_batch(org_id,batch_id)) with check(educore_private.can_manage_learning_batch(org_id,batch_id));
+create policy ec_completion_read on public.ec_learning_completion for select to authenticated using(educore_private.can_manage_learning_batch(org_id,batch_id) or (user_id=(select auth.uid()) and educore_private.is_learning_student(org_id,batch_id)));
+create policy ec_completion_insert on public.ec_learning_completion for insert to authenticated with check(user_id=(select auth.uid()) and educore_private.is_learning_student(org_id,batch_id) and exists(select 1 from public.ec_learning_activities a join public.ec_learning_sections s on (s.org_id,s.batch_id,s.id)=(a.org_id,a.batch_id,a.section_id) where (a.org_id,a.batch_id,a.id)=(ec_learning_completion.org_id,ec_learning_completion.batch_id,ec_learning_completion.activity_id) and a.visible and s.visible));
+-- Admin-managed enrollment and teacher assignment. Limit column writes to status and dates.
+grant insert(org_id,batch_id,user_id,status,starts_at,ends_at),update(status,starts_at,ends_at) on public.ec_enrollments to authenticated;
+grant insert(org_id,batch_id,user_id),delete on public.ec_teacher_assignments to authenticated;
+create function educore_private.eligible_learning_member(o uuid,u uuid,r public.ec_role) returns boolean language sql stable security definer set search_path='' as $$
+select educore_private.has_role(o,array['owner','admin']::public.ec_role[]) and exists(select 1 from public.ec_roles rr join public.ec_memberships m using(org_id,user_id) where rr.org_id=o and rr.user_id=u and rr.role=r and m.active)$$;
+revoke all on function educore_private.eligible_learning_member(uuid,uuid,public.ec_role) from public,anon,authenticated;
+grant execute on function educore_private.eligible_learning_member(uuid,uuid,public.ec_role) to authenticated;
+create policy ec_enrollment_admin_create on public.ec_enrollments for insert to authenticated with check(educore_private.eligible_learning_member(org_id,user_id,'student'));
+create policy ec_enrollment_admin_edit on public.ec_enrollments for update to authenticated using(educore_private.has_role(org_id,array['owner','admin']::public.ec_role[])) with check(educore_private.has_role(org_id,array['owner','admin']::public.ec_role[]) and (status<>'active' or educore_private.eligible_learning_member(org_id,user_id,'student')));
+create policy ec_teacher_admin_create on public.ec_teacher_assignments for insert to authenticated with check(educore_private.eligible_learning_member(org_id,user_id,'teacher'));
+create policy ec_teacher_admin_delete on public.ec_teacher_assignments for delete to authenticated using(educore_private.has_role(org_id,array['owner','admin']::public.ec_role[]));
+create trigger ec_section_audit after insert or update on public.ec_learning_sections for each row execute function educore_private.audit_academic_change();
+create trigger ec_activity_audit after insert or update on public.ec_learning_activities for each row execute function educore_private.audit_academic_change();
+-- Storage permission resolved from the exact activity path; no client-side role claims.
+create function educore_private.learning_file_access(p text,write_access boolean) returns boolean language sql stable security definer set search_path='' as $$
+select exists(select 1 from public.ec_learning_activities a join public.ec_learning_sections s on (s.org_id,s.batch_id,s.id)=(a.org_id,a.batch_id,a.section_id) where a.kind='pdf' and p=a.org_id::text||'/'||a.batch_id::text||'/'||a.id::text||'/material.pdf' and (educore_private.can_manage_learning_batch(a.org_id,a.batch_id) or (not write_access and a.visible and s.visible and educore_private.is_learning_student(a.org_id,a.batch_id))))$$;
+revoke all on function educore_private.learning_file_access(text,boolean) from public,anon,authenticated;
+grant execute on function educore_private.learning_file_access(text,boolean) to authenticated;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('educore-learning-files','educore-learning-files',false,5242880,array['application/pdf']);
+create policy ec_learning_file_read on storage.objects for select to authenticated using(bucket_id='educore-learning-files' and educore_private.learning_file_access(name,false));
+create policy ec_learning_file_upload on storage.objects for insert to authenticated with check(bucket_id='educore-learning-files' and educore_private.learning_file_access(name,true));
+-- Expiry is already enforced at access time; scheduler reconciles enrollment status and records the last run.
+create table educore_private.learning_job_runs(job text primary key,last_run timestamptz not null,processed integer not null check(processed>=0));
+revoke all on educore_private.learning_job_runs from public,anon,authenticated;
+create function educore_private.expire_learning_enrollments() returns integer language plpgsql security invoker set search_path='' as $$declare n integer;begin update public.ec_enrollments set status='expired' where status='active' and ends_at<=now();get diagnostics n=row_count;insert into educore_private.learning_job_runs(job,last_run,processed) values('expire_enrollments',clock_timestamp(),n) on conflict(job) do update set last_run=excluded.last_run,processed=excluded.processed;return n;end$$;
+revoke all on function educore_private.expire_learning_enrollments() from public,anon,authenticated,service_role;
+commit;
