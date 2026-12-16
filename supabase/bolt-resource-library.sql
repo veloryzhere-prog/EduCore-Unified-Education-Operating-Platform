@@ -1,0 +1,18 @@
+begin;
+create table public.ec_exam_resources(id uuid primary key default gen_random_uuid(),org_id uuid not null references public.ec_organizations(id),kind text not null check(kind in ('notes','pyqs','video-lectures')),title text not null check(length(trim(title)) between 1 and 180),subject text not null check(subject in ('Physics','Chemistry','Mathematics','Biology','Other')),exam text not null check(exam in ('JEE','NEET','Boards')),class_level text not null check(class_level in ('11','12','Both')),description text not null default '' check(length(description)<=3000),year integer check(year between 1950 and 2100),duration_minutes integer check(duration_minutes between 1 and 600),resource_url text not null check(length(resource_url)<=2000 and resource_url ~ '^https://[^[:space:]]+$'),published boolean not null default false,created_at timestamptz not null default now(),check(kind<>'pyqs' or year is not null));
+alter table public.ec_exam_resources enable row level security;
+revoke all on public.ec_exam_resources from public,anon,authenticated;
+grant select on public.ec_exam_resources to anon,authenticated;
+grant insert(org_id,kind,title,subject,exam,class_level,description,year,duration_minutes,resource_url),update(published) on public.ec_exam_resources to authenticated;
+create policy exam_resource_public on public.ec_exam_resources for select to anon,authenticated using(published);
+create policy exam_resource_staff on public.ec_exam_resources for select to authenticated using(educore_private.has_role(org_id,array['owner','admin']::public.ec_role[]));
+create policy exam_resource_create on public.ec_exam_resources for insert to authenticated with check(not published and educore_private.has_role(org_id,array['owner','admin']::public.ec_role[]));
+create policy exam_resource_publish on public.ec_exam_resources for update to authenticated using(educore_private.has_role(org_id,array['owner','admin']::public.ec_role[])) with check(educore_private.has_role(org_id,array['owner','admin']::public.ec_role[]));
+create trigger exam_resource_audit after insert or update on public.ec_exam_resources for each row execute function educore_private.audit_academic_change();
+create table public.ec_contact_messages(id uuid primary key default gen_random_uuid(),org_id uuid not null default '659a9d6b-b615-4869-a8c9-d6c7b1ab797e' references public.ec_organizations(id),user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,name text not null check(length(trim(name)) between 1 and 120),subject text not null check(length(trim(subject)) between 1 and 180),message text not null check(length(trim(message)) between 1 and 5000),created_at timestamptz not null default now());
+alter table public.ec_contact_messages enable row level security;
+revoke all on public.ec_contact_messages from public,anon,authenticated;
+grant insert(name,subject,message),select on public.ec_contact_messages to authenticated;
+create policy contact_submit on public.ec_contact_messages for insert to authenticated with check(user_id=(select auth.uid()) and org_id='659a9d6b-b615-4869-a8c9-d6c7b1ab797e');
+create policy contact_admin_read on public.ec_contact_messages for select to authenticated using(educore_private.has_role(org_id,array['owner','admin']::public.ec_role[]));
+commit;
