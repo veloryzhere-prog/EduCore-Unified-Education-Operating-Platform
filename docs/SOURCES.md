@@ -1,0 +1,9 @@
+# Source acquisition register
+The setup:all script acquires npm packages in the single EduCore folder; does not claim integration or compatibility before tests. It uses npm's published stable versions and --save-exact, then produces package-lock.json. Review resolved licenses/security and peer compatibility before publishing. Stop on dependency conflicts; never use --force or --legacy-peer-deps.
+- Foundation: Next.js, React, TypeScript, Supabase SSR/JS, Lucide, Tailwind, Radix, shadcn CLI, TanStack Query/Table, React Hook Form, Zod, Motion.
+- Academic: Tiptap OSS extensions, Excalidraw, PDF.js, Tesseract.js, KaTeX, DOMPurify.
+- Classroom: LiveKit client/server/components, HLS.js, date-fns, Web Push, ECharts.
+- Commerce/AI/email: Razorpay, Resend, Google Gen AI, Groq, OpenAI SDKs. SDKs are not service subscriptions or credentials; external service costs and privacy terms apply.
+- QA: Playwright, Vitest, axe; Chromium installed separately with npx playwright install chromium.
+- External tools: OBS Studio on teacher computer; Tesseract native only if server OCR needed; Docker optional for local Supabase. Moodle and Open edX are architecture references, not embedded runtimes. Shadcn CLI is not a component library install; use its reviewed source components after design approval, no automatic overwrite of the existing stylesheet.
+- Repositories: https://github.com/shadcn-ui/ui, https://github.com/radix-ui/primitives, https://github.com/excalidraw/excalidraw, https://github.com/ueberdosis/tiptap, https://github.com/mozilla/pdf.js, https://github.com/naptha/tesseract.js, https://github.com/KaTeX/KaTeX, https://github.com/livekit/client-sdk-js, https://github.com/video-dev/hls.js, https://github.com/apache/echarts, https://github.com/moodle/moodle, https://github.com/openedx/edx-platform. Freeze exact visual references and attribution separately.
