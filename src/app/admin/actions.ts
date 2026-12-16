@@ -1,0 +1,32 @@
+'use server';
+import {redirect} from 'next/navigation';
+import {revalidatePath} from 'next/cache';
+import {access} from '@/lib/access';
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function value(form:FormData,key:string){return String(form.get(key)||'').trim();}
+async function adminContext(form:FormData){
+ const ctx=await access(),org=value(form,'org');
+ if(!uuid.test(org)||ctx.aal!=='aal2'||!ctx.organizations.some(o=>o.id===org&&o.roles.some(r=>r==='owner'||r==='admin')))redirect('/workspaces');
+ return {...ctx,org};
+}
+function finish(org:string,error:boolean){revalidatePath('/admin');redirect('/admin?org='+encodeURIComponent(org)+(error?'&notice=failed':'&notice=saved'));}
+export async function createCourse(form:FormData){
+ const {supabase,org}=await adminContext(form);const title=value(form,'title');
+ if(!title||title.length>180)finish(org,true);
+ const {error}=await supabase.from('ec_courses').insert({org_id:org,title});
+ finish(org,!!error);
+}
+export async function createBatch(form:FormData){
+ const {supabase,org}=await adminContext(form);const title=value(form,'title'),course=value(form,'course');
+ if(!title||title.length>180||!uuid.test(course))finish(org,true);
+ const {data,error:lookup}=await supabase.from('ec_courses').select('id').eq('org_id',org).eq('id',course).maybeSingle();
+ if(lookup||!data)finish(org,true);
+ const {error}=await supabase.from('ec_batches').insert({org_id:org,course_id:course,title});
+ finish(org,!!error);
+}
+export async function updateAcademicStatus(form:FormData){
+ const {supabase,org}=await adminContext(form);const id=value(form,'id'),kind=value(form,'kind'),status=value(form,'status');
+ if(!uuid.test(id)||!((kind==='course'&&['draft','published','archived'].includes(status))||(kind==='batch'&&['draft','active','archived'].includes(status))))finish(org,true);
+ const {data,error}=await supabase.from(kind==='course'?'ec_courses':'ec_batches').update({status}).eq('org_id',org).eq('id',id).select('id').maybeSingle();
+ finish(org,!!error||!data);
+}
