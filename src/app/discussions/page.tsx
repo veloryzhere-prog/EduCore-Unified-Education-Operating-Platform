@@ -1,3 +1,5 @@
+import {DemoPage} from '@/components/study/demo-page';
+import {DemoCommunity} from '@/components/study/demo-learning';
 import {WorkspaceFrame,MetricStrip,Chapter} from '@/components/academic/workspace-frame';
 import {ActionButton} from '@/components/academic/action-button';
 import Link from 'next/link';
@@ -6,7 +8,7 @@ import {access} from '@/lib/access';
 import {discussionAction} from './actions';
 export const dynamic='force-dynamic';
 export default async function Discussions({searchParams}:{searchParams:Promise<{org?:string;batch?:string;notice?:string}>}){
- const q=await searchParams,{supabase,organizations,aal,user}=await access();
+ const q=await searchParams;if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1'&&!q.org&&!q.batch)return <DemoPage active="assistant"><DemoCommunity/></DemoPage>;const {supabase,organizations,aal,user}=await access();
  const org=organizations.find(o=>(!q.org||q.org===o.id)&&o.roles.some(r=>['owner','admin','teacher','student'].includes(r)));
  if(!org)redirect('/workspaces');
  if(org.roles.some(r=>['owner','admin','teacher','finance','support','moderator'].includes(r))&&aal!=='aal2')redirect('/security');
