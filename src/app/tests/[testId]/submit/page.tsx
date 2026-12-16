@@ -1,0 +1,1 @@
+import {notFound} from 'next/navigation';import {getExam} from '@/lib/academic-demo';import {DemoCbt} from '@/components/study/demo-cbt';export default async function Page({params}:{params:Promise<{testId:string}>}){const e=getExam((await params).testId);if(!e)notFound();return <DemoCbt exam={e} confirmOnly/>}
