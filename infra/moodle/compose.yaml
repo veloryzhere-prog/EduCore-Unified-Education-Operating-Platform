@@ -1,0 +1,58 @@
+name: educore-moodle
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: moodle
+      POSTGRES_USER: moodle
+      POSTGRES_PASSWORD: ${MOODLE_DB_PASSWORD:?Set a strong unique database password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moodle -d moodle"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [backend]
+  moodle:
+    image: educore-moodle:5.3.2
+    build:
+      context: .
+      args:
+        MOODLE_REF: v5.3.2
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: &moodle_env
+      MOODLE_DB_HOST: db
+      MOODLE_DB_NAME: moodle
+      MOODLE_DB_USER: moodle
+      MOODLE_DB_PASSWORD: ${MOODLE_DB_PASSWORD:?Set a strong unique database password}
+      MOODLE_WWWROOT: ${MOODLE_WWWROOT:?Set exact Moodle HTTPS origin}
+    volumes:
+      - moodledata:/var/moodledata
+    ports:
+      - "127.0.0.1:8080:80"
+    networks: [backend]
+  cron:
+    image: educore-moodle:5.3.2
+    restart: unless-stopped
+    profiles: ["installed"]
+    user: www-data
+    depends_on:
+      db:
+        condition: service_healthy
+      moodle:
+        condition: service_started
+    environment: *moodle_env
+    volumes:
+      - moodledata:/var/moodledata
+    command: ["sh", "-c", "while true; do php /opt/moodle/admin/cli/cron.php || echo 'Moodle cron failed; inspect logs' >&2; sleep 60; done"]
+    networks: [backend]
+networks:
+  backend:
+volumes:
+  postgres_data:
+  moodledata:
