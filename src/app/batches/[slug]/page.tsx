@@ -1,3 +1,5 @@
+import {DemoBatchDetail} from '@/components/study/demo-batches';
+import {demoBatches} from '@/lib/ui-demo';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ArrowLeft,ArrowRight,BookOpen,CalendarDays,Clock,GraduationCap,Info,ShieldCheck} from 'lucide-react';
@@ -10,9 +12,10 @@ function date(value:string){const d=new Date(value);return Number.isNaN(d.getTim
 const panel='rounded-xl border border-[#e5e5eb] bg-white p-5 sm:p-6';
 const primary='flex w-full items-center justify-center gap-2 rounded-lg bg-[#5142c7] px-4 py-3 text-sm font-semibold text-white hover:bg-[#4033aa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5142c7]';
 
-export default async function Batch({params}:{params:Promise<{slug:string}>}){
+export default async function Batch({params,searchParams}:{params:Promise<{slug:string}>;searchParams:Promise<{checkout?:string}>}){
   const {slug}=await params;
   if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)||slug.length>100)notFound();
+  const demo=demoBatches.find(b=>b.slug===slug);if(demo)return <DemoBatchDetail batch={demo} checkout={(await searchParams).checkout==='1'}/>;
   const s=await serverClient();
   const r=await s.from('ec_batch_listings').select('*').eq('slug',slug).eq('published',true).maybeSingle();
   if(r.error)throw Error('Batch details unavailable');

@@ -1,1 +1,1 @@
-import {redirect} from 'next/navigation';export default function PY(){redirect('/pyqs')}
+export {default,dynamic} from '@/app/pyqs/page';
