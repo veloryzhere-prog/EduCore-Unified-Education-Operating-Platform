@@ -1,0 +1,2 @@
+import {notFound} from 'next/navigation';import {DemoPage} from '@/components/study/demo-page';import {Engagement} from '@/components/study/engagement';
+export default async function Page({params}:{params:Promise<{thread?:string[]}>}){const {thread=[]}=await params;if(thread.length>1)notFound();return <DemoPage active="doubts"><Engagement kind="doubts" id={thread[0]==='new'?undefined:thread[0]} compose={thread[0]==='new'}/></DemoPage>}
