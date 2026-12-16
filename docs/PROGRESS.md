@@ -65,3 +65,5 @@ User supplied build log: bun installed 645 packages, all 16 Node tests passed, s
 
 ## Consumer interface and authentication rebuild
 Recovery branch created at 8048d94. Database confirmed 1 email-confirmed user, 0 memberships, 0 owner roles, 0 courses; institutional gate inappropriate for ordinary account. Added consumer catalog/preferences migration and rollback RLS test passed. Rebuilt public homepage, catalog/detail, free practice, help, auth registration/reset and personal /workspaces dashboard without membership gate; retained role/MFA and academic enrollment restrictions. Admin catalog publish workflow. Research PW/ALLEN/Unacademy navigation patterns; user's clone sources not received. No new packages. Cloudflare build/live verification and email provider configuration pending; full academic page UI recreation and checkout not completed.
+
+Consumer refinement: learner dashboard lists only own active, time-valid enrollments, and preference update avoids attempting to modify immutable user_id. Updated public browser test definitions for new flows; not executed. No new dependencies.
