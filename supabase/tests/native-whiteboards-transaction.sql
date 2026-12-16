@@ -1,0 +1,22 @@
+do $test$ declare o uuid:=gen_random_uuid();c uuid:=gen_random_uuid();b uuid:=gen_random_uuid();u uuid:=gen_random_uuid();t uuid:=gen_random_uuid();w uuid;n integer;r integer;begin begin
+insert into auth.users(id,email) values(u,u||'@test.invalid'),(t,t||'@test.invalid');
+insert into public.ec_organizations(id,slug,name) values(o,'test-'||o,'Board test');
+insert into public.ec_memberships(org_id,user_id) values(o,u),(o,t);
+insert into public.ec_roles(org_id,user_id,role) values(o,u,'student'),(o,t,'teacher');
+insert into public.ec_courses(id,org_id,title,status) values(c,o,'Course','published');
+insert into public.ec_batches(id,org_id,course_id,title,status) values(b,o,c,'Batch','active');
+insert into public.ec_teacher_assignments values(o,b,t);
+insert into public.ec_enrollments(org_id,batch_id,user_id,status) values(o,b,u,'active');
+perform set_config('request.jwt.claims',jsonb_build_object('sub',t,'role','authenticated','aal','aal2')::text,true);execute 'set local role authenticated';
+insert into public.ec_whiteboards(org_id,batch_id,title) values(o,b,'Board') returning id into w;
+update public.ec_whiteboards set elements='[{"id":"a","type":"rectangle"}]'::jsonb where id=w and revision=1 returning revision into r;if r<>2 then raise exception 'Revision failed';end if;
+update public.ec_whiteboards set elements='[]' where id=w and revision=1;get diagnostics n=row_count;if n<>0 then raise exception 'Stale revision accepted';end if;
+perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'role','authenticated','aal','aal1')::text,true);
+select count(*) into n from public.ec_whiteboards where id=w;if n<>0 then raise exception 'Draft board visible';end if;
+perform set_config('request.jwt.claims',jsonb_build_object('sub',t,'role','authenticated','aal','aal2')::text,true);
+update public.ec_whiteboards set published=true where id=w;
+perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'role','authenticated','aal','aal1')::text,true);
+select count(*) into n from public.ec_whiteboards where id=w;if n<>1 then raise exception 'Published board missing';end if;
+update public.ec_whiteboards set elements='[]' where id=w;get diagnostics n=row_count;if n<>0 then raise exception 'Student board edit allowed';end if;
+execute 'reset role';raise exception using errcode='ZX001',message='rollback';exception when sqlstate 'ZX001' then null;end;end $test$;
+select 'whiteboard draft, revision, publish and student read-only test passed' as result;
