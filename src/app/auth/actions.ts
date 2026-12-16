@@ -16,3 +16,21 @@ export async function signOut(){
  if(error)redirect('/workspaces?error=signout');
  redirect('/auth');
 }
+
+const origin='https://educore-unified-education-operating-platform.aryanrajsingh12on.workers.dev';
+export async function registerAccount(form:FormData){
+ const email=String(form.get('email')||'').trim(),password=String(form.get('password')||''),confirmation=String(form.get('confirmation')||'');
+ if(!email||email.length>254||password.length<10||password.length>128||password!==confirmation)redirect('/auth?mode=register&error=register');
+ const s=await serverClient();const {data,error}=await s.auth.signUp({email,password,options:{emailRedirectTo:origin+'/auth/callback'}});
+ if(error)redirect('/auth?mode=register&error=register');
+ if(data.session)redirect('/workspaces');redirect('/auth?mode=login&notice=confirm');
+}
+export async function requestPasswordReset(form:FormData){
+ const email=String(form.get('email')||'').trim();if(!email||email.length>254)redirect('/auth?mode=forgot&error=reset');
+ const s=await serverClient();const {error}=await s.auth.resetPasswordForEmail(email,{redirectTo:origin+'/auth/callback?flow=recovery'});
+ if(error)redirect('/auth?mode=forgot&error=reset');redirect('/auth?mode=forgot&notice=reset');
+}
+export async function updatePassword(form:FormData){
+ const password=String(form.get('password')||''),confirmation=String(form.get('confirmation')||'');if(password.length<10||password.length>128||password!==confirmation)redirect('/auth/reset?error=1');
+ const s=await serverClient();const {data:{user}}=await s.auth.getUser();if(!user)redirect('/auth');const {error}=await s.auth.updateUser({password});if(error)redirect('/auth/reset?error=1');redirect('/workspaces?notice=password');
+}

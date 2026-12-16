@@ -11,7 +11,7 @@ export async function GET(request:NextRequest){
   const supabase=oauthClient(request,response,origin);
   const {error}=await supabase.auth.exchangeCodeForSession(code);
   if(error){console.warn('EduCore OAuth exchange rejected',{status:error.status,code:error.code});return response;}
-  response.headers.set('Location','/workspaces');
+  response.headers.set('Location',request.nextUrl.searchParams.get('flow')==='recovery'?'/auth/reset':'/workspaces');
   return response;
  }catch(error){console.warn('EduCore OAuth exchange exception',{name:error instanceof Error?error.name:'Unknown'});response.headers.set('Location','/auth?error=config');return response;}
 }
