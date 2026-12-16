@@ -1,1 +1,1 @@
-export {default,dynamic} from '@/app/pyqs/page';
+import PYQs from '@/app/pyqs/page';export const dynamic='force-dynamic';export default PYQs;

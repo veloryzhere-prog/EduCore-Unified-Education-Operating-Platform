@@ -1,3 +1,4 @@
+import {DemoPage} from '@/components/study/demo-page';import {DemoPractice} from '@/components/study/demo-learning';
 import Link from 'next/link';
 import {ClipboardCheck,Clock,ArrowRight,BookOpen} from 'lucide-react';
 import {StudyFrame} from '@/components/study/studio';
@@ -5,6 +6,7 @@ import {lessons} from '@/lib/study/lessons.mjs';
 import {serverClient} from '@/lib/supabase/server';
 export const dynamic='force-dynamic';
 export default async function MockTests(){
+ if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoPage active="practice"><DemoPractice title="My tests"/></DemoPage>;
  const s=await serverClient(),{data:{user}}=await s.auth.getUser(),now=new Date().toISOString();
  const r=user?await s.from('ec_enrollments').select('org_id,batch_id').eq('user_id',user.id).eq('status','active').lte('starts_at',now).or('ends_at.is.null,ends_at.gt.'+now).limit(100):null;
  const enrolled=r?.data||[];
