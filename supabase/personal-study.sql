@@ -1,0 +1,13 @@
+begin;
+create table public.ec_study_tasks(id uuid primary key default gen_random_uuid(),user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,title text not null check(length(trim(title)) between 1 and 180),due_on date,done boolean not null default false,created_at timestamptz not null default now());
+create index ec_study_tasks_user on public.ec_study_tasks(user_id,created_at desc);
+create table public.ec_free_study_progress(user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,lesson text not null check(lesson in ('motion','forces','energy','powers','recall')),completed_at timestamptz not null default now(),primary key(user_id,lesson));
+alter table public.ec_study_tasks enable row level security;
+alter table public.ec_free_study_progress enable row level security;
+revoke all on public.ec_study_tasks,public.ec_free_study_progress from public,anon,authenticated;
+grant select,delete on public.ec_study_tasks,public.ec_free_study_progress to authenticated;
+grant insert(title,due_on),update(done) on public.ec_study_tasks to authenticated;
+grant insert(lesson) on public.ec_free_study_progress to authenticated;
+create policy study_task_self on public.ec_study_tasks for all to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()));
+create policy free_progress_self on public.ec_free_study_progress for all to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()));
+commit;
