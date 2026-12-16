@@ -8,8 +8,8 @@ import {endPreview} from '@/app/demo/actions';
 import {signOut} from '@/app/auth/actions';
 
 const groups=[
- {label:'LEARN ONLINE',links:[{id:'home',href:'/home',label:'Home',icon:GraduationCap},{id:'study',href:'/study',label:'Study',icon:NotebookPen},{id:'assistant',href:'/ai',label:'Study assistant',icon:MessageCircle},{id:'library',href:'/library',label:'Library',icon:Library}]},
- {label:'STUDY PACKS',links:[{id:'courses',href:'/batches',label:'Batches',icon:Compass},{id:'lectures',href:'/video-lectures',label:'All classes',icon:Video},{id:'tests',href:'/tests',label:'Test series',icon:ClipboardList},{id:'practice',href:'/mock-tests',label:'My tests',icon:FileCheck2},{id:'notes',href:'/notes',label:'Notes',icon:BookOpen},{id:'pyqs',href:'/py',label:'Previous year papers',icon:FileCheck2}]},
+ {label:'LEARN ONLINE',links:[{id:'home',href:'/home',label:'Home',icon:GraduationCap},{id:'study',href:'/study',label:'Study',icon:NotebookPen},{id:'assistant',href:'/ai',label:'My Doubts',icon:MessageCircle},{id:'library',href:'/library',label:'Library',icon:Library}]},
+ {label:'STUDY PACKS',links:[{id:'courses',href:'/batches',label:'Batches',icon:Compass},{id:'my-batches',href:'/my-batches',label:'My Batches',icon:GraduationCap},{id:'lectures',href:'/lectures',label:'All classes',icon:Video},{id:'tests',href:'/tests',label:'Test series',icon:ClipboardList},{id:'practice',href:'/mock-tests',label:'My tests',icon:FileCheck2},{id:'notes',href:'/notes',label:'Notes',icon:BookOpen},{id:'pyqs',href:'/py',label:'Previous year papers',icon:FileCheck2}]},
  {label:'MY ACCOUNT',links:[{id:'profile',href:'/profile',label:'Profile',icon:UserRound},{id:'events',href:'/events',label:'Upcoming events',icon:CalendarDays},{id:'admissions',href:'/admissions',label:'My applications',icon:GraduationCap},{id:'support',href:'/help',label:'Support',icon:Settings}]}
 ];
 export function StudyFrame({children,email,active='home',preview=false}:{children:ReactNode;email?:string;active?:string;preview?:boolean}){

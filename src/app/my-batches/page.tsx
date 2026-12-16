@@ -1,0 +1,1 @@
+import {DemoPage} from '@/components/study/demo-page';import {MyBatches} from '@/components/study/batch-workspace';export default function Page(){return <DemoPage active="my-batches"><MyBatches/></DemoPage>}
