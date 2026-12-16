@@ -1,0 +1,21 @@
+do $test$ declare o uuid:=gen_random_uuid();c uuid:=gen_random_uuid();b uuid:=gen_random_uuid();u uuid:=gen_random_uuid();t uuid:=gen_random_uuid();s1 uuid;s2 uuid;n integer;begin begin
+insert into auth.users(id,email) values(u,u||'@test.invalid'),(t,t||'@test.invalid');
+insert into public.ec_organizations(id,slug,name) values(o,'test-'||o,'Order test');
+insert into public.ec_memberships(org_id,user_id) values(o,u),(o,t);
+insert into public.ec_roles(org_id,user_id,role) values(o,u,'student'),(o,t,'teacher');
+insert into public.ec_courses(id,org_id,title,status) values(c,o,'Course','published');
+insert into public.ec_batches(id,org_id,course_id,title,status) values(b,o,c,'Batch','active');
+insert into public.ec_teacher_assignments values(o,b,t);
+insert into public.ec_enrollments(org_id,batch_id,user_id,status) values(o,b,u,'active');
+perform set_config('request.jwt.claims',jsonb_build_object('sub',t,'role','authenticated','aal','aal2')::text,true);execute 'set local role authenticated';
+insert into public.ec_learning_sections(org_id,batch_id,title,position) values(o,b,'One',0) returning id into s1;
+insert into public.ec_learning_sections(org_id,batch_id,title,position) values(o,b,'Two',1) returning id into s2;
+perform public.ec_reorder_sections(o,b,array[s2,s1]);
+select position into n from public.ec_learning_sections where id=s2;if n<>0 then raise exception 'Order not saved';end if;
+begin perform public.ec_reorder_sections(o,b,array[s1,s1]);raise exception 'Duplicate accepted';exception when raise_exception then if sqlerrm<>'Invalid section order' then raise;end if;end;
+begin perform public.ec_reorder_sections(o,b,array[s1,gen_random_uuid()]);raise exception 'Foreign id accepted';exception when raise_exception then if sqlerrm<>'Section list changed' then raise;end if;end;
+perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'role','authenticated','aal','aal1')::text,true);
+begin perform public.ec_reorder_sections(o,b,array[s1,s2]);raise exception 'Student edit allowed';exception when raise_exception then if sqlerrm<>'Access denied' then raise;end if;end;
+execute 'reset role';raise exception using errcode='ZX001',message='rollback';
+exception when sqlstate 'ZX001' then null;end;end $test$;
+select 'atomic section order and access regression passed' as result;
