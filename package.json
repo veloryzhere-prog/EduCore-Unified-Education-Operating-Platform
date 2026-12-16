@@ -31,7 +31,8 @@
     "@tiptap/starter-kit": "3.31.4",
     "katex": "0.19.1",
     "echarts": "6.1.0",
-    "pdfjs-dist": "6.5.438"
+    "pdfjs-dist": "6.5.438",
+    "@excalidraw/excalidraw": "0.18.1"
   },
   "devDependencies": {
     "typescript": "5.9.3",

@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {safeBoard} from '../src/lib/academic/board.mjs';
+test('snapshot excludes external embeds, images and links',()=>{const base={id:'test',x:0,y:0,width:100,height:100,angle:0,link:'https://example.invalid'};const r=safeBoard([{...base,type:'rectangle'},{...base,type:'embeddable'},{...base,type:'image'},{...base,type:'text',x:Infinity}]);assert.equal(r.length,1);assert.equal(r[0].link,null);assert.deepEqual(safeBoard({}),[])});
