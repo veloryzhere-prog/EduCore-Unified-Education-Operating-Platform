@@ -70,3 +70,6 @@ Consumer refinement: learner dashboard lists only own active, time-valid enrollm
 
 ## Reference-based UI composition
 Implemented supplied screenshot layout and cropped reference illustration, Unacademy search-led goal discovery and drawer patterns, PW exam card layout, MIT Let's Learn empty-state component. Homepage, catalogue, detail, auth and learner dashboard updated; actual Supabase workflows retained. No packages or database changes. Full deploy and browser verification pending; source artwork commercial rights not verified. See docs/REFERENCE-UI.md.
+
+## Animated reference workspace pass
+Recreated shared academic shell, actual batch navigation, metrics, interactive chapters, saved-answer palette, form pending feedback, animated responsive cards and reference-based styling across public and existing protected pages. No new packages, permissions or data changes. Internal role-specific advanced features and live deployment remain unverified.
