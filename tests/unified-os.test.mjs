@@ -4,7 +4,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {primaryOS,workspaceEntries,academicOrganization,academicBatchScope,selectAcademicBatch,academicHome,scopedLink} from '../src/lib/os-registry.mjs';
 const orgs=[{id:'a',roles:['student','teacher']},{id:'b',roles:['parent']},{id:'c',roles:['owner']},{id:'d',roles:['finance']}];
 const rows=[{id:'assigned',title:'Assigned',status:'active'},{id:'enrolled',title:'Enrolled',status:'active'},{id:'other',title:'Other',status:'active'},{id:'inactive',title:'Inactive',status:'archived'}];
-test('launcher keeps four primary OSes and only assigned organization roles',()=>{
+test('internal OS registry keeps four primary OSes and only assigned organization roles',()=>{
  assert.deepEqual([...primaryOS],['student','teacher','parent','admin']);
  assert.deepEqual(workspaceEntries(orgs,'aal1').map(e=>[e.org,e.role,e.verificationRequired]),[['a','student',true],['a','teacher',true],['b','parent',false],['c','admin',true]]);
  assert.equal(workspaceEntries(orgs,'aal2').some(x=>x.verificationRequired),false);
@@ -22,7 +22,7 @@ test('batch scope intersects authorized assignment or active enrollment; dual ro
  assert.equal(selectAcademicBatch(actual,'other'),undefined);
  assert.equal(selectAcademicBatch(actual,undefined).id,'assigned');
  assert.equal(academicHome(['teacher','student'],true,'a'),'/teacher?org=a');
- assert.equal(academicHome(['teacher','student'],false,'a'),'/student?org=a');
+ assert.equal(academicHome(['teacher','student'],false,'a'),'/home');
  assert.equal(academicHome(['teacher'],false,'a'),'/teacher?org=a');
 });
 test('revoked assignment or enrollment disappears; non-academic roles cannot use supplied ids',()=>{
@@ -34,12 +34,16 @@ test('scope URL preserves organization, batch and hash without query injection',
  assert.equal(scopedLink('/admin#courses','a','b'),'/admin?org=a&batch=b#courses');
  assert.equal(scopedLink('/learning','a&batch=evil','b'),'/learning?org=a%26batch%3Devil&batch=b');
 });
-test('six academic pages use common server resolver and student route is explicit',()=>{
+test('six academic pages keep shared server authorization and public home retains old shell',()=>{
  for(const route of ['learning','classes','assessments','discussions','calendar','whiteboard']){
   const p=readFileSync('src/app/'+route+'/page.tsx','utf8');assert.match(p,/await academicContext\(q\)/);assert.match(p,/WorkspaceFrame/);
  }
- assert.ok(existsSync('src/app/student/page.tsx'));
- assert.match(readFileSync('src/app/student/page.tsx','utf8'),/await access\(\)/);
- assert.match(readFileSync('src/app/auth/continue/page.tsx','utf8'),/redirect\('\/workspaces'\)/);
- assert.match(readFileSync('src/app/home/page.tsx','utf8'),/session.signedIn&&q.demo!=='1'/);
+ for(const route of ['home','study']){
+  const p=readFileSync('src/app/'+route+'/page.tsx','utf8');assert.match(p,/StudentHome/);assert.doesNotMatch(p,/redirect\(/);
+ }
+ for(const route of ['student','workspaces','institution-workspaces','auth/continue']){
+  const p=readFileSync('src/app/'+route+'/page.tsx','utf8');assert.match(p,/redirect\('\/home'/);
+ }
+ assert.match(readFileSync('src/lib/student-home-data.ts','utf8'),/if\(!session.signedIn\)return null/);
+ assert.doesNotMatch(readFileSync('src/components/study/studio.tsx','utf8'),/Switch workspace|href="\/workspaces"/);
 });

@@ -1,4 +1,3 @@
-import {uiSession} from '@/lib/ui-session';
 import {DemoCatalogue} from '@/components/study/demo-batches';
 import Link from 'next/link';
 import {BoltShell} from '@/components/bolt/shell';
@@ -17,7 +16,7 @@ export default async function Batches({searchParams}:{searchParams:Promise<{cate
   const category=categories.some(c=>c.id===p.category)?p.category||'':'';
   const query=typeof p.q==='string'?p.q.trim().slice(0,120):'';
   const fee=p.price==='free'||p.price==='paid'?p.price:'';
-  if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1'&&!(await uiSession()).signedIn)return <DemoCatalogue category={category} query={query} fee={fee}/>;
+  if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoCatalogue category={category} query={query} fee={fee}/>;
   const s=await serverClient();
   let req=s.from('ec_batch_listings').select('*').eq('published',true).order('starts_on').limit(200);
   if(category)req=req.eq('category',category);
@@ -32,7 +31,7 @@ export default async function Batches({searchParams}:{searchParams:Promise<{cate
         <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs text-[#666674]"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Explore batches</span></nav>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div><h1 className="text-2xl font-semibold sm:text-[30px]">Batches</h1><p className="mt-1 text-sm text-[#626271]">Find the right course for your learning goal.</p></div>
-          <Link href="/workspaces" className="inline-flex items-center gap-2 rounded-lg border border-[#5a4bda] bg-white px-4 py-2.5 text-sm font-semibold text-[#5142c7]"><GraduationCap size={18}/> My learning</Link>
+          <Link href="/home" className="inline-flex items-center gap-2 rounded-lg border border-[#5a4bda] bg-white px-4 py-2.5 text-sm font-semibold text-[#5142c7]"><GraduationCap size={18}/> My learning</Link>
         </div>
         <nav aria-label="Exam categories" className="mb-6 flex flex-wrap gap-2">
           {[{id:'',label:'All batches'},...categories].map(c=><Link key={c.id||'all'} href={categoryHref(c.id)} aria-current={category===c.id?'page':undefined} className={'rounded-lg border px-4 py-2.5 text-sm font-medium '+(category===c.id?'border-[#5a4bda] bg-[#eeebff] text-[#5142c7]':'border-[#e1e1e7] bg-white text-[#44444e] hover:border-[#5a4bda]')}>{c.label}</Link>)}
@@ -70,4 +69,3 @@ export default async function Batches({searchParams}:{searchParams:Promise<{cate
     </div>
   </BoltShell>
 }
-

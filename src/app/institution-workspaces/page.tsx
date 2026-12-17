@@ -1,3 +1,3 @@
 import {redirect} from 'next/navigation';
 export const dynamic='force-dynamic';
-export default function InstitutionWorkspaces(){redirect('/workspaces')}
+export default function InstitutionWorkspaces(){redirect('/home')}

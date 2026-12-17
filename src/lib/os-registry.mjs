@@ -5,7 +5,7 @@ export const academicRoles=Object.freeze(['owner','admin','teacher','student']);
 export const osNames=Object.freeze({student:'Student OS',teacher:'Teacher OS',parent:'Parent OS',admin:'Institute Admin OS'});
 export function workspaceHref(role,org){
  if(!primaryOS.includes(role)&&role!=='commerce')throw new Error('Unknown workspace');
- return '/'+role+(org?'?org='+encodeURIComponent(org):'');
+ return role==='student'?'/home':'/'+role+(org?'?org='+encodeURIComponent(org):'');
 }
 export function availableOS(roles){
  return primaryOS.filter(role=>allowedWorkspace(role,roles));

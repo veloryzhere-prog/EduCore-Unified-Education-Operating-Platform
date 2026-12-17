@@ -1,4 +1,3 @@
-import {redirect} from 'next/navigation';
-import {uiSession} from '@/lib/ui-session';
 import {StudentHome} from '@/components/study/student-home';
-export default async function Study(){if((await uiSession()).signedIn)redirect('/student');return <StudentHome active="study"/>}
+export const dynamic='force-dynamic';
+export default async function Study({searchParams}:{searchParams:Promise<{demo?:string;notice?:string;study?:string}>}){return <StudentHome active="study" query={await searchParams}/>}

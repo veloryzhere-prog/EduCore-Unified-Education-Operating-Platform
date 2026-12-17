@@ -1,3 +1,6 @@
+# CURRENT UX CONTRACT — D2 correction, 17 December 2026
+Home and Study are canonical original student surfaces; auth returns to /home. /student, /workspaces and /institution-workspaces are compatibility aliases, not visible launchers. Roles and organization scope remain internal routing/authorization; teacher, parent and admin may be reached from verified membership links. Real enrollments/classes and personal planner/progress are presented inside the original learning design. Existing catalog and profile layouts and feature flags are restored; sample content remains labelled. Existing academic authorization, database RLS and I–N reservation remain in effect. The historical implementation below records D2 before this correction; its user-facing redirect and launcher descriptions are superseded.
+
 # Four-OS runtime wiring pass — 17 December 2026
 [Architecture index](README.md) · [Reserved Parts I–N](roadmap-i-n.md)
 
