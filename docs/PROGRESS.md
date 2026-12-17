@@ -99,3 +99,5 @@ Browser audit: 20/22 initial compiled checks passed; scroll test used an out-of-
 
 ## I–N implementation pass — 17 December 2026
 Additive launch foundations implemented across I–N: real fee requests/cancellations and verified guardian read scope, grade register, announcements, tickets and verified teacher–guardian messaging, MFA and isolation tests, foreign-key index coverage, liveness and bounded load testing. 4 migrations applied in EduCore database; rollback fixture passed. 41 Node + 16 Vitest + typecheck and full OpenNext bundle, 24 Chromium tests, local 40-request/8-concurrent smoke with 0 errors (p95 69ms). Existing Home and Study design unchanged. No real gateway, push/email provider, backup drill, legal acceptance or real role UAT claimed; see architecture/launch-implementation.md for outstanding gates.
+
+Report-card follow-up: additive migration applied, versioned snapshots use recorded results only; teacher draft, administrator publication, superseded version withdrawal and guardian denial after revocation verified in rollback fixture. No promotion decision or formal grade policy inferred. TypeScript and full OpenNext build passed.

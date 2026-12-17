@@ -1,6 +1,6 @@
 -- Ephemeral fixture; deliberate subtransaction rollback, no persistent data.
 do $test$
-declare o uuid:=gen_random_uuid(); other_org uuid:=gen_random_uuid(); admin uuid:=gen_random_uuid(); student uuid:=gen_random_uuid(); guardian uuid:=gen_random_uuid(); teacher uuid:=gen_random_uuid(); outsider uuid:=gen_random_uuid(); x uuid; t uuid; c uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); n integer; denied boolean;
+declare o uuid:=gen_random_uuid(); other_org uuid:=gen_random_uuid(); admin uuid:=gen_random_uuid(); student uuid:=gen_random_uuid(); guardian uuid:=gen_random_uuid(); teacher uuid:=gen_random_uuid(); outsider uuid:=gen_random_uuid(); x uuid; t uuid; report uuid; second_report uuid; c uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); n integer; denied boolean;
 begin begin
  insert into auth.users(id,email) select i,i||'@test.invalid' from unnest(array[admin,student,guardian,teacher,outsider]) i;
  insert into public.ec_organizations(id,slug,name) values(o,'test-'||o,'Launch test'),(other_org,'test-'||other_org,'Other tenant');
@@ -17,8 +17,10 @@ begin begin
  denied:=false;begin perform public.ec_issue_fee(o,student,'Test',1000,current_date);exception when others then denied:=true;end;if not denied then raise exception 'AAL1 fee issuance';end if;
  perform set_config('request.jwt.claims',jsonb_build_object('sub',admin,'role','authenticated','aal','aal2')::text,true);
  x:=public.ec_issue_fee(o,student,'Test fee',1000,current_date);
+ report:=public.ec_draft_report_card(o,b,student,'Test term');
  insert into public.ec_announcements(org_id,title,body) values(o,'Test notice','Test message') returning id into t;
  perform set_config('request.jwt.claims',jsonb_build_object('sub',student,'role','authenticated','aal','aal1')::text,true);
+ if exists(select 1 from public.ec_report_cards where id=report) then raise exception 'Report draft leaked';end if;
  if not exists(select 1 from public.ec_grade_register(o,b) where student_id=student and score=7 and max_score=10) then raise exception 'Own grade missing';end if;
  if not exists(select 1 from public.ec_fee_invoices where id=x and status='open' and amount_paise=1000) then raise exception 'Missing own fee';end if;
  if exists(select 1 from public.ec_announcements where id=t) then raise exception 'Draft leak';end if;
@@ -30,10 +32,12 @@ begin begin
  perform set_config('request.jwt.claims',jsonb_build_object('sub',guardian,'role','authenticated','aal','aal1')::text,true);
  if exists(select 1 from public.ec_fee_invoices where id=x) or exists(select 1 from public.ec_grade_register(o,b)) then raise exception 'Unverified guardian leak';end if;
  perform set_config('request.jwt.claims',jsonb_build_object('sub',admin,'role','authenticated','aal','aal2')::text,true);
+ if not public.ec_publish_report_card(o,report,'publish') then raise exception 'Report publication failed';end if;
  if not public.ec_set_guardian_link(o,guardian,student,'verify') then raise exception 'Link failed';end if;
  if not public.ec_resolve_ticket(o,t,'Resolved by staff') then raise exception 'Resolution failed';end if;
  update public.ec_announcements set published=true where org_id=o;
  perform set_config('request.jwt.claims',jsonb_build_object('sub',guardian,'role','authenticated','aal','aal1')::text,true);
+ if not exists(select 1 from public.ec_report_cards where id=report and version=1 and status='published') then raise exception 'Guardian report absent';end if;
  if not exists(select 1 from public.ec_fee_invoices where id=x) or not exists(select 1 from public.ec_grade_register(o,b) where score=7) then raise exception 'Verified guardian missing fee/grade';end if;
  if not exists(select 1 from public.ec_announcements where org_id=o and published) then raise exception 'Published notice missing';end if;
  if exists(select 1 from public.ec_tickets where id=t) then raise exception 'Guardian ticket leak';end if;
@@ -43,15 +47,19 @@ begin begin
  perform set_config('request.jwt.claims',jsonb_build_object('sub',teacher,'role','authenticated','aal','aal2')::text,true);
  if not exists(select 1 from public.ec_parent_teacher_messages where org_id=o) then raise exception 'Assigned teacher missing message';end if;
  perform public.ec_send_parent_teacher(o,guardian,teacher,student,'Teacher response');
+ second_report:=public.ec_draft_report_card(o,b,student,'Test term');
+ if public.ec_publish_report_card(o,second_report,'publish') then raise exception 'Teacher publication allowed';end if;
  perform set_config('request.jwt.claims',jsonb_build_object('sub',admin,'role','authenticated','aal','aal2')::text,true);
+ if not public.ec_publish_report_card(o,second_report,'publish') then raise exception 'Second report publication failed';end if;
+ if not exists(select 1 from public.ec_report_cards where id=report and status='withdrawn') then raise exception 'Previous report stayed visible';end if;
  if not public.ec_cancel_fee(o,x) then raise exception 'Cancellation failed';end if;
  if not public.ec_set_guardian_link(o,guardian,student,'revoke') then raise exception 'Revoke failed';end if;
  perform set_config('request.jwt.claims',jsonb_build_object('sub',guardian,'role','authenticated','aal','aal1')::text,true);
- if exists(select 1 from public.ec_fee_invoices where id=x) or exists(select 1 from public.ec_parent_teacher_messages where org_id=o) then raise exception 'Revoked guardian leak';end if;
+ if exists(select 1 from public.ec_fee_invoices where id=x) or exists(select 1 from public.ec_parent_teacher_messages where org_id=o) or exists(select 1 from public.ec_report_cards where org_id=o) then raise exception 'Revoked guardian leak';end if;
  perform set_config('request.jwt.claims',jsonb_build_object('sub',outsider,'role','authenticated','aal','aal2')::text,true);
  if exists(select 1 from public.ec_fee_invoices where id=x) or exists(select 1 from public.ec_announcements where org_id=o) or exists(select 1 from public.ec_tickets where id=t) or exists(select 1 from public.ec_grade_register(o,null)) then raise exception 'Cross tenant leak';end if;
  execute 'reset role';
  raise exception using errcode='ZX001',message='rollback';
  exception when sqlstate 'ZX001' then null;end;
 end $test$;
-select 'Fee issuance, MFA, guardian verification/revocation, unauthorized settlement, draft publication, tenant scope, ticket ownership, throttling resolution, fee cancellation and parent-teacher communication passed; fixtures rolled back' result;
+select 'Fee issuance, MFA, guardian verification/revocation, unauthorized settlement, draft publication, tenant scope, ticket ownership, throttling resolution, fee cancellation, report versioning and parent-teacher communication passed; fixtures rolled back' result;

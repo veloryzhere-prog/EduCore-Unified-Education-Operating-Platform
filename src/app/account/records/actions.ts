@@ -16,6 +16,10 @@ export async function recordAction(f:FormData){
   if(uuid.test(student)&&title.length>0&&title.length<=160&&Number.isSafeInteger(amount)&&amount>0&&amount<=100000000&&/^\d{4}-\d{2}-\d{2}$/.test(due)){
    const r=await s.rpc('ec_issue_fee',{o:org,u:student,t:title,a:amount,d:due});ok=!r.error&&!!r.data;
   }
+ }else if(op==='report-draft'&&(admin||(aal==='aal2'&&roles.includes('teacher')))){
+  const [b,u]=str(f,'learner').split(':');const term=str(f,'term');if(uuid.test(b||'')&&uuid.test(u||'')&&term.length>0&&term.length<=80){const r=await s.rpc('ec_draft_report_card',{o:org,b,u,t:term});ok=!r.error&&!!r.data}
+ }else if((op==='report-publish'||op==='report-withdraw')&&admin&&uuid.test(str(f,'id'))){
+  const r=await s.rpc('ec_publish_report_card',{o:org,x:str(f,'id'),op:op==='report-publish'?'publish':'withdraw'});ok=!r.error&&r.data===true;
  }else if(op==='cancel-fee'&&finance&&uuid.test(str(f,'id'))){
   const r=await s.rpc('ec_cancel_fee',{o:org,x:str(f,'id')});ok=!r.error&&r.data===true;
  }else if(op==='message'){
