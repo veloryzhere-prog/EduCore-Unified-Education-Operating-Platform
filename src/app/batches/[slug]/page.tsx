@@ -1,6 +1,8 @@
 import {DemoBatchDetail} from '@/components/study/demo-batches';
 import {demoBatches} from '@/lib/ui-demo';
 import Link from 'next/link';
+import {checkoutConfig} from '@/lib/payments/checkout';
+import {beginPayment} from '@/app/account/payments/actions';
 import {notFound} from 'next/navigation';
 import {ArrowLeft,ArrowRight,BookOpen,CalendarDays,Clock,GraduationCap,Info,ShieldCheck} from 'lucide-react';
 import {serverClient} from '@/lib/supabase/server';
@@ -52,7 +54,7 @@ export default async function Batch({params,searchParams}:{params:Promise<{slug:
           <aside className={panel+' lg:sticky lg:top-24'} aria-label="Enrollment and fees">
             <p className="text-sm font-medium text-[#666674]">Batch fee</p><p className="mt-1 text-3xl font-bold">{price(b.price_paise)}</p>
             <div className="my-5 space-y-3 border-y border-[#ececf0] py-4 text-sm"><p className="flex justify-between gap-3"><span className="text-[#626271]">Starts</span><strong>{date(b.starts_on)}</strong></p><p className="flex justify-between gap-3"><span className="text-[#626271]">Validity</span><strong>{date(b.valid_until)}</strong></p></div>
-            {enrolled?.data?<><p className="mb-4 flex items-center gap-2 text-sm font-medium text-[#237c55]"><ShieldCheck size={18}/> Active enrollment</p><Link href={'/study/'+b.batch_id} className={primary}>Open classroom <ArrowRight size={16}/></Link></>:<><div className="mb-4 flex gap-2 rounded-lg bg-[#f4f2ff] p-3 text-xs leading-5 text-[#5142a5]"><Info size={17} className="shrink-0"/><p>{enrolled?.error?'Enrollment status could not be confirmed. Contact support.':'Online payment is not enabled. Admission and enrollment must be confirmed by the institution.'}</p></div><Link href="/contact" className={primary}>Enquire about this batch <ArrowRight size={16}/></Link><Link href="/courses" className="mt-3 flex justify-center rounded-lg border border-[#dedee5] px-3 py-3 text-sm font-semibold text-[#5142c7]">Browse course applications</Link></>}
+            {enrolled?.data?<><p className="mb-4 flex items-center gap-2 text-sm font-medium text-[#237c55]"><ShieldCheck size={18}/> Active enrollment</p><Link href={'/study/'+b.batch_id} className={primary}>Open classroom <ArrowRight size={16}/></Link></>:<><div className="mb-4 flex gap-2 rounded-lg bg-[#f4f2ff] p-3 text-xs leading-5 text-[#5142a5]"><Info size={17} className="shrink-0"/><p>{enrolled?.error?'Enrollment status could not be confirmed. Contact support.':'Online payment is not enabled. Admission and enrollment must be confirmed by the institution.'}</p></div>{user&&checkoutConfig()&&!enrolled?.error&&<form action={beginPayment} className="mb-3"><input name="org" type="hidden" value={b.org_id}/><input name="kind" type="hidden" value="batch"/><input name="target" type="hidden" value={b.id}/><button className={primary}>Try sandbox checkout</button></form>}<Link href="/contact" className={primary}>Enquire about this batch <ArrowRight size={16}/></Link><Link href="/courses" className="mt-3 flex justify-center rounded-lg border border-[#dedee5] px-3 py-3 text-sm font-semibold text-[#5142c7]">Browse course applications</Link></>}
             <Link href="/help" className="mt-5 block text-center text-xs font-medium text-[#626271] hover:underline">Need help with enrollment?</Link>
           </aside>
         </div>
@@ -60,3 +62,4 @@ export default async function Batch({params,searchParams}:{params:Promise<{slug:
     </div>
   </BoltShell>
 }
+

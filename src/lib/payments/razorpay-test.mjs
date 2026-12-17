@@ -12,6 +12,7 @@ export function verifyWebhook(raw,signature,secret){
 export function capturedMatch(payment,order){
  return payment?.entity==='payment'&&payment?.status==='captured'&&payment?.captured===true&&payment?.order_id===order?.id&&payment?.currency==='INR'&&order?.currency==='INR'&&Number.isSafeInteger(order?.amount)&&order.amount>0&&payment.amount===order.amount&&/^pay_[A-Za-z0-9]+$/.test(payment.id||'');
 }
+/** @param {any} config @param {string} path @param {{method?:string,body?:any}} [options] */
 export async function providerRequest(config,path,{method='GET',body}={}){
  if(!config?.key?.startsWith('rzp_test_')||!config.secret||!(/^\/orders$|^\/payments\/pay_[A-Za-z0-9]+$|^\/orders\/order_[A-Za-z0-9]+$/.test(path)))throw Error('Sandbox provider unavailable');
  const res=await fetch('https://api.razorpay.com/v1'+path,{method,headers:{Authorization:'Basic '+Buffer.from(config.key+':'+config.secret).toString('base64'),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)});

@@ -28,6 +28,7 @@ export async function learningAction(f:FormData){
   const r=await supabase.from('ec_learning_activities').insert({org_id:org,batch_id:batch,section_id:id,title,kind,body,body_document,position}).select('id').single();finish(!r.error&&!!r.data);
  }else if(op==='section-visibility'||op==='activity-visibility'){
   if(!uuid.test(id))finish(false);
+  if(val(f,'visible')==='true'&&!member.roles.some(r=>r==='owner'||r==='admin')){const review=await supabase.rpc('ec_request_content_review',{o:org,b:batch,k:op==='section-visibility'?'section':'activity',x:id});finish(!review.error)}
   const r=await supabase.from(op==='section-visibility'?'ec_learning_sections':'ec_learning_activities').update({visible:val(f,'visible')==='true'}).eq('org_id',org).eq('batch_id',batch).eq('id',id).select('id').maybeSingle();finish(!r.error&&!!r.data);
  }else if(op==='complete'){
   if(!uuid.test(id))finish(false);
@@ -41,3 +42,4 @@ export async function learningAction(f:FormData){
  }
  finish(false);
 }
+
