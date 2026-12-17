@@ -34,5 +34,6 @@ export async function requestPasswordReset(form:FormData){
 }
 export async function updatePassword(form:FormData){
  const password=String(form.get('password')||''),confirmation=String(form.get('confirmation')||'');if(password.length<10||password.length>128||password!==confirmation)redirect('/auth/reset?error=1');
- const s=await serverClient();const {data:{user}}=await s.auth.getUser();if(!user)redirect('/auth');const {error}=await s.auth.updateUser({password});if(error)redirect('/auth/reset?error=1');redirect('/workspaces?notice=password');
+ const s=await serverClient();const {data:{user}}=await s.auth.getUser();if(!user)redirect('/auth');const {error}=await s.auth.updateUser({password});if(error)redirect('/auth/reset?error=1');redirect('/home?notice=password#settings');
 }
+
