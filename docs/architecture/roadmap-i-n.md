@@ -1,5 +1,5 @@
 # Preserved Parts I–N — launch roadmap
-[Master index](README.md) · **Reserved, not started by architecture work.** Parts A–H remain in place. Keep this scope unchanged unless the user approves a revision. The four-OS architecture is a prerequisite design track, not a replacement for this backlog.
+[Master index](README.md) · **Implementation initiated with user approval.** See [implementation and remaining acceptance gates](launch-implementation.md). The original scope below is preserved; it is not a completed checklist. Parts A–H remain in place. Keep this scope unchanged unless the user approves a revision. The four-OS architecture is a prerequisite design track, not a replacement for this backlog.
 
 ## I — Commercial infrastructure
 - Payment gateway integration

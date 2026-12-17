@@ -32,6 +32,7 @@ export const studentHomeData=cache(async function():Promise<StudentData|null>{
   if(mr.error||rr.error||ar.error)return view;
   const orgs=(mr.data||[]).map(m=>({id:m.org_id,roles:(rr.data||[]).filter(r=>r.org_id===m.org_id).map(r=>String(r.role))}));
   for(const org of orgs){
+   view.roleLinks.push({href:scopedLink('/account/records',org.id),label:'Academic records & support'});
    for(const [roles,path,label] of [[['teacher'],'/teacher','Teaching'],[['parent'],'/parent','Parent account'],[['owner','admin'],'/admin','Administration'],[['finance'],'/commerce','Admissions & fees']] as const){
     if(roles.some(r=>org.roles.includes(r)))view.roleLinks.push({href:scopedLink(path,org.id),label});
    }
