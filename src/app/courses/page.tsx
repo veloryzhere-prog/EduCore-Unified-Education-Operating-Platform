@@ -1,3 +1,4 @@
+import {uiSession} from '@/lib/ui-session';
 import {DemoCatalogue} from '@/components/study/demo-batches';
 import Link from 'next/link';
 import {Search,BookOpen,ArrowRight,GraduationCap,SlidersHorizontal} from 'lucide-react';
@@ -8,7 +9,7 @@ export const dynamic='force-dynamic';
 const colors=['bg-[#e9eefc] text-[#344a91]','bg-[#e8f4ee] text-[#246344]','bg-[#fff0dd] text-[#84501b]','bg-[#eeeaff] text-[#5142a5]'];
 export default async function Courses({searchParams}:{searchParams:Promise<{goal?:string;q?:string;price?:string}>}){
  const p=await searchParams;
- if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoCatalogue mode="courses" fee={p.price==='paid'||p.price==='free'?p.price:''} query={typeof p.q==='string'?p.q.slice(0,100):''} category={typeof p.goal==='string'&&['jee','neet','class-11','class-12'].includes(p.goal)?p.goal:''}/>;
+ if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1'&&!(await uiSession()).signedIn)return <DemoCatalogue mode="courses" fee={p.price==='paid'||p.price==='free'?p.price:''} query={typeof p.q==='string'?p.q.slice(0,100):''} category={typeof p.goal==='string'&&['jee','neet','class-11','class-12'].includes(p.goal)?p.goal:''}/>;
  const goal=validGoal(p.goal)?p.goal:'other';
  const query=typeof p.q==='string'?p.q.slice(0,100).trim():'';
  const {items,unavailable}=await getListings(goal);
@@ -28,3 +29,4 @@ export default async function Courses({searchParams}:{searchParams:Promise<{goal
  {!filtered.length&&<div className="rounded-xl border border-[#e2e2e8] bg-white p-10 text-center"><BookOpen size={34} className="mx-auto mb-4 text-[#5142c7]"/><h3 className="text-lg font-semibold">{unavailable?'Course listings temporarily unavailable':query?'No matching courses':'No published courses yet'}</h3><p className="mt-2 text-sm text-[#626271]">{unavailable?'Try refreshing the catalogue.':query?'Try a different search or goal.':'Explore free learning resources while the academic team prepares the catalogue.'}</p><Link href={query?'/courses?goal='+encodeURIComponent(goal):'/resources'} className="mt-5 inline-flex rounded-lg bg-[#5142c7] px-4 py-2.5 text-sm font-semibold text-white">{query?'Clear search':'Explore free resources'}</Link></div>}
  </section></div></div></div></BoltShell>
 }
+

@@ -1,1 +1,4 @@
-import {redirect} from 'next/navigation';import {access} from '@/lib/access';export const dynamic='force-dynamic';export default async function Continue(){const {organizations}=await access();if(organizations.some(o=>o.roles.some(r=>r==='owner'||r==='admin')))redirect('/admin');redirect('/home')}
+import {redirect} from 'next/navigation';
+import {access} from '@/lib/access';
+export const dynamic='force-dynamic';
+export default async function Continue(){await access();redirect('/workspaces')}

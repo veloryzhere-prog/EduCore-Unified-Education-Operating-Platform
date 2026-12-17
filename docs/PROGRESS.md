@@ -88,3 +88,6 @@ Recreated shared academic shell, actual batch navigation, metrics, interactive c
 
 ## Four-OS architecture — 17 December 2026
 Architecture-only design track: [Four-OS master architecture](architecture/README.md) maps Student, Teacher, Parent and Institute Admin environments, shared services, cross-role lifecycle workflows, access boundaries and target acceptance. [Parts I–N](architecture/roadmap-i-n.md) are explicitly reserved; no production code, schema, roles, provider configuration or launch capabilities changed. Existing A–H preserved.
+
+## Four-OS runtime wiring — 17 December 2026
+Implemented [runtime unification](architecture/runtime-unification.md): authenticated role/org launcher, real personal and institutional /student, demo separation, shared six-engine academic context, same institutional shell and return paths, admin submodule navigation, protected student route. All 37 Node tests, 16 Vitest, strict TS, full Cloudflare build and 8 selected compiled browser regressions passed. No schema/data/provider/role changes; Parts I–N untouched. Authenticated real-role production testing and unimplemented target modules remain gates.

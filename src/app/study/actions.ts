@@ -10,5 +10,6 @@ export async function studyAction(f:FormData){
  if(op==='toggle'&&uuid.test(id)){const r=await s.from('ec_study_tasks').update({done:f.get('done')==='true'}).eq('id',id).eq('user_id',user.id).select('id').maybeSingle();ok=!r.error&&!!r.data}
  if(op==='delete'&&uuid.test(id)){const r=await s.from('ec_study_tasks').delete().eq('id',id).eq('user_id',user.id).select('id').maybeSingle();ok=!r.error&&!!r.data}
  if(op==='complete'&&findLesson(id)){const r=await s.from('ec_free_study_progress').insert({lesson:id});ok=!r.error||r.error.code==='23505';redirect('/study/'+id+'?notice='+(ok?'saved':'failed'))}
- redirect('/workspaces?study='+(ok?'saved':'failed')+'#planner');
+ redirect('/student?study='+(ok?'saved':'failed')+'#planner');
 }
+

@@ -1,3 +1,4 @@
+import {uiSession} from '@/lib/ui-session';
 import {DemoPage} from '@/components/study/demo-page';import {StudentSupport} from '@/components/study/student-support-ui';
 import Link from 'next/link';
 import {ArrowLeft,BookOpen,CalendarDays,GraduationCap,Settings,UserRound,ClipboardList,ShieldCheck} from 'lucide-react';
@@ -6,7 +7,7 @@ import {StudyFrame} from '@/components/study/studio';
 import {goalName} from '@/lib/consumer/goals';
 export const dynamic='force-dynamic';
 export default async function Profile(){
- if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoPage active="profile"><StudentSupport mode="profile"/></DemoPage>;
+ if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1'&&!(await uiSession()).signedIn)return <DemoPage active="profile"><StudentSupport mode="profile"/></DemoPage>;
  const {user,supabase:s}=await access();
  const [pref,progress,tasks]=await Promise.all([s.from('ec_learner_preferences').select('goal').eq('user_id',user.id).maybeSingle(),s.from('ec_free_study_progress').select('lesson',{count:'exact',head:true}).eq('user_id',user.id),s.from('ec_study_tasks').select('id',{count:'exact',head:true}).eq('user_id',user.id).eq('done',true)]);
  const metadata=user.user_metadata||{};
@@ -22,3 +23,4 @@ export default async function Profile(){
   {(pref.error||progress.error||tasks.error)&&<p role="status" className="mt-4 text-sm">Some account information could not be loaded. Try refreshing.</p>}
  </div></StudyFrame>
 }
+

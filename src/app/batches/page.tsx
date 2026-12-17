@@ -1,3 +1,4 @@
+import {uiSession} from '@/lib/ui-session';
 import {DemoCatalogue} from '@/components/study/demo-batches';
 import Link from 'next/link';
 import {BoltShell} from '@/components/bolt/shell';
@@ -16,7 +17,7 @@ export default async function Batches({searchParams}:{searchParams:Promise<{cate
   const category=categories.some(c=>c.id===p.category)?p.category||'':'';
   const query=typeof p.q==='string'?p.q.trim().slice(0,120):'';
   const fee=p.price==='free'||p.price==='paid'?p.price:'';
-  if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoCatalogue category={category} query={query} fee={fee}/>;
+  if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1'&&!(await uiSession()).signedIn)return <DemoCatalogue category={category} query={query} fee={fee}/>;
   const s=await serverClient();
   let req=s.from('ec_batch_listings').select('*').eq('published',true).order('starts_on').limit(200);
   if(category)req=req.eq('category',category);
@@ -69,3 +70,4 @@ export default async function Batches({searchParams}:{searchParams:Promise<{cate
     </div>
   </BoltShell>
 }
+
