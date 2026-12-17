@@ -11,12 +11,12 @@ const accents:Record<string,string>={jee:'bg-[#eeeafe] text-[#4c359b]',neet:'bg-
 const field='mt-2 w-full rounded-lg border border-[#dedee5] bg-white px-3 py-2.5 text-sm text-[#24242a] focus-visible:outline-2 focus-visible:outline-[#5a4bda]';
 function formatDate(value:string){const d=new Date(value);return Number.isNaN(d.getTime())?value:new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(d)}
 
-export default async function Batches({searchParams}:{searchParams:Promise<{category?:string;q?:string;price?:string}>}){
+export default async function Batches({searchParams}:{searchParams:Promise<{category?:string;q?:string;price?:string;real?:string}>}){
   const p=await searchParams;
   const category=categories.some(c=>c.id===p.category)?p.category||'':'';
   const query=typeof p.q==='string'?p.q.trim().slice(0,120):'';
   const fee=p.price==='free'||p.price==='paid'?p.price:'';
-  if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoCatalogue category={category} query={query} fee={fee}/>;
+  if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1'&&p.real!=='1')return <DemoCatalogue category={category} query={query} fee={fee}/>;
   const s=await serverClient();
   let req=s.from('ec_batch_listings').select('*').eq('published',true).order('starts_on').limit(200);
   if(category)req=req.eq('category',category);
@@ -24,11 +24,11 @@ export default async function Batches({searchParams}:{searchParams:Promise<{cate
   if(fee==='paid')req=req.gt('price_paise',0);
   const r=await req;
   const rows=((r.data||[]) as BatchListing[]).filter(x=>(x.title+' '+x.description).toLowerCase().includes(query.toLowerCase()));
-  function categoryHref(id:string){const params=new URLSearchParams();if(id)params.set('category',id);if(query)params.set('q',query);if(fee)params.set('price',fee);const suffix=params.toString();return '/batches'+(suffix?'?'+suffix:'')}
+  function categoryHref(id:string){const params=new URLSearchParams({real:"1"});if(id)params.set('category',id);if(query)params.set('q',query);if(fee)params.set('price',fee);const suffix=params.toString();return '/batches'+(suffix?'?'+suffix:'')}
   return <BoltShell>
     <div className="min-h-screen bg-[#f8f8fa] text-[#24242a]">
       <div className="mx-auto max-w-[1360px] px-4 py-7 sm:px-8 lg:py-9">
-        <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs text-[#666674]"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Explore batches</span></nav>
+        <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs text-[#666674]"><Link href="/home">Home</Link><span aria-hidden="true">/</span><span>Explore batches</span></nav>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div><h1 className="text-2xl font-semibold sm:text-[30px]">Batches</h1><p className="mt-1 text-sm text-[#626271]">Find the right course for your learning goal.</p></div>
           <Link href="/home" className="inline-flex items-center gap-2 rounded-lg border border-[#5a4bda] bg-white px-4 py-2.5 text-sm font-semibold text-[#5142c7]"><GraduationCap size={18}/> My learning</Link>
@@ -39,7 +39,7 @@ export default async function Batches({searchParams}:{searchParams:Promise<{cate
         <div className="grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
           <aside className="rounded-xl border border-[#e6e6ec] bg-white p-4">
             <div className="mb-4 flex items-center justify-between"><h2 className="flex items-center gap-2 text-base font-semibold"><SlidersHorizontal size={17}/> Filters</h2><Link href="/batches" className="text-xs font-medium text-[#5142c7]">Clear</Link></div>
-            <form action="/batches" className="space-y-4">
+            <form action="/batches" className="space-y-4"><input type="hidden" name="real" value="1"/>
               <label className="block text-sm font-medium">Search batches<input type="search" name="q" maxLength={120} className={field} defaultValue={query} placeholder="Search by name"/></label>
               <label className="block text-sm font-medium">Exam category<select name="category" className={field} defaultValue={category}><option value="">All exams</option>{categories.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select></label>
               <label className="block text-sm font-medium">Price<select name="price" className={field} defaultValue={fee}><option value="">All prices</option><option value="free">Free</option><option value="paid">Paid</option></select></label>

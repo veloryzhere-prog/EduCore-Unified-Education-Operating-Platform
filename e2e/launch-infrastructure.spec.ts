@@ -19,3 +19,14 @@ test('unconfigured jobs and webhooks fail closed',async({request})=>{
  expect((await request.post('/api/payments/webhook',{data:{event:'payment.captured'}})).status()).toBe(503);
  expect((await request.post('/api/jobs/reminders')).status()).toBe(503);
 });
+test('sandbox receipt and notification endpoints stay protected',async({page,request})=>{
+ await page.goto('/account/payments/receipt/00000000-0000-4000-8000-000000000001');await expect(page).toHaveURL(/\/auth(?:\?|$)/);
+ expect((await request.post('/api/push/subscription',{data:{op:'register'}})).status()).toBe(503);
+ expect((await request.post('/api/jobs/push')).status()).toBe(503);
+});
+test('operations monitor is private and cannot be indexed',async({page,request})=>{
+ const response=await request.get('/admin/operations',{maxRedirects:0});
+ expect(response.headers()['x-robots-tag']).toContain('noindex');
+ expect(response.headers()['cache-control']).toContain('no-store');
+ await page.goto('/admin/operations');await expect(page).toHaveURL(/\/auth(?:\?|$)/);
+});

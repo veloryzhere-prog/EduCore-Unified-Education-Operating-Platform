@@ -4,7 +4,8 @@ insert into public.ec_organizations(id,slug,name) values(o,'test-'||o,'Workflow 
 insert into public.ec_courses(id,org_id,title,status) values(c,o,'Test course','published');
 insert into public.ec_batches(id,org_id,course_id,title,status) values(b,o,c,'Test batch','active');
 insert into public.ec_memberships(org_id,user_id) select o,i from unnest(array[u,s,g]) i;
-insert into public.ec_roles(org_id,user_id,role) values(o,u,'owner'),(o,s,'student'),(o,g,'parent');
+insert into public.ec_roles(org_id,user_id,role) values(o,u,'owner'),(o,u,'teacher'),(o,s,'student'),(o,g,'parent');
+insert into public.ec_teacher_assignments(org_id,batch_id,user_id) values(o,b,u);
 insert into public.ec_enrollments(org_id,batch_id,user_id,status) values(o,b,s,'active');
 insert into public.ec_guardian_links(org_id,guardian_id,student_id,verified_at) values(o,g,s,now());
 insert into public.ec_catalog_listings(id,org_id,course_id,title,goal,published) values(l,o,c,'Test','jee',true);
@@ -14,7 +15,7 @@ begin update public.ec_admission_requests set status='accepted' where id=r;raise
 perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'role','authenticated','aal','aal2')::text,true);
 update public.ec_admission_requests set status='contacted' where id=r;
 if not exists(select 1 from public.ec_admission_requests where id=r and status='contacted') then raise exception 'Staff review failed';end if;
-insert into public.ec_class_sessions(org_id,batch_id,title,starts_at,ends_at,meeting_url) values(o,b,'Physics',now(),now()+interval '1 hour','https://meet.google.com/abc-defg-hij') returning id into k;
+insert into public.ec_class_sessions(org_id,batch_id,title,faculty_id,starts_at,ends_at,meeting_url) values(o,b,'Physics',u,now(),now()+interval '1 hour','https://meet.google.com/abc-defg-hij') returning id into k;
 perform set_config('request.jwt.claims',jsonb_build_object('sub',s,'role','authenticated','aal','aal1')::text,true);
 select count(*) into n from public.ec_class_sessions where id=k;if n<>0 then raise exception 'Draft class exposed';end if;
 perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'role','authenticated','aal','aal2')::text,true);update public.ec_class_sessions set published=true where id=k;

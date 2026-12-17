@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const source=p=>readFileSync(p,'utf8');
-test('checkout is sandbox only and capture requires provider verification',()=>{
+test('checkout has explicit sandbox and live gates and capture requires provider verification',()=>{
  assert.match(source('src/lib/payments/checkout.ts'),/testConfig\(\)/);
  const hook=source('src/app/api/payments/webhook/route.ts');
  assert.ok(hook.indexOf('verifyWebhook(raw')<hook.indexOf("rpc('ec_settle_order'"));

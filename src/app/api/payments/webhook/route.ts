@@ -1,4 +1,4 @@
-import {checkoutConfig,serviceClient} from '@/lib/payments/checkout';
+import {checkoutConfig,serviceClient,processProviderRefund} from '@/lib/payments/checkout';
 import {capturedMatch,providerRequest,verifyWebhook} from '@/lib/payments/razorpay-test.mjs';
 export const dynamic='force-dynamic';
 export async function POST(req:Request){
@@ -10,7 +10,19 @@ export async function POST(req:Request){
  const raw=Buffer.concat(chunks);
  if(!verifyWebhook(raw,req.headers.get('x-razorpay-signature'),c.webhook))return new Response('Invalid signature',{status:401});
  try{
- const event=JSON.parse(raw.toString('utf8'));if(event.event!=='payment.captured')return new Response('Ignored');
+ const event=JSON.parse(raw.toString('utf8'));
+ if(['refund.processed','refund.failed'].includes(event.event)){
+  const id=event.payload?.refund?.entity?.id;
+  if(typeof id!=='string'||!/^rfnd_[A-Za-z0-9]+$/.test(id))return new Response('Invalid refund',{status:400});
+  const refund=await providerRequest(c,'/refunds/'+id);
+  if(refund.id!==id||typeof refund.receipt!=='string'||!/^[0-9a-f-]{36}$/i.test(refund.receipt))return new Response('Ignored');
+  const s=serviceClient(c.service),{data:r,error}=await s.from('ec_refund_requests').select('id,state,provider_refund_id').eq('id',refund.receipt).maybeSingle();
+  if(error)return new Response('Refund unavailable',{status:503});
+  if(!r)return new Response('Ignored');
+  if(['processed','failed'].includes(r.state)&&r.provider_refund_id===id)return Response.json({status:r.state});
+  await processProviderRefund(r.id,id);return Response.json({status:'verified'});
+ }
+ if(event.event!=='payment.captured')return new Response('Ignored');
  const id=event.payload?.payment?.entity?.id;if(typeof id!=='string'||!/^pay_[A-Za-z0-9]+$/.test(id))return new Response('Invalid event',{status:400});
  const payment=await providerRequest(c,'/payments/'+id);
  if(!/^order_[A-Za-z0-9]+$/.test(payment.order_id))return new Response('Invalid order',{status:400});

@@ -1,0 +1,13 @@
+import Link from 'next/link';
+import {instituteAccess,instituteUrl} from '@/lib/institute-access';
+import {InstituteFrame,InstituteHeading,InstituteMetrics} from '@/components/academic/institute-frame';
+import {checkoutConfig,refundEnabled} from '@/lib/payments/checkout';
+import {pushConfig} from '@/lib/notifications/push-config';
+export const dynamic='force-dynamic';
+export default async function Operations({searchParams}:{searchParams:Promise<{org?:string}>}){
+ const q=await searchParams,{supabase:s,org,name,user}=await instituteAccess('admin',q.org);
+ const result=await s.rpc('ec_operations_summary',{o:org.id}),payment=checkoutConfig(),push=pushConfig(),email=process.env.EDUCORE_EMAIL_REMINDERS==='enabled'&&!!process.env.RESEND_API_KEY&&!!process.env.EDUCORE_REMINDER_FROM&&!!process.env.SUPABASE_SERVICE_ROLE_KEY&&(process.env.EDUCORE_REMINDER_JOB_TOKEN?.length||0)>=32;
+ const data=result.data as Record<string,number>|null;
+ const items=[['Orders needing reconciliation','orders_reconcile','/commerce'],['Refunds awaiting action','refund_review','/commerce'],['Refund access review','refund_access_review','/commerce'],['Curriculum review','curriculum_review','/account/operations'],['Upcoming classes without faculty','classes_unassigned','/classes'],['Email failures (7 days)','email_failed','/notifications'],['Push failures (7 days)','push_failed','/notifications']];
+ return <InstituteFrame role="admin" org={org.id} name={name} email={user.email} active="/admin"><div className="ei-admin"><InstituteHeading title="Operations monitor" description="Institution-scoped queues and integration configuration. Counts are read from the database; provider configuration does not confirm external delivery."/><section className="ei-panel"><h2>Integration configuration</h2><InstituteMetrics items={[{label:'Database read',value:result.error?'Unavailable':'Available'},{label:'Payment mode',value:payment?.mode||'Disabled'},{label:'Refund processing',value:refundEnabled()?'Configured':'Disabled'},{label:'Email reminders',value:email?'Configured':'Disabled'},{label:'Push reminders',value:push?'Configured':'Disabled'}]}/><p>Provider availability and external scheduling require separate staging tests. No secrets are displayed.</p></section><section className="ei-panel"><h2>Operational queues</h2>{result.error?<p role="alert">Unable to load institution operational queues.</p>:items.map(([label,key,path])=><div className="ei-record" key={key}><strong>{label}</strong><span>{data?.[key]??'Unavailable'}</span><Link href={instituteUrl(path,org.id)}>Open →</Link></div>)}</section><Link href={instituteUrl('/admin',org.id)}>Return to administration</Link></div></InstituteFrame>;
+}

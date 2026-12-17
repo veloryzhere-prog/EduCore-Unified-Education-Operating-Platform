@@ -29,9 +29,9 @@ begin begin
  denied:=false;begin perform public.ec_resolve_content_review(o,review,true);exception when others then denied:=true;end;if not denied then raise exception 'Teacher approved review';end if;
  perform set_config('request.jwt.claims',jsonb_build_object('sub',a,'role','authenticated','aal','aal2')::text,true);
  if not public.ec_resolve_content_review(o,review,true) then raise exception 'Review RPC failed';end if; if not exists(select 1 from public.ec_learning_sections where id=sec and visible) then raise exception 'Review publication not visible';end if;
- insert into public.ec_class_sessions(org_id,batch_id,title,starts_at,ends_at) values(o,b,'First class',now()+interval '2 hours',now()+interval '3 hours') returning id into sess;
+ insert into public.ec_class_sessions(org_id,batch_id,title,faculty_id,starts_at,ends_at) values(o,b,'First class',t,now()+interval '2 hours',now()+interval '3 hours') returning id into sess;
  update public.ec_class_sessions set published=true where id=sess;
- insert into public.ec_class_sessions(org_id,batch_id,title,starts_at,ends_at) values(o,b,'Conflict',now()+interval '150 minutes',now()+interval '4 hours') returning id into p;
+ insert into public.ec_class_sessions(org_id,batch_id,title,faculty_id,starts_at,ends_at) values(o,b,'Conflict',t,now()+interval '150 minutes',now()+interval '4 hours') returning id into p;
  denied:=false;begin update public.ec_class_sessions set published=true where id=p;exception when others then denied:=true;end;if not denied then raise exception 'Conflicting session permitted';end if;
  execute 'reset role';perform set_config('request.jwt.claims','{"role":"service_role"}',true);execute 'set local role service_role';
  select count(*) into count_reminders from public.ec_claim_class_reminders() where email=u||'@test.invalid';

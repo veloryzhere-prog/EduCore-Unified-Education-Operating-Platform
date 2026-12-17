@@ -104,3 +104,7 @@ Report-card follow-up: additive migration applied, versioned snapshots use recor
 
 ## Parts I–N follow-up — 17 December 2026
 Added database-backed sandbox payment ordering and signed provider webhook, MFA-reviewed progression and curriculum approval, same-batch class conflict detection, real authorized notification feed, opt-in email reminder worker, database readiness and isolated synthetic recovery rehearsal. Four additive migrations applied and rollback transaction passed. No real provider credentials configured, no real charges, emails, student fixtures or publication changes persisted. Existing Home/Study routes preserved. See docs/architecture/launch-implementation.md for remaining external launch gates; this is not an assertion of production clearance.
+
+## Remaining development — 17 December 2026
+Implemented payment-mode gates, reconciliation, payer receipt, full refund approval/processing/webhook and audited access review; faculty assignment and cross-batch collision checks; opt-in Web Push subscription, private delivery queue and service worker; guardian schedule metadata and cross-OS route links. Five additive migrations applied; synthetic live-mode and sandbox settlement/refund, faculty, guardian scope, push/email and promotion rollback test passed. No real providers enabled, no real payments or notifications sent. Production acceptance remains separately gated.
+Added MFA administrator operations monitor and a sixth migration for institution-scoped queue monitoring.
