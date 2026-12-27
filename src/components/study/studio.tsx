@@ -18,7 +18,7 @@ const groups=[
  {id:'learn',label:'LEARN',title:'My learning',icon:BookOpen,links:[
   {id:'my-batches',href:'/my-batches',label:'My courses',icon:BookOpen},
   {id:'courses',href:'/batches',label:'Explore courses',icon:Compass},
-  {id:'study',href:'/study',label:'Study planner',icon:NotebookPen},
+  {id:'study',href:'/study',label:'Study space',icon:NotebookPen},
   {id:'learning',href:'/learning',label:'Course workspace',icon:GraduationCap},
   {id:'classes',href:'/classes',label:'Class schedule',icon:CalendarDays},
   {id:'lectures',href:'/lectures',label:'Recorded lessons',icon:Video},
@@ -86,7 +86,7 @@ const aliases:Record<string,string>={
  'mock-tests':'mock-tests',tests:'tests',study:'study',home:'home',doubts:'doubts',community:'community',
 };
 const titles:Record<string,string>={
- home:'Overview',study:'Study planner','my-batches':'My courses',courses:'Explore courses',
+ home:'Overview',study:'Study space','my-batches':'My courses',courses:'Explore courses',
  learning:'Course workspace',classes:'Class schedule',lectures:'Recorded lessons',live:'Live classroom',
  tests:'Test series','mock-tests':'Daily practice',assessments:'Assignments',dpp:'Practice sets',
  pyqs:'Exam-style papers','question-bank':'Question bank',revision:'Revision',flashcards:'Flashcards',
@@ -112,7 +112,7 @@ function NavGroups({active,roleWorkspaceLinks}:{active:string;roleWorkspaceLinks
   {groups.map(group=>{
    const selected=group.links.some(link=>link.id===normalized);
    const GroupIcon=group.icon;
-   return <details className="studio-nav-group" key={group.id} open>
+   return <details className="studio-nav-group" key={group.id} open data-current={selected?'true':'false'}>
     <summary><span className="studio-nav-group-icon"><GroupIcon size={16}/></span><span className="studio-nav-label">{group.label}</span><ChevronDown size={14} className="studio-nav-chevron"/></summary>
     <div className="studio-nav-items">{group.links.map(({id,href,label,icon:Icon})=><Link href={href} key={id} aria-current={normalized===id?'page':undefined}><Icon size={17} strokeWidth={1.7}/><span>{label}</span></Link>)}</div>
    </details>;
@@ -160,7 +160,7 @@ export async function StudyFrame({
    <Link href="/my-batches" aria-current={['my-batches','courses','study','learning','classes','lectures','live','whiteboard'].includes(active)?'page':undefined}><BookOpen size={19}/><span>Learn</span></Link>
    <Link href="/mock-tests" aria-current={['mock-tests','tests','assessments','dpp','pyqs','question-bank','revision','flashcards','mistakes','saved-questions','test-history'].includes(active)?'page':undefined}><ClipboardCheck size={19}/><span>Practice</span></Link>
    <Link href="/doubts" aria-current={['doubts','community','assistant','mentorship','announcements'].includes(active)?'page':undefined}><MessageCircle size={19}/><span>Ask</span></Link>
-   <details className="studio-mobile-more"><summary><Compass size={19}/><span>More</span></summary><div className="studio-mobile-more-panel">
+   <details className="studio-mobile-more" data-active={!['home','my-batches','courses','study','learning','classes','lectures','live','whiteboard','mock-tests','tests','assessments','dpp','pyqs','question-bank','revision','flashcards','mistakes','saved-questions','test-history','doubts','community','assistant','mentorship','announcements'].includes(active)?'true':'false'}><summary><Compass size={19}/><span>More</span></summary><div className="studio-mobile-more-panel">
     <Link href="/library">Digital library</Link><Link href="/notes">Notes</Link><Link href="/calendar">Timetable</Link><Link href="/performance">My performance</Link><Link href="/achievements">Achievements</Link><Link href="/events">Events</Link><Link href="/notifications">Notifications</Link><Link href="/profile">Profile</Link><Link href="/settings">Preferences</Link><Link href="/help">Help centre</Link>
    </div></details>
   </nav>
