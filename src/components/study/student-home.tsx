@@ -2,11 +2,11 @@ import Link from 'next/link';
 import {
  ArrowRight,ArrowUpRight,CalendarDays,CheckCircle2,ChevronDown,
  ChevronLeft,ChevronRight,ClipboardCheck,Download,FileText,GraduationCap,
- Library,Video
+ Library,Video,Bell,Search,UserRound,Settings,MessageCircle,BookOpen,NotebookPen
 } from 'lucide-react';
 import {studentHomeData,type StudentData} from '@/lib/student-home-data';
 import {scopedLink} from '@/lib/os-registry.mjs';
-import {StudyFrame} from './studio';
+import {type ReactNode} from 'react';
 import {uiSession} from '@/lib/ui-session';
 
 function taskDate(value:string|null){
@@ -18,6 +18,30 @@ function localParts(value:string){
  const date=new Date(value);
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
  return {year:Number(parts.find(x=>x.type==='year')?.value),month:Number(parts.find(x=>x.type==='month')?.value),day:Number(parts.find(x=>x.type==='day')?.value)};
+}
+const dashboardLinks=[
+ {href:'/home',label:'Dashboard',Icon:GraduationCap},
+ {href:'/assessments',label:'Assignments',Icon:ClipboardCheck},
+ {href:'/calendar',label:'Schedule',Icon:CalendarDays},
+ {href:'/lectures',label:'Recordings',Icon:Video},
+ {href:'/discussions',label:'Discussions',Icon:MessageCircle},
+ {href:'/library',label:'Resources',Icon:Library},
+ {href:'/notes',label:'Notes',Icon:NotebookPen},
+ {href:'/downloads',label:'Downloads',Icon:Download},
+ {href:'/classes',label:'Classes',Icon:Users},
+ {href:'/my-batches',label:'Courses',Icon:BookOpen},
+ {href:'/settings',label:'Settings',Icon:Settings}
+];
+function DashboardReferenceFrame({children,email}:{children:ReactNode;email?:string}){
+ return <div className="ed-dashboard-shell">
+  <header className="ed-dashboard-global-header">
+   <Link href="/home" className="ed-dashboard-brand"><span/>EDUCORE</Link>
+   <form className="ed-dashboard-global-search" action="/library" method="get"><Search size={17}/><input name="q" type="search" placeholder="Search books, notes and resources" aria-label="Search books, notes and resources"/><kbd>⌘ F</kbd></form>
+   <div className="ed-dashboard-global-actions"><Link href="/notifications" aria-label="Notifications"><Bell size={17}/></Link><Link href="/profile" className="ed-dashboard-profile"><span><UserRound size={16}/></span><strong>{email||'Student'}</strong><ChevronDown size={14}/></Link></div>
+  </header>
+  <aside className="ed-dashboard-sidebar"><nav aria-label="Student navigation">{dashboardLinks.map(({href,label,Icon})=><Link key={href} href={href} aria-current={href==='/home'?'page':undefined}><Icon size={18}/><span>{label}</span></Link>)}</nav></aside>
+  <main id="main" className="ed-dashboard-frame-main">{children}</main>
+ </div>;
 }
 function StudentDashboard({data,selectedBatchId,signedIn}:{data:StudentData|null;selectedBatchId?:string;signedIn:boolean}){
  const batches=data?.batches||[];
@@ -117,7 +141,7 @@ export async function StudentHome({active,query={}}:{
  query?:{demo?:string;notice?:string;study?:string;batch?:string}
 }){
  const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
- return <StudyFrame email={session.email||session.phone} active={active} fullNavigation roleLinks={data?.roleLinks}>
+ return <DashboardReferenceFrame email={session.email||session.phone}>
   <StudentDashboard data={data} selectedBatchId={query.batch} signedIn={!!session.signedIn}/>
- </StudyFrame>;
+ </DashboardReferenceFrame>;
 }
