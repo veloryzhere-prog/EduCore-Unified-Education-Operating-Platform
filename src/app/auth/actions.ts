@@ -23,6 +23,10 @@ export async function signOut(){
  const supabase=await serverClient();const {error}=await supabase.auth.signOut({scope:'local'});
  if(error)redirect('/home?error=signout');redirect('/auth');
 }
+export async function signOutEverywhere(){
+ const supabase=await serverClient();const {error}=await supabase.auth.signOut({scope:'global'});
+ if(error)redirect('/profile?error=signout');redirect('/auth');
+}
 export async function registerAccount(form:FormData){
  const email=String(form.get('email')||'').trim(),password=String(form.get('password')||''),confirmation=String(form.get('confirmation')||''),mobile=normalizeIndianMobile(String(form.get('phone')||'')),captchaToken=readCaptcha(form.get('captchaToken')),next=safeNextPath(String(form.get('next')||'/home'));
  if(!email||email.length>254||password.length<10||password.length>128||password!==confirmation||!mobile)redirect('/auth?mode=register&error=register&next='+nextQuery(next));
