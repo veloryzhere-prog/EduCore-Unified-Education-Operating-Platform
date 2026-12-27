@@ -32,14 +32,14 @@ export function EduCoreLandingNav({signedIn=false}:{signedIn?:boolean}){
       </div>
       <div className="ec-pw-nav-right">
         <Link href="/notes" className="ec-pw-store"><ShoppingBag size={15}/> Study Store</Link>
-        <Link href={signedIn?'/home':'/auth'} data-auth-modal={signedIn?undefined:'true'} className="ec-pw-profile" aria-label={signedIn?'Open student dashboard':'Student login'}><UserCircle2 size={29}/><ChevronDown size={11}/></Link>
+        <Link href={signedIn?'/home':'/login'} data-auth-modal={signedIn?undefined:'true'} className="ec-pw-profile" aria-label={signedIn?'Open student dashboard':'Student login'}><UserCircle2 size={29}/><ChevronDown size={11}/></Link>
       </div>
       <button className="ec-pw-menu-button" type="button" aria-label={mobileOpen?'Close menu':'Open menu'} aria-expanded={mobileOpen} onClick={()=>setMobileOpen(value=>!value)}>{mobileOpen?<X size={20}/>:<Menu size={20}/>}</button>
     </nav>
     {mobileOpen&&<div className="ec-pw-mobile-menu">
       <button type="button" onClick={()=>setCategoriesOpen(value=>!value)} aria-expanded={categoriesOpen}>All Courses <ChevronDown size={14}/></button>
       {categoriesOpen&&<div className="ec-pw-mobile-categories">{categoryGroups.map(group=><section key={group.title}><b>{group.title}</b>{group.items.map(([label,href])=><Link href={href} key={href} onClick={close}>{label}</Link>)}</section>)}</div>}
-      <Link href="/centres" onClick={close}>Centres</Link><Link href="/notes" onClick={close}>Study Resources</Link><Link href="/doubts" onClick={close}>Ask Doubt</Link><Link href={signedIn?'/home':'/auth'} data-auth-modal={signedIn?undefined:'true'} onClick={close}>{signedIn?'My learning':'Login'}</Link>
+      <Link href="/centres" onClick={close}>Centres</Link><Link href="/notes" onClick={close}>Study Resources</Link><Link href="/doubts" onClick={close}>Ask Doubt</Link><Link href={signedIn?'/home':'/login'} data-auth-modal={signedIn?undefined:'true'} onClick={close}>{signedIn?'My learning':'Login'}</Link>
     </div>}
   </header>;
 }
