@@ -372,6 +372,33 @@ img{display:block;max-width:100%}
   color:var(--ec-accent-deep);font-size:10px;text-decoration:none
 }
 
+
+/* Extend the same restrained tokens to public institution and long-form pages. */
+.ec-institution{
+  --inst-ink:var(--ec-ink);--inst-muted:var(--ec-muted);--inst-accent:var(--ec-accent);
+  --inst-line:var(--ec-line);background:var(--ec-bg);color:var(--ec-ink)
+}
+.ec-institution .ec-inst-hero-grid{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:45px}
+.ec-institution .ec-inst-illustration{display:none}
+.ec-institution .ec-inst-hero h1{max-width:760px}
+.ec-institution .ec-inst-intro{max-width:680px}
+.ec-institution .ec-academic-nav a[aria-current=page]{border-color:var(--ec-accent);color:var(--ec-accent-deep)}
+.ec-institution .ec-programme-art,.ec-institution .ec-programme-art.tone-1,
+.ec-institution .ec-programme-art.tone-2,.ec-institution .ec-programme-art.tone-4,
+.ec-institution .ec-programme-art.tone-5{background:#eeeee7;color:#5a6259}
+.ec-trust a,.ec-sitemap-grid a{color:var(--ec-accent-deep)}
+.ec-trust-nav a[aria-current=page]{background:var(--ec-accent-soft);color:var(--ec-accent-deep)}
+.ec-support-page{--support-accent:var(--ec-accent)}
+.studio-reference .ec-account-hero{background:#eeeee7;border-color:var(--ec-line);border-radius:8px}
+.studio-reference .ec-account-avatar{background:var(--ec-surface);color:var(--ec-accent-deep)}
+.studio-reference .ec-support-icon{background:var(--ec-accent-soft);color:var(--ec-accent-deep)}
+.studio-reference .ec-study-offer{border-radius:7px;box-shadow:none;transition:border-color .15s}
+.studio-reference .ec-study-offer:hover{transform:none;box-shadow:none;border-color:#c5d0c6}
+.studio-reference .ec-offer-glyph,.studio-reference .ec-offer-glyph.rose,
+.studio-reference .ec-offer-glyph.violet,.studio-reference .ec-offer-glyph.blue,
+.studio-reference .ec-offer-glyph.amber{background:#eceee8;color:var(--ec-accent-deep)}
+.auth-aside:after{display:none}
+
 /* Tables, empty states and mobile layouts */
 .admin-table{overflow-x:auto;border:1px solid var(--ec-line);border-radius:7px}
 .admin-table table{width:100%;border-collapse:collapse}
