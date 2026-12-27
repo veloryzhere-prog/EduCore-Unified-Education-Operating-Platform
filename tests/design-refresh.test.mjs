@@ -44,7 +44,8 @@ test('operational workspaces use content-first headers rather than repeated anim
   const instituteShell=read('src/components/academic/institute-frame.tsx');
   const academicShell=read('src/components/academic/workspace-frame.tsx');
   const institutionShell=read('src/components/institution/institution.tsx');
-  assert.ok(student.includes('ec-workspace-page-heading'));
+  assert.ok(student.includes('ed-dashboard-heading'));
+  assert.ok(student.includes('DashboardReferenceFrame'));
   for(const source of [student,teacher,admin,parent]) assert.ok(!source.includes('LearningMotionScene'));
   for(const source of [student,teacher,admin,parent]) assert.ok(!source.includes('ec-role-motion-banner')&&!source.includes('ec-student-motion-intro'));
   for(const source of [studentShell,instituteShell,academicShell]) assert.ok(!source.includes('ec-header-orbit-mark'));
