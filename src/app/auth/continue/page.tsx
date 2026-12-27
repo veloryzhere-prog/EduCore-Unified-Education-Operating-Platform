@@ -8,6 +8,6 @@ export default async function Continue({searchParams}:{searchParams:Promise<{nex
  const supabase=await serverClient();
  const {data:{user},error}=await supabase.auth.getUser();
  if(error||!user)redirect('/auth?next='+encodeURIComponent(next));
- if(!user.phone_confirmed_at)redirect('/auth/complete-profile?next='+encodeURIComponent(next));
+ if(!user.phone_confirmed_at)redirect('/?verifyMobile=1&next='+encodeURIComponent(next));
  redirect(next);
 }
