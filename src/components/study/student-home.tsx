@@ -7,6 +7,11 @@ import {ArrowRight,GraduationCap,Video,Headphones,ChevronRight,BookOpen,Calendar
 import {StudyFrame} from './studio';
 import {uiSession} from '@/lib/ui-session';
 
+const courseCoverImages=[
+ 'https://images.unsplash.com/photo-1741699428220-65f37f3fbbcb?auto=format&fit=crop&w=1100&q=82',
+ 'https://images.unsplash.com/photo-1756032433560-56547efed550?auto=format&fit=crop&w=1100&q=82',
+ 'https://images.unsplash.com/photo-1778735940467-1335c201966d?auto=format&fit=crop&w=1100&q=82',
+];
 function classTime(value:string){
  return new Date(value).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 }
