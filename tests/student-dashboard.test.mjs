@@ -4,24 +4,24 @@ import {readFileSync} from 'node:fs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('student home and study routes share the batch-first PW-style dashboard structure',()=>{
+test('student dashboard follows the supplied three-row reference composition',()=>{
  const home=read('src/components/study/student-home.tsx');
  const homeRoute=read('src/app/home/page.tsx');
  const studyRoute=read('src/app/study/page.tsx');
- for(const label of ['YOUR BATCH','Quick Access','Upcoming Events','My Study Zone','Active Batches','My Study Plan','Announcements']){
-  assert.ok(home.includes(label),'missing dashboard section: '+label);
+ for(const selector of ['ed-dashboard-heading','ed-dashboard-top-grid','ed-dashboard-middle-grid','ed-dashboard-bottom-grid','Recent enrolled course','Your Resources','To do list','Upcoming Lesson']){
+  assert.ok(home.includes(selector),'missing reference dashboard element: '+selector);
  }
- assert.ok(home.includes('data-active-view={active}'));
+ assert.ok(home.includes('DashboardReferenceFrame'));
  assert.ok(home.includes('selectedBatchId'));
  assert.ok(home.includes('name="batch"'));
  assert.ok(homeRoute.includes('batch?:string'));
  assert.ok(studyRoute.includes('batch?:string'));
  assert.ok(!home.includes('STUDENT OVERVIEW'));
  assert.ok(!home.includes('ec-overview'));
- assert.ok(!home.includes('unsplash.com'));
+ assert.ok(!home.includes('Demo Student'));
 });
 
-test('student dashboard cards use the signed-in learner records rather than sample content',()=>{
+test('student dashboard cards use signed-in learner records rather than sample content',()=>{
  const data=read('src/lib/student-home-data.ts');
  const home=read('src/components/study/student-home.tsx');
  assert.ok(data.includes("s.from('ec_enrollments')"));
@@ -36,12 +36,11 @@ test('student dashboard cards use the signed-in learner records rather than samp
  assert.ok(home.includes('data?.classes'));
 });
 
-test('student dashboard stylesheet loads after the shared student workspace styles',()=>{
+test('student reference dashboard chrome and page styles load after the base student shell',()=>{
  const layout=read('src/app/layout.tsx');
- const css=read('src/app/student-dashboard.css');
- assert.ok(layout.indexOf("student-dashboard.css")>layout.indexOf("student-os.css"));
- assert.ok(css.includes('.pw-study-dashboard'));
+ const css=read('src/app/reference-recreation.css');
+ assert.ok(layout.indexOf("reference-recreation.css")>layout.indexOf("student-dashboard.css"));
+ assert.ok(css.includes('.ed-dashboard-sidebar'));
+ assert.ok(css.includes('.ed-dashboard-top-grid'));
  assert.ok(css.includes('@media(max-width:760px)'));
- assert.ok(css.includes('.pw-study-shortcut-grid'));
- assert.ok(css.includes('.pw-study-zone-grid'));
 });
