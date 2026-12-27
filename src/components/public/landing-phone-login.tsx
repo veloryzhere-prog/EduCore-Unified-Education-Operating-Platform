@@ -12,7 +12,7 @@ export function LandingPhoneLogin(){
  const [busy,setBusy]=useState(false);
  async function send(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();setBusy(true);setMessage('');
-  const digits=mobile.replace(/\\D/g,'');
+  const digits=mobile.replace(/\D/g,'');
   const input=digits.length===10?'+91'+digits:mobile;
   const result=await requestPhoneOtp(input);
   setBusy(false);
