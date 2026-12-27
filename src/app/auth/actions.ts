@@ -7,7 +7,7 @@ import {normalizeIndianMobile,safeNextPath} from '@/lib/auth-redirect';
 const origin=process.env.APP_ORIGIN||'https://educore-unified-education-operating-platform.aryanrajsingh12on.workers.dev';
 const nextQuery=(value:string)=>encodeURIComponent(safeNextPath(value));
 const captchaEnabled=!!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-function readCaptcha(value:FormDataEntryValue|null){const token=typeof value==='string'?value.trim():'';return token.length>0&&token.length<=8192?token:''}
+function readCaptcha(value:FormDataEntryValue|null){const token=typeof value==='string'?value.trim():'';return token.length>0&&token.length<=2048?token:''}
 function captchaMissing(token:string){return captchaEnabled&&!token}
 async function verifyTurnstileToken(token:string){
  const secret=process.env.TURNSTILE_SECRET_KEY||process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
