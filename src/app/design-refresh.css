@@ -2610,3 +2610,38 @@ body{font-size:14px}
  .ec-motion-object-stack{transition:none!important;transform:none!important}
  .ec-cinematic-primary{transition:none}
 }
+
+
+/* Independent motion layers keep the sculpture alive without a canvas runtime. */
+@keyframes ec-orbit-turn{
+  0%{transform:rotateX(69deg) rotateZ(-24deg) translateZ(-4px)}
+  100%{transform:rotateX(69deg) rotateZ(336deg) translateZ(-4px)}
+}
+@keyframes ec-orbit-turn-reverse{
+  0%{transform:rotateX(72deg) rotateZ(39deg) translateZ(30px)}
+  100%{transform:rotateX(72deg) rotateZ(-321deg) translateZ(30px)}
+}
+@keyframes ec-ring-float{
+  0%,100%{transform:rotateX(65deg) rotateZ(-32deg) translateZ(34px) rotate(-8deg) translateY(0)}
+  50%{transform:rotateX(61deg) rotateZ(-25deg) translateZ(44px) rotate(-3deg) translateY(-9px)}
+}
+@keyframes ec-jelly-pulse{
+  0%,100%{border-radius:43% 57% 60% 40%/48% 39% 61% 52%;transform:rotateX(8deg) rotateY(-22deg) rotateZ(-24deg) translateZ(78px) translateY(0)}
+  50%{border-radius:58% 42% 43% 57%/38% 56% 44% 62%;transform:rotateX(13deg) rotateY(-15deg) rotateZ(-17deg) translateZ(90px) translateY(-7px)}
+}
+@keyframes ec-glass-float{
+  0%,100%{transform:rotateX(17deg) rotateY(-24deg) translateZ(124px) translateY(0)}
+  50%{transform:rotateX(21deg) rotateY(-15deg) translateZ(138px) translateY(-13px)}
+}
+@keyframes ec-petal-float{
+  0%,100%{transform:rotateX(25deg) rotateY(26deg) rotateZ(-28deg) translateZ(92px) translateY(0)}
+  50%{transform:rotateX(19deg) rotateY(17deg) rotateZ(-13deg) translateZ(107px) translateY(9px)}
+}
+@keyframes ec-spark-spin{
+  0%,100%{transform:rotate(35deg) rotateX(25deg) translateZ(158px)}
+  50%{transform:rotate(215deg) rotateX(25deg) translateZ(158px)}
+}
+@keyframes ec-card-hover{
+  0%,100%{translate:0 0}
+  50%{translate:0 -9px}
+}
