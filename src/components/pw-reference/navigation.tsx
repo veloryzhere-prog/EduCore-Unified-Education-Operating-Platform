@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import {trustLinks} from '@/lib/trust-content';
 import {useState,useEffect} from 'react';
-import {GraduationCap,ChevronDown,ChevronRight,Menu,X,BookOpen,Search,ArrowRight} from 'lucide-react';
+import {ChevronDown,ChevronRight,Menu,X,BookOpen,Search,ArrowRight} from 'lucide-react';
 const groups=[
  {title:'Competitive Exams',description:'IIT JEE, NEET',items:[{title:'IIT JEE',href:'/batches?category=jee'},{title:'NEET',href:'/batches?category=neet'}]},
  {title:'School Preparation',description:'Class 11, Class 12, Boards',items:[{title:'Class 11',href:'/batches?category=class-11'},{title:'Class 12',href:'/batches?category=class-12'}]},
