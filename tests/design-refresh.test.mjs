@@ -48,6 +48,8 @@ test('the motion layer is dimensional, responsive and respects reduced motion', 
   ]) assert.ok(css.includes(selector), selector);
   assert.ok(css.includes('perspective:1250px'), '3D perspective exists');
   assert.ok(css.includes('conic-gradient'), 'glossy multi-colour 3D material exists');
+  assert.ok(css.includes('@keyframes ec-orbit-turn'), 'orbiting geometry animates');
+  assert.ok(css.includes('@keyframes ec-jelly-pulse'), 'liquid 3D form animates');
   assert.ok(css.includes('@media(max-width:560px)'), 'phone camera/layout breakpoint exists');
   assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'), 'reduced motion is respected');
   assert.equal((css.match(/{/g)||[]).length, (css.match(/}/g)||[]).length, 'CSS blocks are balanced');
