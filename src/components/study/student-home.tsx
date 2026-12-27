@@ -1,7 +1,7 @@
 import {studentHomeData,type StudentData} from '@/lib/student-home-data';
 import {AccountLearning,EnrolledBatches} from './account-learning';
 import {scopedLink} from '@/lib/os-registry.mjs';
-import {RecentLecture} from './lecture-experience';
+import {resources,safeResourceUrl} from '@/lib/bolt/resources';
 import Link from 'next/link';
 import {ArrowRight,GraduationCap,Video,Headphones,ChevronRight,BookOpen,CalendarDays,ClipboardList,CheckCircle2,Clock3,ArrowUpRight} from 'lucide-react';
 import {StudyFrame} from './studio';
@@ -82,12 +82,19 @@ export async function StudentHome({active,query={}}:{active:'home'|'study';query
  const batches=data?.batches||[];
  const classes=data?.classes||[];
  const unavailable=!data||data.unavailable;
+ const recordingResult=active==='study'?await resources('video-lectures'):null;
  return <StudyFrame email={session.email} active={active} fullNavigation roleLinks={data?.roleLinks}>
   {active==='home'?<StudentOverview data={data} signedIn={!!session.signedIn}/>:<>
    <header className="ec-workspace-page-heading"><span>YOUR STUDY SPACE</span><h1>Study</h1><p>Choose a course, continue a lesson or practise a topic.</p></header>
    {batches.length?<div className="ec-study-banner ec-study-banner-v2"><div><small>YOUR LEARNING BATCH</small><h1>{batches[0].title}</h1><p>Continue your enrolled course.</p></div><Link className="ec-batch-switch" href={scopedLink('/learning',batches[0].org_id,batches[0].id)}>Open batch <ChevronRight size={16}/></Link></div>:<div className="ec-surface"><h2>{unavailable?'Your learning information is unavailable':'No active batch yet'}</h2><p>{unavailable?'We could not load your enrolled learning information. Please refresh or contact support.':'Your institution-assigned batches will appear here after your enrollment is activated.'}</p><Link className="ec-outline" href="/batches">Browse published programmes</Link></div>}
    {data&&<EnrolledBatches data={data}/>}
-   <section className="ec-student-section"><div className="ec-section-heading"><h2>Recently opened</h2><Link href="/lectures">All classes <ArrowRight size={15}/></Link></div><RecentLecture/>{!batches.length&&<p className="ec-section-subtitle">Your enrolled lessons and class materials will appear here when assigned.</p>}</section>
+   <section className="ec-student-section">
+    <div className="ec-section-heading"><div><h2>Published recordings</h2><p className="ec-section-subtitle">Video lessons published by your institution.</p></div><Link href="/video-lectures">View library <ArrowRight size={15}/></Link></div>
+    {recordingResult?.error?<div className="ec-surface"><p role="status">Published recordings could not be loaded. Please refresh.</p></div>:recordingResult?.rows.length?<div className="ec-event-grid">{recordingResult.rows.slice(0,4).map(item=>{
+      const url=safeResourceUrl(item.resource_url);
+      return <article className="ec-event-card" key={item.id}><div className="ec-event-icon"><Video size={23}/></div><div><small>{item.subject} · {item.exam} · {item.class_level}</small><h3>{item.title}</h3><p>{item.duration_minutes?item.duration_minutes+' minutes':item.description}</p>{url?<a href={url} target="_blank" rel="noopener noreferrer">Watch recording <ArrowRight size={14}/></a>:<span className="ec-section-subtitle">Recording link unavailable</span>}</div></article>;
+     })}</div>:<div className="ec-surface"><p>No published recordings yet. Your institute’s verified lessons will appear here when they are added to the resource library.</p></div>}
+   </section>
    <section className="ec-student-section"><div className="ec-section-heading"><h2>Upcoming classes ({classes.length})</h2>{batches.length>0&&<Link href={scopedLink('/classes',batches[0].org_id,batches[0].id)}>View all <ArrowRight size={15}/></Link>}</div>
     {classes.length?<div className="ec-event-grid">{classes.slice(0,4).map(c=><article className="ec-event-card" key={c.id}><div className="ec-event-icon"><CalendarDays size={24}/></div><div><small>{classTime(c.starts_at)} IST</small><h3>{c.title}</h3><p>{batches.find(b=>b.id===c.batch_id)?.title}</p><Link href={scopedLink('/classes',c.org_id,c.batch_id)}>View class <ChevronRight size={14}/></Link></div></article>)}</div>:<div className="ec-surface"><p>{unavailable?'Class schedule could not be loaded. Please try again.':'No upcoming classes have been assigned to your active batches.'}</p></div>}
    </section>
