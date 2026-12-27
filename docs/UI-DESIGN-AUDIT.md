@@ -1,66 +1,96 @@
-# EduCore UI / component audit and reference-led redesign
+# EduCore UI audit and full-site reference redesign
 
-**Scope:** audit and visual refresh of the private EduCore App Router, shared UI shells and reusable page components.  
 **Target branch:** `main`  
-**Updated:** 27 December 2026
+**Updated:** 27 December 2026  
+**Scope:** shared UI shells, page primitives and representative route adapters across the App Router.
 
 ## Reference direction
 
-The supplied reference image establishes a light editorial education interface: a compact brand/search/login header, a second category-navigation row, a large typographic hero, overlapping student photography, a visible popular-course grid, fine dividers and restrained decorative accents.
+The supplied reference image defines a light editorial education experience: compact brand/search/login header, a second navigation row, large typography, layered student photography, popular-course cards, fine dividers and restrained decorative accents.
 
-EduCore now follows that composition while retaining its own name, routes and product capabilities. The design uses warm ivory and paper surfaces, ink typography, subtle lavender and muted yellow accents, photographic learning imagery, and precise hairline dividers. It intentionally avoids a generic dark AI dashboard aesthetic.
+EduCore's updated direction uses warm ivory and paper surfaces, near-black typography, muted lavender and butter-yellow accents, candid learning imagery, and quiet hairline dividers. It avoids the generic dark AI dashboard look. Student, teacher and administrator areas retain the dense navigation and data controls their tasks require, but share the same underlying visual language.
 
 ## Audit findings
 
-### 1. The UI was split across multiple design languages
+### 1. The original design system had multiple competing visual languages
 
-The application had several independently evolved shells:
+The repository contained independently evolved shells:
 
-- Public/PW-reference pages in `pw-reference.css` and `PWNav` / `PWFooter`.
-- Signed-in student routes in `StudyFrame` with their own student navigation and content surface.
-- Institution, teacher and administrator routes in `InstituteFrame` with a separate teal navigation system.
-- Batch-level academic operations in `WorkspaceFrame` with another green/blue visual system.
-- Older generic workspace and auth styles in `globals.css`.
+- Public/PW-reference pages using `PWNav`, `PWFooter` and `pw-reference.css`.
+- Signed-in student pages using `StudyFrame` and `PersistentRail`.
+- Institution, teacher, parent and administrator pages using `InstituteFrame`.
+- Batch-level academic operations using `WorkspaceFrame`.
+- Older generic, Bolt/Tailwind and standalone CBT pages with independent colour and spacing conventions.
 
-That created inconsistent typography, control heights, sidebars, card treatments, action colors, content widths and responsive patterns. The same product could look like different products depending on the route.
+This caused inconsistent typography, control sizes, sidebars, card treatments, action colours, content widths, and responsive behaviour.
 
-### 2. Route count is not the same as independently designed pages
+### 2. Route count does not equal independently built page components
 
-The current App Router contains **156 page entry points**. Many are adapters around shared page experiences (resource libraries, lecture catalogues, student home, tests, accounts and operations). Shared shells and reusable page primitives therefore offer much broader design leverage than one-off page CSS.
+The current App Router tree contains **156 page entry points**. Many are route adapters around shared components. The largest design leverage therefore comes from updating the shared shells and the components mounted by multiple routes, while preserving route-specific data and actions.
 
-### 3. Shared component audit
+### 3. Route-family coverage
 
-| Area | Existing component(s) | Audit finding | Reference-led direction |
-|---|---|---|---|
-| Public navigation | `PWNav`, `PWFooter` | Old horizontal links and dropdown competed with the landing hero | Two compact rows: brand/search/login followed by categories and key navigation |
-| Public landing | `src/app/page.tsx`, `PWBanner` | Rotating banner and icon illustration did not match the reference composition | Editorial left-aligned hero, photographic collage, visible course cards |
-| Student application | `StudyFrame`, `PersistentRail` | Independent visual language and dense navigation | Warm neutral shell, compact active states, lighter header and consistent card surfaces |
-| Student primitives | `PageHeading`, `Surface`, `ActionLink`, `Action`, `EmptyState` | Shared primitives did not share a consistent material treatment | Common paper surfaces, ink controls, fine borders and restrained hover states |
-| Institution/admin | `InstituteFrame`, `InstituteHeading`, `InstituteMetrics` | Teal framing diverged from the public/student brand | Neutral shell, clear role navigation, compact metrics and readable tables |
-| Academic workspace | `WorkspaceFrame`, `MetricStrip`, `Chapter` | Third shell with separate palette | Shared tokens, calm chapter accordions, consistent metrics and controls |
-| Public/resource catalogue | `BoltShell`, `ResourcePage`, `ResourceGrid` | Tailwind and hand-written styles produced uneven cards and filters | Standardized catalogue cards, filters, buttons and empty states |
+| Route family | Shared components / patterns | Work included |
+|---|---|---|
+| Public landing and marketing | `src/app/page.tsx`, `PWNav`, `PWFooter` | Two-row brand/search/login header, category navigation, photo-led hero, course cards, learning features, resource panel and footer |
+| Public course and batch catalogues | `BoltShell`, `DemoCatalogue`, live catalogue pages | Warm catalogue canvas, calmer filters, consistent buttons, course cards, status and form treatment |
+| Student workspace | `StudyFrame`, `PersistentRail`, `StudentHome` | Neutral header and rail, active states, responsive navigation, learning banners, cards, headings, buttons and account surfaces |
+| Academic library and practice | `AcademicHub`, `Notes`, `Books`, question bank, flashcards and revision components | Reader surfaces, subject tiles, question options, feedback, filters, formula cards and data tables |
+| Tests and CBT | `ExamCatalogue`, exam result components, `ec-cbt-app`, legacy `cbt` | Question paper, palette, timer, options, result state and responsive test layout |
+| Doubts, community and engagement | `Engagement` and `ec-engage-*` | Threads, replies, meta, actions, filters and discussion side panels |
+| Student support and account | `StudentSupport`, profile, notifications and settings components | Profile hero, metrics, support cards, settings rows, notices and account navigation |
+| Store and commerce | `StoreUI`, orders, cart, checkout and receipts | Product cards, book covers, cart lines, order cards, price and confirmation surfaces |
+| Institution and programmes | `InstitutionShell`, `InstitutionContent`, `AcademicShell`, programme and admission components | Local navigation, programme cards, academic panels, forms, scholarship and admission previews |
+| Staff and administration | `InstituteFrame`, `WorkspaceFrame`, admin and teacher pages | Role rails, metrics, operation panels, enrollment, table, forms and chapter controls |
+| Trust and legal | `TrustPage`, sitemap and quality states | Policy header, trust navigation, long-form content, tables and support links |
+| Authentication and security | `/auth`, `AccountDrawer`, MFA/security and password flows | Account form, modal drawer, password fields, errors, notices and privileged verification surface |
 
-## Implementation
+## Shared component audit
 
-- `src/app/design-refresh.css` is loaded last by `src/app/layout.tsx` and harmonizes the public, student, admin, teacher, academic, account and catalogue shells.
-- `src/components/pw-reference/navigation.tsx` now provides the two-row brand/search/login header, responsive course navigation and footer.
-- `src/app/page.tsx` now presents the photo-led EduCore introduction, course cards, learning capabilities and study tools.
-- Mobile breakpoints convert the desktop navigation to a compact mobile menu and collapse the course and benefit grids.
-- Reduced-motion preferences are respected; transitions are deliberately subtle.
-- No new runtime dependency was added.
-- Existing route logic, server actions, Supabase queries, role checks, MFA gates, payments, and demo/live data conditions were left in their existing components.
+| Area | Audit finding | Refresh direction |
+|---|---|---|
+| Public navigation | Legacy wide links and old dropdown proportions | Two compact rows, search-first header, responsive menu |
+| Public landing | Rotating banner and generic illustration did not resemble the reference | Editorial display typography, candid photography, decorative collage, course cards |
+| Student application | Independent visual style and mixed card treatments | Paper surfaces, restrained lavender, clear active rail states |
+| Institution/admin | Teal shell visually separated from the student product | Same warm canvas, ink controls, muted active states, dense readable tables |
+| Academic workspace | Third palette and legacy controls | Unified metrics, forms, accordions and chapter panels |
+| Resource and practice UI | Different filter, feedback and reader surfaces | Consistent reader width, filters, options, feedback and status |
+| Store and checkout | Teal/blue commerce treatment did not match the rest of EduCore | Quiet retail surfaces, paper cards, consistent pricing and action controls |
+| Authentication | Full-page login and account drawer used old saturated purple styling | Warm paper panel, ink primary action, subtle lavender focus and borders |
+
+## Implementation committed
+
+- `src/app/page.tsx` — rebuilt the public homepage to follow the supplied layout.
+- `src/components/pw-reference/navigation.tsx` — new two-row navigation with a course search action, responsive mobile menu, and footer.
+- `src/app/design-refresh.css` — site-wide visual layer covering public, student, academic, institution, staff, admin, trust, auth, catalogue, support, CBT and commerce component families.
+- `src/app/layout.tsx` — loads the new layer after legacy stylesheets so the shared tokens and component rules apply consistently.
+- `docs/UI-DESIGN-AUDIT.md` — this audit record.
+
+The design refresh is presentation-focused. Existing route logic, Supabase access, server actions, authentication, role checks, MFA gates, payment handling, and demo/live data boundaries were retained.
+
+### Design choices
+
+- **Editorial, not generic AI:** warm paper backgrounds, ink typography and restrained lavender/yellow accents.
+- **Clear hierarchy:** display type for major headings, compact overlines, readable body copy and consistent section rhythm.
+- **Tactile surfaces:** modest radii, fine borders, subtle shadows and hover lift only where useful.
+- **Task-appropriate density:** student cards remain visual, admin tables remain scannable, test screens prioritize question visibility.
+- **Responsive structure:** desktop rails turn into horizontal mobile navigation; cards and columns collapse at tablet and phone widths.
+- **Accessible motion:** focus indicators remain visible and reduced-motion preferences are respected.
+- **No added runtime dependency.**
 
 ### Photography
 
-The landing page uses Unsplash photos identified as free to use under the Unsplash License. Photographer credit is shown in the public footer: Sanket Mishra, Jadon Johnson and Vitaly Gariev. The image assets are served from the Unsplash image CDN; they are not copied into the repository.
+The landing uses Unsplash CDN photography and includes a footer credit for the identified photographers. Images are fetched remotely; no binary image assets were added to the repository.
 
 ## Verification boundary
 
-The updated source files and latest `main` branch head were retrieved after commit. The stylesheet import order, key component markers, responsive styles and CSS brace balance were checked. These checks do **not** replace:
+After the final CSS commit, the current `main` branch head was retrieved and checked. The new stylesheet exists, its CSS braces are balanced, the root layout imports it after the legacy styles, and expected selectors for each major shell family are present.
 
-- `npm run verify` (tests and TypeScript typecheck)
-- `npm run cf:build` (Cloudflare/OpenNext build)
-- browser checks at desktop, tablet and mobile widths
-- a live Cloudflare preview review for image loading, typography and page overflow
+**Not executed in this GitHub editing session:**
 
-This GitHub editing session did not execute the private repository's Node/Cloudflare build and did not inspect a live deployment. Those results remain unverified.
+- `npm run verify` (unit tests and TypeScript typecheck)
+- `npm run cf:build` (Cloudflare/OpenNext production build)
+- Browser regression across the 156 route entry points
+- Live Cloudflare preview verification at desktop, tablet and mobile sizes
+
+GitHub returned no status checks for the latest commit. The source-level checks above are not a substitute for the build or browser tests. The redesign is committed to `main`, but a clean production build and live deployment are not being claimed.
