@@ -41,7 +41,7 @@ const groups=[
  ]},
  {id:'connect',label:'ASK & CONNECT',title:'Get support',icon:MessageCircle,links:[
   {id:'doubts',href:'/doubts',label:'My doubts',icon:MessageCircle},
-  {id:'community',href:'/community',label:'Community',icon:Users},
+  {id:'community',href:'/discussions',label:'Discussions',icon:Users},
   {id:'assistant',href:'/ai',label:'Study assistant',icon:BookOpen},
   {id:'mentorship',href:'/mentorship',label:'Mentorship',icon:Users},
   {id:'announcements',href:'/announcements',label:'Announcements',icon:Bell},

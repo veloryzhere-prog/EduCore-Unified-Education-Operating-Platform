@@ -37,7 +37,7 @@ export default async function Discussions({searchParams}:{searchParams:Promise<{
  const counts={all:threads.length,unanswered:threads.filter(thread=>!thread.locked&&!replies.some(reply=>reply.discussion_id===thread.id)).length,answered:threads.filter(thread=>replies.some(reply=>reply.discussion_id===thread.id)).length,locked:threads.filter(thread=>thread.locked).length};
  const href=(params:Record<string,string|undefined>)=>{const values={org:o,batch:b,sort,status,...params};const queryString=Object.entries(values).filter((entry):entry is [string,string]=>!!entry[1]).map(([key,value])=>encodeURIComponent(key)+'='+encodeURIComponent(value)).join('&');return '/discussions?'+queryString};
  function Fields({op,id}:{op:string;id?:string}){return <><input type="hidden" name="org" value={o}/><input type="hidden" name="batch" value={b}/><input type="hidden" name="op" value={op}/>{id&&<input type="hidden" name="id" value={id}/>}</>}
- return <StudyFrame active="community" email={user.email||undefined}><main id="main" className="ed-discussion-reference-page">
+ return <StudyFrame active="community" email={user.email||undefined}><div id="discussions-content" className="ed-discussion-reference-page">
   <header className="ed-discussion-reference-heading"><div><h1>Discussions</h1><p>{batch.title} · Course Q&A and student conversations</p></div><Link href={home||'/home'}>Back to learning space</Link></header>
   {q.notice&&<p role="status" className="notice">{q.notice==='saved'?'Your discussion was saved.': 'That action could not be completed.'}</p>}
   <section className="ed-discussion-workspace">
@@ -68,5 +68,5 @@ export default async function Discussions({searchParams}:{searchParams:Promise<{
     </>:<div className="ed-discussion-empty"><MessageCircle size={28}/><h2>No discussion selected</h2><p>Select a thread from the list or start a new discussion.</p><Link href="#new-thread">Create a thread <ArrowUpRight size={14}/></Link></div>}
    </article>
   </section>
- </main></StudyFrame>;
+ </div></StudyFrame>;
 }

@@ -49,4 +49,10 @@ test('student application uses one warm design layer and responsive layouts',()=
  }
  assert.ok(css.includes('@media(max-width:760px)'));
  assert.ok(css.includes('prefers-reduced-motion'));
+ const discussions=read('src/app/discussions/page.tsx');
+ const studentShell=read('src/components/study/studio.tsx');
+ assert.ok(discussions.includes('<StudyFrame active="community"'));
+ assert.ok(discussions.includes('id="discussions-content"'));
+ assert.ok(!discussions.includes('<main id="main" className="ed-discussion-reference-page">'));
+ assert.ok(studentShell.includes("{id:'community',href:'/discussions',label:'Discussions'"));
 });
