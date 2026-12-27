@@ -112,7 +112,7 @@ test('student navigation is grouped, mobile-friendly and role-aware',()=>{
   assert.ok(shell.includes("org.roles.includes('finance')"));
   assert.ok(shell.includes('YOUR WORKSPACES'));
   assert.ok(shell.includes('studio-mobile-nav'));
-  assert.ok(shell.includes('aria-label="Mobile student navigation"'));
+  assert.ok(shell.includes('ariaLabel="Mobile student navigation"')&&shell.includes('aria-label={ariaLabel}'));
   assert.ok(shell.includes('action={signOut}'));
   assert.ok(css.includes('.studio-mobile-nav-panel'));
   assert.ok(css.includes('@media(max-width:760px)'));
