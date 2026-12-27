@@ -237,3 +237,9 @@
 @media(prefers-reduced-motion:reduce){
  .ec-auth-modal *{transition:none!important}
 }
+
+.ec-auth-change-number{justify-self:start;padding:0;border:0;background:transparent;color:#5947d7;font-size:10px;font-weight:700;cursor:pointer}
+.ec-auth-change-number:hover{text-decoration:underline}
+.ec-auth-modal input[autocomplete="one-time-code"]{letter-spacing:.18em;font-variant-numeric:tabular-nums}
+.ec-auth-modal input[type="tel"]{font-variant-numeric:tabular-nums}
+.ec-auth-modal form[aria-busy="true"]{opacity:.8}
