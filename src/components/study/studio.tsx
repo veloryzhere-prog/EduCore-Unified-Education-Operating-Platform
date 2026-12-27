@@ -58,9 +58,9 @@ const roleMeta:Record<string,{label:string;icon:typeof GraduationCap}>={
 
 type RoleLink={key:string;href:string;label:string;Icon:typeof GraduationCap};
 
-function NavGroups({active,roleWorkspaceLinks}:{active:string;roleWorkspaceLinks:RoleLink[]}){
+function NavGroups({active,roleWorkspaceLinks,ariaLabel='Student navigation'}:{active:string;roleWorkspaceLinks:RoleLink[];ariaLabel?:string}){
  const normalized=aliases[active]||active;
- return <nav aria-label="Student navigation" className="studio-nav">
+ return <nav aria-label={ariaLabel} className="studio-nav">
   {groups.map(group=>{
    const selected=group.links.some(link=>link.id===normalized);
    const GroupIcon=group.icon;
