@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import {EduCoreLandingNav} from '@/components/public/landing-navigation';
 import {PWFooter} from '@/components/pw-reference/navigation';
+import {LearningMotionScene} from '@/components/visual/learning-motion-scene';
 
 export const dynamic='force-dynamic';
 
@@ -81,10 +82,9 @@ export default async function Home(){
           </div>
 
           <div className="ec-landing-hero-visual">
-            <div className="ec-landing-photo-frame">
-              <img src="https://images.unsplash.com/photo-1682203533347-10b924b3c253?auto=format&fit=crop&w=1400&q=88" alt="A student focused on learning" width="1400" height="1100" fetchPriority="high"/>
-              <span className="ec-landing-photo-wash" aria-hidden="true"/>
-              <div className="ec-landing-orbit" aria-hidden="true"><i/><i/></div>
+            <div className="ec-landing-motion-frame">
+              <LearningMotionScene/>
+              <span className="ec-landing-motion-note">A connected learning space</span>
             </div>
             <div className="ec-landing-phone" aria-label="Illustrative preview of the EduCore student learning space">
               <div className="ec-landing-phone-top"><span>EduCore<span>.</span></span><span className="ec-landing-phone-dot"/></div>
