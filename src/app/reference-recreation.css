@@ -445,3 +445,64 @@
   scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important;transform:none!important;
  }
 }
+
+
+/* Dashboard refinement from authenticated screen-recording QA */
+.ed-dashboard{max-width:1540px}
+.ed-dashboard-heading{margin-bottom:27px}
+.ed-dashboard-heading h1{font-size:clamp(30px,3vw,39px);letter-spacing:-.052em}
+.ed-dashboard-heading p{font-size:14px;color:#625D51}
+.ed-dashboard-eyebrow{font-size:10px;letter-spacing:.13em;color:#8B681E}
+.ed-dashboard-date,.ed-dashboard-outline{height:43px;font-size:12px;border-color:#DCD2BA;background:#FFFDF7}
+.ed-dashboard-feature{grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);margin-bottom:27px;border-color:#DDC98F;border-radius:20px;background:#FFFDF7;box-shadow:0 8px 26px rgba(68,53,19,.065)}
+.ed-dashboard-feature-batch{min-height:258px;padding:34px 38px;background:linear-gradient(118deg,#F8E9B9 0%,#FBF2D8 62%,#FFF9E9 100%)}
+.ed-dashboard-feature-batch h2{font-size:clamp(25px,2.4vw,32px);letter-spacing:-.04em;color:#28251D}
+.ed-dashboard-feature-batch p{max-width:520px;color:#61583F;font-size:13px;line-height:1.7}
+.ed-dashboard-feature-meta{font-size:10px;letter-spacing:.12em;color:#80621E}
+.ed-dashboard-primary{min-height:42px;padding:0 16px;border-radius:9px;background:#28261F;color:#FFFDF7!important;font-size:12px;font-weight:720;box-shadow:0 4px 10px rgba(40,38,31,.12)}
+.ed-dashboard-feature-next{padding:28px 30px;background:#FFFDF7}
+.ed-dashboard-next-label{font-size:10px;letter-spacing:.12em;color:#8A6B29}
+.ed-dashboard-next-copy strong{font-size:17px;color:#302C22}
+.ed-dashboard-next-copy p{font-size:12px;color:#6F6859;line-height:1.6}
+.ed-dashboard-actions{margin:0 0 27px}
+.ed-dashboard-section-heading{margin-bottom:13px}
+.ed-dashboard-section-heading h2{font-size:19px;letter-spacing:-.025em}
+.ed-dashboard-action-grid{gap:12px}
+.ed-dashboard-action{min-height:88px;padding:15px 16px;border:1px solid #E2D9C5;border-radius:13px;background:#FFFDF8;box-shadow:0 3px 12px rgba(58,48,28,.035);transition:transform .18s,border-color .18s,box-shadow .18s}
+.ed-dashboard-action:hover{transform:translateY(-2px);border-color:#D6BC73;box-shadow:0 9px 20px rgba(58,48,28,.08)}
+.ed-dashboard-action strong{font-size:12px;color:#302D25}
+.ed-dashboard-action small,.ed-dashboard-action em{font-size:10px;color:#77705F}
+.ed-dashboard-action-icon{width:39px;height:39px;border-radius:11px;background:#F8EDCC;color:#80621E}
+.ed-dashboard-content-grid{grid-template-columns:minmax(0,1.38fr) minmax(320px,.82fr);gap:18px;align-items:start}
+.ed-dashboard-main,.ed-dashboard-side{gap:17px}
+.ed-dash-card{padding:21px;border:1px solid #E1D9C7;border-radius:15px;background:#FFFDF8;box-shadow:0 4px 15px rgba(58,48,28,.04)}
+.ed-dash-card h2,.ed-dash-card h3{font-size:16px;letter-spacing:-.02em;color:#302D25}
+.ed-dash-card p{font-size:12px;line-height:1.65;color:#6F695D}
+.ed-dashboard-session{padding:13px 0;border-top:1px solid #EEE8DA}
+.ed-dashboard-session-date{min-width:54px;border-radius:9px;background:#F8EDCC;color:#73581C}
+.ed-dashboard-session-copy strong{font-size:12px;color:#373329}
+.ed-dashboard-session-copy small{font-size:10px;color:#817969}
+.ed-dashboard-count{font-size:23px;font-weight:750;color:#3B3528}
+.ed-dashboard-task-progress{height:8px;border-radius:99px;background:#EDE6D5}
+.ed-dashboard-task-progress>span{border-radius:99px;background:#C79A35}
+.ed-dashboard-task-list{gap:11px}
+.ed-dashboard-task-list label,.ed-dashboard-task-list li{font-size:12px;color:#4F493C}
+.ed-dashboard-panel-link{font-size:11px;font-weight:720;color:#80621E!important}
+.ed-dashboard-empty-state,.ed-dashboard-empty-inline{padding:19px;border:1px dashed #DED4BF;border-radius:11px;background:#FAF7EF;color:#817968;font-size:12px}
+.ed-dashboard-notice-list{gap:10px}
+.ed-dashboard-notice-list>*{padding:12px;border:1px solid #EEE6D5;border-radius:10px;background:#FCFAF4}
+.ed-dashboard-other-workspaces{margin-top:24px}
+@media(max-width:960px){
+ .ed-dashboard-content-grid{grid-template-columns:1fr}
+ .ed-dashboard-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .ed-dashboard-heading h1{font-size:30px}
+ .ed-dashboard-feature-batch{padding:25px 21px}
+ .ed-dashboard-content-grid{gap:13px}
+ .ed-dash-card{padding:16px}
+}
+@media(max-width:430px){
+ .ed-dashboard-side{grid-template-columns:1fr}
+ .ed-dashboard-action{min-height:82px}
+}
