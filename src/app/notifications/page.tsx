@@ -1,17 +1,14 @@
 import Link from 'next/link';
-import {DemoPage} from '@/components/study/demo-page';
-import {StudentSupport} from '@/components/study/student-support-ui';
 import {StudyFrame} from '@/components/study/studio';
-import {uiSession} from '@/lib/ui-session';
 import {serverClient} from '@/lib/supabase/server';
 import {PushControl} from './push-control';
 import {pushConfig} from '@/lib/notifications/push-config';
 import {saveNotificationPreference} from './actions';
 export const dynamic='force-dynamic';
 export default async function Page({searchParams}:{searchParams:Promise<{notice?:string}>}){
- if(!(await uiSession()).signedIn)return <DemoPage active="notifications"><StudentSupport mode="notifications"/></DemoPage>;
- const s=await serverClient(),{data:{user}}=await s.auth.getUser(),q=await searchParams;
- if(!user)return <DemoPage active="notifications"><StudentSupport mode="notifications"/></DemoPage>;
+ const s=await serverClient(),{data:{user},error}=await s.auth.getUser(),q=await searchParams;
+ if(error||!user)redirect('/auth?next=%2Fnotifications');
+ if(!user.phone_confirmed_at)redirect('/auth/complete-profile?next=%2Fnotifications');
  const now=new Date(),push=pushConfig();
  const [classes,news,pref]=await Promise.all([
  s.from('ec_class_sessions').select('id,org_id,batch_id,title,starts_at').eq('published',true).gt('starts_at',now.toISOString()).lt('starts_at',new Date(now.getTime()+7*86400000).toISOString()).order('starts_at').limit(100),
