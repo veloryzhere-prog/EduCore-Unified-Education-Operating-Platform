@@ -13,6 +13,7 @@ const groups=[
   {id:'courses',href:'/batches',label:'Explore courses',icon:Compass},
   {id:'my-batches',href:'/my-batches',label:'My courses',icon:BookOpen},
   {id:'lectures',href:'/video-lectures',label:'Recorded classes',icon:Video},
+  {id:'classes',href:'/live',label:'Live classes',icon:CalendarDays},
   {id:'tests',href:'/tests',label:'Assessments',icon:ClipboardCheck},
   {id:'study',href:'/study',label:'Study planner',icon:CalendarDays}
  ]},
