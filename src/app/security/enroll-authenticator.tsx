@@ -30,7 +30,7 @@ export default function EnrollAuthenticator({next='/workspaces'}:{next?:string})
   finally{setBusy(false)}
  }
  async function verify(event:React.FormEvent<HTMLFormElement>){
-  event.preventDefault();if(!factor||busy||!/^\\d{6}$/.test(code))return;
+  event.preventDefault();if(!factor||busy||!/^[0-9]{6}$/.test(code))return;
   setBusy(true);setMessage('');
   try{
    const supabase=client(),{error}=await supabase.auth.mfa.challengeAndVerify({factorId:factor.id,code});
@@ -44,7 +44,7 @@ export default function EnrollAuthenticator({next='/workspaces'}:{next?:string})
   {factor?<form className="fields" onSubmit={verify}>
    <img src={factor.qr} alt="Scan this QR code in your authenticator app" width={200} height={200}/>
    <details><summary>Enter setup key manually</summary><code style={{overflowWrap:'anywhere'}}>{factor.secret}</code></details>
-   <label>Six-digit code<input value={code} onChange={e=>setCode(e.target.value.replace(/[^0-9]/g,'').slice(0,6))} inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9]{6}/></label>
+   <label>Six-digit code<input value={code} onChange={e=>setCode(e.target.value.replace(/[^0-9]/g,'').slice(0,6))} inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9]{6}" /></label>
    <button className="button" disabled={busy||code.length!==6}>{busy?'Verifying…':'Verify and enable authenticator'}</button>
    <button type="button" className="button secondary" disabled={busy} onClick={()=>{setFactor(null);setCode('')}}>Restart setup</button>
   </form>:<button className="button" onClick={start} disabled={busy}>{busy?'Starting…':'Set up authenticator'}</button>}
