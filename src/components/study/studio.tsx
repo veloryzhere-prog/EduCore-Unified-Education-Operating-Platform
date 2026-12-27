@@ -101,6 +101,12 @@ const titles:Record<string,string>={
  whiteboard:'Whiteboards',security:'Account security'
 };
 type RoleLink={key:string;href:string;label:string;Icon:typeof GraduationCap};
+const roleMeta:Record<string,{label:string;icon:typeof GraduationCap}>={
+ teacher:{label:'Teaching workspace',icon:Users},
+ parent:{label:'Parent portal',icon:UserRound},
+ admin:{label:'Institute administration',icon:Building2},
+ commerce:{label:'Finance workspace',icon:Wallet}
+};
 function NavGroups({active,roleWorkspaceLinks,ariaLabel='Student navigation'}:{active:string;roleWorkspaceLinks:RoleLink[];ariaLabel?:string}){
  const normalized=aliases[active]||active;
  return <nav aria-label={ariaLabel} className="studio-nav">
