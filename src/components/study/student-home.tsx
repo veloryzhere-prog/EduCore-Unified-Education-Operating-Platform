@@ -11,7 +11,7 @@ function classTime(value:string){
  return new Date(value).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 }
 function taskDate(value:string|null){
- return value?new Date(value+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'No due date';
+ return value?new Date(value+'T12:00:00+05:30').toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short'}):'No due date';
 }
 function StudentOverview({data,signedIn}:{data:StudentData|null;signedIn:boolean}){
  const batches=data?.batches||[];
@@ -24,7 +24,7 @@ function StudentOverview({data,signedIn}:{data:StudentData|null;signedIn:boolean
  });
  const nextClass=classes[0];
  const stats=[
-  {label:'Active courses',value:String(batches.length),detail:'Your enrolled batches',icon:GraduationCap},
+  {label:'Active batches',value:String(batches.length),detail:'Your active enrollments',icon:GraduationCap},
   {label:'Upcoming classes',value:String(classes.length),detail:'Published sessions',icon:Video},
   {label:'Open study tasks',value:String(tasks.length),detail:'Your personal study plan',icon:ClipboardList},
   {label:'Lessons completed',value:String(data?.completed.length||0),detail:'Free lesson library',icon:CheckCircle2}
