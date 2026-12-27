@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import {uiSession} from '@/lib/ui-session';
 import {
-  ArrowRight,ArrowUpRight,BookOpen,BookOpenCheck,CalendarDays,CheckCircle2,
-  CircleHelp,ClipboardCheck,GraduationCap,MessageCircle,MonitorPlay,NotebookPen,Phone,
-  Instagram,Facebook,Youtube,Send
+  ArrowRight,ArrowUpRight,BookOpen,CalendarDays,ClipboardCheck,MessageCircle,
+  MonitorPlay,NotebookPen,Phone,Youtube,Send
 } from 'lucide-react';
 import {EduCoreLandingNav} from '@/components/public/landing-navigation';
 import {LandingPromoBanner} from '@/components/public/landing-promo-banner';
@@ -12,10 +11,10 @@ import {PWFooter} from '@/components/pw-reference/navigation';
 export const dynamic='force-dynamic';
 
 const exams=[
-  {name:'IIT JEE',label:'ENGINEERING ENTRANCE',copy:'Build strong concepts and prepare with a focused study routine.',href:'/batches?category=jee',tone:'blue',subjects:['Physics','Chemistry','Mathematics']},
-  {name:'NEET',label:'MEDICAL ENTRANCE',copy:'Bring lessons, revision and question practice together.',href:'/batches?category=neet',tone:'pink',subjects:['Biology','Physics','Chemistry']},
-  {name:'Class 11 & 12',label:'SCHOOL LEARNING',copy:'Stay on track with school subjects and board preparation.',href:'/batches?category=class-11',tone:'yellow',subjects:['Science','Commerce','Boards']},
-  {name:'Study Resources',label:'LEARN AT YOUR PACE',copy:'Revisit notes, previous questions and recorded lessons.',href:'/notes',tone:'green',subjects:['Notes','PYQs','Lectures']}
+  {name:'IIT JEE',label:'ENGINEERING ENTRANCE',copy:'Build strong concepts and prepare with a focused study routine.',href:'/batches?category=jee',tone:'blue',image:'https://images.unsplash.com/photo-1758270705172-07b53627dfcb?auto=format&fit=crop&w=500&q=80',alt:'Students studying together'},
+  {name:'NEET',label:'MEDICAL ENTRANCE',copy:'Bring lessons, revision and question practice together.',href:'/batches?category=neet',tone:'pink',image:'https://images.unsplash.com/photo-1681927819878-8911f99b4d45?auto=format&fit=crop&w=500&q=80',alt:'Student reading study material'},
+  {name:'Class 11 & 12',label:'SCHOOL LEARNING',copy:'Stay on track with school subjects and board preparation.',href:'/batches?category=class-11',tone:'yellow',image:'https://images.unsplash.com/photo-1682203533347-10b924b3c253?auto=format&fit=crop&w=500&q=80',alt:'Student learning at a desk'},
+  {name:'Study Resources',label:'LEARN AT YOUR PACE',copy:'Revisit notes, previous questions and recorded lessons.',href:'/notes',tone:'green',image:'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=500&q=80',alt:'Notebook and study materials'}
 ];
 
 const tools=[
@@ -84,7 +83,7 @@ export default async function Home(){
           <Link href="/batches" className="ec-pw-popular"><span>Most Popular</span><ArrowRight size={16}/></Link>
           {exams.map((exam,index)=><Link href={exam.href} className={`ec-pw-exam-card tone-${exam.tone}`} key={exam.name}>
             <div className="ec-pw-exam-card-copy"><strong>{exam.name}</strong><small>{exam.label}</small><span>Explore <ArrowUpRight size={13}/></span></div>
-            <div className="ec-pw-exam-card-art"><b>{index===0?'JEE':index===1?'NEET':index===2?'11–12':'NOTES'}</b><i/></div>
+            <div className="ec-pw-exam-card-art"><img src={exam.image} alt={exam.alt} loading="lazy" width="500" height="400"/><b>{index===0?'JEE':index===1?'NEET':index===2?'11–12':'NOTES'}</b><i/></div>
           </Link>)}
         </div>
       </section>
