@@ -180,8 +180,10 @@ export function LearningMotionScene(){
     };
     const onMotionChange=()=>{
       window.cancelAnimationFrame(frame);
-      if(reducedMotion.matches)render(performance.now());
-      else{started=performance.now();frame=window.requestAnimationFrame(animate);}
+      frame=0;
+      if(reducedMotion.matches){
+        if(inView&&!document.hidden)render(performance.now());
+      }else startAnimation();
     };
     let inView=false;
     const startAnimation=()=>{
