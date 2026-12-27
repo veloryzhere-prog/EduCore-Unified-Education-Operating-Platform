@@ -34,16 +34,22 @@ test('scope URL preserves organization, batch and hash without query injection',
  assert.equal(scopedLink('/admin#courses','a','b'),'/admin?org=a&batch=b#courses');
  assert.equal(scopedLink('/learning','a&batch=evil','b'),'/learning?org=a%26batch%3Devil&batch=b');
 });
-test('six academic pages keep shared server authorization and public home retains old shell',()=>{
+test('academic pages share server authorization; legacy aliases and auth continuation preserve safe routing',()=>{
  for(const route of ['learning','classes','assessments','discussions','calendar','whiteboard']){
   const p=readFileSync('src/app/'+route+'/page.tsx','utf8');assert.match(p,/await academicContext\(q\)/);assert.match(p,/WorkspaceFrame/);
  }
  for(const route of ['home','study']){
   const p=readFileSync('src/app/'+route+'/page.tsx','utf8');assert.match(p,/StudentHome/);assert.doesNotMatch(p,/redirect\(/);
  }
- for(const route of ['student','workspaces','institution-workspaces','auth/continue']){
+ for(const route of ['student','workspaces','institution-workspaces']){
   const p=readFileSync('src/app/'+route+'/page.tsx','utf8');assert.match(p,/redirect\('\/home'/);
  }
+ const continuation=readFileSync('src/app/auth/continue/page.tsx','utf8');
+ assert.match(continuation,/safeNextPath\(q\.next\)/,'continuation sanitizes the requested internal destination');
+ assert.match(continuation,/await supabase\.auth\.getUser\(\)/,'continuation validates the Supabase session on the server');
+ assert.match(continuation,/if\(error\|\|!user\)redirect\('\/auth\?next=/,'signed-out visitors return to authentication');
+ assert.match(continuation,/if\(!user\.phone_confirmed_at\)redirect\('\/auth\/complete-profile\?next=/,'unverified users must complete phone verification');
+ assert.match(continuation,/redirect\(next\)/,'verified users return to their requested destination');
  assert.match(readFileSync('src/lib/student-home-data.ts','utf8'),/if\(!session.signedIn\)return null/);
  assert.doesNotMatch(readFileSync('src/components/study/studio.tsx','utf8'),/Switch workspace|href="\/workspaces"/);
 });
