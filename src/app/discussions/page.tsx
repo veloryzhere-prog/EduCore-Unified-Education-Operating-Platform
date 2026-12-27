@@ -1,6 +1,5 @@
-import {DemoPage} from '@/components/study/demo-page';
 import {DemoCommunity} from '@/components/study/demo-learning';
-import {WorkspaceFrame,MetricStrip} from '@/components/academic/workspace-frame';
+import {WorkspaceFrame} from '@/components/academic/workspace-frame';
 import {ActionButton} from '@/components/academic/action-button';
 import Link from 'next/link';
 import {Search,MessageCircle,Plus,Filter,ArrowUpRight} from 'lucide-react';
@@ -12,7 +11,7 @@ function displayDate(value:string){return new Intl.DateTimeFormat('en-IN',{timeZ
 function displayAge(value:string){return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(value))}
 export default async function Discussions({searchParams}:{searchParams:Promise<{org?:string;batch?:string;notice?:string;thread?:string;search?:string;sort?:string;status?:string;compose?:string}>}){
  const q=await searchParams;
- if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1'&&!q.org&&!q.batch)return <DemoPage active="assistant"><DemoCommunity/></DemoPage>;
+ if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1'&&!q.org&&!q.batch)return <DemoCommunity/>;
  const {supabase,user,org,admin,manage,batches,batch,home,name}=await academicContext(q);
  if(!batch)return <WorkspaceFrame name={name} org={org.id} batches={batches} active="/discussions" title="Discussions" description="Choose an authorized batch." home={home} staff={manage} admin={admin}><section className="panel">No authorized batch selected.</section></WorkspaceFrame>;
  const o=org.id,b=batch.id;
@@ -37,8 +36,8 @@ export default async function Discussions({searchParams}:{searchParams:Promise<{
  const counts={all:threads.length,unanswered:threads.filter(thread=>!thread.locked&&!replies.some(reply=>reply.discussion_id===thread.id)).length,answered:threads.filter(thread=>replies.some(reply=>reply.discussion_id===thread.id)).length,locked:threads.filter(thread=>thread.locked).length};
  const href=(params:Record<string,string|undefined>)=>{const values={org:o,batch:b,sort,status,...params};const queryString=Object.entries(values).filter((entry):entry is [string,string]=>!!entry[1]).map(([key,value])=>encodeURIComponent(key)+'='+encodeURIComponent(value)).join('&');return '/discussions?'+queryString};
  function Fields({op,id}:{op:string;id?:string}){return <><input type="hidden" name="org" value={o}/><input type="hidden" name="batch" value={b}/><input type="hidden" name="op" value={op}/>{id&&<input type="hidden" name="id" value={id}/>}</>}
- return <WorkspaceFrame name={name} org={o} batch={b} batches={batches} active="/discussions" title="Discussions & doubts" description="Ask a question, review replies and learn with your batch." staff={manage} admin={admin} home={home}>
-  <MetricStrip items={[{label:'Threads',value:threads.length},{label:'Replies',value:replies.length},{label:'Unanswered',value:counts.unanswered}]}/>
+ return <main id="main" className="ed-discussion-reference-page">
+  <header className="ed-discussion-reference-heading"><div><h1>Discussions</h1><p>{batch.title} · Course Q&A and student conversations</p></div><Link href={home||'/home'}>Back to learning space</Link></header>
   {q.notice&&<p role="status" className="notice">{q.notice==='saved'?'Your discussion was saved.': 'That action could not be completed.'}</p>}
   <section className="ed-discussion-workspace">
    <aside className="ed-discussion-left">
@@ -68,5 +67,5 @@ export default async function Discussions({searchParams}:{searchParams:Promise<{
     </>:<div className="ed-discussion-empty"><MessageCircle size={28}/><h2>No discussion selected</h2><p>Select a thread from the list or start a new discussion.</p><Link href="#new-thread">Create a thread <ArrowUpRight size={14}/></Link></div>}
    </article>
   </section>
- </WorkspaceFrame>;
+ </main>;
 }
