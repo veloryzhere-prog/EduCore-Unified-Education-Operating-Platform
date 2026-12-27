@@ -48,7 +48,7 @@ test('academic pages share server authorization; legacy aliases and auth continu
  assert.match(continuation,/safeNextPath\(q\.next\)/,'continuation sanitizes the requested internal destination');
  assert.match(continuation,/await supabase\.auth\.getUser\(\)/,'continuation validates the Supabase session on the server');
  assert.match(continuation,/if\(error\|\|!user\)redirect\('\/auth\?next=/,'signed-out visitors return to authentication');
- assert.match(continuation,/if\(!user\.phone_confirmed_at\)redirect\('\/auth\/complete-profile\?next=/,'unverified users must complete phone verification');
+ assert.match(continuation,/if\(!user\.phone_confirmed_at\)redirect\('\/\?verifyMobile=1&next=/,'unverified users return to the landing-page mobile verification flow');
  assert.match(continuation,/redirect\(next\)/,'verified users return to their requested destination');
  assert.match(readFileSync('src/lib/student-home-data.ts','utf8'),/if\(!session.signedIn\)return null/);
  assert.doesNotMatch(readFileSync('src/components/study/studio.tsx','utf8'),/Switch workspace|href="\/workspaces"/);
