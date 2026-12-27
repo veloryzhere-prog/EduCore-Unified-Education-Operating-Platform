@@ -14,7 +14,7 @@ test('student sidebar retains vertical position across navigation and reload',as
 test('logo stays in the workspace and PY has a stable URL',async({page})=>{
  await page.goto('/study');await page.getByRole('link',{name:'EduCore home'}).click();await expect(page).toHaveURL(/\/home$/);
  const rail=page.locator('[data-ec-persistent-rail]');await rail.getByText('PRACTICE',{exact:true}).click();
- await rail.getByRole('link',{name:'Previous year papers'}).click();await expect(page).toHaveURL(/\/py$/);await expect(page.getByRole('heading',{name:'Previous Year Questions'})).toBeVisible();
+ await rail.getByRole('link',{name:'Previous year papers'}).click();await expect(page).toHaveURL(/\/pyqs$/);await expect(page.getByRole('heading',{name:/Previous year papers/i})).toBeVisible();
 });
 
 test('mobile student navigation exposes five destinations and the More menu',async({page})=>{
