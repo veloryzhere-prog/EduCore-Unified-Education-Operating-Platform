@@ -346,3 +346,8 @@
  .studio-reference .academy-content{padding:19px 14px 90px}
  .studio-reference .academy-top{position:relative}
 }
+
+.studio-reference .studio-mobile-more[data-active=true]>summary{color:#315b44;background:#edf3ed;border-radius:8px}
+.studio-reference .studio-mobile-more[data-active=true]>summary svg{color:#315b44}
+.studio-reference .studio-mobile-more[open]>summary{color:#315b44}
+.studio-reference .ec-library-hero+.ec-library-shelf{margin-top:24px}
