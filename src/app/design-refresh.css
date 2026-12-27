@@ -1896,3 +1896,162 @@ body{font-size:14px}
  .ec-institution .ec-programme-card,.studio-reference .ec-academic-tile,
  .studio-reference .ec-product,.studio-reference .es-product{transition:none}
 }
+
+
+/* -------------------------------------------------------------------------
+   v4 final polish: legacy workspace cards and Tailwind-heavy public routes.
+   These selectors finish the bridge between old route markup and shared tokens.
+   ------------------------------------------------------------------------- */
+
+/* Generic student workspace pages (commerce OS, live classes, teacher tools). */
+.studio.studio-reference .studio-heading{
+  margin:6px 0 23px;display:grid;gap:7px;animation:study-enter .25s ease both
+}
+.studio.studio-reference .studio-label{
+  color:#896aa2;font-size:9px;letter-spacing:.15em;font-weight:800
+}
+.studio.studio-reference .studio-heading h1,
+.studio.studio-reference .studio-content>h1{
+  margin:3px 0 5px;color:#24211e;font-size:clamp(28px,3.1vw,39px);
+  font-weight:730;letter-spacing:-.065em;line-height:1.08
+}
+.studio.studio-reference .studio-heading p{margin:0;color:#777168;font-size:12px;line-height:1.7}
+.studio.studio-reference .studio-paper{
+  margin:15px 0;padding:21px;background:#fffefa;border:1px solid #e5e0d7;
+  border-radius:9px;box-shadow:none;min-width:0
+}
+.studio.studio-reference .studio-paper h2{
+  margin:0 0 12px;color:#25231f;font-size:17px;font-weight:730;letter-spacing:-.035em
+}
+.studio.studio-reference .studio-paper h3{color:#2a2722;font-size:14px;font-weight:690}
+.studio.studio-reference .studio-paper p{color:#777168;font-size:12px;line-height:1.7}
+.studio.studio-reference .studio-grid{gap:12px}
+.studio.studio-reference .studio-grid>.studio-paper{margin:0;min-width:0}
+.studio.studio-reference .studio-progress,.studio.studio-reference .studio-front-preview{
+  background:#f4f0e8;border-color:#e7e0d5;border-radius:9px
+}
+.studio.studio-reference .studio-progress strong{color:#25231f}
+.studio.studio-reference .studio-progress progress{accent-color:#9273a8}
+.studio.studio-reference .studio-tasks>div,.studio.studio-reference .studio-enrollment{border-color:#e7e1d8}
+.studio.studio-reference .studio-assigned a{border-color:#e5e0d7;border-radius:8px;background:#fffefa}
+.studio.studio-reference .studio-assigned a:hover{border-color:#cdbbd9;background:#f7f2f8}
+.studio.studio-reference .studio-enrollment a{color:#765890}
+.studio.studio-reference .studio-remove{color:#887d70}
+.studio.studio-reference .studio-primary,.studio.studio-reference .studio-secondary{
+  min-height:42px;padding:10px 15px;border-radius:7px;font-size:12px;font-weight:650
+}
+.studio.studio-reference .studio-primary{background:#242321;border-color:#242321;color:#fff}
+.studio.studio-reference .studio-secondary{background:#fffefa;border-color:#ded8cf;color:#5d554c}
+.studio.studio-reference .studio-lesson{border:1px solid #e5e0d7;border-radius:9px;background:#fffefa;box-shadow:none}
+.studio.studio-reference .studio-lesson:hover{border-color:#d0bfdc;box-shadow:var(--ed-shadow)}
+.studio.studio-reference .studio-lesson-text h3{color:#26231f;font-size:15px}
+.studio.studio-reference .studio-lesson-text small{color:#817a70;font-size:10px}
+.studio.studio-reference .studio-lesson-text>span{color:#795b91;font-size:11px}
+.studio.studio-reference .studio-cover{background:#ede6f2;color:#765890}
+.studio.studio-reference .cover-forces{background:#e8ede7;color:#627c65}
+.studio.studio-reference .cover-energy{background:#f3ead8;color:#8c6d34}
+.studio.studio-reference .cover-powers{background:#f1e9f3;color:#765890}
+.studio.studio-reference .cover-recall{background:#edf0df;color:#718247}
+.studio.studio-reference .workflow-status{background:#f1f0e5;border-color:#e4dfc7;color:#6f633b;border-radius:999px}
+.studio.studio-reference .workflow-record{border-color:#e7e1d8}
+
+/* Tailwind-heavy courses, batches and contact screens rendered by BoltShell. */
+.bolt-site main>div.min-h-screen{
+  min-height:calc(100svh - 108px);background:#f8f7f3!important;color:#24221e!important
+}
+.bolt-site main [class*="bg-[#f8f8fa]"],
+.bolt-site main [class*="bg-[#f6f6f6]"],
+.bolt-site main [class*="bg-[#f7f7f"]]{background-color:#f8f7f3!important}
+.bolt-site main [class*="text-[#24242a]"],
+.bolt-site main [class*="text-[#242424]"]{color:#24221e!important}
+.bolt-site main [class*="text-[#626271]"],
+.bolt-site main [class*="text-[#666674]"]{color:#777168!important}
+.bolt-site main [class*="text-[#5142c7]"],
+.bolt-site main [class*="text-[#5a4bda]"]{color:#765890!important}
+.bolt-site main [class*="bg-[#5142c7]"],
+.bolt-site main [class*="bg-[#5a4bda]"]{background-color:#242321!important}
+.bolt-site main [class*="border-[#e5e5eb]"],
+.bolt-site main [class*="border-[#e4e4e4]"],
+.bolt-site main [class*="border-[#e1e1e7]"],
+.bolt-site main [class*="border-[#dedee5]"]{border-color:#e5e0d7!important}
+.bolt-site main [class*="rounded-xl"]{border-radius:10px}
+.bolt-site main [class*="rounded-lg"]{border-radius:8px}
+.bolt-site main [class*="rounded-md"]{border-radius:7px}
+.bolt-site main input,.bolt-site main select,.bolt-site main textarea{
+  border-radius:7px;border-color:#ded8cf;background:#fffefa;color:#24221e
+}
+.bolt-site main input:focus,.bolt-site main select:focus,.bolt-site main textarea:focus{
+  border-color:#a78cbd;box-shadow:0 0 0 3px rgba(132,96,173,.10)
+}
+.bolt-site main button[class*="bg-[#5142c7]"],
+.bolt-site main a[class*="bg-[#5142c7]"]{
+  background:#242321!important;color:#fff!important;border-color:#242321!important
+}
+.bolt-site main button[class*="border-[#5142c7]"],
+.bolt-site main a[class*="border-[#5142c7]"]{
+  border-color:#d5c9de!important;color:#705487!important
+}
+.bolt-site main article{border-radius:9px!important}
+.bolt-site main article [class*="aspect-[16/9]"]{border-radius:7px}
+.bolt-site main form{color:#37332d}
+.bolt-site main [role="status"]{color:#6d665b}
+.bolt-site main :is(button,a)[disabled]{opacity:.48;cursor:not-allowed}
+.bolt-site main [class*="shadow-"]{box-shadow:0 4px 13px rgba(31,27,23,.045)!important}
+.bolt-site .bolt-panel,.bolt-site .bolt-empty{background:#fffefa;border-color:#e5e0d7;border-radius:9px;box-shadow:none}
+.bolt-site .bolt-panel p{color:#777168}
+.bolt-site .bolt-input,.bolt-site .bolt-select,.bolt-site .bolt-fields input,.bolt-site .bolt-fields textarea{
+  border-color:#ded8cf;border-radius:7px;color:#24221e;background:#fffefa
+}
+.bolt-site .bolt-fields label{color:#5c564d}
+.bolt-site .bolt-input:focus,.bolt-site .bolt-select:focus,.bolt-site .bolt-fields input:focus,.bolt-site .bolt-fields textarea:focus{
+  border-color:#a78cbd;box-shadow:0 0 0 3px rgba(132,96,173,.10)
+}
+.bolt-site .bolt-outline{background:#fffefa;color:#73598b;border-color:#d8cddd;border-radius:7px}
+.bolt-site .bolt-primary{background:#242321;color:#fff;border-color:#242321;border-radius:7px;box-shadow:none}
+.bolt-site .bolt-primary:hover:not(:disabled){background:#575149}
+
+/* Classroom scheduling, academic calendar, lesson editor and gradebook controls. */
+.academy-shell .academy-body .panel h2{font-size:17px;color:#25231f;font-weight:730;letter-spacing:-.035em}
+.academy-shell .academy-body .panel h3{font-size:14px;color:#292620}
+.academy-shell .academy-body .panel p{color:#777168;font-size:12px;line-height:1.7}
+.academy-shell .academy-body .panel a:not(.button){color:#765890}
+.academy-shell .academy-body .fields{gap:14px}
+.academy-shell .academy-body .fields label{color:#5c564d;font-size:12px}
+.academy-shell .academy-body .fields input,.academy-shell .academy-body .fields select,
+.academy-shell .academy-body .fields textarea{border-color:#ded8cf;border-radius:7px;background:#fffefa}
+.academy-shell .academy-body .fields input:focus,.academy-shell .academy-body .fields select:focus,
+.academy-shell .academy-body .fields textarea:focus{border-color:#a78cbd;box-shadow:0 0 0 3px rgba(132,96,173,.1)}
+.academy-shell .academy-body .course-list>div{border-color:#e8e2d9}
+.academy-shell .academy-chapter summary strong{font-size:14px;color:#27241f}
+.academy-shell .academy-chapter summary small{font-size:10px;color:#827b71}
+.academy-shell .academy-chapter-content .panel{margin:12px 0;padding:17px;border-radius:8px;box-shadow:none}
+.academy-shell .academy-chapter-content .academy-complete{color:#65743d;font-size:11px;font-weight:700}
+.academy-shell .academy-switch summary{border:1px solid #e5e0d7;background:#fffefa;border-radius:7px;color:#5e574f;padding:9px 12px}
+.academy-shell .academy-switch>div{border-color:#e5e0d7;border-radius:8px;box-shadow:var(--ed-shadow)}
+.academy-shell .academy-switch a:hover,.academy-shell .academy-switch a[aria-current=page]{background:#f1ebf5;color:#684d80}
+
+/* More consistent mobile density in workspaces and high-information admin pages. */
+@media(max-width:900px){
+ .studio.studio-reference .studio-dashboard-grid{grid-template-columns:1fr}
+ .studio.studio-reference .studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studio.studio-reference .studio-reader{grid-template-columns:1fr}
+ .studio.studio-reference .studio-toc{position:static}
+ .studio.studio-reference .studio-progress{padding:17px}
+ .academy-shell .academy-content{padding:22px 16px 40px}
+ .academy-shell .academy-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ei-shell .ei-main{padding:22px 16px 40px}
+}
+@media(max-width:620px){
+ .studio.studio-reference .studio-grid{grid-template-columns:1fr}
+ .studio.studio-reference .studio-paper{padding:16px}
+ .studio.studio-reference .studio-heading h1,.studio.studio-reference .studio-content>h1{font-size:29px}
+ .academy-shell .academy-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .academy-shell .academy-metrics>div{padding:15px;min-height:95px}
+ .academy-shell .academy-metrics strong{font-size:26px}
+ .academy-shell .academy-top{align-items:flex-start;gap:10px;flex-wrap:wrap}
+ .academy-shell .academy-heading h1{font-size:29px}
+ .ei-shell .ei-heading h1{font-size:29px}
+ .ei-shell .ei-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ei-shell .admin-table{overflow-x:auto}
+ .ei-shell .admin-table table{min-width:650px}
+}
