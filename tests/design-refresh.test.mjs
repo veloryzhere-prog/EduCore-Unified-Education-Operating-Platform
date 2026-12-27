@@ -27,6 +27,8 @@ test('public homepage uses a single real-time 3D artwork and keeps course naviga
   assert.ok(scene.includes('sceneDistance'));
   assert.ok(scene.includes('surfaceNormal'));
   assert.ok(scene.includes('prefers-reduced-motion'));
+  assert.ok(scene.includes('new IntersectionObserver'),'pause the canvas when it is off-screen');
+  assert.ok(scene.includes('coarsePointer?1:1.25'),'limit shader resolution on touch devices');
   assert.ok(!scene.includes('ec-motion-float-card'),'no fake floating feature cards');
   assert.ok(nav.includes('action="/batches"'));
   assert.ok(nav.includes('name="q"'));
