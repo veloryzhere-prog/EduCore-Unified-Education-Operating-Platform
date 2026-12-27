@@ -106,15 +106,15 @@ test('Supabase auth entry points carry a Turnstile token when CAPTCHA is configu
 
 test('student navigation is grouped, mobile-friendly and role-aware',()=>{
   const shell=read('src/components/study/studio.tsx');
-  const css=read('src/app/student-design.css');
-  assert.ok(shell.includes('LEARNING')&&shell.includes('RESOURCES & SUPPORT')&&shell.includes('ACCOUNT'));
+  const css=read('src/app/student-os.css');
+  assert.ok(['START','LEARN','PRACTICE','ASK & CONNECT','MORE'].every(label=>shell.includes("label:'"+label+"'")));
   assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
   assert.ok(shell.includes("org.roles.includes('finance')"));
   assert.ok(shell.includes('YOUR WORKSPACES'));
-  assert.ok(shell.includes('studio-mobile-nav'));
-  assert.ok(shell.includes('ariaLabel="Mobile student navigation"')&&shell.includes('aria-label={ariaLabel}'));
+  assert.ok(shell.includes('studio-mobile-bottom')&&shell.includes('studio-mobile-more-panel'));
+  assert.ok(shell.includes('aria-label="Primary student navigation"')&&shell.includes('aria-label={ariaLabel}'));
   assert.ok(shell.includes('action={signOut}'));
-  assert.ok(css.includes('.studio-mobile-nav-panel'));
+  assert.ok(css.includes('.studio-mobile-bottom')&&css.includes('.studio-mobile-more-panel'));
   assert.ok(css.includes('@media(max-width:760px)'));
 });
 
