@@ -105,7 +105,7 @@ test('student navigation is grouped, mobile-friendly and role-aware',()=>{
   const css=read('src/app/student-design.css');
   assert.ok(shell.includes('LEARNING')&&shell.includes('RESOURCES & SUPPORT')&&shell.includes('ACCOUNT'));
   assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
-  assert.ok(shell.includes('org.roles.includes(\\'finance\\')'));
+  assert.ok(shell.includes("org.roles.includes('finance')"));
   assert.ok(shell.includes('YOUR WORKSPACES'));
   assert.ok(shell.includes('studio-mobile-nav'));
   assert.ok(shell.includes('aria-label="Mobile student navigation"'));
@@ -142,4 +142,21 @@ test('legacy sample catalogue routes redirect to canonical, protected catalogues
   for(const alias of aliases)assert.ok(proxy.includes(alias));
   assert.ok(proxy.includes('return NextResponse.redirect(destination)'));
   assert.ok(proxy.includes("if(!user.phone_confirmed_at)return locationFor(request,'/auth/complete-profile'"));
+});
+
+
+test('finance navigation uses its dedicated role menu and MFA retains requested destinations',()=>{
+  const commerce=read('src/app/commerce/page.tsx');
+  const frame=read('src/components/academic/institute-frame.tsx');
+  const security=read('src/app/security/page.tsx');
+  const action=read('src/app/security/actions.ts');
+  const enrollment=read('src/app/security/enroll-authenticator.tsx');
+  assert.ok(commerce.includes('InstituteFrame role="finance"'));
+  assert.ok(!commerce.includes('StudyFrame'));
+  assert.ok(frame.includes("finance:[['Admissions & operations'"));
+  assert.ok(security.includes('safeNextPath(p.next'));
+  assert.ok(security.includes('<EnrollAuthenticator next={next}/>'));
+  assert.ok(action.includes("safeNextPath(String(form.get('next')||'/workspaces')"));
+  assert.ok(action.includes('redirect(next)'));
+  assert.ok(enrollment.includes('router.replace(next)'));
 });
