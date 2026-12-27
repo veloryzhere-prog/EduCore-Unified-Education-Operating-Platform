@@ -41,6 +41,13 @@ function DashboardReferenceFrame({children,email}:{children:ReactNode;email?:str
   </header>
   <aside className="ed-dashboard-sidebar"><nav aria-label="Student navigation">{dashboardLinks.map(({href,label,Icon})=><Link key={href} href={href} aria-current={href==='/home'?'page':undefined}><Icon size={18}/><span>{label}</span></Link>)}</nav></aside>
   <main id="main" className="ed-dashboard-frame-main">{children}</main>
+  <nav className="ed-dashboard-mobile-bottom" aria-label="Primary student navigation">
+   <Link href="/home" aria-current="page"><GraduationCap size={19}/><span>Home</span></Link>
+   <Link href="/my-batches"><BookOpen size={19}/><span>Learn</span></Link>
+   <Link href="/mock-tests"><ClipboardCheck size={19}/><span>Practice</span></Link>
+   <Link href="/discussions"><MessageCircle size={19}/><span>Ask</span></Link>
+   <details><summary><Settings size={19}/><span>More</span></summary><div><Link href="/calendar">Schedule</Link><Link href="/library">Library</Link><Link href="/notes">Notes</Link><Link href="/classes">Classes</Link><Link href="/profile">Profile</Link></div></details>
+  </nav>
  </div>;
 }
 function StudentDashboard({data,selectedBatchId,signedIn}:{data:StudentData|null;selectedBatchId?:string;signedIn:boolean}){
