@@ -3,11 +3,29 @@ import {serverClient} from '@/lib/supabase/server';
 import {uiSession} from '@/lib/ui-session';
 import {requiresMfa} from '@/lib/workspaces.mjs';
 import {scopedLink} from '@/lib/os-registry.mjs';
+
 type Batch={id:string;org_id:string;title:string};
 type Class={id:string;org_id:string;batch_id:string;title:string;starts_at:string;ends_at:string};
 type Task={id:string;title:string;due_on:string|null;done:boolean};
-export type StudentData={batches:Batch[];classes:Class[];tasks:Task[];completed:string[];goal:string;roleLinks:{href:string;label:string}[];unavailable:boolean};
-const empty=():StudentData=>({batches:[],classes:[],tasks:[],completed:[],goal:'other',roleLinks:[],unavailable:false});
+type Announcement={id:string;org_id:string;title:string;body:string;created_at:string};
+
+export type StudentData={
+ batches:Batch[];
+ classes:Class[];
+ tasks:Task[];
+ completed:string[];
+ goal:string;
+ announcements:Announcement[];
+ announcementsUnavailable:boolean;
+ roleLinks:{href:string;label:string}[];
+ unavailable:boolean;
+};
+
+const empty=():StudentData=>({
+ batches:[],classes:[],tasks:[],completed:[],goal:'other',
+ announcements:[],announcementsUnavailable:false,roleLinks:[],unavailable:false
+});
+
 export const studentHomeData=cache(async function():Promise<StudentData|null>{
  const session=await uiSession();
  if(!session.signedIn)return null;
@@ -30,22 +48,58 @@ export const studentHomeData=cache(async function():Promise<StudentData|null>{
   if(!tr.error)view.tasks=tr.data||[];
   if(!lr.error)view.completed=(lr.data||[]).map(x=>x.lesson);
   if(mr.error||rr.error||ar.error)return view;
-  const orgs=(mr.data||[]).map(m=>({id:m.org_id,roles:(rr.data||[]).filter(r=>r.org_id===m.org_id).map(r=>String(r.role))}));
+
+  const orgs=(mr.data||[]).map(m=>({
+   id:m.org_id,
+   roles:(rr.data||[]).filter(r=>r.org_id===m.org_id).map(r=>String(r.role))
+  }));
   for(const org of orgs){
    view.roleLinks.push({href:scopedLink('/account/records',org.id),label:'Academic records & support'});
-   for(const [roles,path,label] of [[['teacher'],'/teacher','Teaching'],[['parent'],'/parent','Parent account'],[['owner','admin'],'/admin','Administration'],[['finance'],'/commerce','Admissions & fees']] as const){
-    if(roles.some(r=>org.roles.includes(r)))view.roleLinks.push({href:scopedLink(path,org.id),label});
+   for(const [roles,path,label] of [
+    [['teacher'],'/teacher','Teaching'],
+    [['parent'],'/parent','Parent account'],
+    [['owner','admin'],'/admin','Administration'],
+    [['finance'],'/commerce','Admissions & fees']
+   ] as const){
+    if(roles.some(role=>org.roles.includes(role))){
+     view.roleLinks.push({href:scopedLink(path,org.id),label});
+    }
    }
   }
-  if(er.error)return view;
+
   const permitted=orgs.filter(o=>o.roles.includes('student')&&(!requiresMfa(o.roles)||ar.data?.currentLevel==='aal2'));
+  const permittedOrgIds=permitted.map(o=>o.id);
+
+  if(permittedOrgIds.length){
+   const noticeResult=await s.from('ec_announcements')
+    .select('id,org_id,title,body,created_at')
+    .in('org_id',permittedOrgIds)
+    .eq('published',true)
+    .order('created_at',{ascending:false})
+    .limit(4);
+   if(noticeResult.error)view.announcementsUnavailable=true;
+   else view.announcements=(noticeResult.data||[]) as Announcement[];
+  }
+
+  if(er.error)return view;
   const enrollments=(er.data||[]).filter(e=>permitted.some(o=>o.id===e.org_id));
   if(!enrollments.length)return view;
-  const br=await s.from('ec_batches').select('id,org_id,title').in('id',[...new Set(enrollments.map(e=>e.batch_id))]).eq('status','active');
+
+  const br=await s.from('ec_batches')
+   .select('id,org_id,title')
+   .in('id',[...new Set(enrollments.map(e=>e.batch_id))])
+   .eq('status','active');
   if(br.error){view.unavailable=true;return view}
   view.batches=(br.data||[]).filter(b=>enrollments.some(e=>e.org_id===b.org_id&&e.batch_id===b.id));
   if(!view.batches.length)return view;
-  const cr=await s.from('ec_class_sessions').select('id,org_id,batch_id,title,starts_at,ends_at').in('batch_id',view.batches.map(b=>b.id)).eq('published',true).gte('ends_at',now).order('starts_at').limit(100);
+
+  const cr=await s.from('ec_class_sessions')
+   .select('id,org_id,batch_id,title,starts_at,ends_at')
+   .in('batch_id',view.batches.map(b=>b.id))
+   .eq('published',true)
+   .gte('ends_at',now)
+   .order('starts_at')
+   .limit(100);
   if(cr.error){view.unavailable=true;return view}
   view.classes=(cr.data||[]).filter(c=>view.batches.some(b=>b.org_id===c.org_id&&b.id===c.batch_id));
   return view;
