@@ -62,7 +62,7 @@ void main(){
     if(travel>7.0)break;
   }
 
-  vec3 background=mix(vec3(.045,.047,.061),vec3(.085,.073,.105),smoothstep(-.9,.9,uv.y));
+  vec3 background=mix(vec3(.025,.040,.031),vec3(.075,.105,.079),smoothstep(-.9,.9,uv.y));
   float vignette=1.0-smoothstep(.35,1.18,length(uv));
   background*=.72+.28*vignette;
 
@@ -81,18 +81,18 @@ void main(){
     float fresnel=pow(1.0-max(dot(normal,viewDirection),0.0),3.2);
 
     float vertical=smoothstep(-.62,.72,p.y);
-    vec3 plum=vec3(.22,.075,.34);
-    vec3 violet=vec3(.56,.28,.74);
-    vec3 pearl=vec3(.83,.72,.86);
-    vec3 copper=vec3(.68,.33,.20);
+    vec3 plum=vec3(.075,.145,.105);
+    vec3 violet=vec3(.30,.43,.31);
+    vec3 pearl=vec3(.91,.86,.70);
+    vec3 copper=vec3(.66,.49,.24);
     vec3 base=mix(plum,violet,vertical);
     base=mix(base,pearl,smoothstep(.28,.88,normal.y)*.32);
     base=mix(base,copper,smoothstep(.35,.92,normal.x+normal.z*.24)*.22);
 
     color=base*(.20+.76*diffuse+.17*softLight);
-    color+=vec3(1.0,.88,.97)*specular*1.12;
-    color+=vec3(.68,.34,.94)*broadSpecular*.24;
-    color+=mix(vec3(.30,.68,.69),vec3(.72,.40,.95),vertical)*fresnel*.58;
+    color+=vec3(1.0,.94,.79)*specular*1.12;
+    color+=vec3(.66,.72,.51)*broadSpecular*.24;
+    color+=mix(vec3(.33,.54,.40),vec3(.83,.68,.36),vertical)*fresnel*.58;
     color*=.94+.06*vignette;
     color=color/(vec3(1.0)+color);
   }
@@ -232,7 +232,7 @@ export function LearningMotionScene(){
   function resetPointer(){pointerRef.current={x:0,y:0};}
 
   return <div className="ec-home-artwork" onPointerMove={updatePointer} onPointerLeave={resetPointer}
-    role="img" aria-label="An animated, sculptural three-dimensional loop in polished violet and warm metallic tones">
+    role="img" aria-label="An animated, sculptural three-dimensional loop in forest green, sage and warm gold tones">
     <canvas ref={canvasRef} className="ec-home-artwork-canvas" aria-hidden="true"/>
     <div className="ec-home-artwork-caption" aria-hidden="true">
       <span>EDUCORE</span><i/> <span>LEARNING IN MOTION</span>
