@@ -8,7 +8,7 @@ import {passwordSignIn,registerAccount,requestPhoneOtp,verifyPhoneLogin} from '@
 
 const protectedRoots=[
  'home','study','batch','batches','courses','lectures','lecture','notes','pyqs','py','video-lectures',
- 'mock-tests','tests','doubts','community','ai','library','my-batches','live','bookmarks','downloads',
+ 'mock-tests','tests','books','question-bank','formula-sheets','flashcards','ncert','revision','saved-questions','mistakes','practice','doubts','community','ai','library','my-batches','live','bookmarks','downloads',
  'profile','events','admissions','mentorship','announcements','notifications','achievements','settings',
  'store','cart','wishlist','orders','subscriptions','test-pass','performance','dpp','resources'
 ];
@@ -72,7 +72,7 @@ export function LandingAuthGate({children,signedIn,phoneVerified}:{children:Reac
        <label>Email address<input type="email" name="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required/></label>
        <Password name="password" label="Password" register/>
        <Password name="confirmation" label="Confirm password" register/>
-       <label>Mobile number (required)<input type="tel" name="phone" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" pattern="(?:\+91)?[6-9][0-9]{9}" maxLength={13} required/></label>
+       <label>Mobile number (required)<input type="tel" name="phone" inputMode="tel" autoComplete="tel" placeholder="9876543210" pattern="(?:\+91)?[6-9][0-9]{9}" maxLength={13} required/></label>
        <p className="ec-auth-status">We’ll send a one-time SMS code after your email confirmation. Your account cannot enter the student workspace until the mobile number is verified.</p>
        <ActionButton className="ec-auth-submit" pending="Creating account…">Create account <ArrowRight size={16}/></ActionButton>
      </form>:mode==='email'?<form className="ec-auth-form" action={passwordSignIn}>
