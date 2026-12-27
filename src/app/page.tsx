@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
 import {uiSession} from '@/lib/ui-session';
-import {ArrowRight,BookOpen,CalendarDays,ClipboardCheck,FileText,GraduationCap,MonitorPlay,MessagesSquare,PlayCircle,Sparkles} from 'lucide-react';
+import {ArrowRight,BookOpen,CalendarDays,ClipboardCheck,FileText,GraduationCap,MonitorPlay,MessagesSquare,PlayCircle} from 'lucide-react';
 import {PWNav,PWFooter} from '@/components/pw-reference/navigation';
+import {LearningMotionScene} from '@/components/visual/learning-motion-scene';
 
 export const dynamic='force-dynamic';
 
@@ -34,32 +35,24 @@ export default async function Home(){
  return <div className="pw-reference ec-editorial-site">
   <PWNav/>
   <main id="main">
-   <section className="ec-editorial-hero">
-    <div className="ec-editorial-hero-inner">
-     <div className="ec-editorial-copy">
-      <p className="ec-editorial-eyebrow"><span/> A thoughtful way to learn</p>
-      <h1>Learning with <em>EduCore.</em></h1>
-      <p className="ec-editorial-intro">Make space for better learning. Discover courses, attend classes, practise what you know and keep moving towards your goals.</p>
-      <div className="ec-editorial-actions">
-       <Link href="/batches" className="ec-editorial-primary">Explore courses <ArrowRight size={16}/></Link>
-       <Link href="/study" className="ec-editorial-secondary">Start with free learning</Link>
+   <section className="ec-cinematic-hero">
+    <div className="ec-cinematic-grain" aria-hidden="true"/>
+    <div className="ec-cinematic-hero-inner">
+     <div className="ec-cinematic-copy">
+      <p className="ec-cinematic-eyebrow"><span/> ONE SPACE. ENDLESS POSSIBILITIES.</p>
+      <h1>Unlock the future <em>of your learning.</em></h1>
+      <p className="ec-cinematic-intro">Bring classes, practice, study resources and your next goals into one connected space. Learn with curiosity. Move with confidence.</p>
+      <div className="ec-cinematic-actions">
+       <Link href="/batches" className="ec-cinematic-primary">Explore courses <ArrowRight size={17}/></Link>
+       <Link href="/study" className="ec-cinematic-secondary">Enter the learning space <span>↗</span></Link>
       </div>
-      <div className="ec-editorial-proof">
-       <span><BookOpen size={15}/> Learn at your pace</span>
-       <i/>
+      <div className="ec-cinematic-proof">
+       <span><BookOpen size={15}/> Learn at your pace</span><i/>
        <span><GraduationCap size={16}/> JEE · NEET · Boards</span>
       </div>
      </div>
-     <div className="ec-hero-collage" aria-label="Students learning and reading">
-      <div className="ec-hero-blob" aria-hidden="true"/>
-      <div className="ec-hero-photo ec-hero-photo-main"><img src={image.hero} alt="A smiling student reading a book in a library" width="900" height="1120" fetchPriority="high"/></div>
-      <div className="ec-hero-photo ec-hero-photo-side"><img src={image.side} alt="A student reading in a library" width="560" height="700" loading="lazy"/></div>
-      <div className="ec-hero-floating-note"><span className="ec-note-icon"><Sparkles size={16}/></span><div><small>YOUR NEXT CHAPTER</small><strong>Start with one good lesson.</strong></div></div>
-      <div className="ec-hero-side-caption"><small>LEARN · PRACTISE · GROW</small><strong>A little progress, every day.</strong><span>Explore your learning path <ArrowRight size={13}/></span></div>
-      <span className="ec-hero-doodle ec-doodle-star" aria-hidden="true">✳</span>
-      <span className="ec-hero-doodle ec-doodle-wave" aria-hidden="true">〰</span>
-      <span className="ec-hero-orbit" aria-hidden="true"/>
-     </div>
+     <LearningMotionScene/>
+     <div className="ec-cinematic-bottomline"><span>EDUCORE / LEARNING, IN A NEW DIMENSION</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
     </div>
    </section>
 
