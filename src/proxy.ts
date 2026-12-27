@@ -21,7 +21,7 @@ function legacyDestination(path:string){
  if(path==='/lectures'||path==='/lecture'||path.startsWith('/lecture/'))return '/video-lectures';
  if(path==='/py')return '/pyqs';
  if(['/practice','/dpp'].some(root=>path===root||path.startsWith(root+'/')))return '/tests';
- if(['/library','/books','/question-bank','/formula-sheets','/flashcards','/ncert','/revision','/saved-questions','/mistakes','/bookmarks','/downloads'].some(root=>path===root||path.startsWith(root+'/')))return '/resources';
+ if(['/question-bank','/formula-sheets','/flashcards','/ncert','/revision','/saved-questions','/mistakes','/bookmarks','/downloads'].some(root=>path===root||path.startsWith(root+'/')))return '/resources';
  return null;
 }
 function locationFor(request:NextRequest,path:string,cookies:RefreshedCookie[]=[]){
