@@ -10,7 +10,7 @@ import {
  requestMobileVerification,verifyMobileVerification,signOut
 } from '@/app/auth/actions';
 
-const protectedRoots=['home','study','batch','batches','courses','lectures','lecture','notes','pyqs','py','video-lectures','mock-tests','tests','books','question-bank','formula-sheets','flashcards','ncert','revision','saved-questions','mistakes','practice','doubts','community','ai','library','my-batches','live','bookmarks','downloads','profile','events','admissions','mentorship','announcements','notifications','achievements','settings','store','cart','wishlist','orders','subscriptions','test-pass','performance','dpp','resources'];
+const protectedRoots=['home','study','batch','batches','courses','lectures','lecture','notes','pyqs','py','video-lectures','mock-tests','tests','books','question-bank','formula-sheets','flashcards','ncert','revision','saved-questions','mistakes','practice','doubts','community','ai','library','my-batches','live','bookmarks','downloads','profile','events','admissions','mentorship','announcements','notifications','achievements','settings','store','cart','wishlist','orders','subscriptions','test-pass','performance','dpp','resources','classes','assessments','discussions','whiteboard','calendar','teacher','parent','admin','commerce','finance','account','learning','institution-workspaces','security'];
 function protectedPath(path:string){return protectedRoots.some(root=>path==='/'+root||path.startsWith('/'+root+'/'))}
 function verificationMessage(error:string|undefined,sent:boolean){
  if(error==='phone')return 'Enter a valid Indian mobile number.';
@@ -18,18 +18,28 @@ function verificationMessage(error:string|undefined,sent:boolean){
  if(error==='otp')return 'That code is invalid or expired. Check the code or request a new one.';
  return sent?'Verification code sent. Enter the 6-digit code from your SMS.':'';
 }
+function authMessage(error:string|undefined,notice:string|undefined){
+ if(error==='credentials')return 'Email or password is incorrect. Check your details and try again.';
+ if(error==='register')return 'We could not create your account. Check your email, password, confirmation and mobile number.';
+ if(error==='captcha')return 'Complete the security check and try again.';
+ if(notice==='confirm')return 'Your account request is saved. Confirm your email; we will ask you to verify your mobile before student access.';
+ return '';
+}
 
 export function LandingAuthGate({
  children,signedIn,phoneVerified,forceMobileVerification=false,
- initialNext='/home',initialMobile='',verificationSent=false,verificationError
+ initialNext='/home',initialMobile='',verificationSent=false,verificationError,
+ initialMode='email',initialAuthError,initialAuthNotice
 }:{
  children:ReactNode;signedIn:boolean;phoneVerified:boolean;forceMobileVerification?:boolean;
- initialNext?:string;initialMobile?:string;verificationSent?:boolean;verificationError?:string
+ initialNext?:string;initialMobile?:string;verificationSent?:boolean;verificationError?:string;
+ initialMode?:'email'|'phone'|'register';initialAuthError?:string;initialAuthNotice?:string
 }){
- const [open,setOpen]=useState(forceMobileVerification),[next,setNext]=useState(initialNext);
- const [mode,setMode]=useState<'email'|'phone'|'register'|'verify'>(forceMobileVerification?'verify':'email');
+ const showAuthResult=!!initialAuthError||!!initialAuthNotice;
+ const [open,setOpen]=useState(forceMobileVerification||showAuthResult),[next,setNext]=useState(initialNext);
+ const [mode,setMode]=useState<'email'|'phone'|'register'|'verify'>(forceMobileVerification?'verify':initialMode);
  const [mobile,setMobile]=useState(initialMobile),[sent,setSent]=useState(verificationSent);
- const [busy,setBusy]=useState(false),[message,setMessage]=useState(verificationMessage(verificationError,verificationSent)),[captchaToken,setCaptchaToken]=useState('');
+ const [busy,setBusy]=useState(false),[message,setMessage]=useState(forceMobileVerification?verificationMessage(verificationError,verificationSent):authMessage(initialAuthError,initialAuthNotice)),[captchaToken,setCaptchaToken]=useState('');
  const dialogRef=useRef<HTMLElement>(null);
 
  function openLogin(destination='/home',initialMode:'email'|'phone'|'register'='email'){
@@ -108,7 +118,7 @@ export function LandingAuthGate({
     <button type="button" className="ec-auth-change-number" onClick={()=>{setSent(false);setMessage('')}}>Use a different mobile number</button>
    </form>)
    :mode==='register'?<form className="ec-auth-form" action={registerAccount}>
-    <input type="hidden" name="next" value={next}/>
+    <input type="hidden" name="next" value={next}/><input type="hidden" name="returnTo" value="landing"/>
     <label>Email address<input type="email" name="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required/></label>
     <Password name="password" label="Password" register/>
     <Password name="confirmation" label="Confirm password" register/>
@@ -117,7 +127,7 @@ export function LandingAuthGate({
     <p className="ec-auth-status">We’ll send a one-time SMS code after your email confirmation. Your account cannot enter the student workspace until the mobile number is verified.</p>
     <ActionButton className="ec-auth-submit" pending="Creating account…">Create account <ArrowRight size={16}/></ActionButton>
    </form>:mode==='email'?<form className="ec-auth-form" action={passwordSignIn}>
-    <input type="hidden" name="next" value={next}/>
+    <input type="hidden" name="next" value={next}/><input type="hidden" name="returnTo" value="landing"/>
     <label>Email address<input type="email" name="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required/></label>
     <Password name="password" label="Password"/>
     <TurnstileField key={mode} name="captchaToken"/>
