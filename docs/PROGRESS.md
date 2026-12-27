@@ -165,3 +165,17 @@ A Cloudflare Workers/OpenNext build log supplied by the project owner showed:
 The supplied log ends at the CSS parser failure. It does not contain a successful OpenNext/Cloudflare build or Worker deploy. The fix is committed to `main`, but the post-fix Cloudflare build must complete before the release is marked healthy.
 
 The same log reports 28 npm audit findings (2 low, 13 moderate, 13 high), peer-dependency warnings from an older Radix subtree nested under `@excalidraw/excalidraw`, and install-script approval warnings for `esbuild`, `h5p-standalone`, `tesseract.js` and `workerd`. These did not cause the displayed CSS parse failure. Obtain the full `npm audit` advisory report and decide upgrades/approved install scripts deliberately; do not run `npm audit fix --force` without reviewing breaking changes.
+
+
+## AI-slop design audit and simplification — 27 December 2026
+
+- Audited the shared stylesheet and found 148,079 characters / 2,631 lines, three root blocks, 46 !important declarations, 62 gradients and 117 box-shadow declarations. Several appended visual passes restyled components already covered by dedicated page-family stylesheets.
+- Root causes: stacked override patches, too many simultaneous decorative elements, generic floating feature cards, fake CSS-gradient sculpture, repeated 3D welcome banner across all roles, and conflicting dark workspace-header overrides.
+- Replaced src/app/design-refresh.css with a 37 KB / 443-line shared system: one root token block, no CSS gradient declarations, 16 shadows, consistent neutral surfaces, ink typography and one muted green action accent. Reduced-motion overrides are retained.
+- Rebuilt the public landing page with a single WebGL ray-marched sculptural loop, simple editorial copy, three course cards and four learning pathways. Removed the stacked floating labels, fake UI badges and duplicate marketing sections.
+- Replaced gradient-span CSS sculpture in src/components/visual/learning-motion-scene.tsx with a custom WebGL shader. It has surface normals, lighting/specular material, gentle time/pointer movement, reduced-motion static rendering and a fallback state. No new dependency was added.
+- Removed decorative motion banners from student, teacher, parent and admin overview pages. Replaced the student home/Study artwork panels with compact task-oriented headings. Removed the orbital brand marks and dark header patch from shared workspace shells.
+- Updated source and Playwright regressions to test a single WebGL hero, compact styling, role-specific workspace content, reduced motion and mobile menu. Updated README and UI audit.
+
+### Verification boundary
+Source read-back confirms the new component structure, simplified styles, balanced CSS braces and removal of the repeated motion banners/marks. The new tests are committed but not yet run. npm run verify, npm run build, npm run cf:build, desktop/mobile browser tests and live Cloudflare response verification remain outstanding.
