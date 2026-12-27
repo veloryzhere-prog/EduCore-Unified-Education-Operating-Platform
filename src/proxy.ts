@@ -25,7 +25,9 @@ function legacyDestination(path:string){
 }
 function locationFor(request:NextRequest,path:string,cookies:RefreshedCookie[]=[]){
  const destination=request.nextUrl.pathname+request.nextUrl.search;
- const result=NextResponse.redirect(new URL(path+'?next='+encodeURIComponent(destination),request.url));
+ const target=new URL(path,request.url);
+ target.searchParams.set('next',destination);
+ const result=NextResponse.redirect(target);
  for(const cookie of cookies)result.cookies.set(cookie.name,cookie.value,cookie.options);
  return result;
 }
@@ -63,7 +65,7 @@ export async function proxy(request:NextRequest){
  if(protectedRoute){
   const {data:{user},error}=await supabase.auth.getUser();
   if(error||!user)return locationFor(request,'/auth',refreshed);
-  if(!user.phone_confirmed_at)return locationFor(request,'/auth/complete-profile',refreshed);
+  if(!user.phone_confirmed_at)return locationFor(request,'/?verifyMobile=1',refreshed);
   response.headers.set('Cache-Control','private, no-store');
   return response;
  }
