@@ -1,10 +1,96 @@
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
 import {uiSession} from '@/lib/ui-session';
-import {BookOpen,FileText,ClipboardCheck,PlayCircle,MessagesSquare,CalendarDays,GraduationCap,ArrowRight,CheckCircle2,MonitorPlay} from 'lucide-react';
+import {ArrowRight,BookOpen,CalendarDays,ClipboardCheck,GraduationCap,Headphones,MonitorPlay,MessagesSquare,PlayCircle,Sparkles} from 'lucide-react';
 import {PWNav,PWFooter} from '@/components/pw-reference/navigation';
-import {PWBanner} from '@/components/pw-reference/banner';
+
 export const dynamic='force-dynamic';
-const examCategories=[{title:'NEET',chips:['Class 11','Class 12','Dropper','Dropper+'],href:'/batches?category=neet'},{title:'IIT JEE',chips:['Class 11','Class 12','Dropper','Dropper+'],href:'/batches?category=jee'},{title:'School Preparation',chips:['Class 11','Class 12','Boards','More'],href:'/batches?category=class-11'}];
-const features=[{icon:MonitorPlay,title:'Scheduled Classes',description:'Interactive classroom sessions',href:'/dashboard'},{icon:ClipboardCheck,title:'Practice Tests',description:'Tests, sample papers & notes',href:'/mock-tests'},{icon:MessagesSquare,title:'Doubt Solving',description:'Batch discussions',href:'/dashboard'},{icon:CalendarDays,title:'Study Planner',description:'Your academic schedule',href:'/dashboard'}];
-export default async function Home(){const session=await uiSession();if(session.signedIn||session.preview)redirect('/home');const signedIn=session.signedIn;return <div className="pw-reference"><PWNav signedIn={signedIn}/><main id="main"><PWBanner/><section className="bhart-section"><div className="bhart1"><div className="bhart11"><div className="bhart11-1"><h1>Bharat's <strong className="trust">Trusted &amp; Affordable</strong> Educational Platform</h1></div><div className="bhart11-2"><p>Unlock your potential with EduCore — a connected learning solution for your preparation.</p></div><div className="bhart11-3"><Link className="getstart" href={signedIn?'/dashboard':'/login'}>Get Started</Link></div></div><div className="bhart12"><div className="pw-learning-illustration" aria-hidden="true"><div className="pw-illustration-orbit"/><div className="pw-illustration-circle"><GraduationCap size={112} strokeWidth={1.2}/></div><div className="pw-illustration-note"><BookOpen size={36}/><b>Learn</b></div><div className="pw-illustration-test"><ClipboardCheck size={36}/><b>Practice</b></div><div className="pw-illustration-video"><PlayCircle size={36}/><b>Revise</b></div></div></div></div></section><div className="bhart2">{features.map(({icon:Icon,title,description,href},i)=><Link className="daily" href={href} key={title}><div className="daily1"><Icon size={58} strokeWidth={1.5}/></div><div className="daily1"><b>{title}</b></div><div className="daily1">{description}</div></Link>)}</div><section className="exam-categories"><h2>Exam Categories</h2><div className="exam-categories-1"><p>Find the exam category you are preparing for.</p></div><div className="exam-categories-2">{examCategories.map(c=><article className="neet-iit" key={c.title}><div className="neet-iit-1"><h3>{c.title}</h3></div><div className="neet-iit-11">{c.chips.map(chip=><Link href={c.title==='School Preparation'&&chip==='Class 12'?'/batches?category=class-12':c.href} className="class11" key={chip}>{chip}</Link>)}</div><Link className="neet-iit-111" href={c.href}>Explore Category <ArrowRight size={20}/></Link></article>)}</div></section><Link className="viewAll" href="/batches">View All Categories</Link><section className="bakground-vdo"><div className="pw-classroom-backdrop"><MonitorPlay size={160} strokeWidth={1}/></div><div className="explore-vdo"><div className="explore-tech"><h4>Explore Tech-Enabled Learning</h4></div><div className="explore-tech"><p>Discover your learning experience</p></div><div className="explore-tech explore-tech1"><h5>Find the right learning resources</h5><p>Choose from the academic tools available to you.</p><div className="explore-tech11-3">{[{title:'Study Notes',href:'/notes',icon:BookOpen},{title:'PYQs',href:'/pyqs',icon:FileText},{title:'Mock Tests',href:'/mock-tests',icon:ClipboardCheck},{title:'Lectures',href:'/video-lectures',icon:PlayCircle}].map(({title,href,icon:Icon})=><Link className="kota" href={href} key={href}><Icon size={36}/><div className="kota2">{title}</div></Link>)}</div><Link className="view-more" href="/batches">View More</Link></div></div></section><section className="platform-section"><h4>A Platform Built for Students</h4><p>Explore your preparation tools and track your progress.</p><div className="platform2">{[{title:'Study',desc:'Study Materials',href:'/notes',color:'#fff3e3',icon:BookOpen},{title:'Practice',desc:'Mock Tests',href:'/mock-tests',color:'#ffeded',icon:ClipboardCheck},{title:'Watch',desc:'Video Lectures',href:'/video-lectures',color:'#e3faff',icon:PlayCircle},{title:'Revise',desc:'Previous Papers',href:'/pyqs',color:'#ede8ff',icon:FileText}].map(({title,desc,href,color,icon:Icon})=><Link className="million" style={{backgroundColor:color}} href={href} key={title}><h3>{title}</h3><p>{desc}</p><Icon size={60} strokeWidth={1.4}/></Link>)}</div><Link className="get-started" href="/login">Get Started</Link></section><section className="academic-section"><h4>Academic Excellence : Progress</h4><p>Access your own academic reports and results.</p><div className="academic11">{['JEE','NEET','Class 11','Class 12'].map((c,i)=><Link className="span-aced" key={c} href={'/batches?category='+['jee','neet','class-11','class-12'][i]}>{c}</Link>)}</div><div className="academic12"><p>No verified public topper results have been published yet.</p><Link href="/tests" className="get-started">View My Tests</Link></div></section><section className="join-section"><div className="join1"><div className="join11"><div className="join-text"><h5>Join the EduCore learning platform today!</h5></div>{['Scheduled classes and study resources','Dashboard for progress tracking','Practice questions and examinations'].map(t=><div className="join-text" key={t}><CheckCircle2 size={22}/><p>{t}</p></div>)}</div><div className="join12"><Link className="get-started" href="/dashboard">Open Dashboard</Link></div></div><div className="join2"><div className="pw-dashboard-mark"><GraduationCap size={78}/><strong>EduCore</strong></div></div></section><section className="study-resources-section"><h3>Study Resources</h3><p>A diverse array of learning materials to enhance your educational journey.</p><div className="book">{[{title:'Reference Lessons',text:'Read introductory explanations and worked examples.',href:'/study',icon:BookOpen,color:'#fff3e3'},{title:'Previous Year Papers',text:'Explore published question papers by year and subject.',href:'/pyqs',icon:FileText,color:'#e3faff'},{title:'Notes',text:'Browse published study material by exam and class.',href:'/notes',icon:BookOpen,color:'#ede8ff'}].map(({title,text,href,icon:Icon,color})=><Link className="book1" style={{backgroundColor:color}} key={title} href={href}><h3>{title}</h3><p>{text}</p><Icon size={64} strokeWidth={1.4}/></Link>)}</div></section><h2 className="pw-family">Join The EduCore Family, Today!</h2></main><PWFooter/></div>}
+
+const image={
+ hero:'https://images.unsplash.com/photo-1681927819878-8911f99b4d45?auto=format&fit=crop&w=1200&q=85',
+ side:'https://images.unsplash.com/photo-1769650796436-374ab20c856c?auto=format&fit=crop&w=560&q=82',
+ group:'https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=900&q=82'
+};
+const courses=[
+ {title:'IIT JEE',sub:'Build strong concepts. Practise with purpose.',tag:'ENGINEERING ENTRANCE',href:'/batches?category=jee',image:image.group,alt:'Students collaborating around a laptop in a university classroom',tone:'lilac'},
+ {title:'NEET',sub:'Make every topic easier to understand and revise.',tag:'MEDICAL ENTRANCE',href:'/batches?category=neet',image:image.hero,alt:'Student reading a book in a library',tone:'peach'},
+ {title:'School preparation',sub:'A steadier approach to Class 11, 12 and boards.',tag:'SCHOOL LEARNING',href:'/batches?category=class-11',image:image.side,alt:'Student studying with a book in a library',tone:'sage'}
+];
+const features=[
+ {icon:MonitorPlay,title:'Live & scheduled classes',description:'Keep lessons and your timetable close.',href:'/lectures'},
+ {icon:ClipboardCheck,title:'Practice & assessments',description:'Test your understanding as you go.',href:'/mock-tests'},
+ {icon:MessagesSquare,title:'Doubts & discussions',description:'Find help when a concept needs another look.',href:'/doubts'},
+ {icon:CalendarDays,title:'A clearer study plan',description:'Stay close to upcoming learning sessions.',href:'/calendar'}
+];
+const tools=[
+ {icon:BookOpen,title:'Study notes',text:'Chapter-wise material and learning resources.',href:'/notes'},
+ {icon:FileTextIcon,title:'Previous year papers',text:'Explore questions and prepare with context.',href:'/pyqs'},
+ {icon:PlayCircle,title:'Video lectures',text:'Revisit concepts at your own pace.',href:'/video-lectures'},
+ {icon:ClipboardCheck,title:'Mock tests',text:'Practise with the available test experience.',href:'/mock-tests'}
+];
+function FileTextIcon({size=22}:{size?:number}){return <BookOpen size={size}/>}
+
+export default async function Home(){
+ const session=await uiSession();
+ if(session.signedIn||session.preview)redirect('/home');
+ return <div className="pw-reference ec-editorial-site">
+  <PWNav/>
+  <main id="main">
+   <section className="ec-editorial-hero">
+    <div className="ec-editorial-hero-inner">
+     <div className="ec-editorial-copy">
+      <p className="ec-editorial-eyebrow"><span/> A thoughtful way to learn</p>
+      <h1>Learning with <em>EduCore.</em></h1>
+      <p className="ec-editorial-intro">Make space for better learning. Discover courses, attend classes, practise what you know and keep moving towards your goals.</p>
+      <div className="ec-editorial-actions">
+       <Link href="/batches" className="ec-editorial-primary">Explore courses <ArrowRight size={16}/></Link>
+       <Link href="/study" className="ec-editorial-secondary">Start with free learning</Link>
+      </div>
+      <div className="ec-editorial-proof">
+       <span><BookOpen size={15}/> Learn at your pace</span>
+       <i/>
+       <span><GraduationCap size={16}/> JEE · NEET · Boards</span>
+      </div>
+     </div>
+     <div className="ec-hero-collage" aria-label="Students learning and reading">
+      <div className="ec-hero-blob" aria-hidden="true"/>
+      <div className="ec-hero-photo ec-hero-photo-main"><img src={image.hero} alt="A smiling student reading a book in a library" width="900" height="1120" fetchPriority="high"/></div>
+      <div className="ec-hero-photo ec-hero-photo-side"><img src={image.side} alt="A student reading in a library" width="560" height="700" loading="lazy"/></div>
+      <div className="ec-hero-floating-note"><span className="ec-note-icon"><Sparkles size={16}/></span><div><small>YOUR NEXT CHAPTER</small><strong>Start with one good lesson.</strong></div></div>
+      <div className="ec-hero-side-caption"><small>LEARN · PRACTISE · GROW</small><strong>A little progress, every day.</strong><span>Explore your learning path <ArrowRight size={13}/></span></div>
+      <span className="ec-hero-doodle ec-doodle-star" aria-hidden="true">✳</span>
+      <span className="ec-hero-doodle ec-doodle-wave" aria-hidden="true">〰</span>
+      <span className="ec-hero-orbit" aria-hidden="true"/>
+     </div>
+    </div>
+   </section>
+
+   <section className="ec-editorial-courses">
+    <div className="ec-editorial-section-heading">
+     <div><p className="ec-editorial-eyebrow"><span/> FIND YOUR DIRECTION</p><h2>Popular courses</h2><p>Start with a learning path that feels right for you.</p></div>
+     <Link href="/batches" className="ec-editorial-view-all">View all courses <ArrowRight size={15}/></Link>
+    </div>
+    <div className="ec-editorial-course-grid">
+     {courses.map((course,index)=><article className={'ec-editorial-course-card '+course.tone} key={course.title}>
+      <Link href={course.href} className="ec-course-image" aria-label={'Explore '+course.title}><img src={course.image} alt={course.alt} width="900" height="600" loading="lazy"/><span className="ec-course-number">0{index+1}</span><span className="ec-course-image-arrow"><ArrowRight size={17}/></span></Link>
+      <div className="ec-course-copy"><small>{course.tag}</small><h3>{course.title}</h3><p>{course.sub}</p><Link href={course.href}>Explore course <ArrowRight size={15}/></Link></div>
+     </article>)}
+    </div>
+   </section>
+
+   <section className="ec-editorial-benefits">
+    <div className="ec-benefits-heading"><p className="ec-editorial-eyebrow"><span/> THE LEARNING EXPERIENCE</p><h2>Everything you need to keep learning.</h2><p>Useful tools, connected in one calm and focused space.</p></div>
+    <div className="ec-benefits-grid">{features.map(({icon:Icon,title,description,href},index)=><Link href={href} key={title} className="ec-benefit-item"><span className="ec-benefit-index">0{index+1}</span><span className="ec-benefit-icon"><Icon size={22}/></span><strong>{title}</strong><p>{description}</p><ArrowRight className="ec-benefit-arrow" size={17}/></Link>)}</div>
+   </section>
+
+   <section className="ec-editorial-tools">
+    <div className="ec-tools-panel">
+     <div><p className="ec-editorial-eyebrow"><span/> YOUR STUDY SPACE</p><h2>Make learning feel a little more <em>your own.</em></h2><p>Move between explanations, practice and revision without losing your rhythm.</p><Link href="/study" className="ec-editorial-light-link">Open study library <ArrowRight size={15}/></Link></div>
+     <div className="ec-tools-list">{tools.map(({icon:Icon,title,text,href})=><Link href={href} key={title}><span><Icon size={19}/></span><div><strong>{title}</strong><small>{text}</small></div><ArrowRight size={15}/></Link>)}</div>
+    </div>
+   </section>
+   <section className="ec-editorial-cta"><div><p className="ec-editorial-eyebrow"><span/> A GOOD PLACE TO BEGIN</p><h2>Your next step can start today.</h2><p>Explore available courses or begin with the free study library.</p></div><div><Link href="/batches" className="ec-editorial-primary">Find a course <ArrowRight size={16}/></Link><Link href="/study" className="ec-editorial-secondary">Browse free learning</Link></div></section>
+  </main>
+  <PWFooter/>
+ </div>
+}
