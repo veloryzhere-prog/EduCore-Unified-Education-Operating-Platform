@@ -54,7 +54,7 @@ void main(){
   float distanceToSurface=0.0;
   bool hit=false;
 
-  for(int i=0;i<78;i++){
+  for(int i=0;i<64;i++){
     vec3 p=ro+rd*travel;
     distanceToSurface=sceneDistance(p);
     if(distanceToSurface<.0012){hit=true;break;}
@@ -158,7 +158,7 @@ export function LearningMotionScene(){
 
     const render=(now:number)=>{
       const rect=canvas.getBoundingClientRect();
-      const dpr=Math.min(window.devicePixelRatio||1,1.6);
+      const coarsePointer=window.matchMedia('(pointer: coarse)').matches;\n      const dpr=Math.min(window.devicePixelRatio||1,coarsePointer?1:1.25);
       const nextWidth=Math.max(1,Math.round(rect.width*dpr));
       const nextHeight=Math.max(1,Math.round(rect.height*dpr));
       if(nextWidth!==width||nextHeight!==height){
@@ -183,16 +183,35 @@ export function LearningMotionScene(){
       if(reducedMotion.matches)render(performance.now());
       else{started=performance.now();frame=window.requestAnimationFrame(animate);}
     };
-    const resizeObserver=new ResizeObserver(()=>render(performance.now()));
+    let inView=false;
+    const startAnimation=()=>{
+      if(!inView||document.hidden)return;
+      if(reducedMotion.matches){render(performance.now());return;}
+      if(!frame){started=performance.now();frame=window.requestAnimationFrame(animate);}
+    };
+    const onVisibilityChange=()=>{
+      if(document.hidden){window.cancelAnimationFrame(frame);frame=0;}
+      else startAnimation();
+    };
+    const visibilityObserver=new IntersectionObserver(entries=>{
+      inView=entries.some(entry=>entry.isIntersecting);
+      if(inView)startAnimation();
+      else{window.cancelAnimationFrame(frame);frame=0;}
+    },{threshold:.01});
+    const resizeObserver=new ResizeObserver(()=>{
+      if(inView||reducedMotion.matches)render(performance.now());
+    });
+    visibilityObserver.observe(canvas);
     resizeObserver.observe(canvas);
     reducedMotion.addEventListener('change',onMotionChange);
-    if(reducedMotion.matches)render(performance.now());
-    else frame=window.requestAnimationFrame(animate);
+    document.addEventListener('visibilitychange',onVisibilityChange);
 
     return ()=>{
       window.cancelAnimationFrame(frame);
+      visibilityObserver.disconnect();
       resizeObserver.disconnect();
       reducedMotion.removeEventListener('change',onMotionChange);
+      document.removeEventListener('visibilitychange',onVisibilityChange);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     };
