@@ -36,9 +36,11 @@ test('registration, email login and phone OTP all use a safe next path',()=>{
   assert.ok(auth.includes('Confirm password'));
   assert.ok(auth.includes('Continue with Google'));
   assert.ok(callback.includes("'/auth/complete-profile?next='"));
+  assert.ok(callback.includes('token_hash')&&callback.includes('verifyOtp({token_hash:tokenHash,type:emailType})'));
   assert.ok(cont.includes('user.phone_confirmed_at'));
   assert.ok(helper.includes('function normalizeIndianMobile'));
   assert.ok(helper.includes('value.startsWith(\'//\')'));
+  assert.ok(helper.includes("url.pathname==='/auth/continue'"));
 });
 
 test('student routes require a Supabase session and a verified mobile number',()=>{
