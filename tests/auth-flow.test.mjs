@@ -160,3 +160,14 @@ test('finance navigation uses its dedicated role menu and MFA retains requested 
   assert.ok(action.includes('redirect(next)'));
   assert.ok(enrollment.includes('router.replace(next)'));
 });
+
+
+test('account profile exposes verified mobile status and local/global session controls',()=>{
+  const actions=read('src/app/auth/actions.ts');
+  const profile=read('src/app/profile/page.tsx');
+  assert.ok(actions.includes("signOut({scope:'local'})"));
+  assert.ok(actions.includes("signOut({scope:'global'})"));
+  assert.ok(profile.includes('user.phone_confirmed_at'));
+  assert.ok(profile.includes('Security & sessions'));
+  assert.ok(profile.includes('signOutEverywhere'));
+});
