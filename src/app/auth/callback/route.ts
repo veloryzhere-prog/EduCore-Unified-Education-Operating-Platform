@@ -1,6 +1,6 @@
 import {NextRequest} from 'next/server';
 import {oauthClient,oauthOrigin,oauthRedirect} from '@/lib/supabase/oauth-route';
-import {safeNextPath} from '@/lib/auth-redirect';
+import {normalizeIndianMobile,safeNextPath} from '@/lib/auth-redirect';
 
 export const dynamic='force-dynamic';
 type EmailOtpType='signup'|'invite'|'magiclink'|'recovery'|'email_change'|'email';
@@ -35,9 +35,10 @@ export async function GET(request:NextRequest){
   const next=safeNextPath(request.nextUrl.searchParams.get('next'));
   const {data:{user},error:userError}=await supabase.auth.getUser();
   if(userError||!user){response.headers.set('Location','/auth?error=session');return response;}
+  const metadataPhone=typeof user.user_metadata?.phone_number==='string'?normalizeIndianMobile(user.user_metadata.phone_number):null;
   const destination=user.phone_confirmed_at
    ?'/auth/continue?next='+encodeURIComponent(next)
-   :'/auth/complete-profile?next='+encodeURIComponent(next);
+   :'/?verifyMobile=1'+(metadataPhone?'&phone='+encodeURIComponent(metadataPhone):'')+'&next='+encodeURIComponent(next);
   response.headers.set('Location',destination);
   return response;
  }catch(error){
