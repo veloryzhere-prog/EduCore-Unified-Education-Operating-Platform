@@ -27,7 +27,7 @@ export default async function CompleteProfile({searchParams}:{searchParams:Promi
     {message&&<p role="alert" className="pw-login-message">{message}</p>}
     {!sent?<form className="pw-login-form" action={requestMobileVerification}>
       <input type="hidden" name="next" value={next}/>
-      <label className="enter2"><span>Mobile number (required)</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" defaultValue={phone} placeholder="+91 98765 43210" pattern="(?:\+91)?[6-9][0-9]{9}" maxLength={13} required/></label>
+      <label className="enter2"><span>Mobile number (required)</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" defaultValue={phone} placeholder="9876543210" pattern="(?:\+91)?[6-9][0-9]{9}" maxLength={13} required/></label>
       <button className="pw-login-submit" type="submit"><Smartphone size={17}/> Send verification code</button>
     </form>:<form className="pw-login-form" action={verifyMobileVerification}>
       <input type="hidden" name="next" value={next}/><input type="hidden" name="phone" value={phone}/>
