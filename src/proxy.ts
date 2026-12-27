@@ -13,8 +13,15 @@ const protectedRoots=[
  '/certificates','/account','/teacher','/parent','/admin','/finance','/institution-workspaces',
  '/learning','/classes','/assessments','/discussions','/whiteboard','/calendar','/commerce','/security'
 ];
-function needsAuth(path:string){
- return protectedRoots.some(root=>path===root||path.startsWith(root+'/'));
+function needsAuth(path:string){return protectedRoots.some(root=>path===root||path.startsWith(root+'/'))}
+
+function legacyDestination(path:string){
+ if(path==='/batch'||path.startsWith('/batch/'))return '/my-batches';
+ if(path==='/lectures'||path==='/lecture'||path.startsWith('/lecture/'))return '/video-lectures';
+ if(path==='/py')return '/pyqs';
+ if(['/mock-tests','/practice','/dpp'].some(root=>path===root||path.startsWith(root+'/')))return '/tests';
+ if(['/library','/books','/question-bank','/formula-sheets','/flashcards','/ncert','/revision','/saved-questions','/mistakes'].some(root=>path===root||path.startsWith(root+'/')))return '/resources';
+ return null;
 }
 function locationFor(request:NextRequest,path:string,cookies:RefreshedCookie[]=[]){
  const destination=request.nextUrl.pathname+request.nextUrl.search;
@@ -26,18 +33,20 @@ function locationFor(request:NextRequest,path:string,cookies:RefreshedCookie[]=[
 export async function proxy(request:NextRequest){
  let response=NextResponse.next({request});
  const refreshed:RefreshedCookie[]=[];
+ const pathname=request.nextUrl.pathname;
+ // Old sample-data routes now resolve to the real, published learning catalogues.
+ const legacy=legacyDestination(pathname);
+ if(legacy){
+  const destination=new URL(legacy,request.url);
+  destination.search=request.nextUrl.search;
+  return NextResponse.redirect(destination);
+ }
  // OAuth endpoints manage their own PKCE and redirect cookies.
- if(request.nextUrl.pathname==='/auth/google'||request.nextUrl.pathname==='/auth/callback')return response;
- const protectedRoute=needsAuth(request.nextUrl.pathname);
- const hasAuth=request.cookies.getAll().some(c=>/^sb-.*-auth-token(?:\.\d+)?$/.test(c.name));
- if(!hasAuth){
-  if(protectedRoute)return locationFor(request,'/auth');
-  return response;
- }
- if(!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||!process.env.NEXT_PUBLIC_SUPABASE_URL){
-  if(protectedRoute)return locationFor(request,'/auth');
-  return response;
- }
+ if(pathname==='/auth/google'||pathname==='/auth/callback')return response;
+ const protectedRoute=needsAuth(pathname);
+ const hasAuth=request.cookies.getAll().some(cookie=>/^sb-.*-auth-token(?:\.\d+)?$/.test(cookie.name));
+ if(!hasAuth){if(protectedRoute)return locationFor(request,'/auth');return response}
+ if(!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||!process.env.NEXT_PUBLIC_SUPABASE_URL){if(protectedRoute)return locationFor(request,'/auth');return response}
  const {url,key}=publicConfig();
  const supabase=createServerClient(url,key,{
   cookies:{
@@ -62,4 +71,4 @@ export async function proxy(request:NextRequest){
  response.headers.set('Cache-Control','private, no-store');
  return response;
 }
-export const config={matcher:['/((?!_next/static|_next/image|favicon.ico|.*\.(?:svg|png|jpg|jpeg|gif|webp)$).*)']};
+export const config={matcher:['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)']};
