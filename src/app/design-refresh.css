@@ -2112,3 +2112,6 @@ body{font-size:14px}
  .ed-header nav{gap:16px}
  .ed-footer{grid-template-columns:repeat(2,minmax(0,1fr));padding:32px 18px}
 }
+
+.ec-image-credit a{color:#79658e;text-decoration:underline;text-underline-offset:3px}
+.ec-image-credit a:hover{color:#4e3c61}
