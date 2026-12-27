@@ -35,7 +35,7 @@ const resources=[
 export default async function Home(){
   const session=await uiSession();
   return <LandingAuthGate signedIn={session.signedIn} phoneVerified={session.phoneVerified}><div className="pw-reference ec-pw-home">
-    <EduCoreLandingNav signedIn={Boolean(session.signedIn||session.preview)}/>
+    <EduCoreLandingNav signedIn={session.signedIn}/>
     <main id="main">
       <LandingPromoBanner/>
       <section className="ec-pw-hero-wrap" aria-labelledby="ec-pw-hero-title">
