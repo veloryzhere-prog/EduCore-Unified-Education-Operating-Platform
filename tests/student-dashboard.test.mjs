@@ -12,7 +12,8 @@ test('student dashboard follows the supplied three-row reference composition',()
   assert.ok(home.includes(selector),'missing reference dashboard element: '+selector);
  }
  assert.ok(home.includes('DashboardReferenceFrame'));
- assert.ok(home.includes('selectedBatchId'));
+ assert.ok(home.includes('query.batch'));
+ assert.ok(home.includes('query.month'));
  assert.ok(home.includes('name="batch"'));
  assert.ok(homeRoute.includes('batch?:string'));
  assert.ok(studyRoute.includes('batch?:string'));
