@@ -6,6 +6,8 @@ import {
 } from 'lucide-react';
 import {EduCoreLandingNav} from '@/components/public/landing-navigation';
 import {LandingPromoBanner} from '@/components/public/landing-promo-banner';
+import {LandingAuthGate} from '@/components/public/landing-auth-gate';
+import {LandingPhoneLogin} from '@/components/public/landing-phone-login';
 import {PWFooter} from '@/components/pw-reference/navigation';
 
 export const dynamic='force-dynamic';
@@ -32,7 +34,7 @@ const resources=[
 
 export default async function Home(){
   const session=await uiSession();
-  return <div className="pw-reference ec-pw-home">
+  return <LandingAuthGate signedIn={session.signedIn} phoneVerified={session.phoneVerified}><div className="pw-reference ec-pw-home">
     <EduCoreLandingNav signedIn={Boolean(session.signedIn||session.preview)}/>
     <main id="main">
       <LandingPromoBanner/>
@@ -41,10 +43,7 @@ export default async function Home(){
           <div className="ec-pw-hero-copy">
             <h1 id="ec-pw-hero-title">A MORE <em>CONNECTED</em><br/>LEARNING PLATFORM</h1>
             <p>Classes, practice and support—all in one learning space.</p>
-            <form className="ec-pw-phone-form" action="/login" method="get">
-              <span>+91</span><input type="tel" name="phone" inputMode="numeric" autoComplete="tel-national" maxLength={10} pattern="[0-9]{10}" placeholder="Enter mobile number" aria-label="Enter mobile number" required/>
-              <button type="submit" aria-label="Continue with mobile number"><ArrowRight size={19}/></button>
-            </form>
+            <LandingPhoneLogin/>
             <div className="ec-pw-app-badges" aria-label="EduCore app information">
               <span><b>▶</b><span><small>GET STARTED ON</small><strong>EduCore Web</strong></span></span>
               <span><b>◉</b><span><small>STUDY FROM</small><strong>Any device</strong></span></span>
@@ -101,5 +100,5 @@ export default async function Home(){
       <section className="ec-pw-final-cta"><div><span className="ec-pw-eyebrow">START WITH YOUR NEXT STEP</span><h2>Make your next study session count.</h2><p>Find a programme and build a learning routine that works for you.</p></div><Link href="/batches">Explore programmes <ArrowRight size={16}/></Link></section>
     </main>
     <PWFooter/>
-  </div>;
+  </div></LandingAuthGate>;
 }
