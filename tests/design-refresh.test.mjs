@@ -52,5 +52,6 @@ test('the motion layer is dimensional, responsive and respects reduced motion', 
   assert.ok(css.includes('@keyframes ec-jelly-pulse'), 'liquid 3D form animates');
   assert.ok(css.includes('@media(max-width:560px)'), 'phone camera/layout breakpoint exists');
   assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'), 'reduced motion is respected');
+  assert.doesNotMatch(css, /\\[class\\*="[^"]*\\[[^"]*"/, 'Tailwind arbitrary-value brackets must not appear inside CSS attribute-selector strings');
   assert.equal((css.match(/{/g)||[]).length, (css.match(/}/g)||[]).length, 'CSS blocks are balanced');
 });
