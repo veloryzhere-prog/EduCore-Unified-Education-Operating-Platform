@@ -158,7 +158,8 @@ export function LearningMotionScene(){
 
     const render=(now:number)=>{
       const rect=canvas.getBoundingClientRect();
-      const coarsePointer=window.matchMedia('(pointer: coarse)').matches;\n      const dpr=Math.min(window.devicePixelRatio||1,coarsePointer?1:1.25);
+      const coarsePointer=window.matchMedia('(pointer: coarse)').matches;
+      const dpr=Math.min(window.devicePixelRatio||1,coarsePointer?1:1.25);
       const nextWidth=Math.max(1,Math.round(rect.width*dpr));
       const nextHeight=Math.max(1,Math.round(rect.height*dpr));
       if(nextWidth!==width||nextHeight!==height){
