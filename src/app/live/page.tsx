@@ -21,7 +21,7 @@ export default async function LiveClasses(){
  const validBatches=(batchResult.data||[]).filter(batch=>enrollments.some(row=>row.org_id===batch.org_id&&row.batch_id===batch.id));
  const rows=(classResult.data||[]).filter(row=>validBatches.some(batch=>batch.org_id===row.org_id&&batch.id===row.batch_id));
  const failed=!!(enrollmentResult.error||classResult.error||batchResult.error);
- return <StudyFrame email={user.email} active="lectures">
+ return <StudyFrame email={user.email} active="classes">
   <div className="ec-app-page">
    <header className="ec-page-heading"><div><span className="ec-overview-eyebrow">YOUR SCHEDULE</span><h1>Live classes</h1><p>Published classroom sessions from your active enrolments.</p></div></header>
    {failed?<section className="ec-surface"><h2>Class schedule unavailable</h2><p>We could not load your enrolled class sessions. Please refresh or contact your institution.</p></section>:rows.length?<div className="grid gap-3 md:grid-cols-2">{rows.map(row=>{
