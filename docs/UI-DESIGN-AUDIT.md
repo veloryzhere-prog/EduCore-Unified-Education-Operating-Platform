@@ -80,7 +80,7 @@ The design refresh is presentation-focused. Existing route logic, Supabase acces
 
 ### Photography
 
-The landing uses Unsplash CDN photography and includes a footer credit for the identified photographers. Images are fetched remotely; no binary image assets were added to the repository.
+The landing uses remote Unsplash CDN imagery and links to the provider's license. Individual photographer metadata is not asserted without source verification. No binary image assets were added to the repository.
 
 ## Verification boundary
 
