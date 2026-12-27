@@ -67,7 +67,7 @@ export async function verifyPhoneLogin(form:FormData){
  const phone=normalizeIndianMobile(String(form.get('phone')||''));
  const token=String(form.get('token')||'').trim();
  const next=safeNextPath(String(form.get('next')||'/home'));
- if(!phone||!/^\\d{6}$/.test(token))redirect('/auth?mode=phone&error=otp&next='+nextQuery(next));
+ if(!phone||!/^\d{6}$/.test(token))redirect('/auth?mode=phone&error=otp&next='+nextQuery(next));
  const s=await serverClient();
  const {error}=await s.auth.verifyOtp({phone,token,type:'sms'});
  if(error)redirect('/auth?mode=phone&error=otp&phone='+encodeURIComponent(phone)+'&next='+nextQuery(next));
@@ -103,7 +103,7 @@ export async function verifyMobileVerification(form:FormData){
  const phone=normalizeIndianMobile(String(form.get('phone')||''));
  const token=String(form.get('token')||'').trim();
  const next=safeNextPath(String(form.get('next')||'/home'));
- if(!phone||!/^\\d{6}$/.test(token))redirect('/auth/complete-profile?error=otp&next='+nextQuery(next));
+ if(!phone||!/^\d{6}$/.test(token))redirect('/auth/complete-profile?error=otp&next='+nextQuery(next));
  const s=await serverClient();
  const {error}=await s.auth.verifyOtp({phone,token,type:'phone_change'});
  if(error)redirect('/auth/complete-profile?error=otp&phone='+encodeURIComponent(phone)+'&sent=1&next='+nextQuery(next));
