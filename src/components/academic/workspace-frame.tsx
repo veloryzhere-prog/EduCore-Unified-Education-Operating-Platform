@@ -4,7 +4,6 @@ import {BookOpen,FileCheck2,PenTool,MessagesSquare,CalendarDays,GraduationCap,Ch
 import {Brand} from '@/components/consumer/navigation';
 import {signOut} from '@/app/auth/actions';
 import {StudyFrame} from '@/components/study/studio';
-import {StudentBatchContext} from './student-batch-context';
 
 const links=[{href:'/classes',label:'Classes',icon:CalendarDays},{href:'/learning',label:'Courses & lessons',icon:BookOpen},{href:'/assessments',label:'Tests & assignments',icon:FileCheck2},{href:'/calendar',label:'Schedule',icon:CalendarDays},{href:'/discussions',label:'Doubts & discussions',icon:MessagesSquare},{href:'/whiteboard',label:'Whiteboards',icon:PenTool}];
 type Batch={id:string;title:string};
@@ -24,7 +23,7 @@ export function WorkspaceFrame({org,batch,batches=[],active,title,description,st
   return <StudyFrame active={activeKey}>
    <div className="ec-academic-student-context">
     <div><span>MY LEARNING</span><strong>{title}</strong></div>
-    <StudentBatchContext active={active} org={org} batch={batch} batches={batches}/>
+    {batches.length>0&&<details className="ec-academic-student-batch"><summary><span>ACTIVE BATCH</span><strong>{selected?.title||'Choose a batch'}</strong><ChevronDown size={15}/></summary><div>{batches.map(x=><Link key={x.id} aria-current={x.id===batch?'page':undefined} href={active+'?org='+encodeURIComponent(org)+'&batch='+encodeURIComponent(x.id)}>{x.title}</Link>)}</div></details>}
    </div>
    <header className="ec-academic-student-heading"><span>COURSE WORKSPACE</span><h1>{title}</h1><p>{description}</p></header>
    <div className="academy-body ec-academic-student-body">{children}</div>
