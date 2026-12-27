@@ -15,14 +15,15 @@ test('one compact shared design layer loads after page styles',()=>{
   assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,'CSS blocks balance');
 });
 
-test('public homepage uses a single real-time 3D artwork and keeps course navigation',()=>{
+test('public homepage follows the EduCore editorial layout and uses one real-time 3D artwork',()=>{
   const home=read('src/app/page.tsx');
   const scene=read('src/components/visual/learning-motion-scene.tsx');
-  const nav=read('src/components/pw-reference/navigation.tsx');
-  assert.ok(home.includes('ec-home-hero'));
-  assert.ok(home.includes('ec-home-course-grid'));
-  assert.ok(home.includes('<LearningMotionScene/>'));
-  assert.ok(home.includes("redirect('/home')"));
+  const nav=read('src/components/public/landing-navigation.tsx');
+  assert.ok(home.includes('ec-landing-hero'));
+  assert.ok(home.includes('ec-landing-exam-grid'));
+  assert.equal((home.match(/<LearningMotionScene\/>/g)||[]).length,1,'one focal 3D scene');
+  assert.ok(home.includes("const session=await uiSession()"),'public homepage reads the session for contextual navigation');
+  assert.ok(!home.includes("redirect('/home')"),'signed-in visitors can still see the public landing page');
   assert.ok(scene.includes("getContext('webgl'"));
   assert.ok(scene.includes('sceneDistance'));
   assert.ok(scene.includes('surfaceNormal'));
@@ -33,7 +34,8 @@ test('public homepage uses a single real-time 3D artwork and keeps course naviga
   assert.ok(!scene.includes('ec-motion-float-card'),'no fake floating feature cards');
   assert.ok(nav.includes('action="/batches"'));
   assert.ok(nav.includes('name="q"'));
-  assert.ok(nav.includes('ec-mobile-navigation'));
+  assert.ok(nav.includes('ec-landing-mobile-menu'));
+  assert.ok(nav.includes('categoriesOpen'));
 });
 
 test('operational workspaces use content-first headers rather than repeated animated banners',()=>{
