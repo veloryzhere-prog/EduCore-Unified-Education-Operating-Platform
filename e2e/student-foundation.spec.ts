@@ -15,3 +15,15 @@ test('logo stays in the workspace and PY has a stable URL',async({page})=>{
  await page.locator('[data-ec-persistent-rail]').getByRole('link',{name:'Previous year papers'}).click();await expect(page).toHaveURL(/\/py$/);await expect(page.getByRole('heading',{name:'Previous Year Questions'})).toBeVisible();
 });
 
+test('mobile student navigation exposes five destinations and the More menu',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/home');
+ const dock=page.locator('.studio-mobile-bottom');
+ await expect(dock).toBeVisible();
+ for(const label of ['Home','Learn','Practice','Ask','More'])await expect(dock.getByText(label,{exact:true})).toBeVisible();
+ await dock.getByText('More',{exact:true}).click();
+ await expect(dock.getByRole('link',{name:'Digital library'})).toBeVisible();
+ await dock.getByRole('link',{name:'Digital library'}).click();
+ await expect(page).toHaveURL(/\/library$/);
+ await expect(dock).toBeVisible();
+});
