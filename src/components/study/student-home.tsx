@@ -13,7 +13,7 @@ function classTime(value:string){
 function taskDate(value:string|null){
  return value?new Date(value+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'No due date';
 }
-function StudentOverview({data}:{data:StudentData|null}){
+function StudentOverview({data,signedIn}:{data:StudentData|null;signedIn:boolean}){
  const batches=data?.batches||[];
  const classes=data?.classes||[];
  const tasks=[...(data?.tasks||[])].filter(t=>!t.done).sort((a,b)=>{
@@ -36,9 +36,9 @@ function StudentOverview({data}:{data:StudentData|null}){
    <div className="ec-overview-date"><CalendarDays size={17}/><span>{date}</span></div>
   </header>
   {data?.unavailable&&<p className="ec-overview-notice" role="status">Some learning information could not be refreshed. The records shown below may be incomplete.</p>}
-  <section className="ec-overview-stats" aria-label="Learning summary">
-   {stats.map(({label,value,detail,icon:Icon})=><article className="ec-overview-stat" key={label}><span className="ec-overview-stat-icon"><Icon size={19}/></span><div><strong>{value}</strong><span>{label}</span><small>{detail}</small></div></article>)}
-  </section>
+  {data&&<section className="ec-overview-stats" aria-label="Learning summary">
+   {stats.map(({label,value,detail,icon:Icon})=><article className="ec-overview-stat" key={label}><span className="ec-overview-stat-icon"><Icon size={19}/></span><div><strong>{data.unavailable?'—':value}</strong><span>{label}</span><small>{data.unavailable?'Temporarily unavailable':detail}</small></div></article>)}
+  </section>}
   <div className="ec-overview-layout">
    <div className="ec-overview-main">
     <section className="ec-overview-resume" aria-labelledby="ec-overview-resume-title">
@@ -55,19 +55,19 @@ function StudentOverview({data}:{data:StudentData|null}){
      {batches.length?<div className="ec-overview-course-grid">{batches.map((batch,index)=><article className={'ec-overview-course ec-overview-course-tone-'+(index%3)} key={batch.org_id+':'+batch.id}>
       <div className="ec-overview-course-cover"><span>ACTIVE ENROLLMENT</span><strong>{batch.title}</strong><GraduationCap size={31} strokeWidth={1.4}/></div>
       <div className="ec-overview-course-body"><p>Institution programme</p><Link href={scopedLink('/learning',batch.org_id,batch.id)}>Open course <ChevronRight size={15}/></Link></div>
-     </article>)}</div>:<div className="ec-overview-empty"><GraduationCap size={25}/><div><strong>{data?'No active courses yet':'Your learning space is not connected'}</strong><p>{data?'Your institution-assigned programmes will appear here when enrollment is activated.':'Sign in with your student account to view your personal courses, schedule and study plan.'}</p></div><Link href="/batches">Explore programmes <ArrowRight size={15}/></Link></div>}
+     </article>)}</div>:<div className="ec-overview-empty"><GraduationCap size={25}/><div><strong>{data?'No active courses yet':signedIn?'Your learning information is unavailable':'Your learning space is not connected'}</strong><p>{data?'Your institution-assigned programmes will appear here when enrollment is activated.':signedIn?'We could not load your account information. Refresh or contact support if this continues.':'Sign in with your student account to view your personal courses, schedule and study plan.'}</p></div><Link href="/batches">Explore programmes <ArrowRight size={15}/></Link></div>}
     </section>
    </div>
    <aside className="ec-overview-sidebar">
     <section className="ec-overview-panel" aria-labelledby="ec-overview-queue-title">
      <div className="ec-overview-panel-heading"><div><span className="ec-overview-kicker">STAY ON TRACK</span><h2 id="ec-overview-queue-title">My study plan</h2></div><span className="ec-overview-count">{tasks.length}</span></div>
      <p className="ec-overview-panel-description">Personal tasks you have added to your study plan.</p>
-     {tasks.length?<div className="ec-overview-task-list">{tasks.slice(0,5).map(task=><div className="ec-overview-task" key={task.id}><span className="ec-overview-task-dot"/><div><strong>{task.title}</strong><small><Clock3 size={13}/> {taskDate(task.due_on)}</small></div></div>)}</div>:<div className="ec-overview-panel-empty"><CheckCircle2 size={20}/><span>No pending tasks. Your study plan is clear.</span></div>}
+     {tasks.length?<div className="ec-overview-task-list">{tasks.slice(0,5).map(task=><div className="ec-overview-task" key={task.id}><span className="ec-overview-task-dot"/><div><strong>{task.title}</strong><small><Clock3 size={13}/> {taskDate(task.due_on)}</small></div></div>)}</div>:<div className="ec-overview-panel-empty"><CheckCircle2 size={20}/><span>{data?.unavailable?'Your study tasks are temporarily unavailable.':data?'No pending tasks. Your study plan is clear.':'Sign in to see your personal study tasks.'}</span></div>}
      <Link className="ec-overview-panel-link" href="/study#planner">Open study planner <ArrowRight size={15}/></Link>
     </section>
     <section className="ec-overview-panel" aria-labelledby="ec-overview-classes-title">
      <div className="ec-overview-panel-heading"><div><span className="ec-overview-kicker">YOUR SCHEDULE</span><h2 id="ec-overview-classes-title">Upcoming classes</h2></div><CalendarDays size={19}/></div>
-     {classes.length?<div className="ec-overview-class-list">{classes.slice(0,4).map(item=><article className="ec-overview-class" key={item.id}><span className="ec-overview-class-date">{classTime(item.starts_at)}</span><strong>{item.title}</strong><small>{batches.find(batch=>batch.id===item.batch_id)?.title||'Enrolled programme'}</small><Link href={scopedLink('/classes',item.org_id,item.batch_id)}>View class <ChevronRight size={14}/></Link></article>)}</div>:<div className="ec-overview-panel-empty"><CalendarDays size={20}/><span>{data?.unavailable?'Class schedule is temporarily unavailable.':'No upcoming classes have been assigned to your active courses.'}</span></div>}
+     {classes.length?<div className="ec-overview-class-list">{classes.slice(0,4).map(item=><article className="ec-overview-class" key={item.id}><span className="ec-overview-class-date">{classTime(item.starts_at)}</span><strong>{item.title}</strong><small>{batches.find(batch=>batch.id===item.batch_id)?.title||'Enrolled programme'}</small><Link href={scopedLink('/classes',item.org_id,item.batch_id)}>View class <ChevronRight size={14}/></Link></article>)}</div>:<div className="ec-overview-panel-empty"><CalendarDays size={20}/><span>{data?.unavailable?'Class schedule is temporarily unavailable.':data?'No upcoming classes have been assigned to your active courses.':'Sign in to see your class schedule.'}</span></div>}
      {nextClass&&<Link className="ec-overview-panel-link" href={scopedLink('/classes',nextClass.org_id,nextClass.batch_id)}>Open timetable <ArrowRight size={15}/></Link>}
     </section>
     <section className="ec-overview-help"><Headphones size={19}/><div><strong>Need a hand?</strong><p>Find help with classes, learning materials or your account.</p><Link href="/help">Visit Help Centre <ArrowUpRight size={14}/></Link></div></section>
@@ -83,7 +83,7 @@ export async function StudentHome({active,query={}}:{active:'home'|'study';query
  const classes=data?.classes||[];
  const unavailable=!data||data.unavailable;
  return <StudyFrame email={session.email} active={active} fullNavigation roleLinks={data?.roleLinks}>
-  {active==='home'?<StudentOverview data={data}/>:<>
+  {active==='home'?<StudentOverview data={data} signedIn={!!session.signedIn}/>:<>
    <header className="ec-workspace-page-heading"><span>YOUR STUDY SPACE</span><h1>Study</h1><p>Choose a course, continue a lesson or practise a topic.</p></header>
    {batches.length?<div className="ec-study-banner ec-study-banner-v2"><div><small>YOUR LEARNING BATCH</small><h1>{batches[0].title}</h1><p>Continue your enrolled course.</p></div><Link className="ec-batch-switch" href={scopedLink('/learning',batches[0].org_id,batches[0].id)}>Open batch <ChevronRight size={16}/></Link></div>:<div className="ec-surface"><h2>{unavailable?'Your learning information is unavailable':'No active batch yet'}</h2><p>{unavailable?'We could not load your enrolled learning information. Please refresh or contact support.':'Your institution-assigned batches will appear here after your enrollment is activated.'}</p><Link className="ec-outline" href="/batches">Browse published programmes</Link></div>}
    {data&&<EnrolledBatches data={data}/>}
