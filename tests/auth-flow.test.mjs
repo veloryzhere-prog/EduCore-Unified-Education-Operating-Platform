@@ -62,6 +62,8 @@ test('development demo student entry and mock catalog fallbacks are removed',()=
   const profile=read('src/app/profile/page.tsx');
   const tests=read('src/app/tests/page.tsx');
   const myBatches=read('src/app/my-batches/page.tsx');
+  const profileEdit=read('src/app/profile/edit/page.tsx');
+  const notifications=read('src/app/notifications/page.tsx');
   assert.ok(!auth.includes('startPreview')&&!auth.includes('Explore development demo'));
   assert.ok(!shell.includes('Demo student')&&!shell.includes('PreviewLabel')&&!shell.includes('endPreview'));
   assert.ok(!student.includes('demoBatches')&&!student.includes('demoEvents')&&!student.includes('Demo Student'));
@@ -70,4 +72,7 @@ test('development demo student entry and mock catalog fallbacks are removed',()=
     assert.ok(!page.includes('EDUCORE_LIVE_STUDENT_DATA'));
   }
   assert.ok(!myBatches.includes('MyBatches'));
+  assert.ok(!profileEdit.includes('StudentSupport')&&!profileEdit.includes('DemoPage'));
+  assert.ok(!notifications.includes('StudentSupport')&&!notifications.includes('DemoPage'));
+  assert.ok(read('src/lib/access.ts').includes('if(!user.phone_confirmed_at)'));
 });
