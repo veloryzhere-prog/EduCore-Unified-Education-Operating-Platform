@@ -23,7 +23,9 @@ test('public homepage recreates the supplied promotional and overlapping hero la
   assert.ok(home.includes('ec-pw-hero'));
   assert.ok(home.includes('ec-pw-exam-strip'));
   assert.ok(home.includes('LandingPromoBanner'));
-  assert.ok(home.includes("const session=await uiSession()"),'public homepage reads the session for contextual navigation');
+  assert.ok(home.includes('Promise.all([uiSession(),searchParams])'),'homepage loads session and query state together');
+  assert.ok(home.includes("q.verifyMobile==='1'&&session.signedIn&&!session.phoneVerified"),'unverified users enter the verification flow');
+  assert.ok(home.includes('signedIn={session.signedIn} phoneVerified={session.phoneVerified}'),'navigation receives the authenticated session state');
   assert.ok(!home.includes("redirect('/home')"),'signed-in visitors can still see the public landing page');
   assert.ok(promo.includes('Previous announcement')&&promo.includes('Next announcement'));
   assert.ok(nav.includes('All Courses')&&nav.includes('Ask Doubt'));
