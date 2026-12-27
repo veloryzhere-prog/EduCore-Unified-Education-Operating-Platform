@@ -1,11 +1,82 @@
-import {studentHomeData} from '@/lib/student-home-data';
+import {studentHomeData,type StudentData} from '@/lib/student-home-data';
 import {AccountLearning,EnrolledBatches} from './account-learning';
 import {scopedLink} from '@/lib/os-registry.mjs';
 import {RecentLecture} from './lecture-experience';
 import Link from 'next/link';
-import {ArrowRight,GraduationCap,Video,Headphones,ChevronRight,BookOpen,CalendarDays,ClipboardList} from 'lucide-react';
+import {ArrowRight,GraduationCap,Video,Headphones,ChevronRight,BookOpen,CalendarDays,ClipboardList,CheckCircle2,Clock3,ArrowUpRight} from 'lucide-react';
 import {StudyFrame} from './studio';
 import {uiSession} from '@/lib/ui-session';
+
+function classTime(value:string){
+ return new Date(value).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+}
+function taskDate(value:string|null){
+ return value?new Date(value+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'No due date';
+}
+function StudentOverview({data}:{data:StudentData|null}){
+ const batches=data?.batches||[];
+ const classes=data?.classes||[];
+ const tasks=[...(data?.tasks||[])].filter(t=>!t.done).sort((a,b)=>{
+  if(a.due_on&&b.due_on)return a.due_on.localeCompare(b.due_on);
+  if(a.due_on)return -1;
+  if(b.due_on)return 1;
+  return 0;
+ });
+ const nextClass=classes[0];
+ const stats=[
+  {label:'Active courses',value:String(batches.length),detail:'Your enrolled batches',icon:GraduationCap},
+  {label:'Upcoming classes',value:String(classes.length),detail:'Published sessions',icon:Video},
+  {label:'Open study tasks',value:String(tasks.length),detail:'Your personal study plan',icon:ClipboardList},
+  {label:'Lessons completed',value:String(data?.completed.length||0),detail:'Free lesson library',icon:CheckCircle2}
+ ];
+ const date=new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long'});
+ return <div className="ec-overview">
+  <header className="ec-overview-heading">
+   <div><span className="ec-overview-eyebrow">STUDENT OVERVIEW</span><h1>Welcome back.</h1><p>Your learning, classes and next steps — together in one place.</p></div>
+   <div className="ec-overview-date"><CalendarDays size={17}/><span>{date}</span></div>
+  </header>
+  {data?.unavailable&&<p className="ec-overview-notice" role="status">Some learning information could not be refreshed. The records shown below may be incomplete.</p>}
+  <section className="ec-overview-stats" aria-label="Learning summary">
+   {stats.map(({label,value,detail,icon:Icon})=><article className="ec-overview-stat" key={label}><span className="ec-overview-stat-icon"><Icon size={19}/></span><div><strong>{value}</strong><span>{label}</span><small>{detail}</small></div></article>)}
+  </section>
+  <div className="ec-overview-layout">
+   <div className="ec-overview-main">
+    <section className="ec-overview-resume" aria-labelledby="ec-overview-resume-title">
+     <div className="ec-overview-resume-copy">
+      <span className="ec-overview-kicker">CONTINUE LEARNING</span>
+      <h2 id="ec-overview-resume-title">{batches[0]?.title||'Your next learning step starts here.'}</h2>
+      <p>{batches.length?'Return to your active programme and continue with its subjects, lessons and resources.':'Your active courses will appear here once your enrollment is confirmed by your institution.'}</p>
+      <Link className="ec-overview-resume-action" href={batches[0]?scopedLink('/learning',batches[0].org_id,batches[0].id):'/batches'}>{batches.length?'Open learning workspace':'Explore programmes'} <ArrowUpRight size={16}/></Link>
+     </div>
+     <div className="ec-overview-resume-mark" aria-hidden="true"><BookOpen size={62} strokeWidth={1.2}/></div>
+    </section>
+    <section className="ec-overview-section" aria-labelledby="ec-overview-courses-title">
+     <div className="ec-overview-section-heading"><div><span className="ec-overview-kicker">YOUR CLASSROOM</span><h2 id="ec-overview-courses-title">My courses</h2><p>Open an enrolled programme to reach its learning materials.</p></div><Link href="/my-batches">View all <ArrowRight size={15}/></Link></div>
+     {batches.length?<div className="ec-overview-course-grid">{batches.map((batch,index)=><article className={'ec-overview-course ec-overview-course-tone-'+(index%3)} key={batch.org_id+':'+batch.id}>
+      <div className="ec-overview-course-cover"><span>ACTIVE ENROLLMENT</span><strong>{batch.title}</strong><GraduationCap size={31} strokeWidth={1.4}/></div>
+      <div className="ec-overview-course-body"><p>Institution programme</p><Link href={scopedLink('/learning',batch.org_id,batch.id)}>Open course <ChevronRight size={15}/></Link></div>
+     </article>)}</div>:<div className="ec-overview-empty"><GraduationCap size={25}/><div><strong>{data?'No active courses yet':'Your learning space is not connected'}</strong><p>{data?'Your institution-assigned programmes will appear here when enrollment is activated.':'Sign in with your student account to view your personal courses, schedule and study plan.'}</p></div><Link href="/batches">Explore programmes <ArrowRight size={15}/></Link></div>}
+    </section>
+    <section className="ec-overview-section ec-overview-recent" aria-label="Recently opened learning"><div className="ec-overview-section-heading"><div><span className="ec-overview-kicker">PICK UP WHERE YOU LEFT OFF</span><h2>Recently opened</h2></div><Link href="/lectures">All classes <ArrowRight size={15}/></Link></div><RecentLecture/></section>
+   </div>
+   <aside className="ec-overview-sidebar">
+    <section className="ec-overview-panel" aria-labelledby="ec-overview-queue-title">
+     <div className="ec-overview-panel-heading"><div><span className="ec-overview-kicker">STAY ON TRACK</span><h2 id="ec-overview-queue-title">My study plan</h2></div><span className="ec-overview-count">{tasks.length}</span></div>
+     <p className="ec-overview-panel-description">Personal tasks you have added to your study plan.</p>
+     {tasks.length?<div className="ec-overview-task-list">{tasks.slice(0,5).map(task=><div className="ec-overview-task" key={task.id}><span className="ec-overview-task-dot"/><div><strong>{task.title}</strong><small><Clock3 size={13}/> {taskDate(task.due_on)}</small></div></div>)}</div>:<div className="ec-overview-panel-empty"><CheckCircle2 size={20}/><span>No pending tasks. Your study plan is clear.</span></div>}
+     <Link className="ec-overview-panel-link" href="/study#planner">Open study planner <ArrowRight size={15}/></Link>
+    </section>
+    <section className="ec-overview-panel" aria-labelledby="ec-overview-classes-title">
+     <div className="ec-overview-panel-heading"><div><span className="ec-overview-kicker">YOUR SCHEDULE</span><h2 id="ec-overview-classes-title">Upcoming classes</h2></div><CalendarDays size={19}/></div>
+     {classes.length?<div className="ec-overview-class-list">{classes.slice(0,4).map(item=><article className="ec-overview-class" key={item.id}><span className="ec-overview-class-date">{classTime(item.starts_at)}</span><strong>{item.title}</strong><small>{batches.find(batch=>batch.id===item.batch_id)?.title||'Enrolled programme'}</small><Link href={scopedLink('/classes',item.org_id,item.batch_id)}>View class <ChevronRight size={14}/></Link></article>)}</div>:<div className="ec-overview-panel-empty"><CalendarDays size={20}/><span>{data?.unavailable?'Class schedule is temporarily unavailable.':'No upcoming classes have been assigned to your active courses.'}</span></div>}
+     {nextClass&&<Link className="ec-overview-panel-link" href={scopedLink('/classes',nextClass.org_id,nextClass.batch_id)}>Open timetable <ArrowRight size={15}/></Link>}
+    </section>
+    <section className="ec-overview-help"><Headphones size={19}/><div><strong>Need a hand?</strong><p>Find help with classes, learning materials or your account.</p><Link href="/help">Visit Help Centre <ArrowUpRight size={14}/></Link></div></section>
+   </aside>
+  </div>
+  <div className="ec-overview-footer"><span>Make today count.</span><Link href="/study">Go to your study space <ArrowRight size={15}/></Link></div>
+ </div>;
+}
 export async function StudentHome({active,query={}}:{active:'home'|'study';query?:{demo?:string;notice?:string;study?:string}}){
  const session=await uiSession();
  const data=await studentHomeData();
@@ -13,20 +84,16 @@ export async function StudentHome({active,query={}}:{active:'home'|'study';query
  const classes=data?.classes||[];
  const unavailable=!data||data.unavailable;
  return <StudyFrame email={session.email} active={active} fullNavigation roleLinks={data?.roleLinks}>
-  {active==='study'?<>
+  {active==='home'?<StudentOverview data={data}/>:<>
    <header className="ec-workspace-page-heading"><span>YOUR STUDY SPACE</span><h1>Study</h1><p>Choose a course, continue a lesson or practise a topic.</p></header>
    {batches.length?<div className="ec-study-banner ec-study-banner-v2"><div><small>YOUR LEARNING BATCH</small><h1>{batches[0].title}</h1><p>Continue your enrolled course.</p></div><Link className="ec-batch-switch" href={scopedLink('/learning',batches[0].org_id,batches[0].id)}>Open batch <ChevronRight size={16}/></Link></div>:<div className="ec-surface"><h2>{unavailable?'Your learning information is unavailable':'No active batch yet'}</h2><p>{unavailable?'We could not load your enrolled learning information. Please refresh or contact support.':'Your institution-assigned batches will appear here after your enrollment is activated.'}</p><Link className="ec-outline" href="/batches">Browse published programmes</Link></div>}
-  </>:<>
-   <header className="ec-workspace-page-heading"><div><span>YOUR LEARNING SPACE</span><h1>Welcome back.</h1><p>Pick up where you left off.</p></div><Link href="/study" className="ec-action">Go to Study <ArrowRight size={16}/></Link></header>
-   <section className="ec-student-section"><h2>Quick access</h2><div className="ec-offerings">{[{name:'My Batches',href:'/my-batches',Icon:GraduationCap},{name:'Classes',href:'/lectures',Icon:Video},{name:'Test series',href:'/tests',Icon:ClipboardList},{name:'Library',href:'/library',Icon:BookOpen}].map(({name,href,Icon})=><Link key={href} href={href}><span className="ec-offering-icon"><Icon size={21}/></span>{name}<ChevronRight size={15}/></Link>)}</div></section>
+   {data&&<EnrolledBatches data={data}/>}
+   <section className="ec-student-section"><div className="ec-section-heading"><h2>Recently opened</h2><Link href="/lectures">All classes <ArrowRight size={15}/></Link></div><RecentLecture/>{!batches.length&&<p className="ec-section-subtitle">Your enrolled lessons and class materials will appear here when assigned.</p>}</section>
+   <section className="ec-student-section"><div className="ec-section-heading"><h2>Upcoming classes ({classes.length})</h2>{batches.length>0&&<Link href={scopedLink('/classes',batches[0].org_id,batches[0].id)}>View all <ArrowRight size={15}/></Link>}</div>
+    {classes.length?<div className="ec-event-grid">{classes.slice(0,4).map(c=><article className="ec-event-card" key={c.id}><div className="ec-event-icon"><CalendarDays size={24}/></div><div><small>{classTime(c.starts_at)} IST</small><h3>{c.title}</h3><p>{batches.find(b=>b.id===c.batch_id)?.title}</p><Link href={scopedLink('/classes',c.org_id,c.batch_id)}>View class <ChevronRight size={14}/></Link></div></article>)}</div>:<div className="ec-surface"><p>{unavailable?'Class schedule could not be loaded. Please try again.':'No upcoming classes have been assigned to your active batches.'}</p></div>}
+   </section>
+   {data&&<AccountLearning data={data} notice={query.notice} study={query.study}/>}
+   <section className="ec-student-section"><Link className="ec-support-link" href="/help"><Headphones size={20}/> Need help? Visit the Help Centre <ChevronRight size={17}/></Link></section>
   </>}
-  {data&&<><EnrolledBatches data={data}/><section className="ec-student-section"><Link className="ec-outline" href="/batches">Explore published institution batches</Link> <Link className="ec-outline" href="/account/payments">Payment history</Link></section></>}
-  <section className="ec-student-section"><div className="ec-section-heading"><h2>{active==='study'?'Continue Learning':'Recently opened'}</h2><Link href="/lectures">All classes <ArrowRight size={15}/></Link></div><RecentLecture/>{!batches.length&&<p className="ec-section-subtitle">Your enrolled lessons and class materials will appear here when assigned.</p>}</section>
-  <section className="ec-student-section"><div className="ec-section-heading"><h2>Upcoming classes ({classes.length})</h2>{batches.length>0&&<Link href={scopedLink('/classes',batches[0].org_id,batches[0].id)}>View all <ArrowRight size={15}/></Link>}</div>
-   {classes.length?<div className="ec-event-grid">{classes.slice(0,4).map(c=><article className="ec-event-card" key={c.id}><div className="ec-event-icon"><CalendarDays size={24}/></div><div><small>{new Date(c.starts_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})} IST</small><h3>{c.title}</h3><p>{batches.find(b=>b.id===c.batch_id)?.title}</p><Link href={scopedLink('/classes',c.org_id,c.batch_id)}>View class <ChevronRight size={14}/></Link></div></article>)}</div>:<div className="ec-surface"><p>{unavailable?'Class schedule could not be loaded. Please try again.':'No upcoming classes have been assigned to your active batches.'}</p></div>}
-  </section>
-  {active==='home'&&<section className="ec-student-section ec-surface"><h2>Find your next programme</h2><p>Browse institution-published courses and batches. Enrolment is activated by your institution.</p><Link className="ec-outline" href="/batches">Explore published programmes <ArrowRight size={15}/></Link></section>}
-  {data&&<AccountLearning data={data} notice={query.notice} study={query.study}/>}
-  <section className="ec-student-section"><Link className="ec-support-link" href="/help"><Headphones size={20}/> Need help? Visit the Help Centre <ChevronRight size={17}/></Link></section>
  </StudyFrame>;
 }
