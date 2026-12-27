@@ -1,1 +1,2 @@
-import {DemoPage} from '@/components/study/demo-page';import {LectureCatalogue} from '@/components/study/lecture-experience';export default async function Page({searchParams}:{searchParams:Promise<{subject?:string}>}){const q=await searchParams;return <DemoPage active="lectures"><LectureCatalogue initialSubject={['Physics','Chemistry','Mathematics','Biology'].includes(q.subject||'')?q.subject:'All'}/></DemoPage>}
+import {redirect} from 'next/navigation';
+export default function LegacyLectures(){redirect('/video-lectures')}
