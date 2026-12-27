@@ -1,0 +1,72 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+
+test('landing navigation opens authentication before every student destination',()=>{
+  const home=read('src/app/page.tsx');
+  const gate=read('src/components/public/landing-auth-gate.tsx');
+  const nav=read('src/components/public/landing-navigation.tsx');
+  const css=read('src/app/landing-page.css');
+  assert.ok(home.includes('<LandingAuthGate signedIn={session.signedIn} phoneVerified={session.phoneVerified}>'));
+  assert.ok(home.includes('<LandingPhoneLogin/>'));
+  assert.ok(gate.includes("'batches'")&&gate.includes("'courses'")&&gate.includes("event.preventDefault()"));
+  assert.ok(gate.includes("role=\"dialog\"")&&gate.includes('aria-modal="true"'));
+  assert.ok(gate.includes("'/auth/google?next='")||gate.includes("'/auth/google?next='")||gate.includes('/auth/google?next='));
+  assert.ok(nav.includes('All Courses'));
+  assert.ok(css.includes('.ec-auth-backdrop')&&css.includes('backdrop-filter:blur(8px)'));
+  assert.ok(!home.includes('session.preview'));
+});
+
+test('registration, email login and phone OTP all use a safe next path',()=>{
+  const actions=read('src/app/auth/actions.ts');
+  const auth=read('src/app/auth/page.tsx');
+  const helper=read('src/lib/auth-redirect.ts');
+  const callback=read('src/app/auth/callback/route.ts');
+  const cont=read('src/app/auth/continue/page.tsx');
+  assert.ok(actions.includes('passwordSignIn')&&actions.includes('safeNextPath'));
+  assert.ok(actions.includes('password!==confirmation'));
+  assert.ok(actions.includes('normalizeIndianMobile(String(form.get(\'phone\')||\'\'))'));
+  assert.ok(actions.includes("verifyOtp({phone,token,type:'sms'})"));
+  assert.ok(actions.includes("verifyOtp({phone,token,type:'phone_change'})"));
+  assert.ok(actions.includes('updateUser({phone})'));
+  assert.ok(auth.includes('Mobile number (required)'));
+  assert.ok(auth.includes('Confirm password'));
+  assert.ok(auth.includes('Continue with Google'));
+  assert.ok(callback.includes("'/auth/complete-profile?next='"));
+  assert.ok(cont.includes('user.phone_confirmed_at'));
+  assert.ok(helper.includes('function normalizeIndianMobile'));
+  assert.ok(helper.includes('value.startsWith(\'//\')'));
+});
+
+test('student routes require a Supabase session and a verified mobile number',()=>{
+  const proxy=read('src/proxy.ts');
+  const session=read('src/lib/ui-session.ts');
+  const complete=read('src/app/auth/complete-profile/page.tsx');
+  assert.ok(proxy.includes("'/batches'")&&proxy.includes("'/courses'"));
+  assert.ok(proxy.includes('supabase.auth.getUser()'));
+  assert.ok(proxy.includes('if(!user.phone_confirmed_at)'));
+  assert.ok(session.includes('phoneVerified:!!user?.phone_confirmed_at'));
+  assert.ok(complete.includes("verifyMobileVerification"));
+  assert.ok(complete.includes("requestMobileVerification"));
+});
+
+test('development demo student entry and mock catalog fallbacks are removed',()=>{
+  const auth=read('src/app/auth/page.tsx');
+  const shell=read('src/components/study/studio.tsx');
+  const student=read('src/components/study/student-home.tsx');
+  const batches=read('src/app/batches/page.tsx');
+  const courses=read('src/app/courses/page.tsx');
+  const profile=read('src/app/profile/page.tsx');
+  const tests=read('src/app/tests/page.tsx');
+  const myBatches=read('src/app/my-batches/page.tsx');
+  assert.ok(!auth.includes('startPreview')&&!auth.includes('Explore development demo'));
+  assert.ok(!shell.includes('Demo student')&&!shell.includes('PreviewLabel')&&!shell.includes('endPreview'));
+  assert.ok(!student.includes('demoBatches')&&!student.includes('demoEvents')&&!student.includes('Demo Student'));
+  for(const page of [batches,courses,profile,tests,myBatches]){
+    assert.ok(!page.includes('DemoCatalogue')&&!page.includes('DemoBatchDetail'));
+    assert.ok(!page.includes('EDUCORE_LIVE_STUDENT_DATA'));
+  }
+  assert.ok(!myBatches.includes('MyBatches'));
+});
