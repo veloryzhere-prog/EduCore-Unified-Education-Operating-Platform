@@ -187,3 +187,53 @@
 @media(prefers-reduced-motion:reduce){
  .ec-pw-home *, .ec-pw-home *:before,.ec-pw-home *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Auth layer: blurred landing page with a focused, accessible sign-in dialog. */
+.ec-auth-gate-root{display:contents}
+.ec-auth-backdrop{position:fixed;z-index:300;inset:0;display:grid;place-items:center;padding:22px;background:rgba(19,17,39,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ec-auth-modal{position:relative;width:min(100%,438px);max-height:min(92dvh,760px);overflow:auto;padding:32px 34px 26px;border:1px solid #e9e7f3;border-radius:14px;background:#fff;box-shadow:0 26px 90px rgba(13,11,43,.28);color:#171720}
+.ec-auth-close{position:absolute;top:13px;right:13px;width:32px;height:32px;display:grid;place-items:center;border:1px solid #ecebf2;border-radius:50%;background:#fff;color:#666779;cursor:pointer}
+.ec-auth-close:hover{background:#f6f5fb;color:#4032b8}
+.ec-auth-brand{display:flex;align-items:center;gap:9px;margin-bottom:22px;color:#262633;font-size:17px;font-weight:800;letter-spacing:-.045em}
+.ec-auth-brand>span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#f0eeff;color:#5947d7}
+.ec-auth-eyebrow{display:block;margin-bottom:8px;color:#6a5bd2;font-size:9px;font-weight:800;letter-spacing:.14em}
+.ec-auth-modal h2{margin:0;color:#171720;font-size:28px;font-weight:760;letter-spacing:-.055em;line-height:1.1}
+.ec-auth-subtitle{margin:9px 0 20px;color:#767684;font-size:12px;line-height:1.65}
+.ec-auth-form{display:grid;gap:13px}
+.ec-auth-form label{display:grid;gap:7px;color:#3d3d49;font-size:11px;font-weight:680}
+.ec-auth-form label input{width:100%;height:43px;padding:0 12px;border:1px solid #e4e3ec;border-radius:6px;background:#fff;color:#24242c;font:inherit;font-size:12px;outline:none;transition:border-color .15s,box-shadow .15s}
+.ec-auth-form label input:focus{border-color:#7467df;box-shadow:0 0 0 3px #6658d91c}
+.ec-auth-form label input::placeholder{color:#a2a2ad}
+.ec-auth-input-hint{margin-left:5px;color:#8a8997;font-size:9px;font-weight:500}
+.ec-auth-form-links{display:flex;justify-content:flex-end;margin-top:-4px}
+.ec-auth-form-links a,.ec-auth-footer a{color:#5b4acb;font-size:10px;font-weight:700}
+.ec-auth-submit{width:100%;min-height:43px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:6px;background:#5947d7;color:#fff;font-size:11px;font-weight:750;cursor:pointer;transition:background .15s,transform .15s}
+.ec-auth-submit:hover{background:#4635c0;transform:translateY(-1px)}
+.ec-auth-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.ec-auth-status{margin:10px 0 0;color:#7163cf;font-size:10px;line-height:1.5}
+.ec-auth-divider{height:24px;margin:15px 0 10px;display:flex;align-items:center;gap:12px;color:#a1a0ac;font-size:9px;font-weight:700;letter-spacing:.1em}
+.ec-auth-divider:before,.ec-auth-divider:after{content:"";height:1px;flex:1;background:#eeedf3}
+.ec-auth-google{height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #e5e4eb;border-radius:6px;background:#fff;color:#3e3e49!important;font-size:11px;font-weight:700}
+.ec-auth-google:hover{background:#f8f7fc;border-color:#c9c5e9}
+.ec-auth-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:15px;border-top:1px solid #efedf4}
+.ec-auth-footer>button{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:#5a4acb;font-size:10px;font-weight:700;cursor:pointer}
+.ec-auth-footer>span{color:#858491;font-size:10px}
+.ec-auth-privacy{margin:14px 0 0;color:#aaa9b2;text-align:center;font-size:9px}
+.ec-pw-phone-login{width:min(100%,300px)}
+.ec-pw-phone-status{margin:6px 0 0;color:#7668d5;font-size:9px;line-height:1.5}
+.ec-pw-phone-resend{margin-top:4px;padding:0;border:0;background:transparent;color:#5947d7;font-size:9px;font-weight:700;cursor:pointer}
+.ec-pw-phone-form-code input{min-width:0;width:100%;border:0;outline:0;font:inherit;font-size:12px;color:#24242c}
+.ec-phone-onboarding .pw-login-container{align-items:center}
+.ec-phone-security{display:inline-flex;align-items:center;gap:7px;margin-bottom:13px;color:#5947d7;font-size:10px;font-weight:750}
+.ec-phone-description{margin:9px 0 15px;color:#737483;font-size:11px;line-height:1.7}
+@media(max-width:560px){
+ .ec-auth-backdrop{padding:10px;align-items:end}
+ .ec-auth-modal{width:100%;max-height:94dvh;padding:26px 22px 20px;border-radius:14px 14px 8px 8px}
+ .ec-auth-modal h2{font-size:25px}
+ .ec-auth-brand{margin-bottom:17px}
+ .ec-auth-footer{align-items:flex-start;flex-direction:column}
+ .ec-pw-phone-login{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .ec-auth-modal *{transition:none!important}
+}
