@@ -4,6 +4,7 @@ export async function access(){
  const supabase=await serverClient();
  const {data:{user},error}=await supabase.auth.getUser();
  if(error||!user) redirect('/auth');
+ if(!user.phone_confirmed_at) redirect('/auth/complete-profile');
  const [members,roles,assurance]=await Promise.all([
  supabase.from('ec_memberships').select('org_id,active').eq('user_id',user.id).eq('active',true),
  supabase.from('ec_roles').select('org_id,role').eq('user_id',user.id),
