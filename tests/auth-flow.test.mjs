@@ -136,7 +136,7 @@ test('legacy sample catalogue routes redirect to canonical, protected catalogues
     "path==='/batch'||path.startsWith('/batch/')",
     "path==='/lectures'||path==='/lecture'||path.startsWith('/lecture/')",
     "path==='/py'",
-    "'/mock-tests','/practice','/dpp'",
+    "'/practice','/dpp'",
     "'/library','/books','/question-bank'"
   ];
   for(const alias of aliases)assert.ok(proxy.includes(alias));
@@ -182,7 +182,7 @@ test('Google, email confirmation and protected deep links force the landing phon
   const actions=read('src/app/auth/actions.ts');
   const complete=read('src/app/auth/complete-profile/page.tsx');
   assert.ok(home.includes("q.verifyMobile==='1'&&session.signedIn&&!session.phoneVerified"));
-  assert.ok(home.includes('verificationSent={q.sent===\\'1\\'}'));
+  assert.ok(home.includes("verificationSent={q.sent==='1'}"));
   assert.ok(callback.includes("'/?verifyMobile=1'"));
   assert.ok(callback.includes("user.phone_confirmed_at"));
   assert.ok(cont.includes("redirect('/?verifyMobile=1&next='"));
@@ -207,4 +207,43 @@ test('landing authentication failures remain in the landing modal',()=>{
   assert.ok(actions.includes("'/?authMode=email&authError='"));
   assert.ok(actions.includes("'/?authMode=register&authError='"));
   assert.ok(actions.includes("authNotice=confirm"));
+});
+
+
+test('recorded lectures, mock tests and live classes contain no demo fallback',()=>{
+  const proxy=read('src/proxy.ts');
+  const videos=read('src/app/video-lectures/page.tsx');
+  const lectures=read('src/app/lectures/page.tsx');
+  const mock=read('src/app/mock-tests/page.tsx');
+  const live=read('src/app/live/page.tsx');
+  const livePreview=read('src/app/live/preview/page.tsx');
+  const home=read('src/components/study/student-home.tsx');
+  const classes=read('src/app/classes/page.tsx');
+  assert.ok(videos.includes('ResourcePage kind="video-lectures"'));
+  assert.ok(!videos.includes('EDUCORE_LIVE_STUDENT_DATA'));
+  assert.ok(lectures.includes("redirect('/video-lectures')"));
+  assert.ok(!proxy.includes("if(['/mock-tests','/practice','/dpp']"));
+  assert.ok(mock.includes("s.from('ec_exams')"));
+  assert.ok(mock.includes("s.from('ec_exam_attempts')"));
+  assert.ok(!mock.includes('DemoPage')&&!mock.includes('ExamCatalogue')&&!mock.includes('lessons.map'));
+  assert.ok(live.includes("s.from('ec_class_sessions')"));
+  assert.ok(live.includes("eq('published',true)"));
+  assert.ok(!live.includes('Newton’s laws — sample classroom'));
+  assert.ok(livePreview.includes("redirect('/live')"));
+  assert.ok(home.includes("resources('video-lectures')"));
+  assert.ok(!home.includes('RecentLecture'));
+  assert.ok(!classes.includes('EDUCORE_LIVE_STUDENT_DATA'));
+});
+
+test('legacy bookmarks and demo downloads no longer expose static sample lectures',()=>{
+  const proxy=read('src/proxy.ts');
+  assert.ok(proxy.includes("'/bookmarks','/downloads'"));
+  assert.ok(proxy.includes("path==='/live/preview'||path.startsWith('/live/preview/')"));
+  assert.ok(proxy.includes("return '/resources'"));
+});
+
+test('landing popup protects workspace and institutional URLs',()=>{
+  const gate=read('src/components/public/landing-auth-gate.tsx');
+  const roots=['classes','assessments','calendar','teacher','parent','admin','commerce','finance','security'];
+  for(const root of roots)assert.ok(gate.includes("'"+root+"'"));
 });
