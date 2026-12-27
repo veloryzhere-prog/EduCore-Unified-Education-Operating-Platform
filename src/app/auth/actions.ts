@@ -34,7 +34,7 @@ export async function registerAccount(form:FormData){
  const s=await serverClient();
  const {data,error}=await s.auth.signUp({email,password,options:{captchaToken:captchaToken||undefined,data:{phone_number:mobile},emailRedirectTo:origin+'/auth/callback?next='+encodeURIComponent(next)}});
  if(error)redirect('/auth?mode=register&error='+(error.message.toLowerCase().includes('captcha')?'captcha':'register')+'&next='+nextQuery(next));
- if(data.session)redirect('/auth/complete-profile?next='+nextQuery(next));
+ if(data.session)redirect('/?verifyMobile=1&phone='+encodeURIComponent(mobile)+'&next='+nextQuery(next));
  redirect('/auth?notice=confirm&next='+nextQuery(next));
 }
 export async function requestPhoneOtp(phoneInput:string,captchaInput=''){
@@ -62,22 +62,28 @@ export async function sendPhoneLoginOtp(form:FormData){
  if(!result.ok)redirect('/auth?mode=phone&error=send&next='+nextQuery(next));
  redirect('/auth?mode=phone&sent=1&phone='+encodeURIComponent(phone)+'&next='+nextQuery(next));
 }
+function mobileOnboardingUrl(landing:boolean,params:string){
+ const base=landing?'/?verifyMobile=1':'/auth/complete-profile';
+ return base+(base.includes('?')?'&':'?')+params;
+}
 export async function requestMobileVerification(form:FormData){
- const phone=normalizeIndianMobile(String(form.get('phone')||'')),captchaToken=readCaptcha(form.get('captchaToken')),next=safeNextPath(String(form.get('next')||'/home'));
- if(!phone)redirect('/auth/complete-profile?error=phone&next='+nextQuery(next));
- if(captchaMissing(captchaToken))redirect('/auth/complete-profile?error=send&next='+nextQuery(next));
+ const phone=normalizeIndianMobile(String(form.get('phone')||'')),captchaToken=readCaptcha(form.get('captchaToken')),next=safeNextPath(String(form.get('next')||'/home')),landing=form.get('returnTo')==='landing';
+ const route=(params:string)=>mobileOnboardingUrl(landing,params+'&next='+nextQuery(next));
+ if(!phone)redirect(route('error=phone'));
+ if(captchaMissing(captchaToken))redirect(route('error=send'));
  const s=await serverClient(),{data:{user},error:userError}=await s.auth.getUser();
  if(userError||!user)redirect('/auth?next='+nextQuery(next));
  if(user.phone===phone&&user.phone_confirmed_at)redirect('/auth/continue?next='+nextQuery(next));
  const {error}=await s.auth.updateUser({phone},{captchaToken:captchaToken||undefined});
- if(error){console.warn('EduCore mobile verification request rejected',{status:error.status,code:error.code});redirect('/auth/complete-profile?error=send&phone='+encodeURIComponent(phone)+'&next='+nextQuery(next))}
- redirect('/auth/complete-profile?sent=1&phone='+encodeURIComponent(phone)+'&next='+nextQuery(next));
+ if(error){console.warn('EduCore mobile verification request rejected',{status:error.status,code:error.code});redirect(route('error=send&phone='+encodeURIComponent(phone)))}
+ redirect(route('sent=1&phone='+encodeURIComponent(phone)));
 }
 export async function verifyMobileVerification(form:FormData){
- const phone=normalizeIndianMobile(String(form.get('phone')||'')),token=String(form.get('token')||'').trim(),next=safeNextPath(String(form.get('next')||'/home'));
- if(!phone||!/^\d{6}$/.test(token))redirect('/auth/complete-profile?error=otp&next='+nextQuery(next));
+ const phone=normalizeIndianMobile(String(form.get('phone')||'')),token=String(form.get('token')||'').trim(),next=safeNextPath(String(form.get('next')||'/home')),landing=form.get('returnTo')==='landing';
+ const route=(params:string)=>mobileOnboardingUrl(landing,params+'&next='+nextQuery(next));
+ if(!phone||!/^\d{6}$/.test(token))redirect(route('error=otp&sent=1&phone='+encodeURIComponent(phone||'')));
  const s=await serverClient(),{error}=await s.auth.verifyOtp({phone,token,type:'phone_change'});
- if(error)redirect('/auth/complete-profile?error=otp&phone='+encodeURIComponent(phone)+'&sent=1&next='+nextQuery(next));
+ if(error)redirect(route('error=otp&sent=1&phone='+encodeURIComponent(phone)));
  redirect('/auth/continue?next='+nextQuery(next));
 }
 export async function requestPasswordReset(form:FormData){
