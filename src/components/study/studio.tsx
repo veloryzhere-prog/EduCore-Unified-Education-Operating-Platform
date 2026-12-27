@@ -5,6 +5,7 @@ import {PersistentRail} from './persistent-rail';
 import {signOut} from '@/app/auth/actions';
 import {access} from '@/lib/access';
 import {workspaceEntries} from '@/lib/os-registry.mjs';
+import {requiresMfa} from '@/lib/workspaces.mjs';
 
 const groups=[
  {label:'LEARNING',links:[
@@ -39,12 +40,17 @@ export async function StudyFrame({
  children,email,active='home',preview:_legacyPreview=false,fullNavigation:_legacyFullNavigation=false,roleLinks:_legacyRoleLinks=[]
 }:{children:ReactNode;email?:string;active?:string;preview?:boolean;fullNavigation?:boolean;roleLinks?:{href:string;label:string}[]}){
  const {organizations,aal}=await access();
- const roleWorkspaceLinks=workspaceEntries(organizations,aal)
+ const workspaceLinks=workspaceEntries(organizations,aal);
+ const financeLinks=organizations.filter(org=>org.roles.includes('finance')).map(org=>({
+  role:'commerce',org:org.id,href:'/commerce?org='+encodeURIComponent(org.id),
+  verificationRequired:requiresMfa(org.roles)&&aal!=='aal2'
+ }));
+ const roleWorkspaceLinks=[...workspaceLinks,...financeLinks]
   .filter(entry=>entry.role!=='student')
   .map(entry=>{
    const meta=roleMeta[entry.role]||{label:'Institution workspace',icon:ShieldCheck};
    const suffix=organizations.length>1?' · '+entry.org.slice(0,6):'';
-   return {key:entry.role+entry.org,role:entry.role,href:entry.verificationRequired?'/security':entry.href,label:(entry.verificationRequired?'Verify access · ': '')+meta.label+suffix,Icon:meta.icon};
+   return {key:entry.role+entry.org,href:entry.verificationRequired?'/security?next='+encodeURIComponent(entry.href):entry.href,label:(entry.verificationRequired?'Verify access · ':'')+meta.label+suffix,Icon:meta.icon};
   });
  const title=groups.flatMap(group=>group.links).find(link=>link.id===active)?.label||
   ({classes:'Class schedule',practice:'Practice',events:'Events',achievements:'Achievements'} as Record<string,string>)[active]||'My learning';
@@ -54,7 +60,6 @@ export async function StudyFrame({
    <Link href="/home" className="studio-global-brand" aria-label="EduCore home"><span className="studio-brand-mark"><GraduationCap size={21}/></span><strong>EduCore</strong></Link>
    <div className="studio-global-account"><Link href="/profile"><span className="studio-avatar"><UserRound size={17}/></span><span className="studio-account-email">{email||'Student account'}</span><ChevronDown size={15}/></Link></div>
   </header>
-
   <PersistentRail>
    <nav aria-label="Student navigation">
     {groups.map(group=><div className="studio-nav-group" key={group.label}><span className="studio-nav-label">{group.label}</span>{group.links.map(({id,href,label,icon:Icon})=><Link href={href} key={id} aria-current={active===id?'page':undefined}><Icon size={18} strokeWidth={1.65}/><span>{label}</span></Link>)}</div>)}
@@ -62,7 +67,6 @@ export async function StudyFrame({
    </nav>
    <div className="studio-rail-end"><form action={signOut}><button><LogOut size={17}/> Sign out</button></form></div>
   </PersistentRail>
-
   <div className="studio-main">
    <details className="studio-mobile-nav">
     <summary><span>MENU</span><strong>{title}</strong><ChevronDown size={17}/></summary>
