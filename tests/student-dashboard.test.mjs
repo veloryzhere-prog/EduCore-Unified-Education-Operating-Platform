@@ -55,4 +55,5 @@ test('student application uses one warm design layer and responsive layouts',()=
  assert.ok(discussions.includes('id="discussions-content"'));
  assert.ok(!discussions.includes('<main id="main" className="ed-discussion-reference-page">'));
  assert.ok(studentShell.includes("{id:'community',href:'/discussions',label:'Discussions'"));
+ assert.ok(studentShell.includes('<Link href="/discussions" aria-current={groups.find(group=>group.id===\'connect\')!.'),'mobile Ask destination opens discussions');
 });
