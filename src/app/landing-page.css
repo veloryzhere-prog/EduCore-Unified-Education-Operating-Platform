@@ -140,7 +140,7 @@
 .ec-pw-home .ec-wordmark span{color:var(--pw-purple)}
 @media(max-width:1050px){
  .ec-pw-nav{width:calc(100% - 220px);gap:12px}.ec-pw-nav-left{gap:15px}.ec-pw-nav-left>a,.ec-pw-courses>button,.ec-pw-store{font-size:10px}
- .ec-pw-hero-wrap,.ec-pw-exams,.ec-pw-benefits,.ec-pw-final-cta{width:calc(100% - 64px)}
+ .ec-pw-hero-wrap{width:calc(100% - 128px)}.ec-pw-exams{width:calc(100% - 256px)}.ec-pw-benefits,.ec-pw-final-cta{width:calc(100% - 64px)}
  .ec-pw-hero-copy{padding-left:34px;padding-right:24px}.ec-pw-device{right:40%;width:110px}.ec-pw-teacher{right:3%;width:42%}
  .ec-pw-exam-strip{grid-template-columns:180px repeat(4,minmax(145px,1fr))}
 }
@@ -164,7 +164,7 @@
  .ec-pw-device{right:43%;bottom:9px;width:102px;height:213px}
  .ec-pw-teacher{right:4%;height:226px;width:43%}
  .ec-pw-visual-tag{bottom:12px;left:6%;font-size:6px}
- .ec-pw-social-rail{display:none}.ec-pw-call{right:14px;bottom:14px;width:42px;height:42px}
+ .ec-pw-social-rail{display:none}.ec-pw-call{right:14px;top:auto;bottom:14px;width:42px;height:42px}
  .ec-pw-exams{width:calc(100% - 32px);padding:30px 0 40px}
  .ec-pw-section-title{align-items:center;margin-bottom:15px}.ec-pw-section-title h2{font-size:20px}
  .ec-pw-exam-strip{grid-template-columns:150px repeat(4,150px);gap:9px;margin-right:-16px}
