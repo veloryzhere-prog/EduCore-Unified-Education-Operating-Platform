@@ -15,27 +15,22 @@ test('one compact shared design layer loads after page styles',()=>{
   assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,'CSS blocks balance');
 });
 
-test('public homepage follows the EduCore editorial layout and uses one real-time 3D artwork',()=>{
+test('public homepage recreates the supplied promotional and overlapping hero layout',()=>{
   const home=read('src/app/page.tsx');
-  const scene=read('src/components/visual/learning-motion-scene.tsx');
+  const promo=read('src/components/public/landing-promo-banner.tsx');
   const nav=read('src/components/public/landing-navigation.tsx');
-  assert.ok(home.includes('ec-landing-hero'));
-  assert.ok(home.includes('ec-landing-exam-grid'));
-  assert.equal((home.match(/<LearningMotionScene\/>/g)||[]).length,1,'one focal 3D scene');
+  const css=read('src/app/landing-page.css');
+  assert.ok(home.includes('ec-pw-hero'));
+  assert.ok(home.includes('ec-pw-exam-strip'));
+  assert.ok(home.includes('LandingPromoBanner'));
   assert.ok(home.includes("const session=await uiSession()"),'public homepage reads the session for contextual navigation');
   assert.ok(!home.includes("redirect('/home')"),'signed-in visitors can still see the public landing page');
-  assert.ok(scene.includes("getContext('webgl'"));
-  assert.ok(scene.includes('sceneDistance'));
-  assert.ok(scene.includes('surfaceNormal'));
-  assert.ok(!scene.includes('\\n      const coarsePointer'), 'source line breaks must not be written as literal backslash-n characters');
-  assert.ok(scene.includes('prefers-reduced-motion'));
-  assert.ok(scene.includes('new IntersectionObserver'),'pause the canvas when it is off-screen');
-  assert.ok(scene.includes('coarsePointer?1:1.25'),'limit shader resolution on touch devices');
-  assert.ok(!scene.includes('ec-motion-float-card'),'no fake floating feature cards');
-  assert.ok(nav.includes('action="/batches"'));
-  assert.ok(nav.includes('name="q"'));
-  assert.ok(nav.includes('ec-landing-mobile-menu'));
-  assert.ok(nav.includes('categoriesOpen'));
+  assert.ok(promo.includes('Previous announcement')&&promo.includes('Next announcement'));
+  assert.ok(nav.includes('All Courses')&&nav.includes('Ask Doubt'));
+  assert.ok(nav.includes('/home')&&nav.includes('/login'));
+  assert.ok(css.includes('margin:-30px auto 0'));
+  assert.ok(css.includes('.ec-pw-hero-visual'));
+  assert.ok(css.includes('prefers-reduced-motion'));
 });
 
 test('operational workspaces use content-first headers rather than repeated animated banners',()=>{
