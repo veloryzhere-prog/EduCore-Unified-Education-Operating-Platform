@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import {useState} from 'react';
-import {ArrowUpRight,ChevronDown,GraduationCap,Menu,X} from 'lucide-react';
+import {ArrowUpRight,ChevronDown,GraduationCap,Menu,Search,X} from 'lucide-react';
 
 const categoryGroups=[
   {title:'Competitive exams',items:[['IIT JEE','/batches?category=jee'],['NEET','/batches?category=neet']]},
@@ -29,6 +29,12 @@ export function EduCoreLandingNav({signedIn=false}:{signedIn?:boolean}){
         <span className="ec-landing-brand-mark"><GraduationCap size={21} strokeWidth={1.8}/></span>
         <span>EduCore<span className="ec-landing-brand-dot">.</span></span>
       </Link>
+
+      <form className="ec-landing-search" action="/batches" role="search">
+        <Search size={14} aria-hidden="true"/>
+        <input type="search" name="q" maxLength={120} placeholder="Search courses" aria-label="Search courses"/>
+        <button type="submit" aria-label="Search courses"><ArrowUpRight size={14}/></button>
+      </form>
 
       <div className="ec-landing-nav-links">
         <div className="ec-landing-nav-dropdown">
