@@ -32,7 +32,7 @@ const groups=[
   {id:'assessments',href:'/assessments',label:'Assignments',icon:FileText},
   {id:'question-bank',href:'/question-bank',label:'Question bank',icon:BookOpen},
   {id:'dpp',href:'/dpp',label:'Practice sets',icon:ClipboardCheck},
-  {id:'pyqs',href:'/py',label:'Previous year papers',icon:FileText},
+  {id:'pyqs',href:'/pyqs',label:'Previous year papers',icon:FileText},
   {id:'revision',href:'/revision',label:'Revision',icon:NotebookPen},
   {id:'flashcards',href:'/flashcards',label:'Flashcards',icon:BookOpen},
   {id:'mistakes',href:'/mistakes',label:'Mistake notebook',icon:FileText},
