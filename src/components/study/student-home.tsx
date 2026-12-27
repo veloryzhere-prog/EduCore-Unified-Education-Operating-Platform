@@ -64,7 +64,7 @@ function StudentDashboard({data,query,signedIn}:{data:StudentData|null;query:{ba
  const displayName=data?.displayName||'there';
  const now=new Date();
  const istNow=localParts(now.toISOString());
- const requestedMonth=/^\\d{4}-\\d{2}$/.test(query.month||'')?query.month!.split('-').map(Number):[istNow.year,istNow.month];
+ const requestedMonth=/^\d{4}-\d{2}$/.test(query.month||'')?query.month!.split('-').map(Number):[istNow.year,istNow.month];
  const displayYear=requestedMonth[0];
  const displayMonth=requestedMonth[1]>=1&&requestedMonth[1]<=12?requestedMonth[1]:istNow.month;
  const monthDate=new Date(Date.UTC(displayYear,displayMonth-1,1,12));
