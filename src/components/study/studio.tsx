@@ -31,7 +31,7 @@ const groups=[
   {id:'assessments',href:'/assessments',label:'Assignments',icon:FileText},
   {id:'question-bank',href:'/question-bank',label:'Question bank',icon:BookOpen},
   {id:'dpp',href:'/dpp',label:'Practice sets',icon:ClipboardCheck},
-  {id:'pyqs',href:'/pyqs',label:'Exam-style papers',icon:FileText},
+  {id:'pyqs',href:'/py',label:'Previous year papers',icon:FileText},
   {id:'revision',href:'/revision',label:'Revision',icon:NotebookPen},
   {id:'flashcards',href:'/flashcards',label:'Flashcards',icon:BookOpen},
   {id:'mistakes',href:'/mistakes',label:'Mistake notebook',icon:FileText},
@@ -59,7 +59,7 @@ const groups=[
   {id:'certificates',href:'/certificates',label:'Certificates',icon:ShieldCheck},
   {id:'events',href:'/events',label:'Events',icon:CalendarDays},
   {id:'notifications',href:'/notifications',label:'Notifications',icon:Bell},
-  {id:'profile',href:'/profile',label:'My account',icon:UserRound},
+  {id:'profile',href:'/profile',label:'Profile',icon:UserRound},
   {id:'settings',href:'/settings',label:'Preferences',icon:Compass},
   {id:'support',href:'/help',label:'Help centre',icon:Headphones},
   {id:'store',href:'/store',label:'Learning store',icon:ShoppingBag},
@@ -112,7 +112,7 @@ function NavGroups({active,roleWorkspaceLinks}:{active:string;roleWorkspaceLinks
   {groups.map(group=>{
    const selected=group.links.some(link=>link.id===normalized);
    const GroupIcon=group.icon;
-   return <details className="studio-nav-group" key={group.id} open={selected}>
+   return <details className="studio-nav-group" key={group.id} open>
     <summary><span className="studio-nav-group-icon"><GroupIcon size={16}/></span><span className="studio-nav-label">{group.label}</span><ChevronDown size={14} className="studio-nav-chevron"/></summary>
     <div className="studio-nav-items">{group.links.map(({id,href,label,icon:Icon})=><Link href={href} key={id} aria-current={normalized===id?'page':undefined}><Icon size={17} strokeWidth={1.7}/><span>{label}</span></Link>)}</div>
    </details>;
@@ -155,6 +155,15 @@ export async function StudyFrame({
    <div className="studio-top"><span>{title}</span><span className="studio-top-context">EduCore student workspace</span></div>
    <main id="main" className="studio-content">{children}</main>
   </div>
+  <nav className="studio-mobile-bottom" aria-label="Primary student navigation">
+   <Link href="/home" aria-current={active==='home'?'page':undefined}><GraduationCap size={19}/><span>Home</span></Link>
+   <Link href="/my-batches" aria-current={['my-batches','courses','study','learning','classes','lectures','live','whiteboard'].includes(active)?'page':undefined}><BookOpen size={19}/><span>Learn</span></Link>
+   <Link href="/mock-tests" aria-current={['mock-tests','tests','assessments','dpp','pyqs','question-bank','revision','flashcards','mistakes','saved-questions','test-history'].includes(active)?'page':undefined}><ClipboardCheck size={19}/><span>Practice</span></Link>
+   <Link href="/doubts" aria-current={['doubts','community','assistant','mentorship','announcements'].includes(active)?'page':undefined}><MessageCircle size={19}/><span>Ask</span></Link>
+   <details className="studio-mobile-more"><summary><Compass size={19}/><span>More</span></summary><div className="studio-mobile-more-panel">
+    <Link href="/library">Digital library</Link><Link href="/notes">Notes</Link><Link href="/calendar">Timetable</Link><Link href="/performance">My performance</Link><Link href="/achievements">Achievements</Link><Link href="/events">Events</Link><Link href="/notifications">Notifications</Link><Link href="/profile">Profile</Link><Link href="/settings">Preferences</Link><Link href="/help">Help centre</Link>
+   </div></details>
+  </nav>
  </div>;
 }
 export function StudyCard({id,subject,title,minutes,completed=false}:{id:string;subject:string;title:string;minutes:number;completed?:boolean}){
