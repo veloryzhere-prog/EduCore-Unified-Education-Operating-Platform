@@ -32,8 +32,12 @@ test('registration, email login and phone OTP all use a safe next path',()=>{
   assert.ok(actions.includes("normalizeIndianMobile(String(form.get('phone')||''))"));
   assert.ok(actions.includes("verifyOtp({phone,token,type:'sms'})"));
   assert.ok(actions.includes("verifyOtp({phone,token,type:'phone_change'})"));
-  assert.ok(actions.includes('updateUser({phone},{captchaToken:captchaToken||undefined})'),
-    'phone change must use Supabase updateUser options and pass the configured CAPTCHA token');
+  assert.ok(actions.includes('updateUser({phone})'),
+    'phone change uses the documented Supabase updateUser signature');
+  assert.ok(actions.includes('await verifyTurnstileToken(captchaToken)'),
+    'phone verification validates Turnstile server-side before changing the phone');
+  assert.ok(actions.includes('TURNSTILE_SECRET_KEY'));
+  assert.ok(actions.includes('https://challenges.cloudflare.com/turnstile/v0/siteverify'));
   assert.ok(auth.includes('Mobile number (required)'));
   assert.ok(auth.includes('Confirm password'));
   assert.ok(auth.includes('Continue with Google'));
