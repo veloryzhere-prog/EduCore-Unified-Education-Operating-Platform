@@ -36,9 +36,16 @@ export function LandingAuthGate({children,signedIn,phoneVerified}:{children:Reac
    openLogin('/home','email');
    return;
   }
-  if(signedIn&&phoneVerified)return;
   const url=new URL(anchor.href,window.location.origin);
-  if(url.origin!==window.location.origin||!protectedPath(url.pathname))return;
+  if(url.origin!==window.location.origin)return;
+  const authMode=url.searchParams.get('mode');
+  if(url.pathname==='/login'||(url.pathname==='/auth'&&['register','phone'].includes(authMode||''))){
+   event.preventDefault();
+   openLogin('/home',authMode==='register'?'register':authMode==='phone'?'phone':'email');
+   return;
+  }
+  if(signedIn&&phoneVerified)return;
+  if(!protectedPath(url.pathname))return;
   const destination=url.pathname+url.search+url.hash;
   event.preventDefault();
   if(signedIn&&!phoneVerified){
