@@ -94,3 +94,11 @@ After the final CSS commit, the current `main` branch head was retrieved and che
 - Live Cloudflare preview verification at desktop, tablet and mobile sizes
 
 GitHub returned no status checks for the latest commit. The source-level checks above are not a substitute for the build or browser tests. The redesign is committed to `main`, but a clean production build and live deployment are not being claimed.
+
+
+## 27 December follow-up
+
+- Added a source-level regression in `tests/design-refresh.test.mjs` for root CSS import order, homepage composition, navigation/search behavior, shared shell selector coverage, responsive breakpoint presence and reduced-motion support.
+- Updated `e2e/public.spec.ts` so its homepage assertion matches the new editorial heading and checks the responsive category menu.
+- Verified that the committed npm lockfile's root dependencies and devDependencies match `package.json`; CI/local setup should use `npm ci`.
+- These tests have been added/updated but were **not executed** in this editing session. No production compilation, browser run or live Cloudflare verification is claimed.
