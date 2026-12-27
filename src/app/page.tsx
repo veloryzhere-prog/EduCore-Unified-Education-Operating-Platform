@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import {uiSession} from '@/lib/ui-session';
+import {safeNextPath} from '@/lib/auth-redirect';
 import {
   ArrowRight,ArrowUpRight,BookOpen,CalendarDays,ClipboardCheck,MessageCircle,
   MonitorPlay,NotebookPen,Phone,Send
@@ -32,9 +33,11 @@ const resources=[
   {title:'Mock tests',copy:'Build confidence through focused practice.',href:'/mock-tests',icon:ClipboardCheck}
 ];
 
-export default async function Home(){
-  const session=await uiSession();
-  return <LandingAuthGate signedIn={session.signedIn} phoneVerified={session.phoneVerified}><div className="pw-reference ec-pw-home">
+export default async function Home({searchParams}:{searchParams:Promise<{verifyMobile?:string;next?:string;phone?:string;sent?:string;error?:string}>}){
+  const [session,q]=await Promise.all([uiSession(),searchParams]);
+  const forceMobileVerification=q.verifyMobile==='1'&&session.signedIn&&!session.phoneVerified;
+  const next=safeNextPath(q.next);
+  return <LandingAuthGate signedIn={session.signedIn} phoneVerified={session.phoneVerified} forceMobileVerification={forceMobileVerification} initialNext={next} initialMobile={q.phone||''} verificationSent={q.sent==='1'} verificationError={q.error}><div className="pw-reference ec-pw-home">
     <EduCoreLandingNav signedIn={session.signedIn}/>
     <main id="main">
       <LandingPromoBanner/>
