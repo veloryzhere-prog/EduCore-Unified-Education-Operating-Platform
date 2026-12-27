@@ -14,6 +14,7 @@ const protectedRoots=['home','study','batch','batches','courses','lectures','lec
 function protectedPath(path:string){return protectedRoots.some(root=>path==='/'+root||path.startsWith('/'+root+'/'))}
 function verificationMessage(error:string|undefined,sent:boolean){
  if(error==='phone')return 'Enter a valid Indian mobile number.';
+ if(error==='captcha')return 'Complete the security check again before requesting a mobile verification code.';
  if(error==='send')return 'We could not send an SMS code. Complete the security check and try again.';
  if(error==='otp')return 'That code is invalid or expired. Check the code or request a new one.';
  return sent?'Verification code sent. Enter the 6-digit code from your SMS.':'';
