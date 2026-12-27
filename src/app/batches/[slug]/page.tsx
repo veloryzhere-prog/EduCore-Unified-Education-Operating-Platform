@@ -1,5 +1,3 @@
-import {DemoBatchDetail} from '@/components/study/demo-batches';
-import {demoBatches} from '@/lib/ui-demo';
 import Link from 'next/link';
 import {checkoutConfig} from '@/lib/payments/checkout';
 import {beginPayment} from '@/app/account/payments/actions';
@@ -17,7 +15,6 @@ const primary='flex w-full items-center justify-center gap-2 rounded-lg bg-[#514
 export default async function Batch({params,searchParams}:{params:Promise<{slug:string}>;searchParams:Promise<{checkout?:string}>}){
   const {slug}=await params;
   if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)||slug.length>100)notFound();
-  const demo=demoBatches.find(b=>b.slug===slug);if(demo)return <DemoBatchDetail batch={demo} checkout={(await searchParams).checkout==='1'}/>;
   const s=await serverClient();
   const r=await s.from('ec_batch_listings').select('*').eq('slug',slug).eq('published',true).maybeSingle();
   if(r.error)throw Error('Batch details unavailable');
