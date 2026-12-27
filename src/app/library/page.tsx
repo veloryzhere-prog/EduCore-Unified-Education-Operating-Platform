@@ -1,1 +1,5 @@
-import {DemoPage} from '@/components/study/demo-page';import {AcademicHub} from '@/components/study/academic-library';export default function Page(){return <DemoPage active="library"><AcademicHub/></DemoPage>}
+import {AcademicHub} from '@/components/study/academic-library';
+export default async function Page({searchParams}:{searchParams:Promise<{q?:string}>}){
+ const params=await searchParams;
+ return <AcademicHub initialQuery={params.q||''}/>;
+}
