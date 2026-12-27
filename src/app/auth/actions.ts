@@ -9,6 +9,21 @@ const nextQuery=(value:string)=>encodeURIComponent(safeNextPath(value));
 const captchaEnabled=!!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 function readCaptcha(value:FormDataEntryValue|null){const token=typeof value==='string'?value.trim():'';return token.length>0&&token.length<=8192?token:''}
 function captchaMissing(token:string){return captchaEnabled&&!token}
+async function verifyTurnstileToken(token:string){
+ const secret=process.env.TURNSTILE_SECRET_KEY||process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
+ if(!captchaEnabled)return true;
+ if(!secret||!token)return false;
+ try{
+  const response=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
+   method:'POST',
+   headers:{'content-type':'application/x-www-form-urlencoded'},
+   body:new URLSearchParams({secret,response:token})
+  });
+  if(!response.ok)return false;
+  const result=await response.json() as {success?:boolean};
+  return result.success===true;
+ }catch{return false}
+}
 
 export async function passwordSignIn(form:FormData){
  const email=String(form.get('email')||'').trim(),password=String(form.get('password')||''),captchaToken=readCaptcha(form.get('captchaToken')),next=safeNextPath(String(form.get('next')||'/home')),landing=form.get('returnTo')==='landing';
@@ -30,9 +45,9 @@ export async function signOutEverywhere(){
 }
 export async function registerAccount(form:FormData){
  const email=String(form.get('email')||'').trim(),password=String(form.get('password')||''),confirmation=String(form.get('confirmation')||''),mobile=normalizeIndianMobile(String(form.get('phone')||'')),captchaToken=readCaptcha(form.get('captchaToken')),next=safeNextPath(String(form.get('next')||'/home')),landing=form.get('returnTo')==='landing';
- const fail=(error:string)=>redirect((landing?'/?authMode=register&authError=':'/auth?mode=register&error=')+error+'&next='+nextQuery(next));
- if(!email||email.length>254||password.length<10||password.length>128||password!==confirmation||!mobile)fail('register');
- if(captchaMissing(captchaToken))fail('captcha');
+ const fail=(error:string):never=>redirect((landing?'/?authMode=register&authError=':'/auth?mode=register&error=')+error+'&next='+nextQuery(next));
+ if(!email||email.length>254||password.length<10||password.length>128||password!==confirmation||!mobile)return fail('register');
+ if(captchaMissing(captchaToken))return fail('captcha');
  const s=await serverClient();
  const {data,error}=await s.auth.signUp({email,password,options:{captchaToken:captchaToken||undefined,data:{phone_number:mobile},emailRedirectTo:origin+'/auth/callback?next='+encodeURIComponent(next)}});
  if(error)fail(error.message.toLowerCase().includes('captcha')?'captcha':'register');
@@ -72,11 +87,12 @@ export async function requestMobileVerification(form:FormData){
  const phone=normalizeIndianMobile(String(form.get('phone')||'')),captchaToken=readCaptcha(form.get('captchaToken')),next=safeNextPath(String(form.get('next')||'/home')),landing=form.get('returnTo')==='landing';
  const route=(params:string)=>mobileOnboardingUrl(landing,params+'&next='+nextQuery(next));
  if(!phone)redirect(route('error=phone'));
- if(captchaMissing(captchaToken))redirect(route('error=send'));
+ if(captchaMissing(captchaToken))redirect(route('error=captcha'));
+ if(captchaEnabled&&!await verifyTurnstileToken(captchaToken))redirect(route('error=captcha'));
  const s=await serverClient(),{data:{user},error:userError}=await s.auth.getUser();
  if(userError||!user)redirect('/auth?next='+nextQuery(next));
  if(user.phone===phone&&user.phone_confirmed_at)redirect('/auth/continue?next='+nextQuery(next));
- const {error}=await s.auth.updateUser({phone},{captchaToken:captchaToken||undefined});
+ const {error}=await s.auth.updateUser({phone});
  if(error){console.warn('EduCore mobile verification request rejected',{status:error.status,code:error.code});redirect(route('error=send&phone='+encodeURIComponent(phone)))}
  redirect(route('sent=1&phone='+encodeURIComponent(phone)));
 }
