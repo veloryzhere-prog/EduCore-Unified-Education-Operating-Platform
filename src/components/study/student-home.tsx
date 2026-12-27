@@ -57,7 +57,6 @@ function StudentOverview({data}:{data:StudentData|null}){
       <div className="ec-overview-course-body"><p>Institution programme</p><Link href={scopedLink('/learning',batch.org_id,batch.id)}>Open course <ChevronRight size={15}/></Link></div>
      </article>)}</div>:<div className="ec-overview-empty"><GraduationCap size={25}/><div><strong>{data?'No active courses yet':'Your learning space is not connected'}</strong><p>{data?'Your institution-assigned programmes will appear here when enrollment is activated.':'Sign in with your student account to view your personal courses, schedule and study plan.'}</p></div><Link href="/batches">Explore programmes <ArrowRight size={15}/></Link></div>}
     </section>
-    <section className="ec-overview-section ec-overview-recent" aria-label="Recently opened learning"><div className="ec-overview-section-heading"><div><span className="ec-overview-kicker">PICK UP WHERE YOU LEFT OFF</span><h2>Recently opened</h2></div><Link href="/lectures">All classes <ArrowRight size={15}/></Link></div><RecentLecture/></section>
    </div>
    <aside className="ec-overview-sidebar">
     <section className="ec-overview-panel" aria-labelledby="ec-overview-queue-title">
