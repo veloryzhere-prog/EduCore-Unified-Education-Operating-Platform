@@ -4,6 +4,7 @@ test('student sidebar retains vertical position across navigation and reload',as
  const rail=page.locator('[data-ec-persistent-rail]');await expect(rail).toBeVisible();
  await rail.evaluate(el=>{el.scrollTop=el.scrollHeight});await expect.poll(()=>rail.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
  await expect.poll(()=>rail.evaluate(el=>Math.abs(el.scrollTop-(el.scrollHeight-el.clientHeight)))).toBeLessThan(3);
+ await rail.getByText('MORE',{exact:true}).click();
  const profile=rail.getByRole('link',{name:'Profile',exact:true});await profile.scrollIntoViewIfNeeded();
  const before=await rail.evaluate(el=>el.scrollTop);
  await profile.click();await expect(page).toHaveURL(/\/profile$/);
@@ -12,7 +13,8 @@ test('student sidebar retains vertical position across navigation and reload',as
 });
 test('logo stays in the workspace and PY has a stable URL',async({page})=>{
  await page.goto('/study');await page.getByRole('link',{name:'EduCore home'}).click();await expect(page).toHaveURL(/\/home$/);
- await page.locator('[data-ec-persistent-rail]').getByRole('link',{name:'Previous year papers'}).click();await expect(page).toHaveURL(/\/py$/);await expect(page.getByRole('heading',{name:'Previous Year Questions'})).toBeVisible();
+ const rail=page.locator('[data-ec-persistent-rail]');await rail.getByText('PRACTICE',{exact:true}).click();
+ await rail.getByRole('link',{name:'Previous year papers'}).click();await expect(page).toHaveURL(/\/py$/);await expect(page.getByRole('heading',{name:'Previous Year Questions'})).toBeVisible();
 });
 
 test('mobile student navigation exposes five destinations and the More menu',async({page})=>{
