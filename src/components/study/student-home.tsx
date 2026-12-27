@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import {
- ArrowRight,ArrowUpRight,BookOpen,CalendarDays,CheckCircle2,ChevronDown,
+ ArrowRight,ArrowUpRight,CalendarDays,CheckCircle2,ChevronDown,
  ChevronLeft,ChevronRight,ClipboardCheck,Download,FileText,GraduationCap,
- Library,MessageCircle,Target,Video,Clock,NotebookPen
+ Library,Video
 } from 'lucide-react';
 import {studentHomeData,type StudentData} from '@/lib/student-home-data';
 import {scopedLink} from '@/lib/os-registry.mjs';
