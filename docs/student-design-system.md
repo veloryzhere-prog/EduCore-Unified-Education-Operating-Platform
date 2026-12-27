@@ -12,7 +12,7 @@ Student application pages share the StudyFrame shell and a warm editorial design
 
 ## Page composition
 
-- Overview: batch-first dashboard, upcoming classes, useful actions, study plan, calendar and institute announcements.
+- Overview: retain the shared StudyFrame shell; lead with one full-width active-batch banner, an 8-tile Batch Offerings grid, and a full-width Upcoming Events list with the next session highlighted. Keep secondary links expandable, with Study Plan and institute announcements as compact lower-page lists. Avoid a second header/sidebar, split next-class hero, duplicate summary cards and decorative analytics widgets.
 - Digital library: searchable subject collections, book covers, lesson counts and optional chapter previews.
 - CBT exam: distraction-reduced assessment canvas, timer, saved-answer state, question palette and explicit submission confirmation.
 - Discussions: browse/read/respond workspace; preview content is labelled local-only and live records remain scoped by organization and batch.

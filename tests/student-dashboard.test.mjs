@@ -8,12 +8,16 @@ test('student dashboard uses the shared student shell and a batch-first learning
  const home=read('src/components/study/student-home.tsx');
  const homeRoute=read('src/app/home/page.tsx');
  const studyRoute=read('src/app/study/page.tsx');
- for(const element of ['ed-dashboard-heading','ed-dashboard-feature','ed-dashboard-action-grid','ed-dashboard-content-grid','Study plan','Coming up','Calendar','Announcements']){
+ for(const element of ['ed-dashboard-batch-banner','Batch Offerings','ed-dashboard-offering-grid','Upcoming Events','ed-dashboard-event-list','Study Plan','Announcements','Show More']){
   assert.ok(home.includes(element),'missing student dashboard content: '+element);
  }
  assert.ok(home.includes('<StudyFrame active={active}'));
  assert.ok(home.includes('query.batch'));
  assert.ok(home.includes('query.month'));
+ assert.ok(!home.includes('ed-dashboard-feature-next'));
+ assert.ok(!home.includes('ed-dash-activity-chart'));
+ assert.ok(home.includes('ed-dashboard-offering-extra'));
+ assert.ok(home.includes('calendarHref'));
  assert.ok(home.includes('name="batch"'));
  assert.ok(homeRoute.includes('batch?:string'));
  assert.ok(homeRoute.includes('month?:string'));
@@ -44,9 +48,14 @@ test('student application uses one warm design layer and responsive layouts',()=
  const layout=read('src/app/layout.tsx');
  const css=read('src/app/reference-recreation.css');
  assert.ok(layout.indexOf("reference-recreation.css")>layout.indexOf("student-dashboard.css"));
- for(const selector of ['.studio.studio-reference','.ed-dashboard-feature','.ed-library-page','.ed-cbt-page','.ed-discussion-workspace']){
+ for(const selector of ['.studio.studio-reference','.ed-dashboard-batch-banner','.ed-dashboard-offering-grid','.ed-dashboard-event-list','.ed-library-page','.ed-cbt-page','.ed-discussion-workspace']){
   assert.ok(css.includes(selector),'missing student experience selector: '+selector);
  }
+ assert.ok(css.includes('grid-template-columns:repeat(4,minmax(0,1fr))'));
+ assert.ok(css.includes('#FBF1CF')&&css.includes('#E7BE55')&&css.includes('#24231F'));
+ assert.ok(css.includes('@media(max-width:1120px)')&&css.includes('@media(max-width:760px)')&&css.includes('@media(max-width:430px)'));
+ const workspace=css.slice(css.indexOf('/* Student dashboard —'),css.indexOf('/*',css.indexOf('/* Student dashboard —')+8));
+ assert.ok(!workspace.includes('linear-gradient'));
  assert.ok(css.includes('@media(max-width:760px)'));
  assert.ok(css.includes('prefers-reduced-motion'));
  const discussions=read('src/app/discussions/page.tsx');
