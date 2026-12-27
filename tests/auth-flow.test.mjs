@@ -16,6 +16,7 @@ test('landing navigation opens authentication before every student destination',
   assert.ok(gate.includes("'/auth/google?next='")||gate.includes("'/auth/google?next='")||gate.includes('/auth/google?next='));
   assert.ok(nav.includes('All Courses')&&nav.includes('data-auth-modal'));
   assert.ok(gate.includes('registerAccount')&&gate.includes('Create your account')&&gate.includes('Confirm password'));
+  assert.ok(gate.includes("url.pathname==='/login'"));
   assert.ok(css.includes('.ec-auth-backdrop')&&css.includes('backdrop-filter:blur(8px)'));
   assert.ok(!home.includes('session.preview'));
 });
