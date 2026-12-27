@@ -7,7 +7,7 @@ const studentOnlyRoots=[
  '/video-lectures','/mock-tests','/tests','/doubts','/community','/ai','/library','/my-batches',
  '/live','/bookmarks','/downloads','/profile','/events','/admissions','/mentorship',
  '/announcements','/notifications','/achievements','/settings','/store','/cart','/wishlist',
- '/orders','/subscriptions','/test-pass','/performance','/dpp','/resources'
+ '/orders','/subscriptions','/test-pass','/performance','/dpp','/resources','/certificates','/account'
 ];
 function needsStudent(path:string){
  return studentOnlyRoots.some(root=>path===root||path.startsWith(root+'/'));
@@ -32,7 +32,6 @@ export async function proxy(request:NextRequest){
   return response;
  }
  const {url,key}=publicConfig();
- const refreshed:Array<{name:string;value:string;options?:Record<string,unknown>}>=[];
  const supabase=createServerClient(url,key,{
   cookies:{
    getAll(){return request.cookies.getAll()},
