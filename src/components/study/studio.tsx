@@ -136,7 +136,8 @@ export async function StudyFrame({
    const suffix=organizations.length>1?' · '+entry.org.slice(0,6):'';
    return {key:entry.role+entry.org,href:entry.verificationRequired?'/security?next='+encodeURIComponent(entry.href):entry.href,label:(entry.verificationRequired?'Verify access · ':'')+meta.label+suffix,Icon:meta.icon};
   });
- const title=titles[active]||'Your learning space';
+ const normalizedActive=aliases[active]||active;
+ const title=titles[normalizedActive]||groups.flatMap(group=>group.links).find(link=>link.id===normalizedActive)?.label||'Your learning space';
  return <div className="studio studio-reference">
   <header className="studio-global-header">
    <Link href="/home" className="studio-global-brand" aria-label="EduCore home"><span className="studio-brand-mark"><GraduationCap size={21}/></span><strong>EduCore</strong><span className="studio-brand-caption">STUDENT SPACE</span></Link>
