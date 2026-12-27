@@ -1,124 +1,68 @@
-# EduCore UI audit and full-site reference redesign
+# EduCore design audit and simplification
 
-**Target branch:** `main`  
 **Updated:** 27 December 2026  
-**Scope:** shared UI shells, page primitives and representative route adapters across the App Router.
+**Branch:** main  
+**Scope:** public homepage, reusable visual component, student workspace, teacher, parent, admin and shared CSS systems.
 
-## Reference direction
+## Why the previous UI looked AI-generated
 
-The supplied reference image defines a light editorial education experience: compact brand/search/login header, a second navigation row, large typography, layered student photography, popular-course cards, fine dividers and restrained decorative accents.
+The issue was cumulative visual patching, not a lack of effects. The previous design-refresh.css had grown to 148,079 characters and 2,631 lines. It contained 62 gradient declarations, 117 box-shadow declarations, 46 !important declarations and three root token blocks. It restyled components that already had dedicated page-family stylesheets.
 
-EduCore's updated direction uses warm ivory and paper surfaces, near-black typography, muted lavender and butter-yellow accents, candid learning imagery, and quiet hairline dividers. It avoids the generic dark AI dashboard look. Student, teacher and administrator areas retain the dense navigation and data controls their tasks require, but share the same underlying visual language.
+This produced several recognisable symptoms:
 
-## Audit findings
+1. No visual hierarchy: floating badges, labels, borders, gradients and shadows competed with the actual course and workspace information.
+2. Fake 3D treatment: the hero sculpture was assembled from multiple gradient-filled CSS spans. It behaved like decorative stickers, not a cohesive rendered object.
+3. Repeated hero template: the same animated welcome banner appeared on student, teacher, parent and admin pages even though those users have different tasks.
+4. Inconsistent workspaces: later dark-header and orbital-brand patches fought with the existing student, institution and academic shells.
+5. CSS patch debt: successive appended v2/v3/v4/motion sections created multiple token definitions and fragile overrides.
 
-### 1. The original design system had multiple competing visual languages
+## Design principles adopted
 
-The repository contained independently evolved shells:
+- One source of truth: one token block in the shared design layer.
+- Editorial first: warm neutral background, ink typography, a single muted green accent, restrained borders and few shadows.
+- One hero focal point: the public homepage has one 3D artwork, not floating feature cards, annotations and orbiting decorative labels.
+- Purpose-built workspaces: student pages prioritise learning; teacher pages prioritise assigned classes and submissions; parent pages prioritise verified learner progress; administration pages prioritise records and operations.
+- Minimal surfaces: cards are reserved for distinct content groups, not used as a default wrapper for every section.
+- Motion with a reason: the hero's 3D object is the only prominent animation. Workspace pages stay quiet and responsive.
+- Accessible rendering: WebGL fallback, reduced-motion rendering, responsive stage sizing and semantic alternative text.
 
-- Public/PW-reference pages using `PWNav`, `PWFooter` and `pw-reference.css`.
-- Signed-in student pages using `StudyFrame` and `PersistentRail`.
-- Institution, teacher, parent and administrator pages using `InstituteFrame`.
-- Batch-level academic operations using `WorkspaceFrame`.
-- Older generic, Bolt/Tailwind and standalone CBT pages with independent colour and spacing conventions.
+## Changes committed
 
-This caused inconsistent typography, control sizes, sidebars, card treatments, action colours, content widths, and responsive behaviour.
+### Public homepage
 
-### 2. Route count does not equal independently built page components
+- Rebuilt the homepage around a compact hero, one 3D artwork, three course entry cards and a simple directory of learning pathways.
+- Removed promotional card duplication and the previous dark feature interlude.
+- Preserved course routes, search navigation, public footer and signed-in redirect.
 
-The current App Router tree contains **156 page entry points**. Many are route adapters around shared components. The largest design leverage therefore comes from updating the shared shells and the components mounted by multiple routes, while preserving route-specific data and actions.
+### 3D artwork
 
-### 3. Route-family coverage
+- Replaced the CSS-gradient sculpture with a small custom WebGL shader scene.
+- The shader ray-marches a single sculptural loop with surface normals, lighting, specular response and a restrained metallic violet/warm finish.
+- Pointer movement gently changes the object orientation.
+- No new package was added; the repository's installed motion package remains unused by this scene.
+- Reduced-motion users receive a static frame.
 
-| Route family | Shared components / patterns | Work included |
-|---|---|---|
-| Public landing and marketing | `src/app/page.tsx`, `PWNav`, `PWFooter` | Two-row brand/search/login header, category navigation, photo-led hero, course cards, learning features, resource panel and footer |
-| Public course and batch catalogues | `BoltShell`, `DemoCatalogue`, live catalogue pages | Warm catalogue canvas, calmer filters, consistent buttons, course cards, status and form treatment |
-| Student workspace | `StudyFrame`, `PersistentRail`, `StudentHome` | Neutral header and rail, active states, responsive navigation, learning banners, cards, headings, buttons and account surfaces |
-| Academic library and practice | `AcademicHub`, `Notes`, `Books`, question bank, flashcards and revision components | Reader surfaces, subject tiles, question options, feedback, filters, formula cards and data tables |
-| Tests and CBT | `ExamCatalogue`, exam result components, `ec-cbt-app`, legacy `cbt` | Question paper, palette, timer, options, result state and responsive test layout |
-| Doubts, community and engagement | `Engagement` and `ec-engage-*` | Threads, replies, meta, actions, filters and discussion side panels |
-| Student support and account | `StudentSupport`, profile, notifications and settings components | Profile hero, metrics, support cards, settings rows, notices and account navigation |
-| Store and commerce | `StoreUI`, orders, cart, checkout and receipts | Product cards, book covers, cart lines, order cards, price and confirmation surfaces |
-| Institution and programmes | `InstitutionShell`, `InstitutionContent`, `AcademicShell`, programme and admission components | Local navigation, programme cards, academic panels, forms, scholarship and admission previews |
-| Staff and administration | `InstituteFrame`, `WorkspaceFrame`, admin and teacher pages | Role rails, metrics, operation panels, enrollment, table, forms and chapter controls |
-| Trust and legal | `TrustPage`, sitemap and quality states | Policy header, trust navigation, long-form content, tables and support links |
-| Authentication and security | `/auth`, `AccountDrawer`, MFA/security and password flows | Account form, modal drawer, password fields, errors, notices and privileged verification surface |
+### Workspaces
 
-## Shared component audit
+- Removed the repeated 3D welcome panels from student, teacher, parent and admin pages.
+- Student home and Study now start with compact page headings and task links.
+- Removed the decorative orbit mark from student, institution and academic workspace headers.
+- Normalised student, institute/admin and academic shells to the same light paper/ink/green-accent system while retaining their navigation and real data operations.
 
-| Area | Audit finding | Refresh direction |
-|---|---|---|
-| Public navigation | Legacy wide links and old dropdown proportions | Two compact rows, search-first header, responsive menu |
-| Public landing | Rotating banner and generic illustration did not resemble the reference | Editorial display typography, candid photography, decorative collage, course cards |
-| Student application | Independent visual style and mixed card treatments | Paper surfaces, restrained lavender, clear active rail states |
-| Institution/admin | Teal shell visually separated from the student product | Same warm canvas, ink controls, muted active states, dense readable tables |
-| Academic workspace | Third palette and legacy controls | Unified metrics, forms, accordions and chapter panels |
-| Resource and practice UI | Different filter, feedback and reader surfaces | Consistent reader width, filters, options, feedback and status |
-| Store and checkout | Teal/blue commerce treatment did not match the rest of EduCore | Quiet retail surfaces, paper cards, consistent pricing and action controls |
-| Authentication | Full-page login and account drawer used old saturated purple styling | Warm paper panel, ink primary action, subtle lavender focus and borders |
+### Design layer
 
-## Implementation committed
+- Replaced the 148 KB append-only CSS patch stack with a 37 KB shared layer of 443 lines.
+- Current source audit: one root token block, zero CSS gradient declarations, 16 box-shadow declarations and 12 !important declarations (reserved for reduced-motion overrides).
+- Removed the broad Tailwind class-substring selectors that were fragile in production CSS parsing.
+- Kept existing page-family stylesheets and route-specific component logic in place.
 
-- `src/app/page.tsx` — rebuilt the public homepage to follow the supplied layout.
-- `src/components/pw-reference/navigation.tsx` — new two-row navigation with a course search action, responsive mobile menu, and footer.
-- `src/app/design-refresh.css` — site-wide visual layer covering public, student, academic, institution, staff, admin, trust, auth, catalogue, support, CBT and commerce component families.
-- `src/app/layout.tsx` — loads the new layer after legacy stylesheets so the shared tokens and component rules apply consistently.
-- `docs/UI-DESIGN-AUDIT.md` — this audit record.
+## Verification
 
-The design refresh is presentation-focused. Existing route logic, Supabase access, server actions, authentication, role checks, MFA gates, payment handling, and demo/live data boundaries were retained.
+Source read-back confirms:
+- WebGL scene is only mounted on the public homepage.
+- Student, teacher, parent and admin pages no longer import the scene or render the repeated motion banner.
+- Student, institution and academic shell headers no longer render the orbit mark.
+- Shared stylesheet has balanced braces, one root token block and no old motion-card/banner selectors.
+- Updated unit and browser regressions check the new homepage, WebGL artwork, simplified workspace treatment, reduced-motion support and responsive navigation.
 
-### Design choices
-
-- **Editorial, not generic AI:** warm paper backgrounds, ink typography and restrained lavender/yellow accents.
-- **Clear hierarchy:** display type for major headings, compact overlines, readable body copy and consistent section rhythm.
-- **Tactile surfaces:** modest radii, fine borders, subtle shadows and hover lift only where useful.
-- **Task-appropriate density:** student cards remain visual, admin tables remain scannable, test screens prioritize question visibility.
-- **Responsive structure:** desktop rails turn into horizontal mobile navigation; cards and columns collapse at tablet and phone widths.
-- **Accessible motion:** focus indicators remain visible and reduced-motion preferences are respected.
-- **No added runtime dependency.**
-
-### Photography
-
-The landing uses remote Unsplash CDN imagery and links to the provider's license. Individual photographer metadata is not asserted without source verification. No binary image assets were added to the repository.
-
-## Verification boundary
-
-After the final CSS commit, the current `main` branch head was retrieved and checked. The new stylesheet exists, its CSS braces are balanced, the root layout imports it after the legacy styles, and expected selectors for each major shell family are present.
-
-**Not executed in this GitHub editing session:**
-
-- `npm run verify` (unit tests and TypeScript typecheck)
-- `npm run cf:build` (Cloudflare/OpenNext production build)
-- Browser regression across the 156 route entry points
-- Live Cloudflare preview verification at desktop, tablet and mobile sizes
-
-GitHub returned no status checks for the latest commit. The source-level checks above are not a substitute for the build or browser tests. The redesign is committed to `main`, but a clean production build and live deployment are not being claimed.
-
-
-## 27 December follow-up
-
-- Added a source-level regression in `tests/design-refresh.test.mjs` for root CSS import order, homepage composition, navigation/search behavior, shared shell selector coverage, responsive breakpoint presence and reduced-motion support.
-- Updated `e2e/public.spec.ts` so its homepage assertion matches the new editorial heading and checks the responsive category menu.
-- Verified that the committed npm lockfile's root dependencies and devDependencies match `package.json`; CI/local setup should use `npm ci`.
-- These tests have been added/updated but were **not executed** in this editing session. No production compilation, browser run or live Cloudflare verification is claimed.
-
-
-## Motion study and dimensional redesign — 27 December 2026
-
-The supplied 24-second reference video was inspected at one-second intervals. Its distinctive sequence is a near-black cinematic opening with a rotating glossy abstract sculpture, then light editorial product pages, a second dark feature interlude with floating capability labels, followed by human-centred content and a dark closing call to action. The 3D forms use liquid-like purple, orange, green and cyan materials; elliptical orbit lines, small floating interface cards and slow camera/object drift give the composition depth.
-
-EduCore now translates that visual grammar into an education-specific experience:
-
-- `src/components/visual/learning-motion-scene.tsx` is a reusable client component. It uses layered CSS 3D shapes, conic-gradient material surfaces, ellipsoidal orbital rings, floating interface labels and pointer-reactive camera tilt. It adds no WebGL or three.js dependency.
-- The public home hero is now a dark cinematic opening with "Unlock the future of your learning", the animated sculpture, clear course/study CTAs and a return to the light editorial course sections below.
-- The learning-experience band alternates back to a dark feature section to follow the reference's light/dark pacing.
-- The signed-in student home and Study landing use compact versions of the same scene.
-- Teacher, parent and administrator overview pages use role-specific scene banners. The shared student, institution and academic workspaces carry a small dimensional orbital brand mark, dark top bar and common accent treatment on inner routes.
-- The scene is responsive, uses touch-safe pointer behavior, has a reduced-motion fallback and remains decorative rather than becoming a source of fabricated data. Existing server queries, role gates, MFA, links and workspace navigation remain in their original page logic.
-
-### Motion implementation boundary
-
-This is a CSS-based 3D treatment, not a real-time WebGL model or imported 3D asset. The glossy volume is produced through layered gradients, inset highlights, perspective transforms, shadowing and independent motion loops. The pointer affects the scene's camera tilt; it does not alter the underlying application data. It was chosen to keep the page lightweight and avoid introducing a new 3D runtime dependency.
-
-Source regressions were updated to cover the new homepage scene, pointer handler, workspace usage and dimensional CSS. The Playwright test now checks the scene is visible, pointer tilt is applied, and the mobile viewport remains within width. The tests are committed but have not been executed in this editing session. A Next/Cloudflare build, actual desktop/mobile browser review and live deployment are still required before calling the visual release verified.
+Not claimed as complete: the project has not yet been compiled or browser-tested in this session. The Node unit suite, TypeScript, Next build, Cloudflare/OpenNext build and live deployment must still be run against the final commit. No production deployment success is implied by a GitHub commit.
