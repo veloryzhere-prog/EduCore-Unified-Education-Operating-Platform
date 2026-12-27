@@ -269,3 +269,32 @@
 @media(prefers-reduced-motion:reduce){
  .studio-reference *, .studio-reference *::before, .studio-reference *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* Adaptive five-destination mobile dock */
+.studio-reference .studio-mobile-bottom{display:none}
+.studio-reference .studio-mobile-more{position:relative}
+.studio-reference .studio-mobile-more>summary{display:grid;justify-items:center;align-content:center;gap:4px;min-width:0;list-style:none;color:#68776b;font-size:9px;font-weight:650;cursor:pointer}
+.studio-reference .studio-mobile-more>summary::-webkit-details-marker{display:none}
+.studio-reference .studio-mobile-more[open]>summary{color:#315b44}
+.studio-reference .studio-mobile-more-panel{position:absolute;right:-8px;bottom:calc(100% + 13px);width:min(290px,calc(100vw - 26px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:11px;border:1px solid #dfe6df;border-radius:12px;background:#fffefa;box-shadow:0 15px 45px rgba(26,42,31,.16)}
+.studio-reference .studio-mobile-more-panel a{display:block;padding:10px;border-radius:7px;color:#4d6152;font-size:11px;text-decoration:none}
+.studio-reference .studio-mobile-more-panel a:hover{background:#edf3ed;color:#315b44}
+@media(max-width:760px){
+ .studio.studio-reference .studio-rail{display:none}
+ .studio.studio-reference .studio-main{padding-bottom:73px}
+ .studio.studio-reference .studio-content{padding-bottom:30px}
+ .studio-reference .studio-mobile-bottom{
+  position:fixed;z-index:100;left:0;right:0;bottom:0;display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;
+  min-height:66px;padding:6px max(9px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-right));
+  border-top:1px solid #e0e7df;background:rgba(255,254,250,.97);backdrop-filter:blur(14px);
+  box-shadow:0 -6px 22px rgba(33,47,37,.07)
+ }
+ .studio-reference .studio-mobile-bottom>a{display:grid;justify-items:center;align-content:center;gap:4px;min-width:0;min-height:48px;border-radius:8px;color:#748075;font-size:9px;font-weight:650;text-decoration:none}
+ .studio-reference .studio-mobile-bottom>a[aria-current=page]{background:#edf3ed;color:#315b44}
+ .studio-reference .studio-mobile-bottom>a svg,.studio-reference .studio-mobile-more>summary svg{width:19px;height:19px}
+ .studio-reference .studio-mobile-more{display:grid;justify-items:center;align-content:center;min-height:48px}
+ .studio-reference .studio-mobile-more[open]{background:#edf3ed;border-radius:8px}
+ .studio-reference .studio-top{height:37px}
+}
