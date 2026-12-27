@@ -50,9 +50,9 @@ function DashboardReferenceFrame({children,email}:{children:ReactNode;email?:str
   </nav>
  </div>;
 }
-function StudentDashboard({data,selectedBatchId,signedIn}:{data:StudentData|null;selectedBatchId?:string;signedIn:boolean}){
+function StudentDashboard({data,query,signedIn}:{data:StudentData|null;query:{batch?:string;month?:string};signedIn:boolean}){
  const batches=data?.batches||[];
- const batch=batches.find(item=>item.id===selectedBatchId)||batches[0];
+ const batch=batches.find(item=>item.id===query.batch)||batches[0];
  const classes=(data?.classes||[]).filter(item=>!batch||item.batch_id===batch.id).sort((a,b)=>a.starts_at.localeCompare(b.starts_at));
  const tasks=(data?.tasks||[]).slice().sort((a,b)=>{
   if(a.due_on&&b.due_on)return a.due_on.localeCompare(b.due_on);
@@ -155,6 +155,6 @@ export async function StudentHome({query={}}:{
 }){
  const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
  return <DashboardReferenceFrame email={session.email||session.phone}>
-  <StudentDashboard data={data} selectedBatchId={query.batch} signedIn={!!session.signedIn}/>
+  <StudentDashboard data={data} query={query} signedIn={!!session.signedIn}/>
  </DashboardReferenceFrame>;
 }
