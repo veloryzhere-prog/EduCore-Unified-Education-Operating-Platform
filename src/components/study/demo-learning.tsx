@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useEffect,useState,type FormEvent} from 'react';
 import Link from 'next/link';
 import {BookOpen,PlayCircle,FileText,Search,ClipboardCheck,CheckCircle2,UserRound,ChevronRight,MessageCircle,Send,Plus} from 'lucide-react';
 import {lessons} from '@/lib/study/lessons.mjs';
@@ -21,7 +21,7 @@ export function DemoCommunity({doubts=false}:{doubts?:boolean}){
  const [compose,Compose]=useState(false);
  const visible=threads.filter(thread=>(category==='All'||thread.category===category)&&(thread.title+' '+thread.body).toLowerCase().includes(search.toLowerCase()));
  const current=visible.find(thread=>thread.id===selected)||visible[0]||null;
- function createThread(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!newTitle.trim()||!newBody.trim())return;const id='local-'+Date.now();setThreads(rows=>[{id,title:newTitle.trim(),body:newBody.trim(),category:'General',author:'You',created:'Just now',replies:[]},...rows]);setSelected(id);T('');B('');Compose(false)}
+ function createThread(e:FormEvent<HTMLFormElement>){e.preventDefault();if(!newTitle.trim()||!newBody.trim())return;const id='local-'+Date.now();setThreads(rows=>[{id,title:newTitle.trim(),body:newBody.trim(),category:'General',author:'You',created:'Just now',replies:[]},...rows]);setSelected(id);T('');B('');Compose(false)}
  function addReply(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!current||!replyText.trim())return;const body=replyText.trim();setThreads(rows=>rows.map(thread=>thread.id===current.id?{...thread,replies:[...thread.replies,{id:'reply-'+Date.now(),author:'You',created:'Just now',body}]}:thread));R('')}
  return <div className="ec-app-page ed-discussion-demo">
   <div className="ed-discussion-demo-heading"><div><h1>{doubts?'My Doubts':'Discussions'}</h1><p>Ask questions, share explanations and learn with your course community.</p></div><span>Preview · Sample content</span></div>
