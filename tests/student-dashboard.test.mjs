@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('student dashboard follows the supplied three-row reference composition',()=>{
+test('student dashboard follows a focused, batch-first learning layout',()=>{
  const home=read('src/components/study/student-home.tsx');
  const homeRoute=read('src/app/home/page.tsx');
  const studyRoute=read('src/app/study/page.tsx');
@@ -16,7 +16,9 @@ test('student dashboard follows the supplied three-row reference composition',()
  assert.ok(home.includes('query.month'));
  assert.ok(home.includes('name="batch"'));
  assert.ok(homeRoute.includes('batch?:string'));
+ assert.ok(homeRoute.includes('month?:string'));
  assert.ok(studyRoute.includes('batch?:string'));
+ assert.ok(studyRoute.includes('month?:string'));
  assert.ok(!home.includes('STUDENT OVERVIEW'));
  assert.ok(!home.includes('ec-overview'));
  assert.ok(!home.includes('Demo Student'));

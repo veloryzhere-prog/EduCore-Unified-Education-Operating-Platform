@@ -192,8 +192,8 @@ test('recorded lectures, mock tests and live classes contain no demo fallback',(
   assert.ok(live.includes("eq('published',true)"));
   assert.ok(!live.includes('Newton’s laws — sample classroom'));
   assert.ok(livePreview.includes("redirect('/live')"));
-  assert.ok(home.includes("href:'/lectures'"));
-  assert.ok(home.includes("href:'/classes'"));
+  assert.ok(home.includes("href:'/video-lectures'"));
+  assert.ok(home.includes("scopedLink('/classes'"));
   assert.ok(!home.includes('RecentLecture'));
   assert.ok(!classes.includes('EDUCORE_LIVE_STUDENT_DATA'));
 });
