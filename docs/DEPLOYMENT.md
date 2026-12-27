@@ -5,6 +5,12 @@ Build variables AND Worker runtime variables: NEXT_PUBLIC_SUPABASE_URL=https://a
 Add the actual staging origin as Site URL (for this development project) and exact /auth/callback as a redirect URL in Supabase. Google authorized redirect remains https://akohgvcktixfjlixonof.supabase.co/auth/v1/callback; OAuth client secret stays in Supabase. Verify the Google provider is enabled and consent-screen test account is authorized. Do not upload OAuth JSON.
 Build log must show successful `npm ci`, dependency resolution, unit tests, TypeScript check, OpenNext build and Worker deployment. The most recent repository UI commits have not yet been verified by a Cloudflare build or live Worker request; do not treat GitHub push success as deployment success. Verify /, /auth, /workspaces, /admin and real OAuth in a browser. Privileged accounts must enroll and verify TOTP. Production is a later separate environment. OpenNext Next 16 proxy support requires actual Workers runtime testing.
 
+## Git-integrated release flow
+
+Keep the existing EduCore Cloudflare Git connection pointed at this repository's `main` branch. A direct commit to `main` is the source change that should trigger the configured Cloudflare build/deploy. Do not add GitHub Actions as a second deployment system. Use the Cloudflare Workers Builds deployment record and logs as the release source of truth; a successful GitHub commit alone is not a successful release.
+
+Expected Cloudflare build command: `npm ci && npm run verify && npm run cf:build`. Expected deploy command for the connected Workers build: `npm run cf:deploy`. Keep the same worker name and self-reference binding; do not create a second project or target a Veloryz worker. The CLI deploy command is a manual recovery path only, not an additional automatic pipeline.
+
 ## First owner activation (no public bootstrap)
 After the authorized operator signs in successfully, the app should show Access awaiting approval. Confirm their verified identity in Supabase Authentication > Users. The developer/authorized DB administrator can then grant the owner membership using the exact verified auth.users UUID, after obtaining explicit approval from the institution. No user account is created or promoted automatically; never derive a privileged role from editable profile metadata or an email domain. Owner must enroll TOTP and verify before accessing admin. Confirm audit history and test a second non-privileged account before inviting any real students.
 
