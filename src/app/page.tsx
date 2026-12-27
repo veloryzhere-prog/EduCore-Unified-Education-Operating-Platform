@@ -2,7 +2,7 @@ import Link from 'next/link';
 import {uiSession} from '@/lib/ui-session';
 import {
   ArrowRight,ArrowUpRight,BookOpen,CalendarDays,ClipboardCheck,MessageCircle,
-  MonitorPlay,NotebookPen,Phone,Youtube,Send
+  MonitorPlay,NotebookPen,Phone,Send
 } from 'lucide-react';
 import {EduCoreLandingNav} from '@/components/public/landing-navigation';
 import {LandingPromoBanner} from '@/components/public/landing-promo-banner';
@@ -70,7 +70,7 @@ export default async function Home(){
       </section>
 
       <aside className="ec-pw-social-rail" aria-label="Quick learning links">
-        <Link href="/lectures" aria-label="Video lectures"><Youtube size={17}/></Link>
+        <Link href="/lectures" aria-label="Video lectures"><MonitorPlay size={17}/></Link>
         <Link href="/notes" aria-label="Study resources"><BookOpen size={16}/></Link>
         <Link href="/doubts" aria-label="Ask a doubt"><Send size={16}/></Link>
         <Link href="/contact" aria-label="Contact EduCore"><MessageCircle size={16}/></Link>
