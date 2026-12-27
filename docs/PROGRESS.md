@@ -186,3 +186,16 @@ Source read-back confirms the new component structure, simplified styles, balanc
 The final source read-back on `main` completed **15/15 static source checks**. Current shared design CSS: 40,165 bytes / 490 lines, one `:root` block, zero gradient declarations, 19 box shadows and 12 `!important` declarations (including reduced-motion compatibility). CSS braces balance. The WebGL canvas pauses off-screen/when the tab is hidden, caps resolution on coarse-pointer devices and supports reduced-motion still rendering. No workspace role repeats the 3D banner; the scene is used only on the public homepage.
 
 This count is not a test-run result. GitHub reports no status checks or workflow runs for this branch. The new Node and Playwright tests have been committed but remain unexecuted, as do `npm run verify`, `npm run build`, `npm run cf:build` and the live Worker smoke test.
+
+
+## Latest Cloudflare build follow-up — 27 December 2026
+
+The owner-provided Cloudflare build log for the visual simplification commit reports:
+
+- Dependency installation completed.
+- `npm run test`: **55 tests passed, 0 failed**.
+- `npm run typecheck`: failed on `src/components/visual/learning-motion-scene.tsx:161` with TS1127 / TS1434 because the mobile device-pixel-ratio declaration accidentally contained a literal backslash-n sequence between two statements.
+- The source line has been corrected to a real newline and pushed in commit `194ddca3f95c57da9e39dda015d4e062a7159248`.
+- Added a regression assertion rejecting that escaped-newline source corruption in the 3D component.
+
+The uploaded log stops during typechecking, so it does not show `npm run cf:build` or deployment. Re-run the same Cloudflare Workers Build command against the new `main` head. If typechecking now passes, inspect any further Next/OpenNext build messages before declaring the release healthy.
