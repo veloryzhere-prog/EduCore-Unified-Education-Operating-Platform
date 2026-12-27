@@ -9,7 +9,7 @@ test('landing navigation opens authentication before every student destination',
   const gate=read('src/components/public/landing-auth-gate.tsx');
   const nav=read('src/components/public/landing-navigation.tsx');
   const css=read('src/app/landing-page.css');
-  assert.ok(home.includes('<LandingAuthGate signedIn={session.signedIn} phoneVerified={session.phoneVerified}>'));
+  assert.ok(home.includes('<LandingAuthGate signedIn={session.signedIn} phoneVerified={session.phoneVerified} forceMobileVerification={forceMobileVerification}'));
   assert.ok(home.includes('<LandingPhoneLogin/>'));
   assert.ok(gate.includes("'batches'")&&gate.includes("'courses'")&&gate.includes("event.preventDefault()"));
   assert.ok(gate.includes("role=\"dialog\"")&&gate.includes('aria-modal="true"'));
@@ -36,7 +36,7 @@ test('registration, email login and phone OTP all use a safe next path',()=>{
   assert.ok(auth.includes('Mobile number (required)'));
   assert.ok(auth.includes('Confirm password'));
   assert.ok(auth.includes('Continue with Google'));
-  assert.ok(callback.includes("'/auth/complete-profile?next='"));
+  assert.ok(callback.includes("'/?verifyMobile=1'"));
   assert.ok(callback.includes('token_hash')&&callback.includes('verifyOtp({token_hash:tokenHash,type:emailType})'));
   assert.ok(cont.includes('user.phone_confirmed_at'));
   assert.ok(helper.includes('function normalizeIndianMobile'));
@@ -52,8 +52,8 @@ test('student routes require a Supabase session and a verified mobile number',()
   assert.ok(proxy.includes('supabase.auth.getUser()'));
   assert.ok(proxy.includes('if(!user.phone_confirmed_at)'));
   assert.ok(session.includes('phoneVerified:!!user?.phone_confirmed_at'));
-  assert.ok(complete.includes("verifyMobileVerification"));
-  assert.ok(complete.includes("requestMobileVerification"));
+  assert.ok(complete.includes("redirect('/?verifyMobile=1'"));
+  assert.ok(complete.includes('normalizeIndianMobile'));
 });
 
 test('development demo student entry and mock catalog fallbacks are removed',()=>{
@@ -97,7 +97,7 @@ test('Supabase auth entry points carry a Turnstile token when CAPTCHA is configu
   assert.ok(modal.includes('TurnstileField'));
   assert.ok(hero.includes('TurnstileField'));
   assert.ok(auth.includes('TurnstileField'));
-  assert.ok(onboarding.includes('TurnstileField'));
+  assert.ok(onboarding.includes("redirect('/?verifyMobile=1'"));
 });
 
 test('student navigation is grouped, mobile-friendly and role-aware',()=>{
@@ -141,7 +141,7 @@ test('legacy sample catalogue routes redirect to canonical, protected catalogues
   ];
   for(const alias of aliases)assert.ok(proxy.includes(alias));
   assert.ok(proxy.includes('return NextResponse.redirect(destination)'));
-  assert.ok(proxy.includes("if(!user.phone_confirmed_at)return locationFor(request,'/auth/complete-profile'"));
+  assert.ok(proxy.includes("if(!user.phone_confirmed_at)return locationFor(request,'/?verifyMobile=1'"));
 });
 
 
@@ -170,4 +170,41 @@ test('account profile exposes verified mobile status and local/global session co
   assert.ok(profile.includes('user.phone_confirmed_at'));
   assert.ok(profile.includes('Security & sessions'));
   assert.ok(profile.includes('signOutEverywhere'));
+});
+
+
+test('Google, email confirmation and protected deep links force the landing phone-verification modal',()=>{
+  const home=read('src/app/page.tsx');
+  const gate=read('src/components/public/landing-auth-gate.tsx');
+  const callback=read('src/app/auth/callback/route.ts');
+  const cont=read('src/app/auth/continue/page.tsx');
+  const proxy=read('src/proxy.ts');
+  const actions=read('src/app/auth/actions.ts');
+  const complete=read('src/app/auth/complete-profile/page.tsx');
+  assert.ok(home.includes("q.verifyMobile==='1'&&session.signedIn&&!session.phoneVerified"));
+  assert.ok(home.includes('verificationSent={q.sent===\\'1\\'}'));
+  assert.ok(callback.includes("'/?verifyMobile=1'"));
+  assert.ok(callback.includes("user.phone_confirmed_at"));
+  assert.ok(cont.includes("redirect('/?verifyMobile=1&next='"));
+  assert.ok(proxy.includes("locationFor(request,'/?verifyMobile=1',refreshed)"));
+  assert.ok(complete.includes("redirect('/?verifyMobile=1'"));
+  assert.ok(gate.includes("mode==='verify'"));
+  assert.ok(gate.includes('name="returnTo" value="landing"'));
+  assert.ok(gate.includes('if(!forceMobileVerification)setOpen(false)'));
+  assert.ok(gate.includes("if(forceMobileVerification){event.preventDefault();return;}"));
+  assert.ok(actions.includes("returnTo')==='landing'"));
+  assert.ok(actions.includes("data.session)redirect('/?verifyMobile=1"));
+});
+
+test('landing authentication failures remain in the landing modal',()=>{
+  const home=read('src/app/page.tsx');
+  const gate=read('src/components/public/landing-auth-gate.tsx');
+  const actions=read('src/app/auth/actions.ts');
+  assert.ok(home.includes('initialAuthError={q.authError}'));
+  assert.ok(home.includes('initialAuthNotice={q.authNotice}'));
+  assert.ok(gate.includes('authMessage(initialAuthError,initialAuthNotice)'));
+  assert.ok(gate.includes('name="returnTo" value="landing"'));
+  assert.ok(actions.includes("'/?authMode=email&authError='"));
+  assert.ok(actions.includes("'/?authMode=register&authError='"));
+  assert.ok(actions.includes("authNotice=confirm"));
 });
