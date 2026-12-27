@@ -108,3 +108,21 @@ Added database-backed sandbox payment ordering and signed provider webhook, MFA-
 ## Remaining development — 17 December 2026
 Implemented payment-mode gates, reconciliation, payer receipt, full refund approval/processing/webhook and audited access review; faculty assignment and cross-batch collision checks; opt-in Web Push subscription, private delivery queue and service worker; guardian schedule metadata and cross-OS route links. Five additive migrations applied; synthetic live-mode and sandbox settlement/refund, faculty, guardian scope, push/email and promotion rollback test passed. No real providers enabled, no real payments or notifications sent. Production acceptance remains separately gated.
 Added MFA administrator operations monitor and a sixth migration for institution-scoped queue monitoring.
+
+
+## Reference-led full-site UI implementation — 27 December 2026
+
+- Rebuilt the public homepage around the supplied editorial education reference: two-row brand/search/login navigation, mobile category menu, photo-led hero, popular course cards, learning feature links, resource section and coordinated footer.
+- Added the final shared stylesheet layer at `src/app/design-refresh.css`, imported after legacy route styles in `src/app/layout.tsx`. The shared component families now receive consistent treatments across the student shell, teacher and admin shells, academic workspace, institution/programme routes, trust/policy pages, catalogue routes, authentication/account views, academic library, exam/CBT, engagement/support and commerce/store views.
+- The App Router tree has 156 page entry points; many mount shared route-family components and are adapters rather than 156 separate feature implementations. The route-family map and component audit are in `docs/UI-DESIGN-AUDIT.md`.
+- Updated the public Playwright test to assert the new homepage and added a mobile navigation/no-overflow check. Added `tests/design-refresh.test.mjs` to protect root stylesheet order, the homepage/search/mobile-nav contract, shared shell coverage, reduced-motion selector and CSS block balance.
+- Updated README and Cloudflare deployment notes. `package-lock.json` exists in `main`; its 59 dependency and 13 devDependency root specifications match `package.json` exactly. Use `npm ci`; the earlier 16 December statements that no lockfile existed are historical and superseded by the current repository state.
+- Latest UI source verification retrieved the committed CSS and root layout from GitHub, confirmed balanced CSS braces, confirmed the stylesheet is imported after `trust-quality.css`, confirmed key selectors for all shared shells, and confirmed the homepage, navigation, search and route-preserving auth redirect are present.
+
+### Release status after the UI implementation
+
+Source changes and source-level checks are committed, but this checkpoint does **not** claim a full release. The latest main commit still has no GitHub status checks. This session did not run `npm ci`, `npm run verify`, `npm run build`, `npm run cf:build`, Playwright, or a live Cloudflare Worker request. The Playwright tests were updated but not executed. The production build, exact connected Cloudflare target, build/runtime variables, live OAuth/MFA round trip, and first-owner authorization still require verification.
+
+The first owner must only be assigned after the institution confirms the intended operator and an authorized administrator grants the verified Supabase Auth UUID. Do not seed or promote a user based on email text, editable profile metadata, or this design task. Existing progress records last reported one Google user/profile and zero memberships/owners on 17 December; re-check the current database before any access grant.
+
+Outstanding launch gates remain: verified owner + TOTP, actual Cloudflare build and production preview, hosted OAuth callback and role-based browser UAT, real curriculum/course data and institution roster, operational video/storage and email providers, payment-provider test merchant and reconciliation, backups/restore, monitoring, accessibility review, and approved privacy/legal terms. Sample admission, payment, lesson and resource content must remain visibly identified as preview data until the corresponding service is configured and tested.
