@@ -247,3 +247,12 @@ test('landing popup protects workspace and institutional URLs',()=>{
   const roots=['classes','assessments','calendar','teacher','parent','admin','commerce','finance','security'];
   for(const root of roots)assert.ok(gate.includes("'"+root+"'"));
 });
+
+
+test('published practice tests cannot be started before their scheduled opening time',()=>{
+  const mock=read('src/app/mock-tests/page.tsx');
+  assert.ok(mock.includes("Date.parse(exam.opens_at)>now"));
+  assert.ok(mock.includes("upcoming?'Upcoming':'Available'"));
+  assert.ok(mock.includes('upcoming?<p className='));
+  assert.ok(mock.includes('Opens {when(exam.opens_at)}'));
+});
