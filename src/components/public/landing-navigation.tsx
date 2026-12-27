@@ -62,6 +62,11 @@ export function EduCoreLandingNav({signedIn=false}:{signedIn?:boolean}){
     </nav>
 
     {mobileOpen&&<div className="ec-landing-mobile-menu" id="ec-landing-mobile-menu">
+      <form className="ec-landing-search ec-landing-search-mobile" action="/batches" role="search">
+        <Search size={14} aria-hidden="true"/>
+        <input type="search" name="q" maxLength={120} placeholder="Search courses" aria-label="Search courses"/>
+        <button type="submit" aria-label="Search courses"><ArrowUpRight size={14}/></button>
+      </form>
       <button type="button" className="ec-landing-mobile-category-toggle" aria-expanded={categoriesOpen} onClick={()=>setCategoriesOpen(v=>!v)}>All courses <ChevronDown size={15}/></button>
       {categoriesOpen&&<div className="ec-landing-mobile-categories">{categoryGroups.map(group=><div key={group.title}>
         <p>{group.title}</p>
