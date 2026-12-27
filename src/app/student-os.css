@@ -378,3 +378,75 @@
  .studio-reference .ec-academic-student-batch>summary{width:100%}
  .studio-reference .ec-academic-student-batch>div{left:0;right:0}
 }
+
+
+/* Focused assessment workspaces */
+.studio-reference .cbt,.studio-reference .ec-cbt-app{max-width:1380px;margin:0 auto;color:#26342a}
+.studio-reference .cbt-top,.studio-reference .ec-cbt-header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px;padding:16px 19px;border:1px solid #dce6dc;border-radius:10px;background:#244f46;color:#fff}
+.studio-reference .cbt-top a{color:#e4eee6;font-size:10px;text-decoration:none}
+.studio-reference .cbt-top strong{display:block;margin-top:4px;color:#fff;font-size:15px;font-weight:680}
+.studio-reference .cbt-time,.studio-reference .ec-cbt-timer{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid rgba(255,255,255,.24);border-radius:7px;background:rgba(255,255,255,.1);color:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+.studio-reference .cbt-grid,.studio-reference .ec-cbt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);gap:16px;align-items:start}
+.studio-reference .cbt-paper,.studio-reference .cbt-side,.studio-reference .ec-cbt-paper,.studio-reference .ec-cbt-empty{min-width:0;padding:22px;border:1px solid #e1e7df;border-radius:10px;background:#fffefa;box-shadow:0 4px 15px rgba(38,52,42,.035)}
+.studio-reference .cbt-meta,.studio-reference .ec-cbt-question-meta{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #e8ede7;color:#738078;font-size:10px;font-weight:650}
+.studio-reference .cbt-paper h1{margin:20px 0;color:#27372d;font-size:clamp(19px,2vw,25px);line-height:1.45;letter-spacing:-.025em}
+.studio-reference .cbt-options{display:grid;gap:9px;margin:18px 0 20px}
+.studio-reference .cbt-options label{display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid #e1e7df;border-radius:8px;background:#fff;color:#3e4b41;font-size:13px;line-height:1.55;cursor:pointer}
+.studio-reference .cbt-options label:hover{border-color:#bfd0c1;background:#f8faf7}
+.studio-reference .cbt-options label.chosen{border-color:#78997e;background:#edf4ed;color:#315640}
+.studio-reference .cbt-options input{width:16px;height:16px;min-height:0;margin:2px 0 0;accent-color:#456f51;flex:none}
+.studio-reference .cbt-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:19px;padding-top:15px;border-top:1px solid #e8ede7}
+.studio-reference .cbt-actions button,.studio-reference .cbt-confirm button{min-height:38px;padding:8px 12px;border:1px solid #d7e1d7;border-radius:7px;background:#fff;color:#46624b;font-size:10px;font-weight:680}
+.studio-reference .cbt-actions .bolt-primary,.studio-reference .cbt-confirm .bolt-primary{border-color:#365b4d;background:#365b4d;color:#fff}
+.studio-reference .cbt-actions .cbt-review{border-color:#e4d8b7;background:#faf6e9;color:#79633d}
+.studio-reference .cbt-paper>small{display:block;margin-top:13px;color:#909991;font-size:10px}
+.studio-reference .cbt-side{position:sticky;top:125px}
+.studio-reference .cbt-side h2{margin:0 0 5px;color:#2c3b31;font-size:16px}
+.studio-reference .cbt-side p{font-size:10px}
+.studio-reference .cbt-side progress{width:100%;height:7px;margin:10px 0 15px;accent-color:#4d7457}
+.studio-reference .cbt-palette,.studio-reference .ec-cbt-palette,.studio-reference .ec-cbt-numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0}
+.studio-reference .cbt-palette button,.studio-reference .ec-cbt-palette button,.studio-reference .ec-cbt-numbers button{aspect-ratio:1;min-height:35px;border:1px solid #dfe5de;border-radius:7px;background:#f6f7f3;color:#718077;font-size:11px;font-weight:650}
+.studio-reference .cbt-palette button.answered,.studio-reference .ec-cbt-palette button.answered{border-color:#b2cdb7;background:#e8f2e9;color:#356447}
+.studio-reference .cbt-palette button.review,.studio-reference .ec-cbt-palette button.review{border-color:#c5b4df;background:#f0eaf8;color:#6a4d91}
+.studio-reference .cbt-palette button.visited,.studio-reference .ec-cbt-palette button.visited{border-color:#e7d4a7;background:#fbf4e2;color:#81683a}
+.studio-reference .cbt-palette button[aria-current=step],.studio-reference .ec-cbt-palette button[aria-current=step]{outline:2px solid #52785d;outline-offset:2px}
+.studio-reference .cbt-legend,.studio-reference .ec-cbt-legend{display:grid;gap:6px;margin:12px 0 16px;color:#7b867e;font-size:9px}
+.studio-reference .cbt-side>.bolt-primary,.studio-reference .cbt-confirm .bolt-primary{width:100%}
+.studio-reference .cbt-confirm{display:grid;gap:9px;padding-top:12px}
+.studio-reference .ec-cbt-header{margin-bottom:18px}
+.studio-reference .ec-cbt-header small{color:#cbdcd0;font-size:9px;font-weight:750;letter-spacing:.12em}
+.studio-reference .ec-cbt-header h1{margin:5px 0 0;color:#fff;font-size:18px;font-weight:680;letter-spacing:-.02em}
+.studio-reference .ec-cbt-timer.urgent{border-color:#e6b2a5;background:#8b4639}
+.studio-reference .ec-cbt-subjects{display:flex;gap:7px;overflow-x:auto;margin-bottom:15px;padding-bottom:9px;border-bottom:1px solid #e7ece6}
+.studio-reference .ec-cbt-subjects button{padding:7px 10px;border:1px solid #dfe6df;border-radius:6px;background:#fff;color:#647168;font-size:10px;white-space:nowrap}
+.studio-reference .ec-cbt-subjects button[aria-pressed=true]{border-color:#abc4ae;background:#edf4ed;color:#375f44}
+.studio-reference .ec-cbt-paper h2{margin:13px 0;color:#29382f;font-size:19px;line-height:1.45}
+.studio-reference .ec-cbt-number{display:grid;gap:7px;margin-top:15px;color:#435247;font-size:11px}
+.studio-reference .ec-cbt-number input{min-height:44px;padding:10px 12px;border:1px solid #dce4dc;border-radius:7px;background:#fff}
+.studio-reference .ec-cbt-controls,.studio-reference .ec-cbt-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:17px;padding-top:14px;border-top:1px solid #e8ede7}
+.studio-reference .ec-cbt-empty{max-width:780px;margin:20px auto;padding:28px}
+.studio-reference .ec-cbt-alert{padding:11px 13px;border:1px solid #e7d5b7;border-radius:7px;background:#fbf6ea;color:#705e3a;font-size:11px}
+.studio-reference .ec-exam-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.studio-reference .ec-exam-stat-grid>div{padding:13px;border:1px solid #e2e8e0;border-radius:8px;background:#f8faf7}
+.studio-reference .ec-exam-stat-grid small{display:block;color:#7c887e;font-size:9px}
+.studio-reference .ec-exam-stat-grid strong{display:block;margin-top:4px;color:#2f4f39;font-size:20px}
+.studio-reference .ec-performance-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 18px}
+.studio-reference .ec-performance-metrics>div{padding:15px;border:1px solid #e1e7df;border-radius:9px;background:#fffefa}
+.studio-reference .ec-metric-number{color:#2f4f39;font-size:25px;font-weight:700;letter-spacing:-.035em}
+.studio-reference .ec-performance-chart,.studio-reference .ec-performance-split{border:1px solid #e1e7df;border-radius:10px;background:#fffefa;padding:18px}
+.studio-reference .ec-performance-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);gap:14px}
+.studio-reference .ec-performance-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #e8ede7;color:#526155;font-size:11px}
+.studio-reference .ec-performance-row:last-child{border-bottom:0}
+.studio-reference .ec-performance-chart .ec-chart-column{background:#edf3ed;border-radius:6px 6px 0 0}
+.studio-reference .ec-performance-chart .ec-chart-bar{background:#5b8063;border-radius:6px 6px 0 0}
+.studio-reference .ec-exam-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid #e8ede7;background:#fafbf8}
+@media(max-width:850px){
+ .studio-reference .cbt-grid,.studio-reference .ec-cbt-grid{grid-template-columns:1fr}
+ .studio-reference .cbt-side{position:static}
+ .studio-reference .ec-performance-split{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .studio-reference .cbt-paper,.studio-reference .cbt-side,.studio-reference .ec-cbt-paper,.studio-reference .ec-cbt-empty{padding:15px}
+ .studio-reference .cbt-actions>*{flex:1 1 auto}
+ .studio-reference .ec-performance-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
