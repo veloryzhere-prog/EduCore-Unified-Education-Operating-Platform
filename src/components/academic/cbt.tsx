@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useState,useRef} from 'react';
 import Link from 'next/link';
-import {Bookmark,Clock,Bell,ChevronLeft,ChevronRight,GraduationCap} from 'lucide-react';
+import {Bookmark,Bell} from 'lucide-react';
 import {MathText} from './lesson-content';
 import {saveResponse,submitTest} from '@/app/tests/actions';
 import {ActionButton} from './action-button';
