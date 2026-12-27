@@ -33,12 +33,11 @@ const resources=[
   {title:'Mock tests',copy:'Build confidence through focused practice.',href:'/mock-tests',icon:ClipboardCheck}
 ];
 
-export default async function Home({searchParams}:{searchParams:Promise<{verifyMobile?:string;next?:string;phone?:string;sent?:string;error?:string;authMode?:string;authError?:string;authNotice?:string}>}){
+export default async function Home({searchParams}:{searchParams:Promise<{next?:string;authMode?:string;authError?:string;authNotice?:string}>}){
   const [session,q]=await Promise.all([uiSession(),searchParams]);
-  const forceMobileVerification=q.verifyMobile==='1'&&session.signedIn&&!session.phoneVerified;
   const next=safeNextPath(q.next);
-  const initialMode=q.authMode==='register'?'register':q.authMode==='phone'?'phone':'email';
-  return <LandingAuthGate signedIn={session.signedIn} phoneVerified={session.phoneVerified} forceMobileVerification={forceMobileVerification} initialNext={next} initialMobile={q.phone||''} verificationSent={q.sent==='1'} verificationError={q.error} initialMode={initialMode} initialAuthError={q.authError} initialAuthNotice={q.authNotice}><div className="pw-reference ec-pw-home">
+  const initialMode=q.authMode==='register'?'register':'login';
+  return <LandingAuthGate signedIn={session.signedIn} initialNext={next} initialMode={initialMode} initialAuthError={q.authError} initialAuthNotice={q.authNotice}><div className="pw-reference ec-pw-home">
     <EduCoreLandingNav signedIn={session.signedIn}/>
     <main id="main">
       <LandingPromoBanner/>
@@ -47,7 +46,7 @@ export default async function Home({searchParams}:{searchParams:Promise<{verifyM
           <div className="ec-pw-hero-copy">
             <h1 id="ec-pw-hero-title">A MORE <em>CONNECTED</em><br/>LEARNING PLATFORM</h1>
             <p>Classes, practice and support—all in one learning space.</p>
-            <LandingPhoneLogin/>
+            <LandingPhoneLogin signedIn={session.signedIn}/>
             <div className="ec-pw-app-badges" aria-label="EduCore app information">
               <span><b>▶</b><span><small>GET STARTED ON</small><strong>EduCore Web</strong></span></span>
               <span><b>◉</b><span><small>STUDY FROM</small><strong>Any device</strong></span></span>

@@ -66,7 +66,6 @@ export async function proxy(request:NextRequest){
  if(protectedRoute){
   const {data:{user},error}=await supabase.auth.getUser();
   if(error||!user)return locationFor(request,'/auth',refreshed);
-  if(!user.phone_confirmed_at)return locationFor(request,'/?verifyMobile=1',refreshed);
   response.headers.set('Cache-Control','private, no-store');
   return response;
  }

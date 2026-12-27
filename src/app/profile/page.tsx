@@ -24,8 +24,7 @@ export default async function Profile(){
     <div><dt className="text-xs text-[#666]">Display name</dt><dd className="mt-1 break-words">{name}</dd></div>
     <div><dt className="text-xs text-[#666]">Account email</dt><dd className="mt-1 break-all">{user.email||'Not available'}</dd></div>
     <div><dt className="text-xs text-[#666]">Email verification</dt><dd className="mt-1 flex items-center gap-2"><ShieldCheck size={16}/>{user.email_confirmed_at?'Verified':'Not verified'}</dd></div>
-    <div><dt className="text-xs text-[#666]">Mobile number</dt><dd className="mt-1 flex items-center gap-2 break-all"><Smartphone size={16}/>{user.phone||'Not linked'}</dd></div>
-    <div><dt className="text-xs text-[#666]">Mobile verification</dt><dd className="mt-1 flex items-center gap-2"><ShieldCheck size={16}/>{user.phone_confirmed_at?'Verified':'Not verified'}</dd></div>
+    <div><dt className="text-xs text-[#666]">Sign-in mobile number</dt><dd className="mt-1 flex items-center gap-2 break-all"><Smartphone size={16}/>{user.phone||'Not linked'}</dd></div>
    </dl></section>
    <section className={panel}><div className="mb-5 flex items-center justify-between gap-2"><h2 className="flex items-center gap-2"><GraduationCap size={20}/> Academic details</h2><Link href="/home#settings" className="text-xs font-semibold text-[#5142c7]">Edit goal</Link></div><p className="text-xs">Learning goal</p><strong className="mt-1 block text-sm">{goal}</strong><div className="mt-5 flex flex-col gap-4 border-t border-[#eee] pt-4"><Link href="/admissions" className="flex items-center gap-2 text-sm text-[#5142c7]"><ClipboardList size={17}/> My applications</Link><Link href="/home#planner" className="flex items-center gap-2 text-sm text-[#5142c7]"><CalendarDays size={17}/> Study planner</Link><Link href="/home#settings" className="flex items-center gap-2 text-sm text-[#5142c7]"><Settings size={17}/> Preferences</Link></div></section>
   </div>
