@@ -352,6 +352,26 @@ img{display:block;max-width:100%}
 .cbt-options label,.ec-cbt-options button{border:1px solid var(--ec-line);border-radius:6px;background:var(--ec-surface);color:var(--ec-ink)}
 .cbt-options .chosen,.ec-cbt-options button[aria-pressed=true]{border-color:#b7c7ba;background:var(--ec-accent-soft);color:var(--ec-accent-deep)}
 
+
+/* A batch banner carries a real course title, not another decorative hero. */
+.studio-reference .ec-study-banner,.studio-reference .ec-study-banner-v2{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:104px;margin:0 0 21px;padding:17px 19px;
+  border:1px solid var(--ec-line);border-radius:8px;background:var(--ec-surface);
+  box-shadow:none;color:var(--ec-ink)
+}
+.studio-reference .ec-study-banner::after,.studio-reference .ec-study-banner-v2::after{content:none;display:none}
+.studio-reference .ec-study-banner h1,.studio-reference .ec-study-banner-v2 h1{
+  margin:5px 0;font-size:20px;line-height:1.2;letter-spacing:-.04em;color:var(--ec-ink)
+}
+.studio-reference .ec-study-banner p,.studio-reference .ec-study-banner-v2 p{margin:0;color:var(--ec-muted);font-size:10px}
+.studio-reference .ec-study-banner small,.studio-reference .ec-study-banner-v2 small{color:var(--ec-accent);font-size:8px;font-weight:700;letter-spacing:.12em}
+.studio-reference .ec-study-banner .ec-batch-switch,.studio-reference .ec-study-banner-v2 .ec-batch-switch{
+  display:inline-flex;align-items:center;gap:7px;flex:none;padding:8px 11px;
+  border:1px solid var(--ec-line-strong);border-radius:6px;background:var(--ec-surface);
+  color:var(--ec-accent-deep);font-size:10px;text-decoration:none
+}
+
 /* Tables, empty states and mobile layouts */
 .admin-table{overflow-x:auto;border:1px solid var(--ec-line);border-radius:7px}
 .admin-table table{width:100%;border-collapse:collapse}
