@@ -2,56 +2,65 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
-const read = path => readFileSync(new URL('../'+path, import.meta.url), 'utf8');
+const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('the shared design layer loads after legacy application styles', () => {
-  const layout = read('src/app/layout.tsx');
+test('one compact shared design layer loads after page styles',()=>{
+  const layout=read('src/app/layout.tsx');
+  const css=read('src/app/design-refresh.css');
   assert.ok(layout.includes("import './design-refresh.css';"));
-  assert.ok(layout.indexOf("design-refresh.css") > layout.indexOf("trust-quality.css"));
+  assert.ok(layout.indexOf("design-refresh.css")>layout.indexOf("trust-quality.css"));
+  assert.equal((css.match(/:root\\s*\\{/g)||[]).length,1,'one token source');
+  assert.ok(css.length<50000,'shared design layer remains maintainable');
+  assert.ok((css.match(/!important/g)||[]).length<=15,'avoid specificity patching');
+  assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,'CSS blocks balance');
 });
 
-test('the public homepage uses the cinematic 3D learning scene', () => {
-  const home = read('src/app/page.tsx');
-  const scene = read('src/components/visual/learning-motion-scene.tsx');
-  const nav = read('src/components/pw-reference/navigation.tsx');
-  for (const selector of ['ec-cinematic-hero','LearningMotionScene','ec-editorial-course-grid','Popular courses']) {
-    assert.ok(home.includes(selector), selector);
-  }
-  assert.ok(home.includes("redirect('/home')"), 'signed-in users retain the student home redirect');
-  assert.ok(scene.includes('onPointerMove={move}'), '3D camera responds to pointer movement');
-  assert.ok(scene.includes('onPointerLeave={reset}'), '3D camera returns to neutral');
-  assert.ok(nav.includes('action="/batches"'), 'course search submits to the course catalogue');
-  assert.ok(nav.includes('name="q"'), 'course search has a query field');
-  assert.ok(nav.includes('ec-mobile-navigation'), 'mobile navigation is available');
-  assert.ok(nav.includes('aria-expanded={mobile}'), 'mobile navigation exposes its expanded state');
+test('public homepage uses a single real-time 3D artwork and keeps course navigation',()=>{
+  const home=read('src/app/page.tsx');
+  const scene=read('src/components/visual/learning-motion-scene.tsx');
+  const nav=read('src/components/pw-reference/navigation.tsx');
+  assert.ok(home.includes('ec-home-hero'));
+  assert.ok(home.includes('ec-home-course-grid'));
+  assert.ok(home.includes('<LearningMotionScene/>'));
+  assert.ok(home.includes("redirect('/home')"));
+  assert.ok(scene.includes("getContext('webgl'"));
+  assert.ok(scene.includes('sceneDistance'));
+  assert.ok(scene.includes('surfaceNormal'));
+  assert.ok(scene.includes('prefers-reduced-motion'));
+  assert.ok(!scene.includes('ec-motion-float-card'),'no fake floating feature cards');
+  assert.ok(nav.includes('action="/batches"'));
+  assert.ok(nav.includes('name="q"'));
+  assert.ok(nav.includes('ec-mobile-navigation'));
 });
 
-test('student, teacher, admin and academic workspaces share the motion language', () => {
-  const student = read('src/components/study/student-home.tsx');
-  const studio = read('src/components/study/studio.tsx');
-  const teacher = read('src/app/teacher/page.tsx');
-  const admin = read('src/app/admin/page.tsx');
-  const institute = read('src/components/academic/institute-frame.tsx');
-  const academic = read('src/components/academic/workspace-frame.tsx');
-  assert.ok(student.includes('ec-workspace-welcome') && student.includes('ec-student-motion-intro'));
-  assert.ok(teacher.includes('LearningMotionScene') && teacher.includes('ec-role-motion-banner'));
-  assert.ok(admin.includes('LearningMotionScene') && admin.includes('ec-role-motion-banner'));
-  for (const shell of [studio,institute,academic]) assert.ok(shell.includes('ec-header-orbit-mark'));
+test('operational workspaces use content-first headers rather than repeated animated banners',()=>{
+  const student=read('src/components/study/student-home.tsx');
+  const teacher=read('src/app/teacher/page.tsx');
+  const admin=read('src/app/admin/page.tsx');
+  const parent=read('src/components/academic/parent-workspace.tsx');
+  const studentShell=read('src/components/study/studio.tsx');
+  const instituteShell=read('src/components/academic/institute-frame.tsx');
+  const academicShell=read('src/components/academic/workspace-frame.tsx');
+  assert.ok(student.includes('ec-workspace-page-heading'));
+  for(const source of [student,teacher,admin,parent]) assert.ok(!source.includes('LearningMotionScene'));
+  for(const source of [student,teacher,admin,parent]) assert.ok(!source.includes('ec-role-motion-banner')&&!source.includes('ec-student-motion-intro'));
+  for(const source of [studentShell,instituteShell,academicShell]) assert.ok(!source.includes('ec-header-orbit-mark'));
+  assert.ok(teacher.includes('Teaching overview'));
+  assert.ok(admin.includes('Academic operations'));
+  assert.ok(parent.includes('Learning overview'));
 });
 
-test('the motion layer is dimensional, responsive and respects reduced motion', () => {
-  const css = read('src/app/design-refresh.css');
-  for (const selector of [
-    '.ec-motion-scene','.ec-motion-object-stack','.ec-motion-ring','.ec-motion-jelly',
-    '.ec-motion-glass','.ec-cinematic-hero','.ec-role-motion-banner',
-    '.studio-reference .ec-workspace-welcome','.ei-header','.academy-shell .academy-top'
-  ]) assert.ok(css.includes(selector), selector);
-  assert.ok(css.includes('perspective:1250px'), '3D perspective exists');
-  assert.ok(css.includes('conic-gradient'), 'glossy multi-colour 3D material exists');
-  assert.ok(css.includes('@keyframes ec-orbit-turn'), 'orbiting geometry animates');
-  assert.ok(css.includes('@keyframes ec-jelly-pulse'), 'liquid 3D form animates');
-  assert.ok(css.includes('@media(max-width:560px)'), 'phone camera/layout breakpoint exists');
-  assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'), 'reduced motion is respected');
-  assert.doesNotMatch(css, /\\[class\\*="[^"]*\\[[^"]*"/, 'Tailwind arbitrary-value brackets must not appear inside CSS attribute-selector strings');
-  assert.equal((css.match(/{/g)||[]).length, (css.match(/}/g)||[]).length, 'CSS blocks are balanced');
+test('the shared UI avoids the previous decorative patch-stack signatures',()=>{
+  const css=read('src/app/design-refresh.css');
+  const scene=read('src/components/visual/learning-motion-scene.tsx');
+  assert.ok(!css.includes('.ec-motion-float-card'));
+  assert.ok(!css.includes('.ec-role-motion-banner'));
+  assert.ok(!css.includes('.ec-header-orbit-mark'));
+  assert.ok(!css.includes('[class*="'),'avoid Tailwind class substring selectors');
+  assert.ok(css.includes('.studio.studio-reference'));
+  assert.ok(css.includes('.ei-shell'));
+  assert.ok(css.includes('.academy-shell'));
+  assert.ok(css.includes('prefers-reduced-motion'));
+  assert.ok(scene.includes('requestAnimationFrame'));
+  assert.ok(scene.includes('gl.deleteProgram'));
 });
