@@ -11,12 +11,13 @@ function readCaptcha(value:FormDataEntryValue|null){const token=typeof value==='
 function captchaMissing(token:string){return captchaEnabled&&!token}
 
 export async function passwordSignIn(form:FormData){
- const email=String(form.get('email')||'').trim(),password=String(form.get('password')||''),captchaToken=readCaptcha(form.get('captchaToken')),next=safeNextPath(String(form.get('next')||'/home'));
- if(!email||email.length>254||!password||password.length>1024)redirect('/auth?error=credentials&next='+nextQuery(next));
- if(captchaMissing(captchaToken))redirect('/auth?error=captcha&next='+nextQuery(next));
+ const email=String(form.get('email')||'').trim(),password=String(form.get('password')||''),captchaToken=readCaptcha(form.get('captchaToken')),next=safeNextPath(String(form.get('next')||'/home')),landing=form.get('returnTo')==='landing';
+ const fail=(error:string)=>redirect((landing?'/?authMode=email&authError=':'/auth?error=')+error+'&next='+nextQuery(next));
+ if(!email||email.length>254||!password||password.length>1024)fail('credentials');
+ if(captchaMissing(captchaToken))fail('captcha');
  const supabase=await serverClient();
  const {error}=await supabase.auth.signInWithPassword({email,password,options:{captchaToken:captchaToken||undefined}});
- if(error)redirect('/auth?error='+(error.message.toLowerCase().includes('captcha')?'captcha':'credentials')+'&next='+nextQuery(next));
+ if(error)fail(error.message.toLowerCase().includes('captcha')?'captcha':'credentials');
  redirect('/auth/continue?next='+nextQuery(next));
 }
 export async function signOut(){
@@ -28,14 +29,15 @@ export async function signOutEverywhere(){
  if(error)redirect('/profile?error=signout');redirect('/auth');
 }
 export async function registerAccount(form:FormData){
- const email=String(form.get('email')||'').trim(),password=String(form.get('password')||''),confirmation=String(form.get('confirmation')||''),mobile=normalizeIndianMobile(String(form.get('phone')||'')),captchaToken=readCaptcha(form.get('captchaToken')),next=safeNextPath(String(form.get('next')||'/home'));
- if(!email||email.length>254||password.length<10||password.length>128||password!==confirmation||!mobile)redirect('/auth?mode=register&error=register&next='+nextQuery(next));
- if(captchaMissing(captchaToken))redirect('/auth?mode=register&error=captcha&next='+nextQuery(next));
+ const email=String(form.get('email')||'').trim(),password=String(form.get('password')||''),confirmation=String(form.get('confirmation')||''),mobile=normalizeIndianMobile(String(form.get('phone')||'')),captchaToken=readCaptcha(form.get('captchaToken')),next=safeNextPath(String(form.get('next')||'/home')),landing=form.get('returnTo')==='landing';
+ const fail=(error:string)=>redirect((landing?'/?authMode=register&authError=':'/auth?mode=register&error=')+error+'&next='+nextQuery(next));
+ if(!email||email.length>254||password.length<10||password.length>128||password!==confirmation||!mobile)fail('register');
+ if(captchaMissing(captchaToken))fail('captcha');
  const s=await serverClient();
  const {data,error}=await s.auth.signUp({email,password,options:{captchaToken:captchaToken||undefined,data:{phone_number:mobile},emailRedirectTo:origin+'/auth/callback?next='+encodeURIComponent(next)}});
- if(error)redirect('/auth?mode=register&error='+(error.message.toLowerCase().includes('captcha')?'captcha':'register')+'&next='+nextQuery(next));
+ if(error)fail(error.message.toLowerCase().includes('captcha')?'captcha':'register');
  if(data.session)redirect('/?verifyMobile=1&phone='+encodeURIComponent(mobile)+'&next='+nextQuery(next));
- redirect('/auth?notice=confirm&next='+nextQuery(next));
+ redirect(landing?'/?authMode=register&authNotice=confirm&next='+nextQuery(next):'/auth?notice=confirm&next='+nextQuery(next));
 }
 export async function requestPhoneOtp(phoneInput:string,captchaInput=''){
  const phone=normalizeIndianMobile(phoneInput),captchaToken=captchaInput.trim().slice(0,8192);
