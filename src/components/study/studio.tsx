@@ -135,7 +135,7 @@ export async function StudyFrame({
    <details className="studio-mobile-nav">
     <summary><span>MENU</span><strong>{title}</strong><ChevronDown size={17}/></summary>
     <div className="studio-mobile-nav-panel">
-     <NavGroups active={active} roleWorkspaceLinks={roleWorkspaceLinks}/>
+     <NavGroups active={active} roleWorkspaceLinks={roleWorkspaceLinks} ariaLabel="Mobile student navigation"/>
      <form action={signOut}><button><LogOut size={17}/> Sign out</button></form>
     </div>
    </details>
