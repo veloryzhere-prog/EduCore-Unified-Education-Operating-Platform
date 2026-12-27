@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {ArrowLeft,BookOpen,CalendarDays,GraduationCap,Settings,UserRound,ClipboardList,ShieldCheck,Smartphone} from 'lucide-react';
 import {access} from '@/lib/access';
+import {signOutEverywhere} from '@/app/auth/actions';
 import {StudyFrame} from '@/components/study/studio';
 import {goalName} from '@/lib/consumer/goals';
 export const dynamic='force-dynamic';
@@ -28,6 +29,14 @@ export default async function Profile(){
    </dl></section>
    <section className={panel}><div className="mb-5 flex items-center justify-between gap-2"><h2 className="flex items-center gap-2"><GraduationCap size={20}/> Academic details</h2><Link href="/home#settings" className="text-xs font-semibold text-[#5142c7]">Edit goal</Link></div><p className="text-xs">Learning goal</p><strong className="mt-1 block text-sm">{goal}</strong><div className="mt-5 flex flex-col gap-4 border-t border-[#eee] pt-4"><Link href="/admissions" className="flex items-center gap-2 text-sm text-[#5142c7]"><ClipboardList size={17}/> My applications</Link><Link href="/home#planner" className="flex items-center gap-2 text-sm text-[#5142c7]"><CalendarDays size={17}/> Study planner</Link><Link href="/home#settings" className="flex items-center gap-2 text-sm text-[#5142c7]"><Settings size={17}/> Preferences</Link></div></section>
   </div>
+  <section className={panel+" mt-4"}>
+   <h2 className="mb-2 flex items-center gap-2"><ShieldCheck size={20}/> Security & sessions</h2>
+   <p className="text-sm text-[#666]">Use an authenticator for privileged workspaces. You can also end every active EduCore session on your devices.</p>
+   <div className="mt-4 flex flex-wrap gap-3">
+    <Link href="/security" className="inline-flex min-h-10 items-center rounded-md border border-[#5142c7] px-4 py-2 text-sm font-semibold text-[#5142c7]">Security settings</Link>
+    <form action={signOutEverywhere}><button className="min-h-10 rounded-md border border-[#ddd] px-4 py-2 text-sm font-semibold text-[#383840]">Sign out of all devices</button></form>
+   </div>
+  </section>
   {(pref.error||progress.error||tasks.error)&&<p role="status" className="mt-4 text-sm">Some account information could not be loaded. Try refreshing.</p>}
  </div></StudyFrame>;
 }
