@@ -9,7 +9,7 @@ test('one compact shared design layer loads after page styles',()=>{
   const css=read('src/app/design-refresh.css');
   assert.ok(layout.includes("import './design-refresh.css';"));
   assert.ok(layout.indexOf("design-refresh.css")>layout.indexOf("trust-quality.css"));
-  assert.equal((css.match(/:root\\s*\\{/g)||[]).length,1,'one token source');
+  assert.equal((css.match(/:root\s*\{/g)||[]).length,1,'one token source');
   assert.ok(css.length<50000,'shared design layer remains maintainable');
   assert.ok((css.match(/!important/g)||[]).length<=15,'avoid specificity patching');
   assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,'CSS blocks balance');
