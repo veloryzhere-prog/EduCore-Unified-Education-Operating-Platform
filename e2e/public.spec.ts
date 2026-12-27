@@ -37,5 +37,5 @@ test('free lesson and practice',async({page})=>{
 
 test('protected learning redirects',async({page})=>{
  await page.goto('/learning');
- await expect(page).toHaveURL(/\\/auth(?:\\?|$)/);
+ await expect(page).toHaveURL(/\/auth(?:\?|$)/);
 });
