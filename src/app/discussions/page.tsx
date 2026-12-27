@@ -42,7 +42,7 @@ export default async function Discussions({searchParams}:{searchParams:Promise<{
   {q.notice&&<p role="status" className="notice">{q.notice==='saved'?'Your discussion was saved.': 'That action could not be completed.'}</p>}
   <section className="ed-discussion-workspace">
    <aside className="ed-discussion-left">
-    <a href="#new-thread" className="ed-discussion-new"><Plus size={17}/> New Thread</a>
+    <a href={href({compose:"1"})+"#new-thread"} className="ed-discussion-new"><Plus size={17}/> New Thread</a>
     <details className="ed-discussion-compose" id="new-thread" open={q.compose==='1'}>
      <summary>Write a new thread</summary>
      <form action={discussionAction}><Fields op="create"/><label>Subject<input name="title" required maxLength={180} placeholder="What would you like to ask?"/></label><label>Message<textarea name="body" required maxLength={10000} placeholder="Add context to your question…"/></label><button type="submit">Post discussion</button></form>
