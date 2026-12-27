@@ -66,3 +66,12 @@ Source read-back confirms:
 - Updated unit and browser regressions check the new homepage, WebGL artwork, simplified workspace treatment, reduced-motion support and responsive navigation.
 
 Not claimed as complete: the project has not yet been compiled or browser-tested in this session. The Node unit suite, TypeScript, Next build, Cloudflare/OpenNext build and live deployment must still be run against the final commit. No production deployment success is implied by a GitHub commit.
+
+
+## Final source review — 27 December 2026
+
+- The 3D canvas now pauses when outside the viewport or when the browser tab is hidden. Its render scale is lower on coarse-pointer devices, with an upper DPR cap on desktop. Reduced-motion mode draws a still frame.
+- The student batch summary strip was flattened: the inherited repeating-ring pseudo-element and large dark gradient banner were removed.
+- Institutional and academic public pages now share the neutral surface/ink/accent system; the generic floating institutional icon illustration is hidden rather than competing with the page heading.
+- Final GitHub read-back passed 15 source-structure checks: one token root, no gradient declarations in the shared stylesheet, no fake floating-card/banner/orbit selectors, single homepage WebGL scene, off-screen lifecycle, responsive rules, and workspace role-specific content.
+- This is a code/source audit only. Tests, TypeScript, production compilation, browser visual review and the Cloudflare Worker have not been executed after these changes.
