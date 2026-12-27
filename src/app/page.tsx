@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
 import {uiSession} from '@/lib/ui-session';
-import {ArrowRight,BookOpen,CalendarDays,ClipboardCheck,GraduationCap,Headphones,MonitorPlay,MessagesSquare,PlayCircle,Sparkles} from 'lucide-react';
+import {ArrowRight,BookOpen,CalendarDays,ClipboardCheck,FileText,GraduationCap,MonitorPlay,MessagesSquare,PlayCircle,Sparkles} from 'lucide-react';
 import {PWNav,PWFooter} from '@/components/pw-reference/navigation';
 
 export const dynamic='force-dynamic';
@@ -24,12 +24,10 @@ const features=[
 ];
 const tools=[
  {icon:BookOpen,title:'Study notes',text:'Chapter-wise material and learning resources.',href:'/notes'},
- {icon:FileTextIcon,title:'Previous year papers',text:'Explore questions and prepare with context.',href:'/pyqs'},
+ {icon:FileText,title:'Previous year papers',text:'Explore questions and prepare with context.',href:'/pyqs'},
  {icon:PlayCircle,title:'Video lectures',text:'Revisit concepts at your own pace.',href:'/video-lectures'},
  {icon:ClipboardCheck,title:'Mock tests',text:'Practise with the available test experience.',href:'/mock-tests'}
 ];
-function FileTextIcon({size=22}:{size?:number}){return <BookOpen size={size}/>}
-
 export default async function Home(){
  const session=await uiSession();
  if(session.signedIn||session.preview)redirect('/home');
