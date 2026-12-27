@@ -96,9 +96,10 @@
 .ec-pw-exam-card-copy strong{font-size:12px;line-height:1.3}
 .ec-pw-exam-card-copy small{max-width:112px;color:#888b96;font-size:8px}
 .ec-pw-exam-card-copy>span{display:flex;align-items:center;gap:3px;margin-top:8px;color:var(--pw-purple);font-size:9px;font-weight:700}
-.ec-pw-exam-card-art{position:absolute;right:-7px;bottom:-14px;width:100px;height:86px;border-radius:48% 48% 0 0;background:#e7e3ff;display:grid;place-items:center;color:#7164d4;transform:rotate(-14deg)}
-.ec-pw-exam-card-art b{font-size:17px;font-weight:850;letter-spacing:-.08em;transform:rotate(14deg)}
-.ec-pw-exam-card-art i{position:absolute;top:7px;right:16px;width:24px;height:24px;border:5px solid #fff;border-radius:50%}
+.ec-pw-exam-card-art{position:absolute;right:-7px;bottom:-14px;width:100px;height:86px;overflow:hidden;border-radius:48% 48% 0 0;background:#e7e3ff;display:grid;place-items:center;color:#7164d4;transform:rotate(-14deg)}
+.ec-pw-exam-card-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;filter:saturate(.8)}
+.ec-pw-exam-card-art b{position:relative;z-index:1;font-size:17px;font-weight:850;letter-spacing:-.08em;transform:rotate(14deg)}
+.ec-pw-exam-card-art i{position:absolute;z-index:1;top:7px;right:16px;width:24px;height:24px;border:5px solid #fff;border-radius:50%}
 .tone-pink .ec-pw-exam-card-art{background:#ffe3ed;color:#c34a7a}
 .tone-yellow .ec-pw-exam-card-art{background:#fff0c4;color:#a17d2b}
 .tone-green .ec-pw-exam-card-art{background:#ddf3e6;color:#39805a}
