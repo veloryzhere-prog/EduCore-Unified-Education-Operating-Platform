@@ -1,3 +1,4 @@
+import {redirect} from 'next/navigation';
 import Link from 'next/link';
 import {StudyFrame} from '@/components/study/studio';
 import {serverClient} from '@/lib/supabase/server';
