@@ -17,7 +17,7 @@ const navItems=[
   ['Ask a doubt','/doubts']
 ];
 
-export function EduCoreLandingNav(){
+export function EduCoreLandingNav({signedIn=false}:{signedIn?:boolean}){
   const [categoriesOpen,setCategoriesOpen]=useState(false);
   const [mobileOpen,setMobileOpen]=useState(false);
 
@@ -46,7 +46,7 @@ export function EduCoreLandingNav(){
       </div>
 
       <div className="ec-landing-nav-actions">
-        <Link className="ec-landing-login" href="/login">Student login</Link>
+        <Link className="ec-landing-login" href={signedIn?"/home":"/login"}>{signedIn?"Go to dashboard":"Student login"}</Link>
         <Link className="ec-landing-nav-cta" href="/batches">Explore programmes <ArrowUpRight size={15}/></Link>
       </div>
 
@@ -62,7 +62,7 @@ export function EduCoreLandingNav(){
         {group.items.map(([label,href])=><Link href={href} key={href} onClick={closeMenus}>{label}</Link>)}
       </div>)}</div>}
       {navItems.map(([label,href])=><Link href={href} key={href} onClick={closeMenus}>{label}</Link>)}
-      <div className="ec-landing-mobile-actions"><Link href="/login" onClick={closeMenus}>Student login</Link><Link href="/batches" onClick={closeMenus}>Explore programmes <ArrowUpRight size={14}/></Link></div>
+      <div className="ec-landing-mobile-actions"><Link href={signedIn?"/home":"/login"} onClick={closeMenus}>{signedIn?"Go to dashboard":"Student login"}</Link><Link href="/batches" onClick={closeMenus}>Explore programmes <ArrowUpRight size={14}/></Link></div>
     </div>}
   </header>;
 }
