@@ -16,3 +16,10 @@ After the authorized operator signs in successfully, the app should show Access 
 
 ## Google OAuth runtime troubleshooting
 Google sign-in now navigates to /auth/google with an explicit no-store PKCE redirect and cookie response. /auth/callback exchanges the code and writes session cookies on its own redirect. The dedicated Workers hostname can be recognized if APP_ORIGIN is stale; custom domains must match APP_ORIGIN. Set the actual HTTPS hosted origin in Supabase Site URL and the exact hosted /auth/callback in redirect allowlist. Do not open the Supabase callback directly or copy a one-time OAuth URL. Check Google Auth Platform test users, Google provider enabled and correct credentials, and Allow new users to sign up if creating the first account via Google. If a failure remains, capture the hostname and error text only (no code, state, tokens or credential JSON). Cloudflare build and runtime vars differ; set the public Supabase URL and key during build, and APP_ORIGIN at runtime.
+
+
+## Build failure follow-up — 27 December 2026
+
+The owner-provided build log confirms dependency installation, all 55 Node tests and TypeScript completed; the OpenNext build then failed while Turbopack parsed a CSS attribute selector containing Tailwind arbitrary-value square brackets in `src/app/design-refresh.css`. That selector block has been replaced with safe ordinary class-prefix selectors, and `tests/design-refresh.test.mjs` now prevents reintroducing nested brackets in class attribute selectors. The fix is on `main`.
+
+Do not mark this deployment successful from the code commit alone. Confirm a new Workers Builds execution completes `npm run verify && npm run cf:build` and reaches the Worker deployment stage; then inspect the actual Worker URL for a successful response and review the homepage/workspace in a browser. The log separately reports 28 npm audit findings; inspect the detailed audit report before selecting non-breaking dependency updates. Do not use `npm audit fix --force` as an automatic response.
