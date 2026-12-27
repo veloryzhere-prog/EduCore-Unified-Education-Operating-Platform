@@ -61,7 +61,7 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
   <header className="ed-cbt-nav">
    <Link href="/home" className="ed-cbt-brand"><span>◧</span> EDUCORE</Link>
    <nav className="ed-cbt-menu" aria-label="Student tools">
-    <Link href="/flashcards">Flashcard</Link><Link href="/tests" aria-current="page">Exam⌄</Link><Link href="/revision">Revision</Link><Link href="/test-history">History</Link><Link href="/leaderboard">Leaderboard</Link><Link href="/offers">Offer</Link><Link href="/subscriptions">Package</Link>
+    <Link href="/tests" aria-current="page">Assessment</Link><Link href="/test-history">My attempts</Link><Link href="/help">Help & support</Link>
    </nav>
    <div className="ed-cbt-user"><Link href="/notifications" aria-label="Notifications"><Bell size={17}/></Link><Link href="/profile">Student</Link></div>
   </header>

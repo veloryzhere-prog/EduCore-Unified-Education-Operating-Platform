@@ -4,14 +4,14 @@ import {readFileSync} from 'node:fs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('student dashboard follows a focused, batch-first learning layout',()=>{
+test('student dashboard uses the shared student shell and a batch-first learning hierarchy',()=>{
  const home=read('src/components/study/student-home.tsx');
  const homeRoute=read('src/app/home/page.tsx');
  const studyRoute=read('src/app/study/page.tsx');
- for(const selector of ['ed-dashboard-heading','ed-dashboard-top-grid','ed-dashboard-middle-grid','ed-dashboard-bottom-grid','Recent enrolled course','Your Resources','To do list','Upcoming Lesson']){
-  assert.ok(home.includes(selector),'missing reference dashboard element: '+selector);
+ for(const element of ['ed-dashboard-heading','ed-dashboard-feature','ed-dashboard-action-grid','ed-dashboard-content-grid','Study plan','Coming up','Calendar','Announcements']){
+  assert.ok(home.includes(element),'missing student dashboard content: '+element);
  }
- assert.ok(home.includes('DashboardReferenceFrame'));
+ assert.ok(home.includes('<StudyFrame active={active}'));
  assert.ok(home.includes('query.batch'));
  assert.ok(home.includes('query.month'));
  assert.ok(home.includes('name="batch"'));
@@ -19,12 +19,13 @@ test('student dashboard follows a focused, batch-first learning layout',()=>{
  assert.ok(homeRoute.includes('month?:string'));
  assert.ok(studyRoute.includes('batch?:string'));
  assert.ok(studyRoute.includes('month?:string'));
+ assert.ok(!home.includes('DashboardReferenceFrame'));
  assert.ok(!home.includes('STUDENT OVERVIEW'));
  assert.ok(!home.includes('ec-overview'));
  assert.ok(!home.includes('Demo Student'));
 });
 
-test('student dashboard cards use signed-in learner records rather than sample content',()=>{
+test('dashboard cards are based on signed-in learner records rather than invented sample metrics',()=>{
  const data=read('src/lib/student-home-data.ts');
  const home=read('src/components/study/student-home.tsx');
  assert.ok(data.includes("s.from('ec_enrollments')"));
@@ -39,11 +40,20 @@ test('student dashboard cards use signed-in learner records rather than sample c
  assert.ok(home.includes('data?.classes'));
 });
 
-test('student reference dashboard chrome and page styles load after the base student shell',()=>{
+test('student application uses one warm design layer and responsive layouts',()=>{
  const layout=read('src/app/layout.tsx');
  const css=read('src/app/reference-recreation.css');
  assert.ok(layout.indexOf("reference-recreation.css")>layout.indexOf("student-dashboard.css"));
- assert.ok(css.includes('.ed-dashboard-sidebar'));
- assert.ok(css.includes('.ed-dashboard-top-grid'));
+ for(const selector of ['.studio.studio-reference','.ed-dashboard-feature','.ed-library-page','.ed-cbt-page','.ed-discussion-workspace']){
+  assert.ok(css.includes(selector),'missing student experience selector: '+selector);
+ }
  assert.ok(css.includes('@media(max-width:760px)'));
+ assert.ok(css.includes('prefers-reduced-motion'));
+ const discussions=read('src/app/discussions/page.tsx');
+ const studentShell=read('src/components/study/studio.tsx');
+ assert.ok(discussions.includes('<StudyFrame active="community"'));
+ assert.ok(discussions.includes('id="discussions-content"'));
+ assert.ok(!discussions.includes('<main id="main" className="ed-discussion-reference-page">'));
+ assert.ok(studentShell.includes("{id:'community',href:'/discussions',label:'Discussions'"));
+ assert.ok(studentShell.includes('<Link href="/discussions" aria-current={groups.find(group=>group.id===\'connect\')!.'),'mobile Ask destination opens discussions');
 });

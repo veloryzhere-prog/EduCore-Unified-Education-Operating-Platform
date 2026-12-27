@@ -1,13 +1,11 @@
 import Link from 'next/link';
 import {
- ArrowRight,ArrowUpRight,Bell,BookOpen,CalendarDays,CheckCircle2,ChevronDown,
- ChevronLeft,ChevronRight,ClipboardCheck,Clock3,FileText,GraduationCap,
- Headphones,Library,LogOut,MessageCircle,Search,Settings,UserRound,Video
+ ArrowRight,ArrowUpRight,CalendarDays,CheckCircle2,ChevronDown,ChevronLeft,
+ ChevronRight,ClipboardCheck,Clock3,GraduationCap,Library,MessageCircle,Video
 } from 'lucide-react';
 import {studentHomeData,type StudentData} from '@/lib/student-home-data';
 import {scopedLink} from '@/lib/os-registry.mjs';
-import {type ReactNode} from 'react';
-import {signOut} from '@/app/auth/actions';
+import {StudyFrame} from './studio';
 import {uiSession} from '@/lib/ui-session';
 
 function taskDate(value:string|null){
@@ -27,43 +25,6 @@ function eventDate(value:string){
 function eventTime(value:string){
  const date=new Date(value);
  return Number.isNaN(date.getTime())?'':new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'}).format(date);
-}
-const dashboardLinks=[
- {href:'/home',label:'Overview',Icon:GraduationCap},
- {href:'/my-batches',label:'My courses',Icon:BookOpen},
- {href:'/calendar',label:'Schedule',Icon:CalendarDays},
- {href:'/video-lectures',label:'Recorded classes',Icon:Video},
- {href:'/mock-tests',label:'Practice',Icon:ClipboardCheck},
- {href:'/assessments',label:'Assignments',Icon:FileText},
- {href:'/discussions',label:'Discussions',Icon:MessageCircle},
- {href:'/library',label:'Resources',Icon:Library},
- {href:'/performance',label:'My progress',Icon:ArrowUpRight}
-];
-function DashboardReferenceFrame({children,email}:{children:ReactNode;email?:string}){
- return <div className="ed-dashboard-shell">
-  <header className="ed-dashboard-global-header">
-   <Link href="/home" className="ed-dashboard-brand" aria-label="EduCore dashboard"><span className="ed-dashboard-brand-mark"><GraduationCap size={18}/></span><strong>EduCore</strong></Link>
-   <form className="ed-dashboard-global-search" action="/library" method="get">
-    <Search size={17}/><input name="q" type="search" placeholder="Search books, notes and resources" aria-label="Search books, notes and resources"/>
-   </form>
-   <div className="ed-dashboard-global-actions">
-    <Link href="/notifications" aria-label="Notifications"><Bell size={17}/></Link>
-    <Link href="/profile" className="ed-dashboard-profile" aria-label="Open student profile"><span><UserRound size={16}/></span><strong>{email||'Student'}</strong></Link>
-   </div>
-  </header>
-  <aside className="ed-dashboard-sidebar">
-   <nav aria-label="Student navigation">{dashboardLinks.map(({href,label,Icon})=><Link key={href} href={href} aria-current={href==='/home'?'page':undefined}><Icon size={18}/><span>{label}</span></Link>)}</nav>
-   <div className="ed-dashboard-sidebar-footer"><Link href="/help"><Headphones size={16}/>Help centre</Link><form action={signOut}><button type="submit"><LogOut size={16}/>Sign out</button></form></div>
-  </aside>
-  <main id="main" className="ed-dashboard-frame-main">{children}</main>
-  <nav className="ed-dashboard-mobile-bottom" aria-label="Primary student navigation">
-   <Link href="/home" aria-current="page"><GraduationCap size={19}/><span>Home</span></Link>
-   <Link href="/my-batches"><BookOpen size={19}/><span>Learn</span></Link>
-   <Link href="/mock-tests"><ClipboardCheck size={19}/><span>Practice</span></Link>
-   <Link href="/discussions"><MessageCircle size={19}/><span>Ask</span></Link>
-   <details><summary><Settings size={19}/><span>More</span></summary><div><Link href="/calendar">Schedule</Link><Link href="/video-lectures">Recorded classes</Link><Link href="/classes">Classes</Link><Link href="/library">Library</Link><Link href="/notes">Notes</Link><Link href="/profile">Profile</Link></div></details>
-  </nav>
- </div>;
 }
 function StudentDashboard({data,query,signedIn,active}:{data:StudentData|null;query:{batch?:string;month?:string};signedIn:boolean;active:'home'|'study'}){
  const batches=data?.batches||[];
@@ -201,7 +162,7 @@ export async function StudentHome({active='home',query={}}:{
  query?:{demo?:string;notice?:string;study?:string;batch?:string;month?:string}
 }){
  const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
- return <DashboardReferenceFrame email={session.email||session.phone}>
+ return <StudyFrame active={active} email={session.email||session.phone||undefined}>
   <StudentDashboard data={data} query={query} signedIn={!!session.signedIn} active={active}/>
- </DashboardReferenceFrame>;
+ </StudyFrame>;
 }

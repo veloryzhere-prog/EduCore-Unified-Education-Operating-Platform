@@ -10,20 +10,21 @@ export function AcademicHub({initialQuery=''}:{initialQuery?:string}={}){
  const [showChapters,C]=useState(false);
  const filtered=books.filter(book=>(subject==='All'||book.subject===subject)&&(!query||(book.title+' '+book.subject).toLowerCase().includes(query.toLowerCase())));
  return <div className="ed-library-page">
-  <header className="ed-library-heading"><div><h1>Library</h1><p>Explore your study books and subject collections.</p></div><span>{books.length} collections</span></header>
+  <header className="ed-library-heading"><div><h1>Digital library</h1><p>Explore your study books and subject collections.</p></div><span>{books.length} collections</span></header>
   <label className="ed-library-search"><Search size={18}/><input type="search" value={query} onChange={e=>Q(e.target.value)} placeholder="Search by book or subject" aria-label="Search by book or subject"/><kbd>⌕</kbd></label>
   <div className="ed-library-layout">
    <aside className="ed-library-filters">
-    <section><div className="ed-library-filter-title"><strong>Teacher Resources</strong><ChevronRight size={14}/></div><label className="ed-library-check"><input type="checkbox" checked readOnly/> Digital books</label><label className="ed-library-check"><input type="checkbox" checked={showChapters} onChange={e=>C(e.target.checked)}/> Chapter-based modules</label></section>
+    <section><div className="ed-library-filter-title"><strong>Teacher Resources</strong><ChevronRight size={14}/></div><label className="ed-library-check"><input type="checkbox" checked readOnly/> Digital books</label><label className="ed-library-check"><input type="checkbox" checked={showChapters} onChange={e=>C(e.target.checked)}/> Show chapter previews</label></section>
     <section><div className="ed-library-filter-title"><strong>Titles</strong><ChevronRight size={14}/></div><button className={subject==='All'?'active':''} onClick={()=>S('All')} type="button">All titles</button>{subjects.map(item=><button type="button" key={item} className={subject===item?'active':''} onClick={()=>S(item)}>{item}</button>)}</section>
     <section><div className="ed-library-filter-title"><strong>Areas of learning</strong><ChevronRight size={14}/></div>{subjects.map(item=><label className="ed-library-check" key={item}><input type="checkbox" checked={subject===item} onChange={()=>S(subject===item?'All':item)}/>{item}</label>)}</section>
     <div className="ed-library-filter-note">These are EduCore’s original sample study modules, not publisher-issued eBooks or licensed past papers.</div>
    </aside>
    <main className="ed-library-results">
-    <div className="ed-library-results-head"><div><small>YOUR COLLECTION</small><h2>{subject==='All'?'All titles':subject}</h2><p>{filtered.length} matching {filtered.length===1?'collection':'collections'}</p></div><label>Show <select value={showChapters?'chapters':'all'} onChange={e=>C(e.target.value==='chapters')}><option value="all">All resources</option><option value="chapters">Chapter-based</option></select></label></div>
+    <div className="ed-library-results-head"><div><small>YOUR COLLECTION</small><h2>{subject==='All'?'All titles':subject}</h2><p>{filtered.length} matching {filtered.length===1?'collection':'collections'}</p></div><label>Preview <select value={showChapters?'chapters':'cover'} onChange={e=>C(e.target.value==='chapters')}><option value="cover">Cover only</option><option value="chapters">Chapter previews</option></select></label></div>
     <div className="ed-library-book-grid">{filtered.map((book,i)=><article className="ed-library-book-card" key={book.id}>
      <Link href={'/books/'+book.id} className="ed-library-cover-link" aria-label={'Read '+book.title}><span className="ed-library-cover" style={{backgroundColor:book.color,backgroundImage:'linear-gradient(180deg,rgba(13,29,42,.04),rgba(13,29,42,.63)),url('+(bookCoverImages[book.subject]||bookCoverImages.Physics)+')'}}><small>EDUCORE STUDY MODULE</small><strong>{book.title}</strong><em>{book.subject}</em></span></Link>
      <div className="ed-library-book-info"><div><h3>{book.title}</h3><p>{book.subject} · {book.lessons.length} {book.lessons.length===1?'chapter':'chapters'}</p></div><span className="ed-library-book-count">{String(i+1).padStart(2,'0')}</span></div>
+     {showChapters&&<div className="ed-library-chapters">{book.lessons.slice(0,3).map(id=>{const chapter=lessons.find(item=>item.id===id);return chapter?<span key={id}>{chapter.title}</span>:null})}</div>}
      <div className="ed-library-book-actions"><Link href={'/books/'+book.id}>Read <ArrowRight size={14}/></Link><Link href={'/books/'+book.id}>Contents <ChevronRight size={14}/></Link></div>
     </article>)}</div>
     {!filtered.length&&<div className="ed-library-empty"><BookOpen size={28}/><strong>No matching books</strong><p>Try a different title or subject.</p><button type="button" onClick={()=>{Q('');S('All');C(false)}}>Clear filters</button></div>}

@@ -1,2 +1,20 @@
-# Educor student design foundation (Phase A)
-The public landing retains its existing visual design. Student pages use StudyFrame, PersistentRail, and the final scoped stylesheet student-design.css. Inter Variable is a licensed self-hosted approximation, not a verified match to PW's private font. Reuse PageHeading, Surface, Action, ActionLink, EmptyState and PreviewLabel in new routes. Keep primary #5A4BDA, dark header #1B2222, banner #100C27, canvas #F6F6F6, white surface, 8px radius, 4px spacing scale and 42px controls. Use /home for the internal logo, /study for enrolled learning, /batches for catalogue and /py for PYQ. Demo cookies are presentation preferences, not authentication; demo checkout must never collect money or sensitive details. Sidebar remembers desktop vertical and mobile horizontal scroll in sessionStorage, separate from content navigation. Run npm run verify, npm run cf:build and npm run test:browser before accepting Phase A. Exact reference matching and deployment require rendered inspection.
+# EduCore student experience design foundation
+
+Student application pages share the StudyFrame shell and a warm editorial design language: soft ivory surfaces, paper-toned canvas, ink typography, subtle borders and a restrained butter-yellow/honey accent. The public landing page keeps its own visual identity; student pages borrow its generous spacing and polished hierarchy without copying the landing hero.
+
+## Tokens
+
+- Canvas #F7F5EE; surface #FFFEFA; muted surface #F2EFE5
+- Ink #24231F; secondary text #77736A; border #E7E1D2
+- Accent #E7BE55; soft accent #FBF1CF; deep accent #9B751E
+- Positive status uses a distinct green; warnings use amber; critical errors use red.
+- Inter Variable remains self-hosted. Use a 4px spacing scale, comfortable touch targets, visible keyboard focus and reduced-motion support.
+
+## Page composition
+
+- Overview: batch-first dashboard, upcoming classes, useful actions, study plan, calendar and institute announcements.
+- Digital library: searchable subject collections, book covers, lesson counts and optional chapter previews.
+- CBT exam: distraction-reduced assessment canvas, timer, saved-answer state, question palette and explicit submission confirmation.
+- Discussions: browse/read/respond workspace; preview content is labelled local-only and live records remain scoped by organization and batch.
+
+Reuse PageHeading, Surface, Action, ActionLink, EmptyState and PreviewLabel where they fit. Keep Supabase authorization and learner-scoped data intact. Desktop rail and mobile navigation remain usable independently. Run npm run verify, npm run build, npm run cf:build and browser visual checks before release.

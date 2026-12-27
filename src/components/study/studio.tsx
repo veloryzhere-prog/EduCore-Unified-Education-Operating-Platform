@@ -41,7 +41,7 @@ const groups=[
  ]},
  {id:'connect',label:'ASK & CONNECT',title:'Get support',icon:MessageCircle,links:[
   {id:'doubts',href:'/doubts',label:'My doubts',icon:MessageCircle},
-  {id:'community',href:'/community',label:'Community',icon:Users},
+  {id:'community',href:'/discussions',label:'Discussions',icon:Users},
   {id:'assistant',href:'/ai',label:'Study assistant',icon:BookOpen},
   {id:'mentorship',href:'/mentorship',label:'Mentorship',icon:Users},
   {id:'announcements',href:'/announcements',label:'Announcements',icon:Bell},
@@ -160,12 +160,13 @@ export async function StudyFrame({
    <Link href="/home" aria-current={normalized==='home'?'page':undefined}><GraduationCap size={19}/><span>Home</span></Link>
    <Link href="/my-batches" aria-current={groups.find(group=>group.id==='learn')!.links.some(link=>link.id===normalized)?'page':undefined}><BookOpen size={19}/><span>Learn</span></Link>
    <Link href="/mock-tests" aria-current={groups.find(group=>group.id==='practice')!.links.some(link=>link.id===normalized)?'page':undefined}><ClipboardCheck size={19}/><span>Practice</span></Link>
-   <Link href="/doubts" aria-current={groups.find(group=>group.id==='connect')!.links.some(link=>link.id===normalized)?'page':undefined}><MessageCircle size={19}/><span>Ask</span></Link>
+   <Link href="/discussions" aria-current={groups.find(group=>group.id==='connect')!.links.some(link=>link.id===normalized)?'page':undefined}><MessageCircle size={19}/><span>Ask</span></Link>
    <details className="studio-mobile-more" data-active={inMore?'true':'false'}><summary><Compass size={19}/><span>More</span></summary>
     <div className="studio-mobile-more-panel">
      <div className="studio-mobile-more-group"><strong>RESOURCES</strong><Link href="/library">Digital library</Link><Link href="/books">Digital books</Link><Link href="/notes">Notes</Link><Link href="/downloads">Downloads</Link><Link href="/formula-sheets">Formula sheets</Link><Link href="/ncert">NCERT resources</Link></div>
      <div className="studio-mobile-more-group"><strong>YOUR RECORDS</strong><Link href="/calendar">Timetable & calendar</Link><Link href="/performance">My performance</Link><Link href="/progress">Learning progress</Link><Link href="/test-history">Test history</Link><Link href="/achievements">Achievements</Link><Link href="/certificates">Certificates</Link></div>
-     <div className="studio-mobile-more-group"><strong>UPDATES</strong><Link href="/events">Events</Link><Link href="/announcements">Announcements</Link><Link href="/notifications">Notifications</Link><Link href="/mentorship">Mentorship</Link></div>
+     <div className="studio-mobile-more-group"><strong>ASK & CONNECT</strong><Link href="/discussions">Discussions</Link><Link href="/doubts">My doubts</Link><Link href="/ai">Study assistant</Link><Link href="/mentorship">Mentorship</Link></div>
+     <div className="studio-mobile-more-group"><strong>UPDATES</strong><Link href="/events">Events</Link><Link href="/announcements">Announcements</Link><Link href="/notifications">Notifications</Link></div>
      <div className="studio-mobile-more-group"><strong>ACCOUNT & STORE</strong><Link href="/profile">Profile</Link><Link href="/settings">Preferences</Link><Link href="/account/security">Account security</Link><Link href="/help">Help centre</Link><Link href="/store">Learning store</Link><Link href="/cart">Cart</Link><Link href="/wishlist">Wishlist</Link><Link href="/orders">Orders</Link><Link href="/subscriptions">Memberships</Link><Link href="/test-pass">Test pass</Link><Link href="/scholarships">Scholarships</Link></div>
     </div>
    </details>
