@@ -139,3 +139,29 @@ Outstanding launch gates remain: verified owner + TOTP, actual Cloudflare build 
 
 ### Verification boundary
 Latest source files were read back from GitHub. The stylesheet's curly braces balance, the motion component is imported by the targeted routes, all four workspace roles reference the scene, shared shells have the dimensional mark, and the Playwright redirect regex is valid. The current branch commits are not equivalent to a build: this session has not executed `npm ci`, `npm run verify`, `npm run build`, `npm run cf:build` or the browser suite. No live Cloudflare deployment or production rendering is claimed.
+
+
+## Cloudflare build-log diagnosis — 27 December 2026
+
+A Cloudflare Workers/OpenNext build log supplied by the project owner showed:
+
+- `npm clean-install` completed and installed 1,415 packages.
+- `npm test` passed **55/55** tests.
+- `npm run typecheck` completed successfully.
+- `npm run cf:build` then stopped inside the Next.js/Turbopack production build while parsing `src/app/design-refresh.css` at line 1964.
+- The parser reported `Unexpected token CloseSquareBracket` in a Tailwind arbitrary-value selector such as `[class*="bg-[#f7f7f"]`. Several related arbitrary-value attribute selectors in the same block shared the same risky syntax.
+
+### Correction committed
+
+- Replaced the Tailwind arbitrary-value attribute selectors with safe, ordinary utility-prefix selectors and reusable Bolt component selectors in `src/app/design-refresh.css`.
+- Removed the other bracket-valued attribute selectors in that block, including aspect-ratio and hex-colour matchers.
+- Added a regression assertion in `tests/design-refresh.test.mjs` rejecting nested arbitrary-value brackets inside `[class*="..."]` attribute-selector strings.
+- The updated CSS was read back from `main`; its braces balance and the source contains no remaining attribute-selector values with nested square brackets.
+- CSS fix commit: `2ec8126aee1db7b5d5fa25af030ec9ea03c56848`.
+- Regression guard commit: `74f180b4166fed34caaed00c874734938e53e85b`.
+
+### Remaining build verification
+
+The supplied log ends at the CSS parser failure. It does not contain a successful OpenNext/Cloudflare build or Worker deploy. The fix is committed to `main`, but the post-fix Cloudflare build must complete before the release is marked healthy.
+
+The same log reports 28 npm audit findings (2 low, 13 moderate, 13 high), peer-dependency warnings from an older Radix subtree nested under `@excalidraw/excalidraw`, and install-script approval warnings for `esbuild`, `h5p-standalone`, `tesseract.js` and `workerd`. These did not cause the displayed CSS parse failure. Obtain the full `npm audit` advisory report and decide upgrades/approved install scripts deliberately; do not run `npm audit fix --force` without reviewing breaking changes.
