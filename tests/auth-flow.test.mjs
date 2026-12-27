@@ -10,7 +10,7 @@ test('landing navigation opens authentication before every student destination',
   const nav=read('src/components/public/landing-navigation.tsx');
   const css=read('src/app/landing-page.css');
   assert.ok(home.includes('<LandingAuthGate signedIn={session.signedIn} initialNext={next}'));
-  assert.ok(home.includes('<LandingPhoneLogin/>'));
+  assert.ok(home.includes('<LandingPhoneLogin signedIn={session.signedIn}/>'));
   assert.ok(gate.includes("'batches'")&&gate.includes("'courses'")&&gate.includes("event.preventDefault()"));
   assert.ok(gate.includes('role="dialog"')&&gate.includes('aria-modal="true"'));
   assert.ok(gate.includes('/auth/google?next='));
