@@ -179,3 +179,10 @@ The same log reports 28 npm audit findings (2 low, 13 moderate, 13 high), peer-d
 
 ### Verification boundary
 Source read-back confirms the new component structure, simplified styles, balanced CSS braces and removal of the repeated motion banners/marks. The new tests are committed but not yet run. npm run verify, npm run build, npm run cf:build, desktop/mobile browser tests and live Cloudflare response verification remain outstanding.
+
+
+### Final verification read-back
+
+The final source read-back on `main` completed **15/15 static source checks**. Current shared design CSS: 40,165 bytes / 490 lines, one `:root` block, zero gradient declarations, 19 box shadows and 12 `!important` declarations (including reduced-motion compatibility). CSS braces balance. The WebGL canvas pauses off-screen/when the tab is hidden, caps resolution on coarse-pointer devices and supports reduced-motion still rendering. No workspace role repeats the 3D banner; the scene is used only on the public homepage.
+
+This count is not a test-run result. GitHub reports no status checks or workflow runs for this branch. The new Node and Playwright tests have been committed but remain unexecuted, as do `npm run verify`, `npm run build`, `npm run cf:build` and the live Worker smoke test.
