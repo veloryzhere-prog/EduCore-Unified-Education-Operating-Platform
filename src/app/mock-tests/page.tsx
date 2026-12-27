@@ -1,22 +1,43 @@
-import {DemoPage} from '@/components/study/demo-page';import {ExamCatalogue} from '@/components/study/exam-catalogue';
 import Link from 'next/link';
-import {ClipboardCheck,Clock,ArrowRight,BookOpen} from 'lucide-react';
+import {CalendarDays,Clock,ClipboardList,ArrowRight,BookOpen} from 'lucide-react';
+import {access} from '@/lib/access';
 import {StudyFrame} from '@/components/study/studio';
-import {lessons} from '@/lib/study/lessons.mjs';
-import {serverClient} from '@/lib/supabase/server';
+import {startTest} from '@/app/tests/actions';
+import {ActionButton} from '@/components/academic/action-button';
 export const dynamic='force-dynamic';
+
+function when(value:string){
+ const date=new Date(value);
+ return Number.isNaN(date.getTime())?value:new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(date)+' IST';
+}
+
 export default async function MockTests(){
- if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoPage active="practice"><ExamCatalogue mock/></DemoPage>;
- const s=await serverClient(),{data:{user}}=await s.auth.getUser(),now=new Date().toISOString();
- const r=user?await s.from('ec_enrollments').select('org_id,batch_id').eq('user_id',user.id).eq('status','active').lte('starts_at',now).or('ends_at.is.null,ends_at.gt.'+now).limit(100):null;
- const enrolled=r?.data||[];
- const batches=enrolled.length?await s.from('ec_batches').select('id,org_id,title').in('id',enrolled.map(b=>b.batch_id)).eq('status','active'):null;
- const rows=(batches?.data||[]).filter(b=>enrolled.some(e=>e.batch_id===b.id&&e.org_id===b.org_id));
- const panel='rounded-lg border border-[#e4e4e4] bg-white p-5';
- const button='mt-4 inline-flex items-center justify-center gap-2 rounded-md border border-[#5142c7] px-4 py-2.5 text-sm font-medium text-[#5142c7] hover:bg-[#eeebff]';
- return <StudyFrame email={user?.email} active="practice"><div className="py-6"><header className="mb-6"><h1 style={{fontSize:25,margin:0}}>My tests</h1><p className="mt-2 text-sm">Practice concepts and access your enrolled examinations.</p></header>
- <nav aria-label="Test types" className="mb-6 flex flex-wrap gap-2 border-b border-[#ddd] bg-white px-3"><Link href="/tests" className="px-4 py-3 text-sm">Test series</Link><Link href="/mock-tests" aria-current="page" className="border-b-2 border-[#5948c9] px-4 py-3 text-sm font-medium text-[#5142c7]">Free practice</Link></nav>
- <section className="mb-6"><h2 className="mb-4">Your batch examinations</h2>{r?.error||batches?.error?<p role="status" className={panel}>Unable to load batch exams.</p>:rows.length?<div className="grid gap-3 md:grid-cols-2">{rows.map(b=><article key={b.id} className={panel}><span className="mb-3 grid size-10 place-items-center rounded-md bg-[#eeebff] text-[#5142c7]"><ClipboardCheck size={22}/></span><h3 className="font-semibold">{b.title}</h3><p className="mt-2 text-sm">Timed exams and assignments in your enrolled batch.</p><Link className={button} href={'/assessments?org='+encodeURIComponent(b.org_id)+'&batch='+encodeURIComponent(b.id)}>Open assessments <ArrowRight size={15}/></Link></article>)}</div>:<div className={panel}><p className="text-sm">{user?'No enrolled batch examinations yet.':'Log in to access your enrolled examinations.'}</p><Link className={button} href={user?'/courses':'/auth'}>{user?'Browse courses':'Log in'}</Link></div>}</section>
- <section><h2>Free concept checks</h2><p className="mb-4 mt-2 text-sm">Short practice questions, not full-length exam simulations.</p><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{lessons.map(l=><article key={l.id} className={panel+' flex flex-col'}><span className="mb-3 grid size-10 place-items-center rounded-md bg-[#eeebff] text-[#5142c7]"><BookOpen size={21}/></span><p className="text-xs">{l.subject}</p><h3 className="mt-1 font-semibold">{l.title}</h3><p className="my-3 flex items-center gap-2 text-xs"><Clock size={14}/> One concept question</p><div className="mt-auto"><Link href={'/study/'+l.id+'#practice'} className={button}>Start practice <ArrowRight size={15}/></Link></div></article>)}</div></section>
- </div></StudyFrame>
+ const {supabase:s,user}=await access(),now=Date.now();
+ const [examResult,attemptResult]=await Promise.all([
+  s.from('ec_exams').select('id,title,duration_minutes,opens_at,closes_at,negative_marks').eq('published',true).order('opens_at').limit(200),
+  s.from('ec_exam_attempts').select('exam_id,submitted_at,deadline,score,max_score').eq('user_id',user.id).limit(200)
+ ]);
+ const error=!!(examResult.error||attemptResult.error);
+ const exams=examResult.data||[],attempts=attemptResult.data||[];
+ const active=exams.filter(exam=>{
+  const attempt=attempts.find(row=>row.exam_id===exam.id);
+  return !attempt?.submitted_at&&Date.parse(exam.closes_at)>now;
+ });
+ return <StudyFrame email={user.email} active="tests">
+  <div className="py-6">
+   <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div><span className="text-xs font-semibold tracking-[.12em] text-[#7365c8]">ASSESSMENT PRACTICE</span><h1 className="mt-2 text-2xl font-semibold">Practice tests</h1><p className="mt-2 text-sm text-[#626271]">Published examinations available to your enrolled learning batches.</p></div>
+    <Link href="/tests" className="inline-flex min-h-10 items-center gap-2 rounded-md border border-[#5142c7] px-4 py-2 text-sm font-semibold text-[#5142c7]">Test series <ArrowRight size={15}/></Link>
+   </header>
+   {error?<section className="rounded-lg border border-[#e4e4e4] bg-white p-8"><h2 className="font-semibold">Practice tests unavailable</h2><p className="mt-2 text-sm text-[#626271]">We could not load your published assessment records. Please refresh shortly.</p></section>:active.length?<div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{active.map(exam=>{
+    const attempt=attempts.find(row=>row.exam_id===exam.id),status=attempt?'In progress':'Available';
+    return <article key={exam.id} className="flex min-w-0 flex-col rounded-lg border border-[#e4e4e4] bg-white p-5">
+     <div className="mb-4 flex items-center justify-between"><span className="grid size-10 place-items-center rounded-md bg-[#eeebff] text-[#5142c7]"><ClipboardList size={21}/></span><span className="rounded bg-[#f1eefb] px-2 py-1 text-xs font-medium text-[#5142a5]">{status}</span></div>
+     <h2 className="text-base font-semibold">{exam.title}</h2>
+     <div className="my-4 space-y-2 text-xs text-[#626271]"><p className="flex items-center gap-2"><Clock size={14}/>{exam.duration_minutes} minutes · Wrong answer −{exam.negative_marks}</p><p className="flex items-center gap-2"><CalendarDays size={14}/>Opens {when(exam.opens_at)}</p><p className="flex items-center gap-2"><CalendarDays size={14}/>Closes {when(exam.closes_at)}</p></div>
+     <div className="mt-auto border-t border-[#eee] pt-3">{attempt?<Link className="flex min-h-10 items-center justify-center rounded-md bg-[#5142c7] px-3 py-2 text-sm font-semibold text-white" href={'/tests/'+exam.id+'/attempt'}>Resume test</Link>:<form action={startTest}><input type="hidden" name="exam" value={exam.id}/><ActionButton className="w-full" pending="Opening test…">Start test <ArrowRight size={15}/></ActionButton></form>}</div>
+    </article>
+   })}</div>:<section className="rounded-lg border border-[#e4e4e4] bg-white p-10 text-center"><BookOpen size={36} className="mx-auto mb-4 text-[#5142c7]"/><h2 className="text-lg font-semibold">No published practice tests yet</h2><p className="mx-auto mt-2 max-w-lg text-sm text-[#626271]">When your institution publishes assessments for your enrolled batches, they will appear here. No sample exams or demo attempts are displayed.</p><Link href="/tests" className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-md bg-[#5142c7] px-4 py-2 text-sm font-semibold text-white">View test series <ArrowRight size={15}/></Link></section>}
+  </div>
+ </StudyFrame>;
 }
