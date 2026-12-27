@@ -2,7 +2,7 @@ import Link from 'next/link';
 import {
  ArrowRight,ArrowUpRight,CalendarDays,CheckCircle2,ChevronDown,
  ChevronLeft,ChevronRight,ClipboardCheck,Download,FileText,GraduationCap,
- Library,Video,Bell,Search,UserRound,Settings,MessageCircle,BookOpen,NotebookPen
+ Library,Video,Bell,Search,UserRound,Settings,MessageCircle,BookOpen,NotebookPen,Users
 } from 'lucide-react';
 import {studentHomeData,type StudentData} from '@/lib/student-home-data';
 import {scopedLink} from '@/lib/os-registry.mjs';
@@ -107,11 +107,11 @@ function StudentDashboard({data,selectedBatchId,signedIn}:{data:StudentData|null
    <article className="ed-dash-card ed-dash-activity">
     <div className="ed-dash-card-title"><h2>Learning activity</h2><Link href="/progress">View progress <ArrowUpRight size={15}/></Link></div>
     <p className="ed-dash-muted">Your current learning snapshot, based on available EduCore records.</p>
-    <div className="ed-dash-activity-bars">{activity.map(item=><div className="ed-dash-activity-row" key={item.label}><span>{item.label}</span><div><i style={{width:(item.value/maxActivity*100)+'%'}}/></div><strong>{item.value}</strong></div>)}</div>
+    <div className="ed-dash-activity-chart">{activity.map(item=><div className="ed-dash-activity-column" key={item.label}><strong>{item.value}</strong><div><i style={{height:(item.value?Math.max(6,item.value/maxActivity*100):2)+'%'}}/></div><small>{item.label}</small></div>)}</div>
     <div className="ed-dash-activity-footer"><span><CheckCircle2 size={14}/> {completedLessons} lessons marked complete</span><Link href="/study">Continue learning <ArrowRight size={13}/></Link></div>
    </article>
    <article className="ed-dash-card ed-dash-performance">
-    <div className="ed-dash-card-title"><h2>Task completion</h2><Link href="/performance"><ArrowUpRight size={15}/></Link></div>
+    <div className="ed-dash-card-title"><h2>Performance</h2><Link href="/performance"><ArrowUpRight size={15}/></Link></div>
     <div className="ed-dash-gauge" style={{background:'conic-gradient(#08a77c '+taskProgress+'%, #e7f3ef '+taskProgress+'%)'}}><div><strong>{tasks.length?taskProgress+'%':'—'}</strong><small>completed</small></div></div>
     <p className="ed-dash-grade">{completedTasks} of {tasks.length} tasks completed</p>
     <div className="ed-dash-performance-foot"><span>{pending.length} pending</span><Link href="/study#planner">Study plan <ArrowRight size={13}/></Link></div>
