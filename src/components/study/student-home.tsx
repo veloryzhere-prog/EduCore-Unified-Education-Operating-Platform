@@ -136,7 +136,7 @@ function StudentDashboard({data,selectedBatchId,signedIn}:{data:StudentData|null
   {otherWorkspaces.length>0&&<section className="ed-dash-other-workspaces"><span>Other workspaces</span>{otherWorkspaces.map(item=><Link key={item.href} href={item.href}>{item.label}<ArrowUpRight size={13}/></Link>)}</section>}
  </div>;
 }
-export async function StudentHome({active,query={}}:{
+export async function StudentHome({query={}}:{
  active:'home'|'study';
  query?:{demo?:string;notice?:string;study?:string;batch?:string}
 }){
