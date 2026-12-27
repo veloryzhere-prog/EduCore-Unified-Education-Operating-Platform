@@ -180,6 +180,7 @@ test('recorded lectures, mock tests and live classes contain no demo fallback',(
   const live=read('src/app/live/page.tsx');
   const livePreview=read('src/app/live/preview/page.tsx');
   const home=read('src/components/study/student-home.tsx');
+  const studentShell=read('src/components/study/studio.tsx');
   const classes=read('src/app/classes/page.tsx');
   assert.ok(videos.includes('ResourcePage kind="video-lectures"'));
   assert.ok(!videos.includes('EDUCORE_LIVE_STUDENT_DATA'));
@@ -192,7 +193,7 @@ test('recorded lectures, mock tests and live classes contain no demo fallback',(
   assert.ok(live.includes("eq('published',true)"));
   assert.ok(!live.includes('Newton’s laws — sample classroom'));
   assert.ok(livePreview.includes("redirect('/live')"));
-  assert.ok(home.includes("href:'/video-lectures'"));
+  assert.ok(studentShell.includes("href:'/lectures'"),'recorded lessons remain in shared student navigation');
   assert.ok(home.includes("scopedLink('/classes'"));
   assert.ok(!home.includes('RecentLecture'));
   assert.ok(!classes.includes('EDUCORE_LIVE_STUDENT_DATA'));
