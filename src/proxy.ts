@@ -3,7 +3,7 @@ import {NextRequest,NextResponse} from 'next/server';
 import {publicConfig} from '@/lib/supabase/config';
 
 const studentOnlyRoots=[
- '/home','/study','/batches','/courses','/lectures','/lecture','/notes','/pyqs','/py',
+ '/home','/study','/batch','/batches','/courses','/lectures','/lecture','/notes','/pyqs','/py',
  '/video-lectures','/mock-tests','/tests','/doubts','/community','/ai','/library','/my-batches',
  '/live','/bookmarks','/downloads','/profile','/events','/admissions','/mentorship',
  '/announcements','/notifications','/achievements','/settings','/store','/cart','/wishlist',
@@ -22,7 +22,7 @@ export async function proxy(request:NextRequest){
  // OAuth endpoints manage their own PKCE and redirect cookies.
  if(request.nextUrl.pathname==='/auth/google'||request.nextUrl.pathname==='/auth/callback')return response;
  const protectedRoute=needsStudent(request.nextUrl.pathname);
- const hasAuth=request.cookies.getAll().some(c=>/^sb-.*-auth-token(?:\\.\\d+)?$/.test(c.name));
+ const hasAuth=request.cookies.getAll().some(c=>/^sb-.*-auth-token(?:\.\d+)?$/.test(c.name));
  if(!hasAuth){
   if(protectedRoute)return locationFor(request,'/auth');
   return response;
@@ -39,7 +39,6 @@ export async function proxy(request:NextRequest){
    setAll(values){
     values.forEach(({name,value,options})=>{
      request.cookies.set(name,value);
-     refreshed.push({name,value,options:options as Record<string,unknown>|undefined});
      response.cookies.set(name,value,options);
     });
    }
