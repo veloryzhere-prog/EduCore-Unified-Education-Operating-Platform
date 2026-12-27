@@ -31,7 +31,7 @@ export default async function Auth({searchParams}:{searchParams:Promise<{mode?:s
     {q.notice&&<p role="status" className="pw-login-message">{q.notice==='confirm'?'Check your email to confirm your account. After confirmation, you will verify your mobile number.':q.notice==='reset'?'Check your email for the reset link, if available.':'Account request received.'}</p>}
     {mode==='phone'&&!q.sent&&<form className="pw-login-form" action={sendPhoneLoginOtp}>
       <input type="hidden" name="next" value={next}/>
-      <label className="enter2"><span>Mobile number</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" defaultValue={phone} pattern="(?:\+91)?[6-9][0-9]{9}" maxLength={13} required/></label>
+      <label className="enter2"><span>Mobile number</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="9876543210" defaultValue={phone} pattern="(?:\+91)?[6-9][0-9]{9}" maxLength={13} required/></label>
       {ready?<ActionButton className="pw-login-submit" pending="Sending code…">Send verification code</ActionButton>:<button disabled className="pw-login-submit">Send verification code</button>}
     </form>}
     {mode==='phone'&&q.sent&&<form className="pw-login-form" action={verifyPhoneLogin}>
@@ -43,7 +43,7 @@ export default async function Auth({searchParams}:{searchParams:Promise<{mode?:s
       <input type="hidden" name="next" value={next}/>
       <label className="enter2"><span>Email</span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required/></label>
       {mode!=='forgot'&&<Password name="password" label="Password" register={mode==='register'}/>}
-      {mode==='register'&&<><Password name="confirmation" label="Confirm password" register/><label className="enter2"><span>Mobile number (required)</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" pattern="(?:\+91)?[6-9][0-9]{9}" maxLength={13} required/></label><p className="pw-login-message">We’ll send a one-time code to verify that this mobile number belongs to you before student access is enabled.</p></>}
+      {mode==='register'&&<><Password name="confirmation" label="Confirm password" register/><label className="enter2"><span>Mobile number (required)</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="9876543210" pattern="(?:\+91)?[6-9][0-9]{9}" maxLength={13} required/></label><p className="pw-login-message">We’ll send a one-time code to verify that this mobile number belongs to you before student access is enabled.</p></>}
       {ready?<ActionButton className="pw-login-submit" pending="Please wait…">{mode==='register'?'Create Account':mode==='forgot'?'Send reset link':'Login'}</ActionButton>:<button disabled className="pw-login-submit">Authentication unavailable</button>}
     </form>}
     {mode==='login'&&<><Link href={'/auth?mode=forgot&next='+encodeURIComponent(next)}>Forgot password?</Link><Link href={'/auth?mode=phone&next='+encodeURIComponent(next)}>Login with mobile number</Link></>}
