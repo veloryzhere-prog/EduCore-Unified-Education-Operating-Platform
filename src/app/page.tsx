@@ -8,8 +8,8 @@ export const dynamic='force-dynamic';
 
 const image={
  hero:'https://images.unsplash.com/photo-1681927819878-8911f99b4d45?auto=format&fit=crop&w=1200&q=85',
- side:'https://images.unsplash.com/photo-1769650796436-374ab20c856c?auto=format&fit=crop&w=560&q=82',
- group:'https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=900&q=82'
+ side:'https://images.unsplash.com/photo-1682203533347-10b924b3c253?auto=format&fit=crop&w=560&q=82',
+ group:'https://images.unsplash.com/photo-1758270705172-07b53627dfcb?auto=format&fit=crop&w=900&q=82'
 };
 const courses=[
  {title:'IIT JEE',sub:'Build strong concepts. Practise with purpose.',tag:'ENGINEERING ENTRANCE',href:'/batches?category=jee',image:image.group,alt:'Students collaborating around a laptop in a university classroom',tone:'lilac'},
