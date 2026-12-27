@@ -9,7 +9,7 @@ export default async function Admin({searchParams}:{searchParams:Promise<{org?:s
  const candidates=organizations.filter(o=>o.roles.some(r=>r==='owner'||r==='admin'));
  const org=q.org?candidates.find(o=>o.id===q.org):candidates[0];
  if(!org)redirect('/institution-workspaces');
- if(aal!=='aal2')redirect('/security');
+ if(aal!=='aal2')redirect('/security?next='+encodeURIComponent('/admin?org='+encodeURIComponent(org.id)));
  const [institution,courses,batches,members,events,roleRows]=await Promise.all([
   supabase.from('ec_organizations').select('name').eq('id',org.id).single(),
   supabase.from('ec_courses').select('id,title,status').eq('org_id',org.id).order('title').limit(200),
