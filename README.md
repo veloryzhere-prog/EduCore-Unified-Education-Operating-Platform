@@ -1,13 +1,60 @@
 # EduCore
-Unified education operating platform — Veloryz Studio client project.
 
-Private development foundation. Not a production release.
+**Unified education operating platform** — a private Veloryz Studio client project.
 
-## Getting started
-See [Setup](docs/SETUP.md) for environment variables, Google OAuth and local commands. No service-role key is needed by this application foundation.
+EduCore is a Next.js App Router application with Supabase SSR authentication, organization-scoped authorization, guarded student/staff/administrator workspaces, academic resource experiences, and a shared editorial design system.
 
-## Current scope
-Next.js source, Supabase SSR authentication, institution-scoped role checks, TOTP MFA, six guarded workspace shells, ten database tables with RLS. No real course content or owner membership seeded. Application compilation, lockfile, browser sign-in and deployment are pending.
+## Current implementation status
 
-## Continuity
-Read [Progress](docs/PROGRESS.md) before each implementation milestone. Do not rewrite existing migrations or claim unverified features as operational.
+- The App Router contains 156 page entry points. Many are thin route adapters to shared components and page families; they are not 156 separate standalone implementations.
+- The public homepage follows the approved light editorial reference: compact EduCore/search/login header, category navigation, photo-led hero, popular course cards, resource pathways and a coordinated footer.
+- Shared design styling covers the student, teacher, parent, admin, academic, institution, trust, authentication, catalogue, store and examination families.
+- The shared stylesheet is loaded after the earlier route-level styles so the common design tokens and component treatments take precedence.
+- Responsive rules cover desktop, tablet and phone widths. Reduced-motion and visible focus treatments are included.
+- The navigation search submits to the course catalogue; existing sign-in and student-home routing are preserved.
+- A regression test protects the homepage, navigation and shared design-layer integration.
+
+The UI refresh does **not** convert demo content into live institutional data and does not imply that external services have been configured. Demo screens remain clearly labelled; payment and admission previews do not claim to collect real funds or submit real applications.
+
+## Repository setup
+
+Requirements: Node.js 22 or newer and npm 10.9.2.
+
+```bash
+npm ci
+npm run verify
+npm run build
+```
+
+For local development:
+
+```bash
+cp .env.example .env.local
+# Set the Supabase publishable key from the EduCore project settings.
+npm run dev
+```
+
+For Cloudflare Workers / OpenNext:
+
+```bash
+npm run cf:build
+npm run cf:preview
+```
+
+The repository's deployment notes are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The connected Cloudflare project must retain the exact Worker name and self-reference binding in `wrangler.jsonc`. The public Supabase URL and publishable key are build-time configuration; `APP_ORIGIN` is a runtime origin setting. Never put a Supabase service-role key in a `NEXT_PUBLIC_*` variable.
+
+## Verification
+
+`npm run verify` runs the Node test suite and TypeScript typecheck. `npm run build` performs a Next.js production build. `npm run cf:build` builds the Cloudflare/OpenNext worker. `npm run test:browser` runs the Playwright suite and expects a local server unless `EDUCORE_TEST_ORIGIN` is set.
+
+The source-level design regression is in `tests/design-refresh.test.mjs`; public homepage and responsive navigation checks are in `e2e/public.spec.ts`.
+
+**A source commit is not proof of a successful deployment.** A release is only verified after the build, browser checks, and the actual Cloudflare Worker response have been observed.
+
+## Authentication and access
+
+Google/password authentication uses Supabase SSR. Profiles are created by the auth flow, but permissions must come from approved organization memberships. A user cannot assign themselves a role. Privileged workspace actions require the configured MFA assurance level.
+
+No first owner should be created automatically. The institution must verify the intended operator's Supabase Auth identity, explicitly authorize the owner membership, require TOTP enrollment/verification, and confirm the audit record before exposing administration to real users.
+
+See [docs/SETUP.md](docs/SETUP.md), [docs/PROGRESS.md](docs/PROGRESS.md) and [docs/UI-DESIGN-AUDIT.md](docs/UI-DESIGN-AUDIT.md) for setup, outstanding launch gates and the route-family UI audit.
