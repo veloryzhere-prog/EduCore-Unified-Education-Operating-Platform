@@ -63,13 +63,19 @@ function StudentDashboard({data,selectedBatchId,signedIn}:{data:StudentData|null
  const taskProgress=tasks.length?Math.round(completedTasks/tasks.length*100):0;
  const displayName=data?.displayName||'there';
  const now=new Date();
- const monthLabel=new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric',timeZone:'Asia/Kolkata'}).format(now);
- const today=Number(new Intl.DateTimeFormat('en-IN',{day:'numeric',timeZone:'Asia/Kolkata'}).format(now));
  const istNow=localParts(now.toISOString());
- const daysInMonth=new Date(istNow.year,istNow.month,0).getDate();
- const firstWeekday=new Date(istNow.year,istNow.month-1,1).getDay();
- const classDays=new Set(classes.map(item=>localParts(item.starts_at)).filter(x=>x.year===istNow.year&&x.month===istNow.month).map(x=>x.day));
+ const requestedMonth=/^\\d{4}-\\d{2}$/.test(query.month||'')?query.month!.split('-').map(Number):[istNow.year,istNow.month];
+ const displayYear=requestedMonth[0];
+ const displayMonth=requestedMonth[1]>=1&&requestedMonth[1]<=12?requestedMonth[1]:istNow.month;
+ const monthDate=new Date(Date.UTC(displayYear,displayMonth-1,1,12));
+ const monthLabel=new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric',timeZone:'Asia/Kolkata'}).format(monthDate);
+ const today=Number(new Intl.DateTimeFormat('en-IN',{day:'numeric',timeZone:'Asia/Kolkata'}).format(now));
+ const isCurrentMonth=displayYear===istNow.year&&displayMonth===istNow.month;
+ const daysInMonth=new Date(displayYear,displayMonth,0).getDate();
+ const firstWeekday=new Date(displayYear,displayMonth-1,1).getDay();
+ const classDays=new Set(classes.map(item=>localParts(item.starts_at)).filter(x=>x.year===displayYear&&x.month===displayMonth).map(x=>x.day));
  const calendar=[...Array(firstWeekday).fill(0),...Array.from({length:daysInMonth},(_,i)=>i+1)];
+ const monthHref=(offset:number)=>{const date=new Date(Date.UTC(displayYear,displayMonth-1+offset,1));const month=String(date.getUTCMonth()+1).padStart(2,'0');return '/home?'+(query.batch?'batch='+encodeURIComponent(query.batch)+'&':'')+'month='+date.getUTCFullYear()+'-'+month;};
  const firstBatchLink=batch?scopedLink('/learning',batch.org_id,batch.id):'/my-batches';
  const resources=[
   {label:'Digital library',detail:'Books and study resources',href:'/library',Icon:Library},
@@ -103,9 +109,9 @@ function StudentDashboard({data,selectedBatchId,signedIn}:{data:StudentData|null
     <Link className="ed-dash-see-more" href="/library">Browse all resources <ArrowRight size={14}/></Link>
    </article>
    <article className="ed-dash-card ed-dash-calendar">
-    <div className="ed-dash-calendar-head"><button type="button" aria-label="Previous month" disabled><ChevronLeft size={16}/></button><strong>{monthLabel}</strong><button type="button" aria-label="Next month" disabled><ChevronRight size={16}/></button></div>
+    <div className="ed-dash-calendar-head"><Link href={monthHref(-1)} aria-label="Previous month"><ChevronLeft size={16}/></Link><strong>{monthLabel}</strong><Link href={monthHref(1)} aria-label="Next month"><ChevronRight size={16}/></Link></div>
     <div className="ed-dash-calendar-grid ed-dash-weekdays">{['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(day=><span key={day}>{day}</span>)}</div>
-    <div className="ed-dash-calendar-grid">{calendar.map((day,i)=>day?<span key={i} className={(day===today?'is-today ':'')+(classDays.has(day)?'has-class':'')}>{day}</span>:<i key={i}/>)}</div>
+    <div className="ed-dash-calendar-grid">{calendar.map((day,i)=>day?<span key={i} className={(isCurrentMonth&&day===today?'is-today ':'')+(classDays.has(day)?'has-class':'')}>{day}</span>:<i key={i}/>)}</div>
     <p className="ed-dash-calendar-legend"><i/> Scheduled class</p>
     <Link className="ed-dash-calendar-link" href="/calendar">Open calendar <ArrowRight size={13}/></Link>
    </article>
@@ -145,7 +151,7 @@ function StudentDashboard({data,selectedBatchId,signedIn}:{data:StudentData|null
 }
 export async function StudentHome({query={}}:{
  active:'home'|'study';
- query?:{demo?:string;notice?:string;study?:string;batch?:string}
+ query?:{demo?:string;notice?:string;study?:string;batch?:string;month?:string}
 }){
  const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
  return <DashboardReferenceFrame email={session.email||session.phone}>
