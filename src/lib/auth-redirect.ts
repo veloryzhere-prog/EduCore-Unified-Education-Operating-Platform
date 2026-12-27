@@ -5,7 +5,7 @@ export function safeNextPath(value:string|null|undefined,fallback='/home'){
   try{
     const url=new URL(value,INTERNAL_ORIGIN);
     if(url.origin!==INTERNAL_ORIGIN)return fallback;
-    if(url.pathname==='/auth/callback'||url.pathname==='/auth/google'||url.pathname==='/auth/complete-profile')return fallback;
+    if(url.pathname==='/auth'||url.pathname==='/login'||url.pathname==='/auth/callback'||url.pathname==='/auth/google'||url.pathname==='/auth/complete-profile'||url.pathname==='/auth/continue'||url.pathname==='/auth/reset'||url.pathname.startsWith('/auth/'))return fallback;
     return url.pathname+url.search+url.hash;
   }catch{return fallback}
 }
