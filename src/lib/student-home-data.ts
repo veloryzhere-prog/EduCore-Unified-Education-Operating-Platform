@@ -10,6 +10,7 @@ type Task={id:string;title:string;due_on:string|null;done:boolean};
 type Announcement={id:string;org_id:string;title:string;body:string;created_at:string};
 
 export type StudentData={
+ displayName:string;
  batches:Batch[];
  classes:Class[];
  tasks:Task[];
@@ -22,7 +23,7 @@ export type StudentData={
 };
 
 const empty=():StudentData=>({
- batches:[],classes:[],tasks:[],completed:[],goal:'other',
+ displayName:'',batches:[],classes:[],tasks:[],completed:[],goal:'other',
  announcements:[],announcementsUnavailable:false,roleLinks:[],unavailable:false
 });
 
@@ -33,6 +34,7 @@ export const studentHomeData=cache(async function():Promise<StudentData|null>{
  try{
   const s=await serverClient(),{data:{user},error}=await s.auth.getUser();
   if(error||!user)return null;
+  view.displayName=String(user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'');
   const now=new Date().toISOString();
   const [mr,rr,ar,er,pr,tr,lr]=await Promise.all([
    s.from('ec_memberships').select('org_id').eq('user_id',user.id).eq('active',true),
