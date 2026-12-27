@@ -7,9 +7,9 @@ EduCore is a Next.js App Router application with Supabase SSR authentication, or
 ## Current implementation status
 
 - The App Router contains 156 page entry points. Many are thin route adapters to shared components and page families; they are not 156 separate standalone implementations.
-- The public homepage uses a cinematic 3D opening inspired by the supplied motion study, followed by light editorial course sections, a dark learning-experience interlude, resource pathways and a coordinated footer.
-- Shared design styling covers the student, teacher, parent, admin, academic, institution, trust, authentication, catalogue, store and examination families. Reusable CSS 3D scenes appear on student, teacher, parent and admin overviews; inner workspace headers use a common dimensional mark.
-- The shared stylesheet is loaded after the earlier route-level styles so the common design tokens and component treatments take precedence.
+- The public homepage uses a restrained editorial layout with one real-time WebGL sculptural object, three course entry points and a simple learning-tool directory. The animation stays inside the hero and respects reduced-motion preferences.
+- Shared styling covers student, teacher, parent, admin, academic, institution, trust, authentication, catalogue, store and examination families. Workspaces use clear navigation, neutral surfaces, consistent headings and content-first overviews; decorative 3D banners and orbiting header marks have been removed.
+- The shared stylesheet is a compact token and component layer loaded after page styles. It replaces the former accumulated override stack.
 - Responsive rules cover desktop, tablet and phone widths. Reduced-motion and visible focus treatments are included.
 - The navigation search submits to the course catalogue; existing sign-in and student-home routing are preserved.
 - A regression test protects the homepage, navigation and shared design-layer integration.
