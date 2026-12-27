@@ -3,8 +3,8 @@ import {useEffect,useState} from 'react';import Link from 'next/link';import {Bo
 import {lessons} from '@/lib/study/lessons.mjs';import {books,questions,subjects,formulaSheets,flashcards,getQuestion,isCorrect,type Question} from '@/lib/academic-demo';import {savedQuestions,toggleSaved,recordPractice,mistakes,markRead,readIds,keys} from '@/lib/academic-local';import {readLocal,writeLocal} from '@/lib/student-local';import {PageHeading,Surface,ActionLink,EmptyState} from './design';
 const bookCoverImages:Record<string,string>={Physics:'https://images.unsplash.com/photo-1741699428220-65f37f3fbbcb?auto=format&fit=crop&w=1000&q=82',Chemistry:'https://images.unsplash.com/photo-1778735940467-1335c201966d?auto=format&fit=crop&w=1000&q=82',Mathematics:'https://images.unsplash.com/photo-1756032433560-56547efed550?auto=format&fit=crop&w=1000&q=82',Biology:'https://images.unsplash.com/photo-1741699428220-65f37f3fbbcb?auto=format&fit=crop&w=1000&q=82','Study skills':'https://images.unsplash.com/photo-1756032433560-56547efed550?auto=format&fit=crop&w=1000&q=82'};
 const tools=[['Digital books','/books','Subject-wise reading'],['Notes','/notes','Chapter notes and downloads'],['PYQ-style practice','/py','Original exam-style questions'],['Daily practice','/dpp','Chapter practice sets'],['Question bank','/question-bank','Filter by topic and difficulty'],['Formula sheets','/formula-sheets','Quick reference'],['Flashcards','/flashcards','Active recall'],['NCERT resources','/ncert','Official textbook links'],['Revision','/revision','Review weak topics'],['Saved questions','/saved-questions','Your bookmarks'],['Mistake notebook','/mistakes','Retry incorrect questions'],['Custom practice','/practice','Build a practice session']] as const;
-export function AcademicHub(){
- const [query,Q]=useState('');
+export function AcademicHub({initialQuery=''}:{initialQuery?:string}={}){
+ const [query,Q]=useState(initialQuery);
  const [subject,S]=useState('All');
  const [showChapters,C]=useState(false);
  const filtered=books.filter(book=>(subject==='All'||book.subject===subject)&&(!query||(book.title+' '+book.subject).toLowerCase().includes(query.toLowerCase())));
