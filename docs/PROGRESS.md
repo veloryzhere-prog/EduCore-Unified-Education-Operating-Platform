@@ -126,3 +126,16 @@ Source changes and source-level checks are committed, but this checkpoint does *
 The first owner must only be assigned after the institution confirms the intended operator and an authorized administrator grants the verified Supabase Auth UUID. Do not seed or promote a user based on email text, editable profile metadata, or this design task. Existing progress records last reported one Google user/profile and zero memberships/owners on 17 December; re-check the current database before any access grant.
 
 Outstanding launch gates remain: verified owner + TOTP, actual Cloudflare build and production preview, hosted OAuth callback and role-based browser UAT, real curriculum/course data and institution roster, operational video/storage and email providers, payment-provider test merchant and reconciliation, backups/restore, monitoring, accessibility review, and approved privacy/legal terms. Sample admission, payment, lesson and resource content must remain visibly identified as preview data until the corresponding service is configured and tested.
+
+
+## 3D motion-study visual upgrade — 27 December 2026
+
+- Inspected the user's 24-second H.264 animation at one-second intervals. Visual grammar: black cinematic opening, liquid glossy purple/orange/green/cyan 3D objects, rotating elliptical rings, floating capability cards, subtle camera drift, clean white editorial content sections, alternating dark feature interlude and dark closing CTA.
+- Committed reusable `src/components/visual/learning-motion-scene.tsx`: CSS 3D layered geometry and glossy gradient materials, floating course/class/notes/practice interface cards, orbital ellipses and pointer-reactive camera tilt. No three.js/WebGL dependency or new package added. Touch-safe and reduced-motion aware.
+- Updated public homepage hero to use the cinematic 3D learning universe, kept course cards and search/routes, and converted the learning-experience section to the reference's dark interlude.
+- Added 3D overview banners to student home, Study landing, teacher overview, parent overview and administrator overview; added the small dimensional mark and dark cinematic top-bar treatment to student, institution and batch academic shells.
+- Updated source-level and browser regression tests for the new hero, scene, pointer tilt, shared workspace usage and responsive width. Corrected academic workspace header markup during integration.
+- Updated `docs/UI-DESIGN-AUDIT.md` and README to explain the motion study and CSS 3D implementation.
+
+### Verification boundary
+Latest source files were read back from GitHub. The stylesheet's curly braces balance, the motion component is imported by the targeted routes, all four workspace roles reference the scene, shared shells have the dimensional mark, and the Playwright redirect regex is valid. The current branch commits are not equivalent to a build: this session has not executed `npm ci`, `npm run verify`, `npm run build`, `npm run cf:build` or the browser suite. No live Cloudflare deployment or production rendering is claimed.
