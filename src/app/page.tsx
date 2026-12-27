@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import {redirect} from 'next/navigation';
-import {uiSession} from '@/lib/ui-session';
 import {
   ArrowRight,ArrowUpRight,BookOpen,CalendarDays,ChartNoAxesCombined,
   CircleHelp,ClipboardCheck,GraduationCap,MessageCircle,MonitorPlay,NotebookPen
@@ -53,10 +51,7 @@ const learningSteps=[
   {number:'03',title:'Practise and review',copy:'Use tests and practice to understand what is improving and what needs work.'}
 ];
 
-export default async function Home(){
-  const session=await uiSession();
-  if(session.signedIn||session.preview)redirect('/home');
-
+export default function Home(){
   return <div className="pw-reference ec-landing">
     <EduCoreLandingNav/>
     <main id="main">
