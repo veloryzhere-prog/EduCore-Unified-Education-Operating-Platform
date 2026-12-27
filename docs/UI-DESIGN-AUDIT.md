@@ -102,3 +102,23 @@ GitHub returned no status checks for the latest commit. The source-level checks 
 - Updated `e2e/public.spec.ts` so its homepage assertion matches the new editorial heading and checks the responsive category menu.
 - Verified that the committed npm lockfile's root dependencies and devDependencies match `package.json`; CI/local setup should use `npm ci`.
 - These tests have been added/updated but were **not executed** in this editing session. No production compilation, browser run or live Cloudflare verification is claimed.
+
+
+## Motion study and dimensional redesign — 27 December 2026
+
+The supplied 24-second reference video was inspected at one-second intervals. Its distinctive sequence is a near-black cinematic opening with a rotating glossy abstract sculpture, then light editorial product pages, a second dark feature interlude with floating capability labels, followed by human-centred content and a dark closing call to action. The 3D forms use liquid-like purple, orange, green and cyan materials; elliptical orbit lines, small floating interface cards and slow camera/object drift give the composition depth.
+
+EduCore now translates that visual grammar into an education-specific experience:
+
+- `src/components/visual/learning-motion-scene.tsx` is a reusable client component. It uses layered CSS 3D shapes, conic-gradient material surfaces, ellipsoidal orbital rings, floating interface labels and pointer-reactive camera tilt. It adds no WebGL or three.js dependency.
+- The public home hero is now a dark cinematic opening with "Unlock the future of your learning", the animated sculpture, clear course/study CTAs and a return to the light editorial course sections below.
+- The learning-experience band alternates back to a dark feature section to follow the reference's light/dark pacing.
+- The signed-in student home and Study landing use compact versions of the same scene.
+- Teacher, parent and administrator overview pages use role-specific scene banners. The shared student, institution and academic workspaces carry a small dimensional orbital brand mark, dark top bar and common accent treatment on inner routes.
+- The scene is responsive, uses touch-safe pointer behavior, has a reduced-motion fallback and remains decorative rather than becoming a source of fabricated data. Existing server queries, role gates, MFA, links and workspace navigation remain in their original page logic.
+
+### Motion implementation boundary
+
+This is a CSS-based 3D treatment, not a real-time WebGL model or imported 3D asset. The glossy volume is produced through layered gradients, inset highlights, perspective transforms, shadowing and independent motion loops. The pointer affects the scene's camera tilt; it does not alter the underlying application data. It was chosen to keep the page lightweight and avoid introducing a new 3D runtime dependency.
+
+Source regressions were updated to cover the new homepage scene, pointer handler, workspace usage and dimensional CSS. The Playwright test now checks the scene is visible, pointer tilt is applied, and the mobile viewport remains within width. The tests are committed but have not been executed in this editing session. A Next/Cloudflare build, actual desktop/mobile browser review and live deployment are still required before calling the visual release verified.
