@@ -79,3 +79,67 @@ test('development demo student entry and mock catalog fallbacks are removed',()=
   assert.ok(!notifications.includes('StudentSupport')&&!notifications.includes('DemoPage'));
   assert.ok(read('src/lib/access.ts').includes('if(!user.phone_confirmed_at)'));
 });
+
+
+test('Supabase auth entry points carry a Turnstile token when CAPTCHA is configured',()=>{
+  const actions=read('src/app/auth/actions.ts');
+  const widget=read('src/components/auth/turnstile-field.tsx');
+  const modal=read('src/components/public/landing-auth-gate.tsx');
+  const hero=read('src/components/public/landing-phone-login.tsx');
+  const auth=read('src/app/auth/page.tsx');
+  const onboarding=read('src/app/auth/complete-profile/page.tsx');
+  assert.ok(actions.includes('NEXT_PUBLIC_TURNSTILE_SITE_KEY'));
+  assert.ok(actions.includes('captchaMissing(captchaToken)'));
+  assert.ok(actions.includes('captchaToken:captchaToken||undefined'));
+  assert.ok(actions.includes('shouldCreateUser:false'));
+  assert.ok(widget.includes('challenges.cloudflare.com/turnstile'));
+  assert.ok(widget.includes('NEXT_PUBLIC_TURNSTILE_SITE_KEY'));
+  assert.ok(modal.includes('TurnstileField'));
+  assert.ok(hero.includes('TurnstileField'));
+  assert.ok(auth.includes('TurnstileField'));
+  assert.ok(onboarding.includes('TurnstileField'));
+});
+
+test('student navigation is grouped, mobile-friendly and role-aware',()=>{
+  const shell=read('src/components/study/studio.tsx');
+  const css=read('src/app/student-design.css');
+  assert.ok(shell.includes('LEARNING')&&shell.includes('RESOURCES & SUPPORT')&&shell.includes('ACCOUNT'));
+  assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
+  assert.ok(shell.includes('org.roles.includes(\\'finance\\')'));
+  assert.ok(shell.includes('YOUR WORKSPACES'));
+  assert.ok(shell.includes('studio-mobile-nav'));
+  assert.ok(shell.includes('aria-label="Mobile student navigation"'));
+  assert.ok(shell.includes('action={signOut}'));
+  assert.ok(css.includes('.studio-mobile-nav-panel'));
+  assert.ok(css.includes('@media(max-width:760px)'));
+});
+
+test('student resources, notifications and profile use only real user-scoped data',()=>{
+  const resources=read('src/app/resources/page.tsx');
+  const resourceLibrary=read('src/lib/bolt/resources.ts');
+  const notifications=read('src/app/notifications/page.tsx');
+  const profile=read('src/app/profile/page.tsx');
+  assert.ok(resources.includes("resources(item.kind)"));
+  assert.ok(resources.includes('No resources have been published'));
+  assert.ok(resourceLibrary.includes("eq('published',true)"));
+  assert.ok(notifications.includes('const {supabase:s,user,organizations}=await access()'));
+  assert.ok(notifications.includes(".eq('user_id',user.id)"));
+  assert.ok(notifications.includes(".in('org_id',orgIds)"));
+  assert.ok(notifications.includes(".in('batch_id',batchIds)"));
+  assert.ok(profile.includes('user.phone||'));
+  assert.ok(profile.includes('user.phone_confirmed_at'));
+});
+
+test('legacy sample catalogue routes redirect to canonical, protected catalogues',()=>{
+  const proxy=read('src/proxy.ts');
+  const aliases=[
+    "path==='/batch'||path.startsWith('/batch/')",
+    "path==='/lectures'||path==='/lecture'||path.startsWith('/lecture/')",
+    "path==='/py'",
+    "'/mock-tests','/practice','/dpp'",
+    "'/library','/books','/question-bank'"
+  ];
+  for(const alias of aliases)assert.ok(proxy.includes(alias));
+  assert.ok(proxy.includes('return NextResponse.redirect(destination)'));
+  assert.ok(proxy.includes("if(!user.phone_confirmed_at)return locationFor(request,'/auth/complete-profile'"));
+});
