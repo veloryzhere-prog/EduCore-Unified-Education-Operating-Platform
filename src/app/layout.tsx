@@ -19,6 +19,7 @@ import './design-refresh.css';
 import './landing-page.css';
 import './student-os.css';
 import './student-dashboard.css';
+import './reference-recreation.css';
 import {MotionPreference} from '@/components/study/motion-preference';
 
 export const metadata:Metadata={
