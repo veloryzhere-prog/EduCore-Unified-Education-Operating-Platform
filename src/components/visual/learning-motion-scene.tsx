@@ -1,13 +1,14 @@
 'use client';
 
 import {useRef} from 'react';
+import type {PointerEvent} from 'react';
 import {BookOpen,ClipboardCheck,Sparkles,Video} from 'lucide-react';
 
 type Variant='hero'|'workspace';
 
 export function LearningMotionScene({variant='hero'}:{variant?:Variant}){
  const ref=useRef<HTMLDivElement>(null);
- function move(event:React.PointerEvent<HTMLDivElement>){
+ function move(event:PointerEvent<HTMLDivElement>){
   if(event.pointerType==='touch'||!ref.current)return;
   const box=event.currentTarget.getBoundingClientRect();
   const x=((event.clientX-box.left)/box.width)*2-1;
