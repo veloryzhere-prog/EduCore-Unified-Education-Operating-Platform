@@ -19,7 +19,6 @@ export function LandingAuthGate({children,signedIn,phoneVerified}:{children:Reac
  const [next,setNext]=useState('/home');
  const [mode,setMode]=useState<'email'|'phone'>('email');
  const [mobile,setMobile]=useState('');
- const [code,setCode]=useState('');
  const [sent,setSent]=useState(false);
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
@@ -43,7 +42,7 @@ export function LandingAuthGate({children,signedIn,phoneVerified}:{children:Reac
 
  async function sendCode(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();setBusy(true);setMessage('');
-  const digits=mobile.replace(/\\D/g,'');
+  const digits=mobile.replace(/\D/g,'');
   const phone=digits.length===10?'+91'+digits:mobile;
   const result=await requestPhoneOtp(phone);
   setBusy(false);
