@@ -4,7 +4,7 @@ import {serverClient} from '@/lib/supabase/server';
 
 export const uiSession=cache(async function(){
  const jar=await cookies();
- const hasAuth=jar.getAll().some(c=>/^sb-.*-auth-token(?:\\.\\d+)?$/.test(c.name));
+ const hasAuth=jar.getAll().some(c=>/^sb-.*-auth-token(?:\.\d+)?$/.test(c.name));
  if(!hasAuth||!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
   return {email:undefined,signedIn:false,phoneVerified:false};
  try{
