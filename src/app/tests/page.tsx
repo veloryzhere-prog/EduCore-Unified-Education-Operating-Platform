@@ -1,4 +1,3 @@
-import {DemoPage} from '@/components/study/demo-page';import {ExamCatalogue} from '@/components/study/exam-catalogue';
 import Link from 'next/link';
 import {Clock,ClipboardList,CalendarDays,ArrowRight} from 'lucide-react';
 import {access} from '@/lib/access';
@@ -10,7 +9,6 @@ const groups=['Available now','In progress','Upcoming','Attempted','Closed'] as 
 const primary='flex w-full items-center justify-center gap-2 rounded-md bg-[#5142c7] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#4033aa]';
 function when(v:string){const d=new Date(v);return Number.isNaN(d.getTime())?v:new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(d)+' IST'}
 export default async function Tests({searchParams}:{searchParams:Promise<{notice?:string;status?:string}>}){
- if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1')return <DemoPage active="tests"><ExamCatalogue/></DemoPage>;
  const p=await searchParams,{supabase:s,user}=await access(),now=Date.now();
  const [er,ar]=await Promise.all([s.from('ec_exams').select('id,title,duration_minutes,opens_at,closes_at,negative_marks').eq('published',true).order('opens_at').limit(200),s.from('ec_exam_attempts').select('exam_id,submitted_at,deadline,score,max_score').eq('user_id',user.id).limit(200)]);
  if(er.error||ar.error)throw Error('Test records unavailable');
