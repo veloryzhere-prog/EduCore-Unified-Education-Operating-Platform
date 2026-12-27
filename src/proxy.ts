@@ -19,7 +19,7 @@ function legacyDestination(path:string){
  if(path==='/batch'||path.startsWith('/batch/'))return '/my-batches';
  if(path==='/lectures'||path==='/lecture'||path.startsWith('/lecture/'))return '/video-lectures';
  if(path==='/py')return '/pyqs';
- if(['/mock-tests','/practice','/dpp'].some(root=>path===root||path.startsWith(root+'/')))return '/tests';
+ if(['/practice','/dpp'].some(root=>path===root||path.startsWith(root+'/')))return '/tests';
  if(['/library','/books','/question-bank','/formula-sheets','/flashcards','/ncert','/revision','/saved-questions','/mistakes'].some(root=>path===root||path.startsWith(root+'/')))return '/resources';
  return null;
 }
