@@ -5,6 +5,7 @@ const bookCoverImages:Record<string,string>={Physics:'https://images.unsplash.co
 const tools=[['Digital books','/books','Subject-wise reading'],['Notes','/notes','Chapter notes and downloads'],['PYQ-style practice','/py','Original exam-style questions'],['Daily practice','/dpp','Chapter practice sets'],['Question bank','/question-bank','Filter by topic and difficulty'],['Formula sheets','/formula-sheets','Quick reference'],['Flashcards','/flashcards','Active recall'],['NCERT resources','/ncert','Official textbook links'],['Revision','/revision','Review weak topics'],['Saved questions','/saved-questions','Your bookmarks'],['Mistake notebook','/mistakes','Retry incorrect questions'],['Custom practice','/practice','Build a practice session']] as const;
 export function AcademicHub({initialQuery=''}:{initialQuery?:string}={}){
  const [query,Q]=useState(initialQuery);
+ useEffect(()=>Q(initialQuery),[initialQuery]);
  const [subject,S]=useState('All');
  const [showChapters,C]=useState(false);
  const filtered=books.filter(book=>(subject==='All'||book.subject===subject)&&(!query||(book.title+' '+book.subject).toLowerCase().includes(query.toLowerCase())));
