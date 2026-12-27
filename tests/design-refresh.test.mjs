@@ -26,6 +26,7 @@ test('public homepage uses a single real-time 3D artwork and keeps course naviga
   assert.ok(scene.includes("getContext('webgl'"));
   assert.ok(scene.includes('sceneDistance'));
   assert.ok(scene.includes('surfaceNormal'));
+  assert.ok(!scene.includes('\\n      const coarsePointer'), 'source line breaks must not be written as literal backslash-n characters');
   assert.ok(scene.includes('prefers-reduced-motion'));
   assert.ok(scene.includes('new IntersectionObserver'),'pause the canvas when it is off-screen');
   assert.ok(scene.includes('coarsePointer?1:1.25'),'limit shader resolution on touch devices');
