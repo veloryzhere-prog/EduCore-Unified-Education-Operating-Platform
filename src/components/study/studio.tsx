@@ -112,7 +112,7 @@ function NavGroups({active,roleWorkspaceLinks}:{active:string;roleWorkspaceLinks
   {groups.map(group=>{
    const selected=group.links.some(link=>link.id===normalized);
    const GroupIcon=group.icon;
-   return <details className="studio-nav-group" key={group.id} open data-current={selected?'true':'false'}>
+   return <details className="studio-nav-group" key={group.id} open={selected} data-current={selected?'true':'false'}>
     <summary><span className="studio-nav-group-icon"><GroupIcon size={16}/></span><span className="studio-nav-label">{group.label}</span><ChevronDown size={14} className="studio-nav-chevron"/></summary>
     <div className="studio-nav-items">{group.links.map(({id,href,label,icon:Icon})=><Link href={href} key={id} aria-current={normalized===id?'page':undefined}><Icon size={17} strokeWidth={1.7}/><span>{label}</span></Link>)}</div>
    </details>;
