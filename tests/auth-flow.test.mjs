@@ -115,9 +115,10 @@ test('legacy sample catalogue routes redirect to canonical, protected catalogues
     "path==='/lectures'||path==='/lecture'||path.startsWith('/lecture/')",
     "path==='/py'",
     "'/practice','/dpp'",
-    "'/library','/books','/question-bank'"
+    "'/question-bank','/formula-sheets','/flashcards'"
   ];
   for(const alias of aliases)assert.ok(proxy.includes(alias));
+  assert.ok(!proxy.includes("if(['/library','/books'"),'dedicated library and book routes must not be redirected to resources');
   assert.ok(proxy.includes('return NextResponse.redirect(destination)'));
   assert.ok(!proxy.includes('phone_confirmed_at'));
 });
