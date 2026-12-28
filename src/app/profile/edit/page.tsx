@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {redirect} from 'next/navigation';
 import {ArrowLeft,Save,ShieldCheck} from 'lucide-react';
 import {StudyFrame} from '@/components/study/studio';
 import {serverClient} from '@/lib/supabase/server';
@@ -9,7 +10,7 @@ export default async function EditProfile({searchParams}:{searchParams:Promise<{
  const q=await searchParams;
  const s=await serverClient();
  const {data:{user},error}=await s.auth.getUser();
- if(error||!user)return null;
+ if(error||!user)redirect('/auth');
  const metadata=user.user_metadata||{};
  const name=typeof metadata.full_name==='string'&&metadata.full_name.trim()?metadata.full_name.trim():typeof metadata.name==='string'&&metadata.name.trim()?metadata.name.trim():user.email?.split('@')[0]||'';
  const pref=await s.from('ec_learner_preferences').select('goal').eq('user_id',user.id).maybeSingle();
