@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
-import {FilePlus2,FileText,MoreHorizontal,Plus,Search,Trash2} from 'lucide-react';
+import Link from 'next/link';
+import {FilePlus2,FileText,Plus,Search,Trash2} from 'lucide-react';
 import {readLocal,writeLocal} from '@/lib/student-local';
 type Note={id:string;title:string;subject:string;body:string;createdAt:number;updatedAt:number};
 const key='educore:private-notebook:v1';
@@ -25,7 +26,7 @@ export function StudentNotebook(){
  function remove(){if(!current)return;setNotes(items=>items.filter(item=>item.id!==current.id));setSelected(notes.find(item=>item.id!==current.id)?.id||'')}
  return <div className="ec-campusly-page ec-student-notebook">
   <header className="ph"><div><div className="crumb">LEARNING <span aria-hidden="true">/</span> MY NOTES</div><h1>My notes</h1><p>Capture your own explanations, revision points and questions as you study.</p></div><button className="btn pri" onClick={create}><Plus className="i"/> New note</button></header>
-  <div className="ec-notebook-disclosure"><FileText size={17}/><p>Private notes are saved in this browser on this device. They do not sync to another device or appear to your teachers. Institution-published notes are in <a href="/notes">Published notes</a>.</p></div>
+  <div className="ec-notebook-disclosure"><FileText size={17}/><p>Private notes are saved in this browser on this device. They do not sync to another device or appear to your teachers. Institution-published notes are in <Link href="/notes">Published notes</Link>.</p></div>
   <section className="ec-notebook-layout">
    <aside className="card ec-notebook-sidebar">
     <form className="ec-notebook-search" onSubmit={e=>e.preventDefault()}><Search size={16}/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search your notes" aria-label="Search notes"/></form>
