@@ -3,5 +3,5 @@ import {StudyFrame} from '@/components/study/studio';
 
 export default async function Page({searchParams}:{searchParams:Promise<{q?:string}>}){
  const params=await searchParams;
- return <StudyFrame active="library"><AcademicHub initialQuery={params.q||''}/></StudyFrame>;
+ return <StudyFrame active="library" compact><AcademicHub initialQuery={params.q||''}/></StudyFrame>;
 }
