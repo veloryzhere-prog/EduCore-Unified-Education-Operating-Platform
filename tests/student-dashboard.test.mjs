@@ -49,7 +49,7 @@ test('new V2 shared styles cover dashboard, library, assessment, discussion and 
  const discussion=read('src/app/discussions/page.tsx');
  const shell=read('src/components/study/studio.tsx');
  assert.ok(layout.includes("import './educore-v2.css';"));
- for(const selector of ['.ec-v2-dashboard-grid','.ec-v2-hero','.ec-v2-calendar-grid','.ec-v2-content .ed-library-page','.ec-v2-content .ed-cbt-page','.ec-v2-content .ed-discussion-workspace','.ec-v2-assessment-grid','.ec-v2-mobile-nav']){
+ for(const selector of ['.ec-v2-dashboard-grid','.ec-v2-hero','.ec-v2-calendar-grid','.ec-v2-content .ed-library-page','.ed-cbt-page','.ec-v2-content .ed-discussion-workspace','.ec-v2-assessment-grid','.ec-v2-mobile-nav']){
   assert.ok(css.includes(selector),'missing V2 selector: '+selector);
  }
  assert.ok(css.includes('@media(max-width:860px)'));
