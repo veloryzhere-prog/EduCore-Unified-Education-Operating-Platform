@@ -16,7 +16,9 @@ test('Student home recreates the approved Filko dashboard layout using existing 
  assert.ok(shell.includes('data-home-dashboard={dashboardVariant||undefined}'));
  assert.ok(shell.includes('<StudentSidebar active={active}/>'));
  assert.ok(sidebar.includes('ec-filko-sidebar-promo'));
- assert.ok(nav.includes('useReducedMotion')&&nav.includes('whileHover'));
+ assert.ok(nav.includes('ec-student-nav-link-content')&&!nav.includes('initial=')&&!nav.includes('animate='));
+ assert.ok(css.includes('height:calc(100svh - 56px - env(safe-area-inset-bottom))'));
+ assert.ok(css.includes('overscroll-behavior-y:contain'));
  assert.ok(shell.includes('NotificationShortcut'));
  assert.ok(home.includes('<StudyCard'));
  assert.ok(home.includes('<Surface'));
