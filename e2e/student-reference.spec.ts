@@ -346,7 +346,7 @@ test('P4 More hub connects progress, records and personal account destinations',
   await expect(hub.locator('.ec-student-hub-card[href="'+href+'"]')).toBeVisible();
  }
  await expect(hub.locator('.ec-student-hub-card[href="/certificates"]')).toContainText('Not an accredited credential');
- await expect(hub.locator('.ec-student-hub-card[href="/my-notes"]')).toContainText('This device only');
+ await expect(hub.locator('.ec-student-hub-card[href="/my-notes"]')).toContainText('Private notebook');
  await expect(hub.locator('.ec-student-hub-boundary')).toContainText('not official grades, certificates, invoices');
  const moreGroup=page.locator('.ec-student-nav-group').filter({has:page.locator('summary', {hasText:'More'})});
  await expect(moreGroup).toHaveAttribute('open','');
