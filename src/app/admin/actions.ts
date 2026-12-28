@@ -12,7 +12,7 @@ async function adminContext(form:FormData){
  return {...ctx,org};
 }
 function finish(org:string,error:boolean){revalidatePath('/admin');redirect('/admin?org='+encodeURIComponent(org)+(error?'&notice=failed':'&notice=saved'));}
-function notice(org:string,status:string){revalidatePath('/admin');redirect('/admin?org='+encodeURIComponent(org)+'&notice='+encodeURIComponent(status));}
+function notice(org:string,status:string):never{revalidatePath('/admin');redirect('/admin?org='+encodeURIComponent(org)+'&notice='+encodeURIComponent(status));}
 export async function createCourse(form:FormData){
  const {supabase,org}=await adminContext(form);const title=value(form,'title');
  if(!title||title.length>180)finish(org,true);
@@ -46,7 +46,7 @@ export async function inviteMember(form:FormData){
  const admin=supabaseAdminClient();
  if(!admin||!process.env.APP_ORIGIN)notice(org,'invite-not-configured');
  let redirectTo:string;
- try{redirectTo=new URL('/auth?invite=accepted',appOrigin()).toString()}catch{notice(org,'invite-not-configured')}
+ try{redirectTo=new URL('/home?notice=invite-accepted',appOrigin()).toString()}catch{notice(org,'invite-not-configured')}
  // The invitation creates an Auth identity only. It never writes memberships,
  // roles or authorization metadata. An owner grants a role after the invited
  // person accepts and their verified Auth UUID can be checked.
