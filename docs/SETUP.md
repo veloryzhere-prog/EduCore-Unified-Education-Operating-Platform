@@ -6,3 +6,20 @@
 5. Sign in with an approved Google test account. Expect Access awaiting approval. The auth trigger creates a profile, but no organization membership or role is granted. Do not assign roles until owner identity is confirmed. Privileged MFA enrollment and verification source is present; actual verification is a launch gate.
 6. Current database SQL at supabase/foundation.sql, supabase/privileged-mfa.sql and supabase/restrict-event-trigger.sql is already applied to development; do not rerun on this project. Follow migration history for further changes.
 No external services, domains or paid resources are created by the application.
+
+
+## Institution member invitations
+
+The Administration → Memberships & access invitation form is available to an MFA-verified institution owner. It sends a Supabase Auth invitation only; it does **not** create an organization membership or grant a role. After the person accepts, verify their Auth user ID and have the owner grant the approved institution role separately.
+
+Configure the server-only `SUPABASE_SECRET_KEY` (preferred `sb_secret_...`) as a Cloudflare Worker secret. The legacy `SUPABASE_SERVICE_ROLE_KEY` is accepted for existing deployments. Never use a `NEXT_PUBLIC_*` variable for this value. Configure `APP_ORIGIN` as the exact HTTPS application origin and add the matching callback/redirect URLs to Supabase Auth.
+
+For the server-side PKCE/SSR session flow, customize the Supabase **Invite user** email template to use the token-hash callback rather than a browser-fragment session link:
+
+```html
+<a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=invite&next=%2Fhome%3Fnotice%3Dinvite-accepted">
+  Accept your EduCore invitation
+</a>
+```
+
+The callback validates `type=invite`, verifies the one-time token with Supabase Auth, establishes the SSR session, and returns the invited person to Home. The invite's `redirectTo` is `/home?notice=invite-accepted`; that URL must be included in the project's allowed redirect URLs. Configure and test the invite email sender/template in an isolated test account before relying on delivery. If the secret key, origin, allowed redirect or email template is missing, the feature remains safely disabled or the invitation fails without granting access.
