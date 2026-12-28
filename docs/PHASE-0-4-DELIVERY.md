@@ -63,3 +63,9 @@ The repository's earlier delivery register explicitly described P0–P2. It did 
 The source and browser verification for this delivery is recorded in the GitHub Actions run linked from the final implementation commit. QA preview routes are guarded by the explicit CI environment flag; regular production routes retain their access checks.
 
 A green preview/build workflow does not constitute a Cloudflare production deployment or a live authenticated audit using an institution's learner account. No new database schema or project secrets are assumed by this delivery. Publisher feeds, shared discussion delivery, generative AI tutoring, real event/mentor booking and cross-device private learning sync require their corresponding verified service configuration and data model.
+
+## P4 personal notebook sync
+
+The My Notes notebook now includes an account-sync code path backed by `ec_personal_notes`, authenticated server actions and per-user RLS. It merges the browser backup with account notes (using the newest edit), debounces cloud saves and keeps the browser copy when sync is unavailable. It exposes a sync status instead of claiming an upload succeeded.
+
+Apply `supabase/personal-notes.sql` to the **EduCore** project before enabling cross-device sync. Until that migration is applied and the signed-in read is available, My Notes remains in clearly labelled device-only mode. The transaction test is `supabase/tests/personal-notes-transaction.sql`. This repository change does not apply migrations or expose personal notes to institution staff.
