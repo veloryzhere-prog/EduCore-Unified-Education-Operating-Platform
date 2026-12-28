@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {Search,BookOpen,ArrowRight,GraduationCap,SlidersHorizontal,Compass} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,BookOpen,GraduationCap,Search,SlidersHorizontal} from 'lucide-react';
 import {BoltShell} from '@/components/bolt/shell';
 import {goals,validGoal,goalName} from '@/lib/consumer/goals';
 import {getListings} from '@/lib/consumer/catalog';
@@ -11,18 +11,20 @@ export default async function Courses({searchParams}:{searchParams:Promise<{goal
  const {items,unavailable}=await getListings(goal);
  const filtered=items.filter(x=>(x.title+' '+x.description).toLowerCase().includes(query.toLowerCase()));
  const goalHref=(id:string)=>'/courses?'+new URLSearchParams({...(id&&id!=='other'?{goal:id}:{}),...(query?{q:query}:{})}).toString();
- return <BoltShell><main className="p1-public-page p1-course-catalog"><div className="p1-public-inner">
-  <nav className="p1-breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Course catalogue</span></nav>
-  <header className="p1-page-intro"><div><span className="p1-eyebrow">THE EDUCORE COURSE CATALOGUE</span><h1>Find the right course for your next milestone.</h1><p>Explore published programmes, understand what each course covers and choose a learning path that matches your goal.</p></div><aside className="p1-intro-aside"><strong>Start with your goal</strong><span>Filter the catalogue by the exam or stage you are preparing for.</span></aside></header>
-  <form action="/courses" method="get" className="p1-search-panel"><Search size={19}/><input name="q" type="search" maxLength={100} placeholder="Search courses, subjects or topics" aria-label="Search courses" defaultValue={query}/><input type="hidden" name="goal" value={goal}/><button type="submit">Search catalogue</button></form>
-  <div className="p1-catalog-body">
-   <aside className="p1-filter-panel"><h2><SlidersHorizontal size={16} style={{display:'inline',marginRight:7,verticalAlign:'-3px'}}/>Learning goals</h2><nav aria-label="Course goals">{goals.map(g=><Link key={g.id} href={goalHref(g.id)} aria-current={goal===g.id?'page':undefined}>{g.id==='other'?'All courses':g.name}</Link>)}</nav><Link href="/batches"><Compass size={15} style={{display:'inline',marginRight:6,verticalAlign:'-3px'}}/> Explore active batches</Link></aside>
-   <section aria-label="Course results"><div className="p1-results-head"><div><h2>{goal==='other'?'All published courses':goalName(goal)}</h2><p role="status">{unavailable?'Catalogue temporarily unavailable':filtered.length+' published '+(filtered.length===1?'course':'courses')}</p></div>{query&&<Link href={goalHref(goal)} className="p1-clear-filter">Clear search</Link>}</div>
-    {filtered.length?<div className="p1-course-grid">{filtered.map((item,i)=><article className="p1-course-card" key={item.id}>
-     <div className={'p1-course-art tone-'+(i%4)}><small>{goalName(item.goal)}</small><strong>{item.title}</strong><BookOpen size={44} strokeWidth={1.35}/></div>
-     <div className="p1-card-copy"><div className="p1-card-meta"><span>Published programme</span><span>Course</span></div><h3>{item.title}</h3><p>{item.description||'Explore the published course details and admission information.'}</p><Link className="p1-card-cta" href={'/courses/'+item.id}><span>View course details <ArrowRight size={14}/></span><GraduationCap size={17}/></Link></div>
-    </article>)}</div>:<div className="p1-empty-state"><BookOpen size={35}/><h3>{unavailable?'Course catalogue unavailable':query?'No matching courses':'No published courses yet'}</h3><p>{unavailable?'The catalogue could not be refreshed. Please try again shortly.':query?'Try a different search term or learning goal.':'Published courses will appear here when the academic team makes them available.'}</p><Link href={query?goalHref(goal):'/batches'}>{query?'Clear search':'Explore batches'} <ArrowRight size={14}/></Link></div>}
-   </section>
-  </div>
- </div></main></BoltShell>;
+ return <div className="ec-v2-catalog-page">
+  <div className="ec-v2-public-breadcrumb"><Link href="/">HOME</Link><span>/</span><span>COURSE CATALOGUE</span></div>
+  <header className="ec-v2-catalog-intro"><div><span className="ec-v2-eyebrow">THE COURSE INDEX / EDUCORE</span><h1>Find a course.<br/><em>Find your direction.</em></h1><p>Explore institution-published programmes and learning paths. Compare the focus, understand the admission process and choose what comes next.</p></div><aside><span>CATALOGUE</span><strong>{unavailable?'—':String(filtered.length).padStart(2,'0')}</strong><small>Published programmes in this view</small><i>01 / 04</i></aside></header>
+  <section className="ec-v2-catalog-tools">
+   <form action="/courses" method="get" className="ec-v2-large-search"><Search size={19}/><input name="q" type="search" maxLength={100} placeholder="Search by course, subject or goal" aria-label="Search courses" defaultValue={query}/><input type="hidden" name="goal" value={goal}/><button type="submit">Search <ArrowUpRight size={15}/></button></form>
+   <div className="ec-v2-goal-filters"><span><SlidersHorizontal size={14}/> FILTER BY GOAL</span><nav aria-label="Learning goals">{goals.map(g=><Link key={g.id} href={goalHref(g.id)} aria-current={goal===g.id?'page':undefined}>{g.id==='other'?'All courses':g.name}</Link>)}</nav></div>
+  </section>
+  <section className="ec-v2-catalog-results">
+   <header className="ec-v2-section-head"><div><span className="ec-v2-eyebrow">AVAILABLE TO EXPLORE / 01</span><h2>{goal==='other'?'All published courses':goalName(goal)}</h2><p role="status">{unavailable?'The catalogue is temporarily unavailable.':filtered.length+' published '+(filtered.length===1?'programme':'programmes')}</p></div>{query&&<Link className="ec-v2-inline-link" href={goalHref(goal)}>Clear search <ArrowRight size={14}/></Link>}</header>
+   {filtered.length?<div className="ec-v2-catalog-grid">{filtered.map((item,index)=><article className={'ec-v2-catalog-card ec-v2-catalog-tone-'+(index%4)} key={item.id}>
+    <div className="ec-v2-catalog-art"><span>EDUCORE / PROGRAMME {String(index+1).padStart(2,'0')}</span><div><small>{goalName(item.goal)}</small><GraduationCap size={34}/></div><strong>{String(index+1).padStart(2,'0')}</strong><i/></div>
+    <div className="ec-v2-catalog-card-body"><div className="ec-v2-card-meta"><span>INSTITUTION-PUBLISHED</span><span>COURSE</span></div><h3>{item.title}</h3><p>{item.description||'Open the programme overview to explore the published details and admission information.'}</p><Link href={'/courses/'+item.id}>Explore programme <ArrowUpRight size={16}/></Link></div>
+   </article>)}</div>:<div className="ec-v2-empty-large"><BookOpen size={25}/><span>{unavailable?'CATALOGUE UNAVAILABLE':query?'NO MATCHING RESULTS':'NOTHING PUBLISHED YET'}</span><h2>{unavailable?'We could not load the course catalogue.':query?'Try a broader search.':'The next course will appear here.'}</h2><p>{unavailable?'Refresh this page in a moment.':query?'Change the search phrase or choose a different learning goal.':'Published programmes appear when an institution makes them available.'}</p>{query&&<Link href={goalHref(goal)}>Clear search <ArrowRight size={14}/></Link>}</div>}
+  </section>
+  <section className="ec-v2-catalog-bottom"><div><span className="ec-v2-eyebrow">PREFER A TIMETABLED COHORT?</span><h2>Explore active batches.</h2><p>See published start dates, validity periods, fee details and enrolment conditions.</p></div><Link href="/batches" className="ec-v2-button">Explore batches <ArrowRight size={16}/></Link></section>
+ </div>;
 }
