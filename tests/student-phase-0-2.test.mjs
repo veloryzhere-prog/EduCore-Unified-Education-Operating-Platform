@@ -14,9 +14,9 @@ test('Phase 0: the Dashboard link list is canonical across all student routes',(
  assert.ok(css.includes('Aptos')&&css.includes('@media(max-width:860px)')&&css.includes('@media(max-width:640px)'));
  assert.ok(css.includes('prefers-reduced-motion'));
  assert.ok(sidebar.includes('href="/courses"'));
- assert.ok(config.includes("'my-notes':'library'")&&config.includes("notes:'library'"));
- assert.ok(config.includes("achievements:'achievements'")&&config.includes("assistant:'practice'"));
- for(const label of ['Dashboard','My courses','Digital Library','Practice','Test Series','Schedule','Video Guides','Notifications','Achievements','Profile','Settings'])assert.ok(config.includes("label:'"+label+"'"));
+ assert.ok(config.includes("'my-notes':'notes'")&&config.includes("notes:'library'"));
+ assert.ok(config.includes("achievements:'achievements'")&&config.includes("assistant:'assistant'"));
+ for(const label of ['Dashboard','My courses','Digital library','Practice center','Test series','Classes & schedule','Study space','Notifications','Achievements','Profile','Preferences'])assert.ok(config.includes("label:'"+label+"'"));
  assert.ok(shell.includes('<StudentSidebar active={active}/>'));
 });
 
@@ -110,7 +110,7 @@ test('Phase 1: personal notes and published notes are separate, with scope discl
  const config=read('src/components/study/student-navigation.ts');
  const notebook=read('src/components/study/student-notebook.tsx');
  const route=read('src/app/my-notes/page.tsx');
- assert.ok(config.includes("'my-notes':'library'")&&config.includes("notes:'library'"));
+ assert.ok(config.includes("'my-notes':'notes'")&&config.includes("notes:'library'"));
  assert.ok(notebook.includes('educore:private-notebook:v1')&&notebook.includes('writeLocal'));
  assert.ok(notebook.includes('Saved on this device')&&notebook.includes('Published notes'));
  assert.ok(route.includes('StudentNotebook'));
