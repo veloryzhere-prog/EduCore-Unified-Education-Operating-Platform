@@ -37,6 +37,7 @@ test('Phase 1: Overview, Planner, My Courses and course discovery are distinct p
  const home=read('src/app/home/page.tsx');
  const study=read('src/app/study/page.tsx');
  const planner=read('src/components/study/student-planner.tsx');
+ const calendarWidget=read('src/components/academic/calendar.tsx');
  const action=read('src/app/study/actions.ts');
  const enrolled=read('src/components/study/account-learning.tsx');
  const catalogue=read('src/app/courses/page.tsx');
@@ -49,6 +50,11 @@ test('Phase 1: Overview, Planner, My Courses and course discovery are distinct p
  assert.ok(planner.includes('op" value="add"'));
  assert.ok(planner.includes('op" value="toggle"'));
  assert.ok(planner.includes('op" value="delete"'));
+ assert.ok(planner.includes('ec-planner-month-grid'));
+ assert.ok(planner.includes('Previous planner month'));
+ assert.ok(planner.includes('Next planner month'));
+ assert.ok(planner.includes('query.month'));
+ assert.ok(calendarWidget.includes('initialDate={initialDate}'));
  assert.ok(action.includes('insert({user_id:user.id,title,due_on:due||null})'));
  assert.ok(action.includes("f.get('returnTo')==='/study'"));
  assert.ok(enrolled.includes('data.batches.map'));
@@ -68,6 +74,11 @@ test('Phase 1: class schedule and academic calendar use real enrolled records an
  assert.ok(classes.includes('StudentClassSchedule'));
  assert.ok(schedule.includes('data.classes'));
  assert.ok(schedule.includes("timeZone:'Asia/Kolkata'"));
+ assert.ok(schedule.includes('ec-aakash-week'));
+ assert.ok(schedule.includes('ec-aakash-next'));
+ assert.ok(schedule.includes('selectedDate'));
+ assert.ok(schedule.includes('classQuery(item.key)'));
+ assert.ok(classes.includes('dateKey={q.date||undefined}'));
  assert.ok(page.includes('StudentAcademicCalendar'));
  assert.ok(!page.includes("EDUCORE_LIVE_STUDENT_DATA!=='1'"));
  assert.ok(calendar.includes("s.from('ec_exams')"));
@@ -78,6 +89,8 @@ test('Phase 1: class schedule and academic calendar use real enrolled records an
  assert.ok(widget.includes('timeGridDay'));
  assert.ok(widget.includes('listWeek'));
  assert.ok(widget.includes('dateClick'));
+ assert.ok(page.includes('month?:string'));
+ assert.ok(page.includes('initialDate={/^\\d{4}-\\d{2}$/.test(q.month||\'\')?q.month+\'-01\':undefined}'));
  assert.ok(widget.includes("timeZone=\"Asia/Kolkata\""));
 });
 
