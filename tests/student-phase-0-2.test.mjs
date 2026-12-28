@@ -15,10 +15,11 @@ test('Phase 0: student workspace uses the refined, responsive academic design sy
  assert.ok(css.includes('@media(max-width:860px)'));
  assert.ok(css.includes('@media(max-width:640px)'));
  assert.ok(css.includes('prefers-reduced-motion'));
- assert.ok(shell.includes("href:'/courses'"));
- assert.ok(shell.includes("href:'/my-notes'"));
- assert.ok(shell.includes("href:'/achievements'"));
- assert.ok(shell.includes("href:'/ai'"));
+ assert.ok(shell.includes('href="/courses"'));
+ assert.ok(shell.includes("my-notes:'lessons'")&&shell.includes("notes:'lessons'"));
+ assert.ok(shell.includes("achievements:'certificates'"));
+ assert.ok(shell.includes("assistant:'conversation'"));
+ for(const label of ['Dashboard','Lessons','My Task','Certificate','Calendar','Conversation','Setting'])assert.ok(shell.includes("label:'"+label+"'"));
 });
 
 test('Phase 0: route loading is a translucent overlay on the current route',()=>{
@@ -99,8 +100,8 @@ test('Phase 1: personal notes and published notes are separate, with scope discl
  const shell=read('src/components/study/studio.tsx');
  const notebook=read('src/components/study/student-notebook.tsx');
  const route=read('src/app/my-notes/page.tsx');
- assert.ok(shell.includes("href:'/my-notes'"));
- assert.ok(shell.includes("href:'/notes'"));
+ assert.ok(shell.includes("my-notes:'lessons'"));
+ assert.ok(shell.includes("notes:'lessons'"));
  assert.ok(notebook.includes('educore:private-notebook:v1'));
  assert.ok(notebook.includes('writeLocal'));
  assert.ok(notebook.includes('Saved on this device'));
@@ -129,7 +130,8 @@ test('Phase 2: published examinations have details, instructions, attempts and r
  const result=read('src/app/tests/[testId]/result/page.tsx');
  const history=read('src/app/test-history/page.tsx');
  assert.ok(listing.includes("supabase.from('ec_exams')"));
- assert.ok(listing.includes('Details & instructions'));
+ assert.ok(listing.includes('Details'));
+ assert.ok(listing.includes("href={'/tests/'+exam.id}"));
  assert.ok(detail.includes("eq('published',true)"));
  assert.ok(instructions.includes('duration_minutes'));
  assert.ok(attempt.includes('ec_exam_attempts'));
