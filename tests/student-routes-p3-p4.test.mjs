@@ -121,3 +121,13 @@ test('P4 personal notebook uses RLS-scoped account sync with a local fallback',(
  assert.ok(actions.includes('await supabase.auth.getUser()')&&actions.includes(".eq('user_id',user.id)"));
  assert.ok(migration.includes('enable row level security')&&migration.includes('auth.uid()'));
 });
+
+test('P3 Study Assistant remains a lesson search unless the server-only AI provider is enabled',()=>{
+ const page=read('src/app/ai/page.tsx');
+ const tutor=read('src/components/study/student-ai-tutor.tsx');
+ const action=read('src/app/ai/actions.ts');
+ assert.ok(page.includes("process.env.EDUCORE_AI_ENABLED==='enabled'")&&page.includes('StudentAiTutor'));
+ assert.ok(tutor.includes('data-ai-tutor="true"')&&tutor.includes('role="alert"'));
+ assert.ok(action.includes('GEMINI_API_KEY')&&action.includes('ec_claim_ai_study_request'));
+ assert.ok(action.includes('The Study Assistant could not reach the AI provider'));
+});
