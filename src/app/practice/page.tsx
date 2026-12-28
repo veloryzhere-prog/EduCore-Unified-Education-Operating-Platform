@@ -1,1 +1,3 @@
-import {DemoPage} from '@/components/study/demo-page';import {QuestionBank} from '@/components/study/academic-library';export default function Page(){return <DemoPage active="practice"><QuestionBank mode="custom"/></DemoPage>}
+import {DemoPage} from '@/components/study/demo-page';
+import {StudentPracticeHub} from '@/components/study/student-practice-hub';
+export default function PracticePage(){return <DemoPage active="practice"><StudentPracticeHub/></DemoPage>}
