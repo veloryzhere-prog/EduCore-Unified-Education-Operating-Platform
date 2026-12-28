@@ -64,7 +64,7 @@ export function StudentPracticeHub(){
  const practiceCount=questions.length;
  const lessonCount=lessons.length;
  const subjectCounts=subjects.map(name=>({name,count:questions.filter(item=>item.subject===name).length}));
- return <div className="ec-campusly-page ec-p2-practice">
+ return <div className="ec-campusly-page ec-p2-practice" data-p2-ready={snapshot!==null?"true":"false"}>
   <header className="ec-p2-practice-head">
    <div><span className="ec-p2-kicker">PRACTICE / BUILD YOUR UNDERSTANDING</span><h1>Practice & revision</h1><p>Choose a focused mode, check what you understand and keep the next useful thing close.</p></div>
    <Link className="ec-p2-head-link" href="/tests"><ClipboardList size={16}/> Published tests <ArrowRight size={14}/></Link>
