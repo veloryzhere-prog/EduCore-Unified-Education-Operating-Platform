@@ -5,14 +5,15 @@ import {studentHomeData} from '@/lib/student-home-data';
 import {uiSession} from '@/lib/ui-session';
 import {studyAction} from '@/app/study/actions';
 
-type Query={batch?:string;notice?:string};
+type Query={batch?:string;org?:string;notice?:string};
 function day(value:string){const d=new Date(value);return Number.isNaN(d.getTime())?'Date unavailable':new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short'}).format(d)}
 function clock(value:string){const d=new Date(value);return Number.isNaN(d.getTime())?'':new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'}).format(d)}
 function dueDate(value:string){return new Date(value+'T23:59:59+05:30').getTime()}
 export async function StudentPlanner({query}:{query:Query}){
  const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
  const batches=data?.batches||[];
- const batch=batches.find(item=>item.id===query.batch)||batches[0];
+ const scopedBatches=batches.filter(item=>!query.org||item.org_id===query.org);
+ const batch=scopedBatches.find(item=>item.id===query.batch)||scopedBatches[0];
  const tasks=data?.tasks||[];
  const open=tasks.filter(item=>!item.done).sort((a,b)=>(a.due_on||'9999-12-31').localeCompare(b.due_on||'9999-12-31'));
  const done=tasks.filter(item=>item.done);
@@ -28,7 +29,7 @@ export async function StudentPlanner({query}:{query:Query}){
   <form action={studyAction}><input type="hidden" name="op" value="delete"/><input type="hidden" name="id" value={task.id}/><input type="hidden" name="returnTo" value="/study"/><button className="ec-planner-remove" aria-label={'Remove '+task.title}><Trash2 size={16}/></button></form>
  </article>;
  return <StudyFrame email={session.email||undefined} active="study"><div className="ec-campusly-page ec-study-planner">
-  <header className="ph"><div><div className="crumb">MY LEARNING <span aria-hidden="true">/</span> PLANNER</div><h1>Study planner</h1><p>Turn your learning goals into manageable tasks and keep your published classes in view.</p></div><div className="row"><Link href="/calendar" className="btn"><CalendarDays className="i"/> Academic calendar</Link><Link href="/my-batches" className="btn"><ArrowUpRight className="i"/> My courses</Link></div></header>
+  <header className="ph"><div><div className="crumb">MY LEARNING <span aria-hidden="true">/</span> PLANNER</div><h1>Study planner</h1><p>Turn your learning goals into manageable tasks and keep your published classes in view.</p></div><div className="row"><Link href={batch?"/calendar?org="+encodeURIComponent(batch.org_id)+"&batch="+encodeURIComponent(batch.id):"/calendar"} className="btn"><CalendarDays className="i"/> Academic calendar</Link><Link href="/my-batches" className="btn"><ArrowUpRight className="i"/> My courses</Link></div></header>
   {notice&&<p className={'ec-planner-notice '+(query.notice==='failed'?'error':'')} role={query.notice==='failed'?'alert':'status'}>{notice}</p>}
   {data?.unavailable&&<p className="ec-cp-warning" role="status">Some learning records could not be refreshed. The planner only shows records that loaded successfully.</p>}
   <section className="ec-planner-summary" aria-label="Planner summary">
@@ -53,7 +54,7 @@ export async function StudentPlanner({query}:{query:Query}){
    </main>
    <aside className="ec-planner-side">
     <section className="card"><header><div><span className="ec-planner-section-kicker">YOUR TIMETABLE</span><h2>Upcoming classes</h2></div><CalendarDays size={19}/></header>
-     {batches.length>1&&<form action="/study" method="get" className="ec-planner-batch"><label htmlFor="planner-batch">Course</label><select name="batch" id="planner-batch" defaultValue={batch?.id||''}>{batches.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><button className="btn">Show</button></form>}
+     {batches.length>1&&<form action="/study" method="get" className="ec-planner-batch"><label htmlFor="planner-batch">Course</label><input type="hidden" name="org" value={batch?.org_id||""}/><select name="batch" id="planner-batch" defaultValue={batch?.id||''}>{scopedBatches.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><button className="btn">Show</button></form>}
      {classes.length?classes.map(item=><article className="ec-planner-class" key={item.id}><div className="ec-planner-class-date"><strong>{day(item.starts_at)}</strong><span>{clock(item.starts_at)}</span></div><div><strong>{item.title}</strong><small>{batches.find(x=>x.id===item.batch_id)?.title||'Your course'}</small></div></article>):<div className="ec-cp-empty"><strong>No upcoming classes listed.</strong><p>Published sessions for your enrolled course will appear here.</p></div>}
      <Link href={batch?'/classes?org='+encodeURIComponent(batch.org_id)+'&batch='+encodeURIComponent(batch.id):'/classes'} className="ec-cp-panel-link">Open class schedule <ArrowRight className="i"/></Link>
     </section>
