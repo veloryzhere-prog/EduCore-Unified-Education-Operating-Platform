@@ -16,7 +16,8 @@ export async function StudyFrame({
  children:ReactNode;email?:string;active?:string;compact?:boolean;preview?:boolean;fullNavigation?:boolean;
  roleLinks?:{href:string;label:string}[];dashboardVariant?:'filko';dashboardStats?:DashboardStats
 }){
- const workspace=preview&&process.env.NODE_ENV!=='production'?{organizations:[],aal:undefined}:await access();
+ const allowPreview=preview&&(process.env.NODE_ENV!=='production'||process.env.EDUCORE_PLAYWRIGHT_PREVIEW==='1');
+ const workspace=allowPreview?{organizations:[],aal:undefined}:await access();
  const user='user' in workspace ? workspace.user : undefined;
  const avatarUrl=typeof user?.user_metadata?.avatar_url==='string'?user.user_metadata.avatar_url:'';
  const title=studentNavigationLabel(active);
