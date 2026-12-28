@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
  ArrowRight,ArrowUpRight,BookOpen,CalendarDays,CheckCircle2,ChevronLeft,ChevronRight,
- ClipboardCheck,Clock3,GraduationCap,MessageCircle,Video
+ ClipboardCheck,Clock3,GraduationCap,MessageCircle,Target,Video
 } from 'lucide-react';
 import {lessons as studyLessons} from '@/lib/study/lessons.mjs';
 import {studentHomeData,type StudentData} from '@/lib/student-home-data';
