@@ -114,3 +114,24 @@ html[data-ec-reduced=true] .studio-reference *,html[data-ec-reduced=true] .studi
 .ec-student-community-card .ec-student-doubt-actions a{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #dce7df;border-radius:7px;color:#527b6a;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}
 .ec-student-community-card .ec-student-doubt-actions a:first-child{background:#668f82;border-color:#668f82;color:#fff}
 @media(max-width:600px){.ec-student-community-card .ec-student-doubt-actions{grid-column:2}}
+
+
+/* WCAG AA contrast correction for student workspace navigation and hubs. */
+.ec-campusly.ec-student-reference .ec-student-nav-group>summary{color:#59665e}
+.ec-campusly.ec-student-reference .ec-student-nav-link{color:#58645c}
+.ec-student-hub{--hub-muted:#58655c}
+.ec-student-hub-kicker{color:#4b6558}
+.ec-student-hub-primary{background:#3f6d5c;border-color:#3f6d5c;color:#fff}
+.ec-student-hub-primary:hover{background:#355e50;border-color:#355e50}
+.ec-student-hub-icon{color:#426a5c}
+.ec-student-hub-card-copy small{color:#56645d}
+.ec-student-hub-card-copy small[data-kind="institution"]{color:#3d624b}
+.ec-student-hub-card-copy small[data-kind="local"]{color:#705331}
+.ec-student-hub-card-copy small[data-kind="preview"]{color:#5b526e}
+.ec-student-hub-updates>header>a{color:#3f6b5b}
+.ec-student-hub-update-list article>span{color:#58665c}
+.ec-student-hub-boundary{color:#58655c}
+.ec-student-hub-metrics article span{color:#56645a}
+.ec-student-hub-metrics>p{color:#6b5937}
+.ec-student-hub-role-links a{color:#3f6657}
+.ec-student-community-card small{color:#466a55}
