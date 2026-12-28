@@ -7,11 +7,11 @@ import {academicContext} from '@/lib/academic/context';
 import {AcademicCalendar} from '@/components/academic/calendar';
 import {WorkspaceFrame} from '@/components/academic/workspace-frame';
 export const dynamic='force-dynamic';
-export default async function CalendarPage({searchParams}:{searchParams:Promise<{org?:string;batch?:string}>}){
+export default async function CalendarPage({searchParams}:{searchParams:Promise<{org?:string;batch?:string;month?:string}>}){
  const q=await searchParams;
  const [session,studentData]=await Promise.all([uiSession(),studentHomeData()]);
  const enrolledBatch=studentData?.batches.find(item=>(!q.org||item.org_id===q.org)&&(!q.batch||item.id===q.batch));
- if(session.signedIn&&studentData?.batches.length&&(!q.org&&!q.batch||!!enrolledBatch))return <StudentAcademicCalendar query={{batch:q.batch,org:q.org}}/>;
+ if(session.signedIn&&studentData?.batches.length&&(!q.org&&!q.batch||!!enrolledBatch))return <StudentAcademicCalendar query={{batch:q.batch,org:q.org,month:q.month}}/>;
  const {supabase,org,admin,manage,batches,batch,home,name}=await academicContext(q);
  if(!batch)return <WorkspaceFrame name={name} org={org.id} batches={batches} active="/calendar" title="Academic calendar" description="Choose an authorised course to view its published timetable." home={home} staff={manage} admin={admin}><div className="ec-campusly-page"><header className="ph"><div><div className="crumb">STUDY <span aria-hidden="true">/</span> CALENDAR</div><h1>Academic calendar</h1><p>Choose an authorised course to see its published classes, examinations and deadlines.</p></div></header><section className="card ec-cp-empty"><strong>No authorised course selected.</strong><p>Your academic calendar is connected to your active course enrolments.</p><Link className="btn pri" href="/my-batches">View my courses <ArrowRight className="i"/></Link></section></div></WorkspaceFrame>;
  const [exams,assignments,classes]=await Promise.all([
@@ -34,6 +34,6 @@ export default async function CalendarPage({searchParams}:{searchParams:Promise<
    <article className="card kpi"><span className="l"><ClipboardCheck className="i"/> Published exams</span><span className="v">{exams.data?.length||0}</span><span className="d ec-cp-stat-note">Scheduled assessments</span></article>
    <article className="card kpi"><span className="l"><FileText className="i"/> Assignment deadlines</span><span className="v">{assignments.data?.length||0}</span><span className="d ec-cp-stat-note">Published coursework</span></article>
   </section>
-  <AcademicCalendar events={events}/>
+  <AcademicCalendar events={events} initialDate={/^\\d{4}-\\d{2}$/.test(q.month||'')?q.month+'-01':undefined}/>
  </div></WorkspaceFrame>;
 }
