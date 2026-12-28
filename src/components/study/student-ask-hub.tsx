@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowRight,BookOpen,CalendarDays,Headphones,Megaphone,MessageCircle,MessagesSquare,Sparkles,Users,Video} from 'lucide-react';
+import {ArrowRight,BookOpen,CalendarDays,Bell,Headphones,Megaphone,MessageCircle,MessagesSquare,Sparkles,Users} from 'lucide-react';
 import type {StudentData} from '@/lib/student-home-data';
 
 const modules=[
@@ -7,7 +7,7 @@ const modules=[
  {title:'Student community',description:'Explore sample discussions and collect ideas for your next study session.',href:'/community',source:'Saved on this device',kind:'local',Icon:Users},
  {title:'Study assistant',description:'Search EduCore lesson explanations by topic, subject or concept.',href:'/ai',source:'EduCore lesson library',kind:'library',Icon:Sparkles},
  {title:'Announcements',description:'Read updates published for your active institution memberships.',href:'/announcements',source:'Institution-published',kind:'institution',Icon:Megaphone},
- {title:'Notifications',description:'Check upcoming classes, institution notices and delivery preferences.',href:'/notifications',source:'Account-scoped',kind:'institution',Icon:Video},
+ {title:'Notifications',description:'Check upcoming classes, institution notices and delivery preferences.',href:'/notifications',source:'Account-scoped',kind:'institution',Icon:Bell},
  {title:'Events',description:'Explore sample study events and keep a local planning list.',href:'/events',source:'Preview planning',kind:'preview',Icon:CalendarDays},
  {title:'Mentorship',description:'Review sample coaching topics and plan a practice slot locally.',href:'/mentorship',source:'Preview planning',kind:'preview',Icon:BookOpen},
  {title:'Help centre',description:'Find account guidance, common answers and support contact details.',href:'/help',source:'Help and guidance',kind:'help',Icon:Headphones}
