@@ -31,7 +31,7 @@ export async function StudentAcademicCalendar({query}:{query:Query}){
  const scope=batch?'?org='+encodeURIComponent(batch.org_id)+'&batch='+encodeURIComponent(batch.id):'';
  const events:{id:string;title:string;start:string;end?:string;url:string;kind:'class'|'exam'|'assignment'}[]=[
   ...classes.map(item=>({id:'class-'+item.id,title:'Class · '+item.title,start:item.starts_at,end:item.ends_at,url:'/classes'+scope,kind:'class' as const})),
-  ...exams.map(item=>({id:'exam-'+item.id,title:'Exam · '+item.title,start:item.opens_at,end:item.closes_at,url:'/tests'+scope,kind:'exam' as const})),
+  ...exams.map(item=>({id:'exam-'+item.id,title:'Exam · '+item.title,start:item.opens_at,end:item.closes_at,url:'/tests',kind:'exam' as const})),
   ...assignments.map(item=>({id:'assignment-'+item.id,title:'Due · '+item.title,start:item.due_at,url:'/assessments'+scope,kind:'assignment' as const}))
  ].sort((a,b)=>a.start.localeCompare(b.start));
  return <StudyFrame email={session.email||undefined} active="calendar"><div className="ec-campusly-page ec-student-calendar">
