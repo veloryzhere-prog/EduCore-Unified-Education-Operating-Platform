@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
-import {ArrowRight,BookOpen,CheckCircle2,Edit3,GraduationCap,UserRound} from 'lucide-react';
+import {ArrowRight,BookOpen,CheckCircle2,Edit3,GraduationCap,UserRound,Smartphone} from 'lucide-react';
 import {StudyFrame} from '@/components/study/studio';
 import {serverClient} from '@/lib/supabase/server';
 import {goalName} from '@/lib/consumer/goals';
@@ -20,10 +20,11 @@ export default async function Profile({searchParams}:{searchParams:Promise<{noti
  const metadata=user.user_metadata||{};
  const name=typeof metadata.full_name==='string'&&metadata.full_name.trim()?metadata.full_name.trim():typeof metadata.name==='string'&&metadata.name.trim()?metadata.name.trim():user.email?.split('@')[0]||'Student';
  const goal=pref.error?'Unavailable':goalName(pref.data?.goal||'other');
+ const avatar=typeof metadata.avatar_url==='string'?metadata.avatar_url:'';
  return <StudyFrame email={user.email} active="profile"><div className="ec-campusly-page ec-student-profile">
   <header className="ph"><div><div className="crumb">ACCOUNT <span aria-hidden="true">/</span> PROFILE</div><h1>Your profile</h1><p>Personal details and learning preferences connected to your EduCore account.</p></div><Link className="btn pri" href="/profile/edit"><Edit3 className="i"/> Edit profile</Link></header>
   {q.notice==='saved'&&<p className="ec-planner-notice" role="status">Your profile changes have been saved.</p>}
-  <section className="ec-profile-identity card"><span className="ec-profile-avatar"><UserRound/></span><div className="ec-profile-name"><span className="ec-planner-section-kicker">STUDENT ACCOUNT</span><h2>{name}</h2><p>{user.email||'Email not available'}</p></div><span className={'pill '+(user.email_confirmed_at?'p-good':'p-warn')}>{user.email_confirmed_at?<><CheckCircle2 size={14}/> Email verified</>:<>Email not verified</>}</span></section>
+  <section className="ec-profile-identity card"><span className="ec-profile-avatar">{avatar?<img src={avatar} alt="Profile picture"/>:<UserRound/>}</span><div className="ec-profile-name"><span className="ec-planner-section-kicker">STUDENT ACCOUNT</span><h2>{name}</h2><p>{user.email||'Email not available'}</p></div><span className={'pill '+(user.email_confirmed_at?'p-good':'p-warn')}>{user.email_confirmed_at?<><CheckCircle2 size={14}/> Email verified</>:<>Email not verified</>}</span></section>
   <section className="ec-profile-metrics">
    <article className="card"><span><BookOpen size={18}/> Lessons completed</span><strong>{progress.error?'—':progress.count??0}</strong><small>Saved self-study progress</small></article>
    <article className="card"><span><CheckCircle2 size={18}/> Tasks completed</span><strong>{tasks.error?'—':tasks.count??0}</strong><small>From your personal planner</small></article>
