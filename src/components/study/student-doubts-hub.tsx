@@ -11,7 +11,7 @@ export function StudentDoubtsHub({data}:{data:StudentData|null}){
    {batches.map(batch=><article className="ec-student-community-card" key={batch.org_id+':'+batch.id}>
     <span className="ec-student-hub-icon"><BookOpen size={22}/></span>
     <div><strong>{batch.title}</strong><p>View your questions, read replies and ask the course community.</p><small><ShieldCheck size={13}/> Institution-scoped · Your active enrolment</small></div>
-    <Link href={'/discussions?org='+encodeURIComponent(batch.org_id)+'&batch='+encodeURIComponent(batch.id)+'&mine=1'}>My questions <ArrowRight size={15}/></Link>
+    <div className="ec-student-doubt-actions"><Link href={'/discussions?org='+encodeURIComponent(batch.org_id)+'&batch='+encodeURIComponent(batch.id)+'&mine=1'}>My questions <ArrowRight size={15}/></Link><Link href={'/discussions?org='+encodeURIComponent(batch.org_id)+'&batch='+encodeURIComponent(batch.id)+'&mine=1&compose=1#new-thread'}>Ask a doubt <MessageCircle size={14}/></Link></div>
    </article>)}
   </section>
   <p className="ec-student-hub-boundary">Questions are shared only within the selected course discussion board and follow its institution permissions and moderation rules. They are not private messages; do not post personal or sensitive details.</p>
