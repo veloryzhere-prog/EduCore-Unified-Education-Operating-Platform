@@ -321,7 +321,7 @@ test('P3 Ask & Connect hub covers support, discussion and institution update des
  await expect(hub.locator('.ec-student-hub-card[href="/doubts"]')).toContainText('Preview only');
  await expect(hub.locator('.ec-student-hub-card[href="/ai"]')).toContainText('EduCore lesson library');
  await expect(hub.locator('.ec-student-hub-updates')).toContainText('No published institution announcements');
- await expect(hub.locator('.ec-student-hub-boundary')).toContainText('not sent to teachers or other learners');
+ await expect(hub.locator('.ec-student-hub-boundary')).toContainText('not sample records');
  const askGroup=page.locator('.ec-student-nav-group').filter({has:page.locator('summary', {hasText:'Ask & Connect'})});
  await expect(askGroup).toHaveAttribute('open','');
  await expect(askGroup.locator('a[aria-current="page"]')).toContainText('Ask & connect');
