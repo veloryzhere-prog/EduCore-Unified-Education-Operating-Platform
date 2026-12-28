@@ -165,6 +165,7 @@ export async function StudyFrame({children,email,active='home',compact:_compact=
    <Link href="/my-batches" aria-current={normalized==='my-batches'?'page':undefined}><BookOpen size={19}/><span>Learn</span></Link>
    <Link href="/mock-tests" aria-current={['mock-tests','tests','assessments'].includes(normalized)?'page':undefined}><Target size={19}/><span>Practice</span></Link>
    <Link href="/calendar" aria-current={normalized==='calendar'?'page':undefined}><CalendarDays size={19}/><span>Plan</span></Link>
+   <Link href="/discussions" aria-current={normalized==='doubts'?'page':undefined}><MessageCircle size={19}/><span>Ask</span></Link>
    <Link href="/profile" aria-current={normalized==='profile'?'page':undefined}><UserRound size={19}/><span>Account</span></Link>
   </nav>
  </div>;
