@@ -3,7 +3,7 @@ import {ArrowRight,BookOpen,CalendarDays,Bell,Headphones,Megaphone,MessageCircle
 import type {StudentData} from '@/lib/student-home-data';
 
 const modules=[
- {title:'My doubts',description:'Write a question, organise your thinking and keep your own working together.',href:'/doubts',source:'Saved on this device',kind:'local',Icon:MessageCircle},
+ {title:'My doubts',description:'Ask in an active course forum and follow replies to questions you started.',href:'/doubts',source:'Course-scoped questions',kind:'institution',Icon:MessageCircle},
  {title:'Student community',description:'Open course discussions for your active EduCore batches, with a local preview when no active course is linked.',href:'/community',source:'Course-scoped discussions',kind:'institution',Icon:Users},
  {title:'Study assistant',description:'Search EduCore lesson explanations by topic, subject or concept.',href:'/ai',source:'EduCore lesson library',kind:'library',Icon:Sparkles},
  {title:'Announcements',description:'Read updates published for your active institution memberships.',href:'/announcements',source:'Institution-published',kind:'institution',Icon:Megaphone},
@@ -26,9 +26,9 @@ export function StudentAskHub({data}:{data:StudentData|null}){
    {modules.map(module=>{
    const {title,description,href,source,kind,Icon}=module;
    const community=href==='/community';
-   const copy=community&&hasCourseDiscussions?'Open shared course discussions for your active EduCore batches.':community?'Sample discussion prompts are available as a local preview until you have an active course.':description;
-   const dataSource=community&&hasCourseDiscussions?'Course-scoped discussions':community?'Preview only':source;
-   const dataKind=community&&hasCourseDiscussions?'institution':community?'preview':kind;
+   const copy=community&&hasCourseDiscussions?'Open shared course discussions for your active EduCore batches.':community?'Sample discussion prompts are available as a local preview until you have an active course.':href==='/doubts'&&!hasCourseDiscussions?'An active course is needed for institution-shared doubts. Signed-out visitors can explore a local preview.':description;
+   const dataSource=community&&hasCourseDiscussions?'Course-scoped discussions':community?'Preview only':href==='/doubts'&&!hasCourseDiscussions?'Course enrolment required':source;
+   const dataKind=community&&hasCourseDiscussions?'institution':community?'preview':href==='/doubts'&&!hasCourseDiscussions?'help':kind;
    return <Link className="ec-student-hub-card" href={href} key={href}>
     <span className="ec-student-hub-icon"><Icon size={21}/></span><span className="ec-student-hub-card-copy"><strong>{title}</strong><span>{copy}</span><small data-kind={dataKind}>{dataSource}</small></span><ArrowRight className="ec-student-hub-arrow" size={17}/>
    </Link>;
@@ -41,6 +41,6 @@ export function StudentAskHub({data}:{data:StudentData|null}){
    <header><div><span className="ec-student-hub-kicker">FROM YOUR INSTITUTION</span><h2>Latest announcements</h2><p>Only published notices returned for your active, permitted institution memberships appear here.</p></div><Link href="/announcements">All announcements <ArrowRight size={15}/></Link></header>
    {data?.announcementsUnavailable?<p className="ec-student-hub-empty" role="status">Institution announcements could not be refreshed. Try again later.</p>:updates.length?<div className="ec-student-hub-update-list">{updates.slice(0,3).map(item=><article key={item.id}><span>{new Date(item.created_at).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short'})}</span><div><strong>{item.title}</strong><p>{item.body}</p></div></article>)}</div>:<p className="ec-student-hub-empty">No published institution announcements are available for this account yet.</p>}
   </section>
-  <p className="ec-student-hub-boundary">Doubts, event registrations and mentorship planning remain local preview tools. Community opens authenticated, institution-scoped course discussions when active enrolments are available; a local sample is shown only to signed-out visitors. Institution announcements and notifications use account-scoped records.</p>
+  <p className="ec-student-hub-boundary">Event registrations and mentorship planning remain local preview tools. My Doubts and Community use authenticated, institution-scoped course discussions when active enrolments are available; local samples are shown only to signed-out visitors. Institution announcements and notifications use account-scoped records.</p>
  </div>;
 }
