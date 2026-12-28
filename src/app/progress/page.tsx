@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowRight,ArrowUpRight,Award,BookOpen,CalendarDays,GraduationCap,Target} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,Award,BookOpen,GraduationCap,Target} from 'lucide-react';
 import {StudyFrame} from '@/components/study/studio';
 import {studentHomeData} from '@/lib/student-home-data';
 import {uiSession} from '@/lib/ui-session';
