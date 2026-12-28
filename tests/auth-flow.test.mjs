@@ -81,7 +81,7 @@ test('mobile/password auth supports configured Turnstile and has no SMS code wor
 test('Campusly student navigation is grouped, role-aware and responsive',()=>{
   const shell=read('src/components/study/studio.tsx');
   const css=read('src/app/campusly-student.css');
-  for(const label of ['MAIN','STUDY','ASSESSMENTS','COMMUNITY','ACCOUNT'])assert.ok(shell.includes("label:'"+label+"'"));
+  for(const label of ['MY SPACE','LEARNING','PRACTICE & PROGRESS','SUPPORT & COMMUNITY','ACCOUNT'])assert.ok(shell.includes("label:'"+label+"'"));
   assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
   assert.ok(shell.includes('requiresMfa'));
   assert.ok(shell.includes("org.roles.includes('finance')"));
