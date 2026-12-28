@@ -24,22 +24,25 @@ test('previous EduCore public landing page is restored with its original section
  assert.ok(!home.includes('ec-v2-home-hero'));
 });
 
-test('student dashboard uses a licensed Campusly page composition and EduCore data',()=>{
+test('student dashboard uses the saved reference composition and EduCore student data',()=>{
  const home=read('src/components/study/student-home.tsx');
  const shell=read('src/components/study/studio.tsx');
  const css=read('src/app/campusly-student.css');
- assert.ok(home.includes('ec-cp-agenda'));
- assert.ok(home.includes('ec-cp-mini-cal'));
- assert.ok(home.includes('ec-cp-course-table'));
- assert.ok(home.includes('ec-cp-task-list'));
- assert.ok(home.includes('ec-cp-announcements'));
+ const referenceCss=read('src/app/student-reference.css');
+ for(const marker of ['ec-lt-overview','ec-lt-welcome','ec-lt-progress-list','ec-lt-calendar-grid','ec-lt-next-list','ec-lt-subject-chart','ec-lt-badges-panel']){
+  assert.ok(home.includes(marker),'missing reference-led dashboard section '+marker);
+ }
+ assert.ok(home.includes('StudentOverviewView'));
  assert.ok(home.includes('studentHomeData()'));
  assert.ok(shell.includes('ec-campusly'));
  assert.ok(shell.includes('ec-cp-nav-toggle'));
  assert.ok(shell.includes('YOUR WORKSPACES'));
  assert.ok(css.includes('.ec-campusly .sb'));
- assert.ok(css.includes('.ec-campusly .ec-cp-agenda'));
- assert.ok(css.includes('@media(max-width:860px)'));
+ assert.ok(referenceCss.includes('.ec-campusly .ec-lt-overview'));
+ assert.ok(referenceCss.includes('@media(max-width:760px)'));
+ assert.ok(referenceCss.includes('prefers-reduced-motion'));
+ assert.ok(!home.includes('ec-cp-course-table'));
+ assert.ok(!home.includes('ec-cp-task-list'));
 });
 
 test('remaining legacy route inventory exists and Campusly remains isolated to student workspace',()=>{
