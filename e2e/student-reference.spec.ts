@@ -244,8 +244,9 @@ test('Test History shows only account attempts and does not fabricate scores',as
  await page.setViewportSize({width:1280,height:900});
  await page.goto('/qa/student-overview');
  await expect(page.locator('.ec-campusly[data-student-reference="true"]:not(.ec-student-route-skeleton)')).toBeVisible();
- await page.goto('/test-history');
+ await page.goto('/qa/test-history');
  await expect(page.getByRole('heading',{name:'Test history'})).toBeVisible();
+ await expect(page.getByText('Preview mode · no learner records or scores are loaded.')).toBeVisible();
  await expect(page.getByText('No exam attempts yet')).toBeVisible();
  await expect(page.getByText('Once you start a published test from your enrolled batch',{exact:false})).toBeVisible();
  await page.screenshot({path:testInfo.outputPath('p2-test-history-empty.png'),fullPage:true});
