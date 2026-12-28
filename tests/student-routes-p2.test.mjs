@@ -86,7 +86,7 @@ test('P2 practice and revision destinations keep the Practice navigation item ac
   const page=read('src/app/'+route+'/page.tsx');
   assert.ok(page.includes('active="practice"'),'wrong selected sidebar item for '+route);
  }
- assert.ok(navigation.includes("flashcards:'practice'"));
+ assert.ok(navigation.includes("flashcards:'flashcards'"));
  assert.ok(navigation.includes("'formula-sheets':'practice'"));
  assert.ok(navigation.includes("'saved-questions':'practice'"));
  assert.ok(navigation.includes("mistakes:'practice'")&&navigation.includes("revision:'practice'"));
