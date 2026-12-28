@@ -291,3 +291,34 @@
  .ec-campusly .ec-v2-assessment-grid{grid-template-columns:1fr}
  .ec-campusly .ec-v2-assessment-page .ec-v2-section-head{align-items:flex-start}
 }
+
+.ec-campusly .ec-aakash-week,.ec-campusly .ec-aakash-next{border:1px solid #e9e1d1;border-radius:14px;background:#fffefa;box-shadow:0 3px 12px rgba(57,47,26,.025)}
+.ec-campusly .ec-aakash-week{padding:15px 17px}
+.ec-campusly .ec-aakash-week>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ec-campusly .ec-aakash-week>header h2,.ec-campusly .ec-aakash-next h2{margin:4px 0 0;color:#383228;font-size:16px;font-weight:720}
+.ec-campusly .ec-aakash-week>header>span{color:#938875;font-size:9px}
+.ec-campusly .ec-aakash-week>nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.ec-campusly .ec-aakash-day{display:grid;justify-items:center;align-content:center;gap:4px;min-width:0;min-height:77px;padding:7px 3px;border:1px solid #eee8dc;border-radius:10px;background:#fffefa;color:#5a5142;transition:background .18s,border-color .18s,transform .18s}
+.ec-campusly .ec-aakash-day:hover{transform:translateY(-1px);border-color:#d7c69f;background:#faf6eb}
+.ec-campusly .ec-aakash-day small{color:#968b79;font-size:8px;font-weight:700}
+.ec-campusly .ec-aakash-day strong{font-size:17px;line-height:1}
+.ec-campusly .ec-aakash-day>span{color:#a39988;font-size:7px}
+.ec-campusly .ec-aakash-day.today{border-color:#e3d4b2;background:#f8f2e4}
+.ec-campusly .ec-aakash-day.today strong{color:#96713a}
+.ec-campusly .ec-aakash-day.selected{border-color:#9b783c;background:#9b783c;color:white}
+.ec-campusly .ec-aakash-day.selected small,.ec-campusly .ec-aakash-day.selected>span{color:#f6ecda}
+.ec-campusly .ec-aakash-clear{display:inline-block;margin-top:11px;color:#8d6d38;font-size:9px;font-weight:750}
+.ec-campusly .ec-aakash-next{display:flex;align-items:center;justify-content:space-between;gap:13px;padding:16px 19px;background:#f4f0e5;border-color:#e8dec9}
+.ec-campusly .ec-aakash-next p{margin:5px 0 0;color:#817765;font-size:10px}
+.ec-campusly .ec-aakash-next .btn.pri{border-color:#96733a;background:#96733a;color:#fff}
+.ec-campusly .ec-aakash-next .btn.pri:hover{background:#795d2d}
+@media(max-width:600px){
+ .ec-campusly .ec-aakash-week{padding:12px}
+ .ec-campusly .ec-aakash-week>nav{gap:4px}
+ .ec-campusly .ec-aakash-day{min-height:68px;padding:6px 2px}
+ .ec-campusly .ec-aakash-day small{font-size:7px}
+ .ec-campusly .ec-aakash-day strong{font-size:14px}
+ .ec-campusly .ec-aakash-day>span{font-size:6px}
+ .ec-campusly .ec-aakash-next{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.ec-campusly .ec-aakash-day:hover{transform:none}}
