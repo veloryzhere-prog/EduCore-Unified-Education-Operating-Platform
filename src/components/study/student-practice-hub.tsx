@@ -105,7 +105,7 @@ export function StudentPracticeHub(){
     <div className="ec-p2-practice-filters" role="group" aria-label="Filter practice tools">{(['All','Practice','Revision','Reference'] as const).map(item=><button type="button" key={item} aria-pressed={group===item} className={group===item?'active':''} onClick={()=>setGroup(item)}>{item}</button>)}</div>
    </div>
    <div className="ec-p2-practice-grid">
-    {filtered.map((item,index)=>{const Icon=item.icon;return <article className={'ec-p2-practice-card group-'+item.group.toLowerCase()} key={item.href}>
+    {filtered.map((item,index)=>{const Icon=item.icon;return <article className={'ec-p2-practice-card group-'+item.group.toLowerCase()} key={item.title}>
      <div className="ec-p2-practice-card-top"><span className="ec-p2-practice-card-icon"><Icon size={19}/></span><span className="ec-p2-practice-card-index">{String(index+1).padStart(2,'0')}</span></div>
      <span className="ec-p2-practice-tag">{item.tag}</span>
      <h3>{item.title}</h3><p>{item.description}</p>
