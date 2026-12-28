@@ -43,6 +43,6 @@ export function StudentAiTutor(){
    <button type="submit" aria-label="Send study question" disabled={busy||!draft.trim()}><ArrowUp size={18}/></button>
    <small>{draft.length.toLocaleString('en-IN')} / 2,000</small>
   </form>
-  <p className="ec-ai-tutor-privacy"><MessageCircle size={14}/> Prompts are sent to Google Gemini when you use this tutor. EduCore does not save this chat history. Do not include names, contact details, passwords or private student records; Google’s API terms and data handling apply.</p>
+  <p className="ec-ai-tutor-privacy"><MessageCircle size={14}/> Prompts are sent to Google Gemini in stateless mode; the Interactions API does not persist this conversation. EduCore does not save this chat history. Do not include names, contact details, passwords or private student records; Google’s API terms and data handling apply.</p>
  </section>;
 }
