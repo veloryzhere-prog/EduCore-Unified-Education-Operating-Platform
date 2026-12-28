@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import {ArrowRight,ArrowUpRight,CalendarDays,Clock3,ExternalLink,Plus,Video,Users} from 'lucide-react';
 import {academicContext} from '@/lib/academic/context';
+import {WorkspaceFrame} from '@/components/academic/workspace-frame';
 import {ActionButton} from '@/components/academic/action-button';
 import {classAction} from './actions';
-import {StudyFrame} from '@/components/study/studio';
 export const dynamic='force-dynamic';
 
 function dateLabel(value:string){
@@ -22,7 +22,7 @@ function classStatus(item:{published:boolean;starts_at:string;ends_at:string},no
 }
 export default async function Classes({searchParams}:{searchParams:Promise<{org?:string;batch?:string;notice?:string}>}){
  const q=await searchParams;
- const {supabase:s,org,manage,batches,batch}=await academicContext(q);
+ const {supabase:s,org,admin,manage,batches,batch,home,name}=await academicContext(q);
  let sessions=s.from('ec_class_sessions').select('*').eq('org_id',org.id).order('starts_at').limit(200);
  if(batch)sessions=sessions.eq('batch_id',batch.id);
  if(!manage)sessions=sessions.eq('published',true);
@@ -35,7 +35,7 @@ export default async function Classes({searchParams}:{searchParams:Promise<{org?
  const todayCount=upcoming.filter(item=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(item.starts_at))===today).length;
  const instructors=manage&&batch?await s.rpc('ec_available_faculty',{o:org.id,b:batch.id}):null;
  const faculty=(instructors?.data||[]) as {user_id:string;display_name:string}[];
- return <StudyFrame active="classes">
+ return <WorkspaceFrame name={name} org={org.id} batch={batch?.id} batches={batches} active="/classes" title="Class schedule" description="Published lessons, live meeting links and your course timetable." staff={manage} admin={admin} home={home}>
   <div className="ec-campusly-page">
    <header className="ph">
     <div><div className="crumb">LEARN <span aria-hidden="true">/</span> TIMETABLE</div><h1>Class schedule</h1><p>{batch?.title||'Your published classes, meeting details and schedule.'}</p></div>
@@ -92,5 +92,5 @@ export default async function Classes({searchParams}:{searchParams:Promise<{org?
    </section>}
    <p className="muted ec-cp-legal-note"><Users className="i"/> Meetings use the teacher's external meeting service. Native video streaming, attendance verification and recording are not enabled.</p>
   </div>
- </StudyFrame>;
+ </WorkspaceFrame>;
 }
