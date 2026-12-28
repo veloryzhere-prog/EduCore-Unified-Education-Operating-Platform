@@ -11,6 +11,7 @@ type PaletteFilter='all'|'review'|'unanswered';
 export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negative}:{exam:string;attempt:string;title:string;questions:CbtQuestion[];initialAnswers:Record<string,number>;deadline:string;negative:number}){
  const [index,setIndex]=useState(0);
  const [answers,setAnswers]=useState(initialAnswers);
+ const [draftChoices,setDraftChoices]=useState<Record<string,number>>({});
  const [choice,setChoice]=useState<number|null>(initialAnswers[questions[0]?.id]??null);
  const [review,setReview]=useState<string[]>([]);
  const [visited,setVisited]=useState<string[]>(questions[0]?[questions[0].id]:[]);
@@ -42,7 +43,7 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
  const unsaved=!!q&&choice!==(answers[q.id]??null);
  function go(i:number,current=answers){
   const next=questions[i];if(!next)return;
-  setIndex(i);setChoice(current[next.id]??null);setVisited(v=>v.includes(next.id)?v:[...v,next.id]);setError('');
+  setIndex(i);setChoice(current[next.id]??draftChoices[next.id]??null);setVisited(v=>v.includes(next.id)?v:[...v,next.id]);setError('');
  }
  async function save(mark=false,clear=false){
   if(!q||locked.current||expired)return;
@@ -53,6 +54,7 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
    if(!result.ok){setError('Response not saved. Check your connection or exam deadline.');return}
    const next={...answers};if(value===null)delete next[q.id];else next[q.id]=value;
    setAnswers(next);setChoice(value);
+   setDraftChoices(current=>{const updated={...current};delete updated[q.id];return updated});
    if(mark)setReview(old=>Array.from(new Set([...old,q.id])));
    if(!clear&&index<questions.length-1)go(index+1,next);
   }catch{setError('Unable to save. Try again.')}
@@ -90,7 +92,7 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
    <section className="ed-cbt-paper">
     <div className="ed-cbt-question-top"><span className="ed-cbt-q-pill">Question: {index+1}</span><button type="button" className="ed-cbt-bookmark" aria-pressed={review.includes(q.id)} aria-label={review.includes(q.id)?'Remove bookmark':'Bookmark question'} onClick={toggleReview}><Bookmark size={19} fill={review.includes(q.id)?'currentColor':'none'}/></button></div>
     <h2><MathText text={q.prompt}/></h2>
-    <div className="ed-cbt-options">{q.options.map((option,i)=><label key={i} className={choice===i?'chosen':''}><span>{String.fromCharCode(65+i)}</span><span><MathText text={option}/></span><input type="radio" name="response" checked={choice===i} disabled={busy||expired} onChange={()=>setChoice(i)}/></label>)}</div>
+    <div className="ed-cbt-options">{q.options.map((option,i)=><label key={i} className={choice===i?'chosen':''}><span>{String.fromCharCode(65+i)}</span><span><MathText text={option}/></span><input type="radio" name="response" checked={choice===i} disabled={busy||expired} onChange={()=>{setChoice(i);setDraftChoices(current=>({...current,[q.id]:i}))}}/></label>)}</div>
     {error&&<p role="alert" className="ed-cbt-error">{error}</p>}
     {expired&&<p role="status" className="ed-cbt-error">Time is up. Saved answers will be graded. Submit to finish your attempt.</p>}
     {unsaved&&!expired&&<p role="status" className="ed-cbt-unsaved">This choice is not saved yet. Save answer before leaving this question.</p>}
