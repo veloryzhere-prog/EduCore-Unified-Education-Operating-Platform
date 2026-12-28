@@ -52,7 +52,7 @@ export default async function Tests({searchParams}:{searchParams:Promise<{notice
      {activeExam&&activeAttempt?<><h2>{activeExam.title}</h2><p>Your saved attempt is in progress. Continue before the recorded deadline.</p><div className="ec-edubridge-deadline"><small>ATTEMPT DEADLINE</small><strong>{when(activeAttempt.deadline)}</strong></div><Link href={'/tests/'+activeExam.id+'/attempt'} className="ec-edubridge-continue">Continue exam <ArrowRight size={14}/></Link></>:<div className="ec-edubridge-no-active"><strong>No ongoing exam</strong><p>When you start a published test, your active attempt will appear here.</p></div>}
     </section>
     <section className="card ec-edubridge-results">
-     <header><span>RESULTS OVERVIEW</span><ChartNoAxesCombined size={18}/></header>
+     <header><span>RESULTS OVERVIEW</span><BarChart3 size={18}/></header>
      <div className="ec-edubridge-result-metrics"><div><strong>{submitted.length}</strong><small>Tests submitted</small></div><div><strong>{averageScore}%</strong><small>Average score</small></div></div>
      <Link href="/test-history">Open test history <ArrowRight size={14}/></Link>
     </section>
