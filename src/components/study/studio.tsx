@@ -77,7 +77,8 @@ export async function StudyFrame({
  roleLinks?:{href:string;label:string}[];dashboardVariant?:'filko';dashboardStats?:DashboardStats
 }){
  const workspace=preview&&process.env.NODE_ENV!=='production'?{organizations:[],aal:undefined}:await access();
- const {organizations,aal,user}=workspace;
+ const {organizations,aal}=workspace;
+ const user='user' in workspace ? workspace.user : undefined;
  const avatarUrl=typeof user?.user_metadata?.avatar_url==='string'?user.user_metadata.avatar_url:'';
  const workspaceLinks=workspaceEntries(organizations,aal);
  const financeLinks=organizations.filter(org=>org.roles.includes('finance')).map(org=>({
