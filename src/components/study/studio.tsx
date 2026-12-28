@@ -27,7 +27,7 @@ export async function StudyFrame({
    <label className="ec-cp-overlay" htmlFor="ec-campusly-nav" aria-label="Close navigation"/>
    <div className="main">
     <header className="tb">
-     <label className="ib burger" htmlFor="ec-campusly-nav" aria-label="Open navigation"><Menu className="i"/></label>
+     <label className="ib burger" htmlFor="ec-campusly-nav"><Menu className="i" aria-hidden="true"/><span className="sr-only">Open navigation</span></label>
      <form action="/library" method="get" className="search">
       <Search className="i"/><label className="sr" htmlFor="ec-student-global-search">Search the study library</label><input id="ec-student-global-search" name="q" type="search" placeholder="Search the study library"/><kbd className="ec-cp-search-key">↵</kbd>
      </form>
