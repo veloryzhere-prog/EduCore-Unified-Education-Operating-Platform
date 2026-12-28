@@ -28,7 +28,7 @@ const aliases:Record<string,StudentNavigationId>={
  profile:'profile',settings:'settings',security:'settings'
 };
 export function resolveStudentNavigation(active:string):StudentNavigationId|null{
- const clean=active.trim().toLowerCase().split(/[?#]/,1)[0].replace(/^\\/+|\\/+$/g,'');
+ const clean=active.trim().toLowerCase().split(/[?#]/,1)[0].replace(/^\/+|\/+$/g,'');
  const segment=clean.split('/',1)[0]||'home';
  if(aliases[segment])return aliases[segment];
  return studentNavigationItems.some(item=>item.id===segment)?segment as StudentNavigationId:null;
