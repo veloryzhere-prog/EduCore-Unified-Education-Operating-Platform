@@ -1,5 +1,5 @@
 import {notFound} from 'next/navigation';
-import {StudentLibraryView} from '@/app/library/page';
+import {StudentLibraryView} from '@/components/study/student-library-page';
 export const dynamic='force-dynamic';
 export default function StudentLibraryPreview(){
  if(process.env.NODE_ENV==='production')notFound();
