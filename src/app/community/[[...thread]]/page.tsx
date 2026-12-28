@@ -8,7 +8,7 @@ export const dynamic='force-dynamic';
 export default async function CommunityPage({params}:{params:Promise<{thread?:string[]}>}){
  const [{thread=[]},session]=await Promise.all([params,uiSession()]);
  const data=session.signedIn?await studentHomeData():null;
- if(data?.batches.length){
+ if(session.signedIn){
   return <StudyFrame email={session.email||undefined} active="community"><StudentCommunityHub data={data}/></StudyFrame>;
  }
  const id=thread[0];
