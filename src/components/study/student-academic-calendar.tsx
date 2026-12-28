@@ -6,7 +6,7 @@ import {uiSession} from '@/lib/ui-session';
 import {serverClient} from '@/lib/supabase/server';
 import {AcademicCalendar} from '@/components/academic/calendar';
 
-type Query={batch?:string;org?:string};
+type Query={batch?:string;org?:string;month?:string};
 export async function StudentAcademicCalendar({query}:{query:Query}){
  const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
  const batches=data?.batches||[];
@@ -44,6 +44,6 @@ export async function StudentAcademicCalendar({query}:{query:Query}){
    <article className="card kpi"><span className="l"><ClipboardCheck className="i"/> Exams</span><span className="v">{exams.length}</span><span className="d">Published assessments</span></article>
    <article className="card kpi"><span className="l"><FileText className="i"/> Assignments</span><span className="v">{assignments.length}</span><span className="d">Published due dates</span></article>
   </section>
-  {batch?<AcademicCalendar events={events}/>:<section className="card ec-cp-empty"><CalendarDays className="i"/><strong>No active course calendar yet.</strong><p>Your published class sessions, tests and assignment deadlines will appear after you join a course.</p><Link className="btn pri" href="/my-batches">View my courses</Link></section>}
+  {batch?<AcademicCalendar events={events} initialDate={/^\\d{4}-\\d{2}$/.test(query.month||'')?query.month+'-01':undefined}/>:<section className="card ec-cp-empty"><CalendarDays className="i"/><strong>No active course calendar yet.</strong><p>Your published class sessions, tests and assignment deadlines will appear after you join a course.</p><Link className="btn pri" href="/my-batches">View my courses</Link></section>}
  </div></StudyFrame>;
 }
