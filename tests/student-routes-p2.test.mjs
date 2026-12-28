@@ -50,15 +50,17 @@ test('P2 Question Bank filters sample questions and keeps answer keys out of pub
 
 test('P2 Test History is based on the signed-in account and only displays recorded score fields',()=>{
  const page=read('src/app/test-history/page.tsx');
+ const view=read('src/components/study/student-test-history.tsx');
  assert.ok(page.includes("from('ec_exam_attempts')"));
  assert.ok(page.includes(".eq('user_id',user.id)"));
  assert.ok(page.includes("from('ec_exams')")&&page.includes(".in('id',examIds)"));
- assert.ok(page.includes('score:number|null')&&page.includes('max_score:number|null'));
- assert.ok(page.includes('item.score')&&page.includes('item.max_score'));
- assert.ok(page.includes("href={'/tests/'+item.exam_id+'/result'}"));
- assert.ok(page.includes('No exam attempts yet'));
+ assert.ok(view.includes('score:number|null')&&view.includes('max_score:number|null'));
+ assert.ok(view.includes('item.score')&&view.includes('item.max_score'));
+ assert.ok(view.includes("href={'/tests/'+item.exam_id+'/result'}"));
+ assert.ok(view.includes('No exam attempts yet'));
  assert.ok(!page.includes("redirect('/tests?status=Attempted')"));
- assert.ok(page.includes('no scores have been estimated'));
+ assert.ok(view.includes('no scores have been estimated')&&view.includes("pageError"));
+ assert.ok(read('src/app/qa/test-history/page.tsx').includes("process.env.NODE_ENV==='production'"));
 });
 
 test('P2 live CBT review marks persist per attempt while answers remain server-saved',()=>{
