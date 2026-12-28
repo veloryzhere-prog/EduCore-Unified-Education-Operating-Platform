@@ -27,7 +27,7 @@ export default async function Classes({searchParams}:{searchParams:Promise<{org?
  const q=await searchParams;
  const [session,studentData]=await Promise.all([uiSession(),studentHomeData()]);
  const enrolledBatch=studentData?.batches.find(item=>(!q.org||item.org_id===q.org)&&(!q.batch||item.id===q.batch));
- if(session.signedIn&&studentData&&(!q.org&&!q.batch||!!enrolledBatch))return <StudentClassSchedule data={studentData} email={session.email||undefined} batchId={q.batch||undefined}/>;
+ if(session.signedIn&&studentData?.batches.length&&(!q.org&&!q.batch||!!enrolledBatch))return <StudentClassSchedule data={studentData} email={session.email||undefined} batchId={q.batch||undefined}/>;
  const {supabase:s,org,admin,manage,batches,batch,home,name}=await academicContext(q);
  let sessions=s.from('ec_class_sessions').select('*').eq('org_id',org.id).order('starts_at').limit(200);
  if(batch)sessions=sessions.eq('batch_id',batch.id);
