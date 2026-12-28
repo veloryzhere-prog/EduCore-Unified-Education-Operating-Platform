@@ -164,7 +164,7 @@ export function QuestionBank({mode='bank',id}:{mode?:'bank'|'py'|'dpp'|'saved'|'
 export function RevisionTools({mode}:{mode:'formula'|'flashcards'|'ncert'|'revision'}){
  const [subject,S]=useState('All');
  const [index,I]=useState(0);
- const [flip,F]=useState(false);
+ const [flip,setFlip]=useState(false);
  const [known,K]=useState<string[]>([]);
  useEffect(()=>K(readLocal<string[]>(keys.cards,[])),[]);
  const cards=flashcards.filter(item=>subject==='All'||item.subject===subject);
@@ -181,7 +181,7 @@ export function RevisionTools({mode}:{mode:'formula'|'flashcards'|'ncert'|'revis
   const next=known.includes(card.id)?known.filter(id=>id!==card.id):[...known,card.id];
   K(next);writeLocal(keys.cards,next);
  }
- function changeSubject(value:string){S(value);I(0);F(false)}
+ function changeSubject(value:string){S(value);I(0);setFlip(false)}
  return <div className="ec-app-page ec-p2-revision-tools">
   <PageHeading title={heading} description={description} actions={<ActionLink variant="outline" href="/practice">Practice Center</ActionLink>}/>
   {mode==='ncert'?<Surface className="ec-p2-official-resource">
@@ -202,13 +202,13 @@ export function RevisionTools({mode}:{mode:'formula'|'flashcards'|'ncert'|'revis
    </div>:card?<Surface className="ec-p2-flashcard-workspace">
     <div className="ec-p2-flashcard-header"><div><span className="ec-p2-flashcard-kicker">ACTIVE RECALL / {card.subject.toUpperCase()}</span><h2>One idea at a time.</h2><p>Try to recall the answer before you reveal it.</p></div><span className="ec-p2-flashcard-counter">{String(index+1).padStart(2,'0')} / {String(cards.length).padStart(2,'0')}</span></div>
     <div className="ec-p2-flashcard-progress"><span style={{width:(cards.length?((index+1)/cards.length)*100:0)+'%'}}/></div>
-    <button type="button" className={'ec-flashcard ec-p2-flashcard'+(flip?' is-revealed':'')} aria-label={flip?'Show question':'Reveal answer'} aria-expanded={flip} onClick={()=>F(value=>!value)}>
+    <button type="button" className={'ec-flashcard ec-p2-flashcard'+(flip?' is-revealed':'')} aria-label={flip?'Show question':'Reveal answer'} aria-expanded={flip} onClick={()=>setFlip(!flip)}>
      <small>{flip?'ANSWER':'QUESTION'}</small><strong>{flip?card.back:card.front}</strong>{flip&&<span>{card.explanation}</span>}<small>{flip?'Tap to return to question':'Tap to reveal answer'}</small>
     </button>
     <div className="ec-p2-flashcard-controls">
-     <button type="button" className="ec-outline" disabled={index===0} onClick={()=>{I(value=>value-1);F(false)}}>Previous</button>
+     <button type="button" className="ec-outline" disabled={index===0} onClick={()=>{I(value=>value-1);setFlip(false)}}>Previous</button>
      <button type="button" className={'ec-p2-mark-known'+(known.includes(card.id)?' is-known':'')} aria-pressed={known.includes(card.id)} onClick={toggleKnown}>{known.includes(card.id)?'Learned ✓':'Mark as learned'}</button>
-     <button type="button" className="ec-action" disabled={index===cards.length-1} onClick={()=>{I(value=>value+1);F(false)}}>Next card <ArrowRight size={14}/></button>
+     <button type="button" className="ec-action" disabled={index===cards.length-1} onClick={()=>{I(value=>value+1);setFlip(false)}}>Next card <ArrowRight size={14}/></button>
     </div>
     <small className="ec-p2-revision-disclosure">This sample flashcard deck and learned state are stored locally in this browser on this device.</small>
    </Surface>:<EmptyState title="No flashcards for this subject" description="Choose another subject to explore the available sample deck." action={<button className="ec-outline" type="button" onClick={()=>changeSubject('All')}>Show all subjects</button>}/>}
