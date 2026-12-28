@@ -24,8 +24,8 @@ test('an invitation does not grant a role and the UI requires a separate verifie
  const invite=page.slice(page.indexOf('Send account invitation')-1200,page.indexOf('Grant approved access'));
  assert.ok(page.includes('action={inviteMember}'));
  assert.ok(page.includes('isOwner&&'));
- assert.ok(page.includes('Invitations do not create an institution membership')===false);
  assert.ok(page.includes('does not create an institution membership or assign a role'));
+ assert.ok(page.includes('Invite email address')&&page.includes('Owner roles cannot be assigned'));
  assert.ok(page.includes('verify the person’s Auth user ID and grant the approved role'));
  assert.ok(invite.includes('type="email"'));
 });
