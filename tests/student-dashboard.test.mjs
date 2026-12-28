@@ -6,7 +6,7 @@ const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 test('student overview uses Campusly structure, not the retired oversized hero composition',()=>{
  const home=read('src/components/study/student-home.tsx');
  const shell=read('src/components/study/studio.tsx');
- for(const marker of ['ec-campusly-page','className="ph"','className="g g4"','ec-cp-agenda','ec-cp-mini-cal','ec-cp-course-table','ec-cp-task-list','ec-cp-announcements','ec-cp-action-grid']){
+ for(const marker of ['ec-cp-dashboard','className="ph"','className="g g4"','ec-cp-agenda','ec-cp-mini-cal','ec-cp-course-table','ec-cp-task-list','ec-cp-announcements','ec-cp-action-grid']){
   assert.ok(home.includes(marker),'missing Campusly dashboard structure: '+marker);
  }
  assert.ok(home.includes('Upcoming classes'));
@@ -49,7 +49,7 @@ test('class schedule, progress and announcements use the same Campusly portal sh
  const calendar=read('src/app/calendar/page.tsx');
  for(const page of [classes,progress,announcements,calendar]){
   assert.ok(page.includes('<StudyFrame'),'page uses shared student shell');
-  assert.ok(page.includes('ec-campusly-page'),'page uses Campusly page canvas');
+  assert.ok(page.includes('ec-cp-dashboard'),'page uses Campusly page canvas');
  }
  assert.ok(classes.includes('classAction'));
  assert.ok(classes.includes('op" value="reschedule"'));
