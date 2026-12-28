@@ -51,7 +51,7 @@ export const studentNavigationGroups=[
  {id:'ask',label:'Ask & Connect',items:[items.ask,items.doubts,items.community,items.assistant,items.announcements,items.events,items.mentorship,items.help,items.records]},
  {id:'more',label:'More',items:[items.more,items.progress,items.performance,items.achievements,items.certificates,items.calendar,items.notifications,items.profile,items.preferences,items.security,items.downloads,items.books,items.store,items.orders,items.bookmarks]}
 ] as const;
-export type StudentNavigationGroupId=typeof studentNavigationGroups[number]['id']|'start';
+export type StudentNavigationGroupId=typeof studentNavigationGroups[number]['id'];
 
 const aliases:Record<string,StudentNavigationId>={
  home:'home',dashboard:'home',student:'home',
@@ -74,7 +74,7 @@ export function resolveStudentNavigation(active:string):StudentNavigationId|null
 }
 export function resolveStudentNavigationGroup(active:string):StudentNavigationGroupId{
  const id=resolveStudentNavigation(active);
- if(id==='home')return 'start';
+ if(id==='home')return 'learn';
  for(const group of studentNavigationGroups)if(group.items.some(item=>item.id===id))return group.id;
  return 'start';
 }
