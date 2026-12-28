@@ -17,6 +17,9 @@ test('Student dashboard follows the Filko reference layout with live EduCore con
  await expect(page.getByRole('link',{name:/View Progress/})).toBeVisible();
  await expect(page.locator('.ec-filko-feature-card')).toHaveCount(3);
  await expect(page.locator('.ec-filko-feature-art svg')).toHaveCount(3);
+ await page.locator('.ec-filko-feature-card').evaluateAll(cards=>cards.forEach(card=>card.getAnimations().forEach(animation=>animation.finish())));
+ await expect(page.locator('.ec-filko-feature-card').nth(2)).toHaveCSS('opacity','1');
+ await expect(page.locator('.ec-filko-feature-card').nth(2)).toHaveCSS('color','rgb(255, 255, 255)');
  await expect(page.getByRole('heading',{name:'Scheduled'})).toBeVisible();
  await expect(page.locator('.ec-cp-lesson-timeline')).toHaveCount(5);
  for(const region of ['dashboard-heading','welcome','lessons-progress','schedule-calendar']){
@@ -43,6 +46,14 @@ test('Student dashboard stacks the Filko modules and schedule cleanly on mobile'
  await expect(page.locator('[data-reference-region="welcome"]')).toBeVisible();
  await expect(page.locator('.ec-filko-feature-card')).toHaveCount(3);
  await expect(page.locator('.ec-filko-feature-art svg')).toHaveCount(3);
+ await page.locator('.ec-filko-feature-card').evaluateAll(cards=>cards.forEach(card=>card.getAnimations().forEach(animation=>animation.finish())));
+ const mobileMetrics=await page.evaluate(()=>{
+  const search=document.querySelector('.tb .search')?.getBoundingClientRect();
+  const card=document.querySelector('.ec-filko-feature-card')?.getBoundingClientRect();
+  return {searchWidth:search?.width||0,cardWidth:card?.width||0};
+ });
+ expect(mobileMetrics.searchWidth).toBeGreaterThan(140);
+ expect(mobileMetrics.cardWidth).toBeGreaterThanOrEqual(138);
  await expect(page.locator('[data-reference-region="lessons-progress"]')).toBeVisible();
  await expect(page.locator('[data-reference-region="schedule-calendar"]')).toBeVisible();
  await expect(page.locator('.ec-cp-lesson-timeline').first()).toBeVisible();
