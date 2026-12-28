@@ -159,3 +159,94 @@ test('Digital Library filters and book cards fit the mobile student workspace',a
  expect(metrics.bookWidth).toBeGreaterThan(130);
  await page.screenshot({path:testInfo.outputPath('filko-student-library-mobile.png')});
 });
+
+
+test('Practice Center presents distinct practice, revision and reference tools on desktop',async({page},testInfo)=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/qa/practice');
+ await expect(page.locator('.ec-campusly[data-student-reference="true"]:not(.ec-student-route-skeleton)')).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Practice & revision'})).toBeVisible();
+ await expect(page.locator('.ec-p2-practice-card')).toHaveCount(10);
+ await expect(page.getByText('ORIGINAL SAMPLES')).toBeVisible();
+ await expect(page.getByText('SAVED ON THIS DEVICE')).toBeVisible();
+ const filters=page.getByRole('group',{name:'Filter practice tools'});
+ await filters.getByRole('button',{name:'Revision'}).click();
+ await expect(page.locator('.ec-p2-practice-card')).toHaveCount(4);
+ await expect(page.locator('.ec-p2-practice-card h3').first()).toContainText('Flashcards');
+ await filters.getByRole('button',{name:'Reference'}).click();
+ await expect(page.locator('.ec-p2-practice-card')).toHaveCount(2);
+ await filters.getByRole('button',{name:'All'}).click();
+ await page.getByRole('searchbox',{name:'Search practice tools'}).fill('mistake');
+ await expect(page.locator('.ec-p2-practice-card')).toHaveCount(1);
+ await expect(page.locator('.ec-p2-practice-card h3')).toContainText('Mistake notebook');
+ await page.getByRole('searchbox',{name:'Search practice tools'}).fill('');
+ await page.screenshot({path:testInfo.outputPath('p2-practice-center-desktop.png'),fullPage:true});
+});
+
+test('Practice Center cards and scroll area fit the mobile student shell',async({page},testInfo)=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/practice');
+ await expect(page.getByRole('heading',{name:'Practice & revision'})).toBeVisible();
+ await expect(page.locator('.ec-p2-practice-card')).toHaveCount(10);
+ const metrics=await page.evaluate(()=>{
+  const content=document.querySelector('.main .ct') as HTMLElement|null;
+  const dock=document.querySelector('.ec-cp-mobile-links')?.getBoundingClientRect();
+  const contentRect=content?.getBoundingClientRect();
+  return {
+   width:document.documentElement.scrollWidth,
+   viewport:window.innerWidth,
+   contentBottom:contentRect?.bottom||0,
+   dockTop:dock?.top||0,
+   scrollHeight:content?.scrollHeight||0,
+   clientHeight:content?.clientHeight||0,
+   gridWidth:document.querySelector('.ec-p2-practice-grid')?.getBoundingClientRect().width||0
+  };
+ });
+ expect(metrics.width).toBeLessThanOrEqual(metrics.viewport+1);
+ expect(metrics.contentBottom).toBeLessThanOrEqual(metrics.dockTop+1);
+ expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
+ expect(metrics.gridWidth).toBeGreaterThan(300);
+ await page.screenshot({path:testInfo.outputPath('p2-practice-center-mobile.png')});
+});
+
+test('Practice session scores sample answers, retries mistakes and updates device-local stats',async({page},testInfo)=>{
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto('/qa/question-bank');
+ await expect(page.getByRole('heading',{name:'Question Bank'})).toBeVisible();
+ const search=page.getByRole('searchbox',{name:'Search question or chapter'});
+ await search.fill('A car travels 60 m in 5 s');
+ await expect(page.locator('.ec-lesson-row')).toHaveCount(1);
+ await page.getByRole('button',{name:'Practise'}).click();
+ await expect(page.locator('.ec-p2-session')).toBeVisible();
+ await page.getByRole('button',{name:'Save question'}).click();
+ await page.getByRole('textbox',{name:'Numerical answer'}).fill('1');
+ await page.getByRole('button',{name:'Check answer'}).click();
+ await expect(page.getByText('Let’s review this one')).toBeVisible();
+ await page.getByRole('button',{name:'Finish session'}).click();
+ await expect(page.getByText('PRACTICE SESSION COMPLETE')).toBeVisible();
+ await expect(page.locator('.ec-p2-session-result-grid')).toContainText('1');
+ await page.getByRole('button',{name:'Retry 1 missed'}).click();
+ await page.getByRole('textbox',{name:'Numerical answer'}).fill('12');
+ await page.getByRole('button',{name:'Check answer'}).click();
+ await expect(page.getByText('Correct answer')).toBeVisible();
+ await page.getByRole('button',{name:'Finish session'}).click();
+ await expect(page.getByText('PRACTICE SESSION COMPLETE')).toBeVisible();
+ await expect(page.locator('.ec-p2-session-result-grid')).toContainText('100%');
+ await page.screenshot({path:testInfo.outputPath('p2-practice-session-complete.png'),fullPage:true});
+ await page.goto('/qa/practice');
+ await expect(page.locator('.ec-p2-practice-stats article').nth(0)).toContainText('2');
+ await expect(page.locator('.ec-p2-practice-stats article').nth(1)).toContainText('50%');
+ await expect(page.locator('.ec-p2-practice-stats article').nth(2)).toContainText('0');
+ await expect(page.locator('.ec-p2-practice-stats article').nth(3)).toContainText('1');
+});
+
+test('Test History shows only account attempts and does not fabricate scores',async({page},testInfo)=>{
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto('/qa/student-overview');
+ await expect(page.locator('.ec-campusly[data-student-reference="true"]:not(.ec-student-route-skeleton)')).toBeVisible();
+ await page.goto('/test-history');
+ await expect(page.getByRole('heading',{name:'Test history'})).toBeVisible();
+ await expect(page.getByText('No exam attempts yet')).toBeVisible();
+ await expect(page.getByText('Once you start a published test from your enrolled batch',{exact:false})).toBeVisible();
+ await page.screenshot({path:testInfo.outputPath('p2-test-history-empty.png'),fullPage:true});
+});
