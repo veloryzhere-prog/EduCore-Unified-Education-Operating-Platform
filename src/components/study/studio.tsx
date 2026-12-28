@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {type ReactNode} from 'react';
 import {
- ArrowUpRight,BookOpen,CalendarDays,CheckSquare,ClipboardCheck,FileText,
+ ArrowUpRight,Award,BookOpen,CalendarDays,CheckSquare,ClipboardCheck,FileText,
  GraduationCap,Headphones,LayoutDashboard,LogOut,Menu,MessageCircle,
  Search,Settings,ShieldCheck,Target,UserRound,Users,Wallet,Video
 } from 'lucide-react';
@@ -12,14 +12,14 @@ import {requiresMfa} from '@/lib/workspaces.mjs';
 import {NotificationShortcut} from './student-support-ui';
 
 const groups=[
- {id:'main',label:'MAIN',links:[
+ {id:'main',label:'MY SPACE',links:[
   {id:'home',href:'/home',label:'Overview',icon:LayoutDashboard},
   {id:'my-batches',href:'/my-batches',label:'My courses',icon:BookOpen},
-  {id:'courses',href:'/batches',label:'Explore courses',icon:GraduationCap},
+  {id:'courses',href:'/courses',label:'Explore courses',icon:GraduationCap},
   {id:'classes',href:'/classes',label:'Class schedule',icon:CalendarDays},
   {id:'calendar',href:'/calendar',label:'Academic calendar',icon:CalendarDays},
  ]},
- {id:'study',label:'STUDY',links:[
+ {id:'study',label:'LEARNING',links:[
   {id:'study',href:'/study',label:'Study planner',icon:CheckSquare},
   {id:'learning',href:'/learning',label:'Course workspace',icon:BookOpen},
   {id:'lectures',href:'/lectures',label:'Recorded lessons',icon:Video},
@@ -27,17 +27,19 @@ const groups=[
   {id:'library',href:'/library',label:'Study library',icon:BookOpen},
   {id:'notes',href:'/notes',label:'My notes',icon:FileText},
  ]},
- {id:'ASSESSMENTS',label:'ASSESSMENTS',links:[
+ {id:'ASSESSMENTS',label:'PRACTICE & PROGRESS',links:[
   {id:'mock-tests',href:'/mock-tests',label:'Practice tests',icon:Target},
   {id:'tests',href:'/tests',label:'Test series',icon:ClipboardCheck},
   {id:'assessments',href:'/assessments',label:'Assignments',icon:FileText},
   {id:'progress',href:'/progress',label:'My progress',icon:Target},
   {id:'performance',href:'/performance',label:'Performance',icon:ShieldCheck},
+  {id:'achievements',href:'/achievements',label:'Explore badges',icon:Award},
  ]},
- {id:'COMMUNITY',label:'COMMUNITY',links:[
+ {id:'COMMUNITY',label:'SUPPORT & COMMUNITY',links:[
   {id:'doubts',href:'/doubts',label:'Ask a doubt',icon:MessageCircle},
   {id:'community',href:'/discussions',label:'Discussions',icon:Users},
   {id:'announcements',href:'/announcements',label:'Announcements',icon:MessageCircle},
+  {id:'assistant',href:'/ai',label:'Study assistant',icon:Target},
  ]},
  {id:'ACCOUNT',label:'ACCOUNT',links:[
   {id:'notifications',href:'/notifications',label:'Notifications',icon:MessageCircle},
@@ -49,7 +51,7 @@ const groups=[
 const aliases:Record<string,string>={
  practice:'mock-tests',assistant:'assistant',lectures:'lectures',live:'live',
  security:'profile',resources:'library',classes:'classes',calendar:'calendar',
- books:'library',downloads:'library',pyqs:'mock-tests',dpp:'mock-tests',
+ books:'library',downloads:'library',pyqs:'mock-tests',dpp:'mock-tests',achievements:'achievements',
  whiteboard:'learning','my-batches':'my-batches','test-history':'tests',
  'saved-questions':'mock-tests','question-bank':'mock-tests','formula-sheets':'library',
  flashcards:'study',revision:'study',mistakes:'progress',community:'community',
@@ -63,7 +65,7 @@ const titles:Record<string,string>={
  home:'Overview',study:'Study planner','my-batches':'My courses',courses:'Explore courses',
  learning:'Course workspace',classes:'Class schedule',lectures:'Recorded lessons',
  live:'Live classes',tests:'Test series','mock-tests':'Practice tests',
- assessments:'Assignments',doubts:'Ask a doubt',community:'Discussions',
+ assessments:'Assignments',achievements:'Explore badges',doubts:'Ask a doubt',community:'Discussions',assistant:'Study assistant',
  announcements:'Announcements',library:'Study library',notes:'My notes',
  progress:'My progress',performance:'Performance',notifications:'Notifications',
  profile:'Profile',settings:'Preferences',support:'Help centre'
