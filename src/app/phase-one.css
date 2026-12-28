@@ -46,6 +46,11 @@
 .p1-dashboard .ed-dashboard-welcome h1 span{font-size:.72em}
 .p1-dashboard .ed-dashboard-welcome p{margin:9px 0 0;color:#737B72;font-size:12px;line-height:1.6}
 .p1-dashboard .ed-dashboard-reference-actions{display:flex;align-items:center;gap:10px}
+.p1-dashboard .p1-batch-switch{display:flex;align-items:center;gap:7px;min-height:43px;padding:4px 6px 4px 10px;border:1px solid #E2E2D8;border-radius:10px;background:#FFFEFA}
+.p1-dashboard .p1-batch-switch label{color:#7B857B;font-size:9px;font-weight:750;white-space:nowrap}
+.p1-dashboard .p1-batch-switch select{max-width:155px;min-width:90px;height:32px;border:0;background:transparent;color:#344238;font-size:10px;font-weight:700}
+.p1-dashboard .p1-batch-switch button{min-height:30px;padding:0 10px;border:0;border-radius:7px;background:#315B45;color:white;font-size:9px;font-weight:750}
+
 .p1-dashboard .ed-dashboard-reference-search{display:flex;align-items:center;gap:10px;width:min(330px,30vw);min-height:43px;padding:0 8px 0 13px;border:1px solid #E2E2D8;border-radius:10px;background:#FFFEFA;color:#7E877D}
 .p1-dashboard .ed-dashboard-reference-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#242A24;font-size:11px}
 .p1-dashboard .ed-dashboard-reference-search button{display:grid;place-items:center;width:29px;height:29px;border:0;border-radius:7px;background:#EDF1E9;color:#315B45}
@@ -84,7 +89,7 @@
 .p1-dashboard .ed-dashboard-reference-metric strong{color:#29362B;font-size:28px;font-weight:770;line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
 .p1-dashboard .ed-dashboard-reference-metric small{color:#899187;font-size:9px}
 .p1-dashboard .ed-dashboard-reference-metric i{position:absolute;right:12px;top:12px;color:#89958A}
-.p1-dashboard .p1-courses-panel,.p1-dashboard .ed-dashboard-reference-lower-card,.p1-dashboard .ed-dashboard-reference-calendar,.p1-dashboard .ed-dashboard-reference-resources{padding:18px;border:1px solid #E5E3D9;border-radius:13px;background:#FFFEFA}
+.p1-dashboard .p1-courses-panel,.p1-dashboard .ed-dashboard-reference-course,.p1-dashboard .ed-dashboard-reference-lower-card,.p1-dashboard .ed-dashboard-reference-calendar,.p1-dashboard .ed-dashboard-reference-resources{padding:18px;border:1px solid #E5E3D9;border-radius:13px;background:#FFFEFA}
 .p1-dashboard .p1-batch-list{display:grid}
 .p1-dashboard .p1-batch-row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:13px;padding:13px 0;border-top:1px solid #EEEDE5}
 .p1-dashboard .p1-batch-row:first-child{border-top:0}
@@ -282,7 +287,7 @@
  .phase-one-shell .studio-dashboard-mobile-nav a{display:grid;justify-items:center;gap:3px;padding:7px 3px;border-radius:8px;color:#718071;font-size:9px}
  .phase-one-shell .studio-dashboard-mobile-nav a[aria-current=page]{background:#E9F0E8;color:#315B45;font-weight:760}
  .phase-one-shell .studio-content{padding-bottom:82px}.p1-dashboard{padding:23px 18px 100px}
- .p1-dashboard .ed-dashboard-reference-header{align-items:flex-start;flex-direction:column}.p1-dashboard .ed-dashboard-reference-actions{width:100%}.p1-dashboard .ed-dashboard-reference-search{width:auto;flex:1}
+ .p1-dashboard .ed-dashboard-reference-header{align-items:flex-start;flex-direction:column}.p1-dashboard .ed-dashboard-reference-actions{width:100%}.p1-dashboard .ed-dashboard-reference-search{width:auto;flex:1}.p1-dashboard .p1-batch-switch{width:100%;justify-content:space-between}.p1-dashboard .p1-batch-switch select{flex:1;max-width:none}
  .p1-dashboard .p1-next-session{grid-template-columns:1fr;gap:16px;padding:22px}.p1-dashboard .p1-next-action{justify-self:start}
  .p1-dashboard .ed-dashboard-reference-sidebar{grid-template-columns:1fr}.p1-dashboard .p1-lower-grid{grid-template-columns:1fr}
  .p1-public-page{padding:23px 0 54px}.p1-public-inner{width:calc(100% - 34px)}
