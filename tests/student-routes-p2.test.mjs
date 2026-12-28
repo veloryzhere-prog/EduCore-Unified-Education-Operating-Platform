@@ -41,7 +41,9 @@ test('P2 Question Bank filters sample questions and keeps answer keys out of pub
  const tests=read('src/app/tests/page.tsx');
  assert.ok(bank.includes('subject')&&bank.includes('difficulty')&&bank.includes('chapter')&&bank.includes('query'));
  assert.ok(bank.includes('[5,10,20,30]')&&bank.includes('filtered.slice(0,count)'));
- assert.ok(bank.includes('Original sample academic questions; practice history is stored on this device.'));
+ assert.ok(bank.includes('Original EduCore sample academic questions; practice history is stored on this device.'));
+ assert.ok(bank.includes('Your most recent incorrect answers from original EduCore sample practice'));
+ assert.ok(bank.includes('Questions you saved from the original EduCore sample bank'));
  assert.ok(demo.includes('Original, small front-end demonstration bank'));
  assert.ok(tests.includes("from('ec_exams')")&&tests.includes(".eq('published',true)"));
  assert.ok(tests.includes("from('ec_exam_attempts')")&&tests.includes(".eq('user_id',user.id)"));
