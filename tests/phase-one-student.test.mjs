@@ -19,7 +19,7 @@ test('Student home is rebuilt with the approved Filko dashboard hierarchy',()=>{
  assert.ok(css.includes('.ec-campusly .sb'));
  assert.ok(css.includes('.ec-campusly .ct'));
  const referenceCss=read('src/app/student-reference.css');
- assert.ok(referenceCss.includes('.ec-campusly[data-home-dashboard="filko"]'));
+ assert.ok(referenceCss.includes('.ec-campusly[data-student-shell="filko"]'));
  assert.ok(referenceCss.includes('.ec-filko-feature-art'));
  assert.ok(referenceCss.includes('.ec-filko-module'));
  assert.ok(referenceCss.includes('prefers-reduced-motion'));
