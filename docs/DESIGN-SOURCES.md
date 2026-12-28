@@ -35,3 +35,14 @@ EduCore V2 is a new, original education-platform interface. The source projects 
 - No third-party application source files are copied into EduCore by this change.
 - MIT license files remain available in the VELORYZ source repository. If source code from either upstream template is copied into EduCore in a later change, include the applicable upstream copyright and MIT license text with the copied portions.
 - EduCore's authentication, institutional permissions, enrolment checks, admission requests, payment-provider verification and student records remain governed by EduCore's own application code and data policies.
+
+
+## Campusly — Student portal dashboard (MIT)
+
+- Upstream repository: https://github.com/mmrahmanbappi/100-free-admin-dashboards
+- Source folder: `campusly/`
+- Template page: `https://mmrahmanbappi.github.io/100-free-admin-dashboards/templates/campusly/`
+- License: MIT. Copyright (c) 2026 mmrahmanbappi.
+- Reused/modified source: the responsive dashboard stylesheet, layout conventions, navigation structure, cards, table, calendar, and overview screen composition.
+- EduCore adaptation: copied and scoped the Campusly design CSS under `.ec-campusly`; adapted its page structure to EduCore React/Next.js routes; changed the design tokens to EduCore's green/ivory palette; replaced every Campusly sample name, number, grade, fee, schedule and attendance value in the dashboard with authenticated EduCore records. The original sample data is not used.
+- License notice: the complete MIT text is included at `licenses/Campusly-MIT.txt`.
