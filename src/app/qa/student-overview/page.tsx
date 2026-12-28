@@ -8,7 +8,7 @@ export const dynamic='force-dynamic';
 
 function inDays(days:number,hour:number){
  const date=new Date(Date.now()+days*24*60*60*1000);
- date.setUTCHours(hour-5,30,0,0);
+ date.setUTCHours(hour-6,30,0,0);
  return date.toISOString();
 }
 
