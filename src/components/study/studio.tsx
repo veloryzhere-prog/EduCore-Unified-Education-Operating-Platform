@@ -25,7 +25,8 @@ const groups=[
   {id:'lectures',href:'/lectures',label:'Recorded lessons',icon:Video},
   {id:'live',href:'/live',label:'Live classes',icon:Video},
   {id:'library',href:'/library',label:'Study library',icon:BookOpen},
-  {id:'notes',href:'/notes',label:'My notes',icon:FileText},
+  {id:'my-notes',href:'/my-notes',label:'My notes',icon:FileText},
+  {id:'notes',href:'/notes',label:'Published notes',icon:BookOpen},
  ]},
  {id:'ASSESSMENTS',label:'PRACTICE & PROGRESS',links:[
   {id:'mock-tests',href:'/mock-tests',label:'Practice tests',icon:Target},
@@ -51,7 +52,7 @@ const groups=[
 const aliases:Record<string,string>={
  practice:'mock-tests',assistant:'assistant',lectures:'lectures',live:'live',
  security:'profile',resources:'library',classes:'classes',calendar:'calendar',
- books:'library',downloads:'library',pyqs:'mock-tests',dpp:'mock-tests',achievements:'achievements',
+ books:'library',downloads:'library',pyqs:'mock-tests',dpp:'mock-tests',achievements:'achievements','my-notes':'my-notes',
  whiteboard:'learning','my-batches':'my-batches','test-history':'tests',
  'saved-questions':'mock-tests','question-bank':'mock-tests','formula-sheets':'library',
  flashcards:'study',revision:'study',mistakes:'progress',community:'community',
@@ -64,7 +65,7 @@ const titles:Record<string,string>={
  calendar:'Academic calendar',
  home:'Overview',study:'Study planner','my-batches':'My courses',courses:'Explore courses',
  learning:'Course workspace',classes:'Class schedule',lectures:'Recorded lessons',
- live:'Live classes',tests:'Test series','mock-tests':'Practice tests',
+ live:'Live classes',tests:'Test series','mock-tests':'Practice tests','my-notes':'My notes',
  assessments:'Assignments',achievements:'Explore badges',doubts:'Ask a doubt',community:'Discussions',assistant:'Study assistant',
  announcements:'Announcements',library:'Study library',notes:'My notes',
  progress:'My progress',performance:'Performance',notifications:'Notifications',
