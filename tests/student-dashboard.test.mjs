@@ -17,7 +17,7 @@ test('Student Overview follows the selected reference regions and seven-item she
   'data-reference-region="badges"'
  ];
  for(const region of regions)assert.ok(home.includes(region),'missing locked Overview region '+region);
- for(const label of ['Dashboard','Lessons Progress','Certificates','Lessons Learned','Badges','Explore badges'])assert.ok(home.includes(label));
+ for(const label of ['Dashboard','Your subjects','Upcoming classes','Study tasks','Certificates','Lessons learned','Every milestone matters.','Explore achievements'])assert.ok(home.includes(label));
  for(const label of ['Dashboard','Lessons','My Task','Certificate','Calendar','Conversation','Setting'])assert.ok(shell.includes("label:'"+label+"'"));
  assert.ok(shell.includes('data-student-reference="true"'));
  assert.ok(shell.includes('ec-cp-upskill'));
@@ -44,7 +44,9 @@ test('Overview progress and activity are sourced from authenticated EduCore reco
   assert.ok(home.includes(field),'missing authenticated learner data field '+field);
  }
  assert.ok(home.includes('timeZone:\'Asia/Kolkata\''));
- assert.ok(!home.includes('data?.tasks'),'planner tasks are kept on the dedicated Study Planner route');
+ assert.ok(home.includes('data?.tasks'),'dashboard task summary uses authenticated Study Planner records');
+ assert.ok(home.includes('pendingTasks.slice(0,3)'));
+ assert.ok(home.includes('taskDueLabel(task.due_on,todayDate)'));
  assert.ok(!home.includes('data?.announcements'),'institution updates remain on their dedicated route');
  assert.ok(!home.includes('96.5%')&&!home.includes('70.4%'));
  assert.ok(!home.includes('studyHours')&&!home.includes('fakeXp'));
