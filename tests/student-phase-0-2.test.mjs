@@ -65,7 +65,7 @@ test('Phase 1: Overview, Planner, My Courses and course discovery are distinct p
  assert.ok(action.includes("requestedReturn"));
  assert.ok(action.includes("returnTo.includes('?')"));
  assert.ok(planner.includes("fallbackDate"));
- assert.ok(enrolled.includes('data.batches.map'));
+ assert.ok(enrolled.includes('const batches=data.batches')&&enrolled.includes('batches.map'));
  assert.ok(enrolled.includes("scopedLink('/learning'"));
  assert.ok(catalogue.includes('getListings'));
  assert.ok(catalogue.includes('<StudyFrame'));
