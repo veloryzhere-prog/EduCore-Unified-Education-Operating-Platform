@@ -280,3 +280,61 @@
 }
 
 .ec-campusly .ec-p2-history-preview{margin:0;padding:8px 10px;border:1px dashed #e2d3b4;background:#fffaf0;color:#856b3a;font-size:9px}
+
+/* Flashcards, formula references and NCERT links remain distinct revision modes. */
+.ec-campusly .ec-p2-revision-tools{display:grid;gap:16px}
+.ec-campusly .ec-p2-revision-tools .ec-p2-revision-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ec-campusly .ec-p2-revision-toolbar>span{color:#8c806a;font-size:8px;font-weight:750}
+.ec-campusly .ec-p2-revision-subjects{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ec-campusly .ec-p2-revision-subjects button{min-height:30px;padding:0 9px;border:1px solid #e7dfd1;background:#fffefa;color:#7a7160;font-size:8px}
+.ec-campusly .ec-p2-revision-subjects button.active{border-color:#d7c18e;background:#f5ecd7;color:#745723;font-weight:780}
+.ec-campusly .ec-p2-formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.ec-campusly .ec-p2-revision-tools .ec-p2-formula-sheet{display:grid;align-content:start;gap:10px;padding:15px;border:1px solid #e7dfce;background:#fffefa;box-shadow:none}
+.ec-campusly .ec-p2-formula-subject{color:#997a42;font-size:7px;font-weight:850;letter-spacing:.12em}
+.ec-campusly .ec-p2-formula-sheet h2{margin:0;color:#302e27;font-size:17px;font-weight:650;letter-spacing:-.03em}
+.ec-campusly .ec-p2-formula-list{display:grid;gap:7px}
+.ec-campusly .ec-p2-formula-list article{display:grid;gap:4px;padding:9px;border:1px solid #eee8dc;background:#fffdf8}
+.ec-campusly .ec-p2-formula-list small{color:#938264;font-size:8px;font-weight:740}
+.ec-campusly .ec-p2-formula-list strong{overflow-wrap:anywhere;color:#3e392f;font-size:12px;font-weight:620;line-height:1.55}
+.ec-campusly .ec-p2-flashcard-workspace{display:grid;gap:15px;padding:19px;border:1px solid #e8dfcd;background:#fffefa;box-shadow:none}
+.ec-campusly .ec-p2-flashcard-header{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.ec-campusly .ec-p2-flashcard-kicker{color:#997a42;font-size:8px;font-weight:850;letter-spacing:.13em}
+.ec-campusly .ec-p2-flashcard-header h2{margin:5px 0;color:#302e27;font-size:20px;font-weight:640;letter-spacing:-.04em}
+.ec-campusly .ec-p2-flashcard-header p{margin:0;color:#837969;font-size:9px}
+.ec-campusly .ec-p2-flashcard-counter{flex:none;padding:7px 9px;background:#f5eedf;color:#715b32;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.ec-campusly .ec-p2-flashcard-progress{height:4px;background:#eee8dc}
+.ec-campusly .ec-p2-flashcard-progress span{display:block;height:100%;background:#bd994f}
+.ec-campusly .ec-p2-flashcard{min-height:240px;display:grid;align-content:center;justify-items:center;gap:13px;padding:25px;border:1px solid #e7dec9;background:#faf6eb;color:#3c362b;text-align:center;transition:background .18s,border-color .18s}
+.ec-campusly .ec-p2-flashcard.is-revealed{background:#f0f3e9;border-color:#d6dfca}
+.ec-campusly .ec-p2-flashcard>small{color:#9a8050;font-size:8px;font-weight:850;letter-spacing:.14em}
+.ec-campusly .ec-p2-flashcard>strong{max-width:750px;color:#302e27;font-size:clamp(18px,2.5vw,27px);font-weight:620;letter-spacing:-.03em;line-height:1.4}
+.ec-campusly .ec-p2-flashcard>span{max-width:680px;color:#716a59;font-size:11px;line-height:1.65}
+.ec-campusly .ec-p2-flashcard-controls{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.ec-campusly .ec-p2-flashcard-controls>button{min-height:35px;padding:0 11px;font-size:9px}
+.ec-campusly .ec-p2-mark-known{border:1px solid #e2d7c1;background:#fffdf7;color:#79633a;font-weight:750}
+.ec-campusly .ec-p2-mark-known.is-known{border-color:#cbd9c4;background:#f0f6eb;color:#526b49}
+.ec-campusly .ec-p2-revision-related{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;padding-top:12px;border-top:1px solid #eee8dc;color:#6f6859;font-size:9px}
+.ec-campusly .ec-p2-revision-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ec-campusly .ec-p2-revision-tile{display:grid;grid-template-columns:28px minmax(0,1fr) 18px;align-items:center;gap:11px;padding:13px;border:1px solid #e8e0cf;background:#fffefa;transition:transform .18s,border-color .18s}
+.ec-campusly .ec-p2-revision-tile:hover{transform:translateY(-2px);border-color:#d6c093}
+.ec-campusly .ec-p2-revision-tile>span{color:#a18b61;font-size:8px;font-weight:800}
+.ec-campusly .ec-p2-revision-tile>div{min-width:0}
+.ec-campusly .ec-p2-revision-tile h2{margin:0;color:#373329;font-size:12px;font-weight:690}
+.ec-campusly .ec-p2-revision-tile p{margin:3px 0 0;color:#817867;font-size:8px;line-height:1.5}
+.ec-campusly .ec-p2-revision-tile>svg{color:#94733c}
+.ec-campusly .ec-p2-revision-disclosure{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid #ece4d3;background:#faf7ef;color:#81765f}
+.ec-campusly .ec-p2-revision-disclosure svg{flex:none;margin-top:1px;color:#94733c}
+.ec-campusly .ec-p2-revision-disclosure p{margin:0;font-size:8px;line-height:1.6}
+.ec-campusly .ec-p2-official-resource{max-width:780px;padding:18px;border:1px solid #e8dfcc;background:#fffefa;box-shadow:none}
+.ec-campusly .ec-p2-official-resource h2{margin:6px 0;color:#302e27;font-size:19px;font-weight:650}
+.ec-campusly .ec-p2-official-resource p{max-width:620px;color:#7c7362;font-size:10px;line-height:1.7}
+@media(max-width:760px){.ec-campusly .ec-p2-formula-grid{grid-template-columns:1fr}.ec-campusly .ec-p2-revision-index{grid-template-columns:1fr}}
+@media(max-width:560px){
+ .ec-campusly .ec-p2-revision-toolbar{align-items:flex-start;flex-direction:column}
+ .ec-campusly .ec-p2-flashcard-workspace{padding:13px}
+ .ec-campusly .ec-p2-flashcard{min-height:200px;padding:17px}
+ .ec-campusly .ec-p2-flashcard-controls{flex-wrap:wrap}
+ .ec-campusly .ec-p2-flashcard-controls>button{flex:1 1 auto}
+ .ec-campusly .ec-p2-revision-related{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.ec-campusly .ec-p2-flashcard,.ec-campusly .ec-p2-revision-tile{transition:none}}
