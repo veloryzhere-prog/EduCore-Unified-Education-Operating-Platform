@@ -12,29 +12,24 @@ function countPages(dir){
  }
  return total;
 }
-test('platform-wide Academic Studio layer loads after the existing route styles',()=>{
+test('EduCore V2 is the active design layer loaded after legacy route CSS',()=>{
  const layout=read('src/app/layout.tsx');
- assert.ok(layout.includes("import './platform-design-system.css';"));
- assert.ok(layout.trim().lastIndexOf("import './platform-design-system.css';")>layout.trim().lastIndexOf("import './loading.css';"));
+ assert.ok(layout.includes("import './educore-v2.css';"));
+ assert.ok(layout.trim().lastIndexOf("import './educore-v2.css';")>layout.trim().lastIndexOf("import './loading.css';"));
+ assert.ok(!layout.includes("import './phase-one.css';"));
+ assert.ok(!layout.includes("import './platform-design-system.css';"));
 });
-test('Academic Studio tokens are active and the temporary blank UI override is removed',()=>{
- const css=read('src/app/platform-design-system.css');
- assert.ok(css.includes('--ed-canvas:'),'the shared warm canvas token is active');
- assert.ok(css.includes('--ed-paper:'));
- assert.ok(css.includes('--ed-ink:'));
- assert.ok(css.includes('--ed-mint:'));
- assert.ok(css.includes('--ed-honey:'));
- assert.ok(css.includes('.studio-reference:not(.studio-dashboard-reference)'));
- assert.ok(css.includes('.academy-shell'));
- assert.ok(css.includes('.ed-cbt-page'));
+test('EduCore V2 defines a complete semantic visual language and accessibility behaviours',()=>{
+ const css=read('src/app/educore-v2.css');
+ for(const token of ['--ev-canvas:','--ev-paper:','--ev-ink:','--ev-ember:','--ev-violet:','--ev-sage:','--ev-radius:','--ev-ease:'])assert.ok(css.includes(token),'missing token '+token);
+ for(const surface of ['.ec-v2-shell','.ec-v2-sidebar','.ec-v2-topbar','.ec-v2-dashboard-grid','.ec-v2-catalog-grid','.ec-v2-detail-layout','.ec-v2-reader-paper'])assert.ok(css.includes(surface),'missing V2 surface '+surface);
  assert.ok(css.includes(':focus-visible'));
  assert.ok(css.includes('prefers-reduced-motion'));
- assert.ok(!css.includes('body > *'),'the global hide selector is removed');
- assert.ok(!css.includes('display: none !important'),'page content is no longer hidden');
 });
-test('the unified design layer covers the complete App Router inventory',()=>{
+test('The V2 UI covers the current App Router inventory without a global hide rule',()=>{
  const routes=countPages(new URL('../src/app',import.meta.url).pathname);
  assert.ok(routes>=150,'expected the existing platform route inventory, found '+routes);
- const layout=read('src/app/layout.tsx');
- for(const family of ['reference-recreation.css','design-refresh.css','student-dashboard.css','platform-design-system.css']) assert.ok(layout.includes(family));
+ const css=read('src/app/educore-v2.css');
+ assert.ok(!css.includes('body > *'));
+ assert.ok(!css.includes('display:none!important'));
 });
