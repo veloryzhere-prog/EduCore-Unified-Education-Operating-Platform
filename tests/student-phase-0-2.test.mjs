@@ -14,9 +14,9 @@ test('Phase 0: the Dashboard link list is canonical across all student routes',(
  assert.ok(css.includes('Aptos')&&css.includes('@media(max-width:860px)')&&css.includes('@media(max-width:640px)'));
  assert.ok(css.includes('prefers-reduced-motion'));
  assert.ok(sidebar.includes('href="/courses"'));
- assert.ok(config.includes("'my-notes':'library'")&&config.includes("notes:'library'"));
- assert.ok(config.includes("achievements:'achievements'")&&config.includes("assistant:'practice'"));
- for(const label of ['Dashboard','My courses','Digital Library','Practice','Test Series','Schedule','Video Guides','Notifications','Achievements','Profile','Settings'])assert.ok(config.includes("label:'"+label+"'"));
+ assert.ok(config.includes("'my-notes':'notes'")&&config.includes("notes:'notes'"));
+ assert.ok(config.includes("achievements:'achievements'")&&config.includes("assistant:'assistant'"));
+ for(const label of ['Dashboard','Learning overview','My courses','Explore courses','Study space','Classes & schedule','Digital library','My notes','Practice center','Question bank','Test series','Assignments','Test history','Flashcards','Revision','Ask & connect','My doubts','Community','Study assistant','Announcements','Events','Mentorship','Help centre','Academic records & support','More','Learning progress','Performance','Achievements','Certificates','Academic calendar','Notifications','Profile','Preferences','Account security','Downloads','Books','Store','Orders','Bookmarks'])assert.ok(config.includes("label:'"+label+"'"));
  assert.ok(shell.includes('<StudentSidebar active={active}/>'));
 });
 
