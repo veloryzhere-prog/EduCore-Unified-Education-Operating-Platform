@@ -168,7 +168,7 @@ test('Practice Center presents distinct practice, revision and reference tools o
  await expect(page.getByRole('heading',{name:'Practice & revision'})).toBeVisible();
  await expect(page.locator('.ec-p2-practice-card')).toHaveCount(10);
  await expect(page.getByText('PUBLISHED RESOURCES')).toBeVisible();
- await expect(page.getByText('SAVED ON THIS DEVICE')).toBeVisible();
+ await expect(page.getByText('SAVED ON THIS DEVICE',{exact:true})).toBeVisible();
  const filters=page.getByRole('group',{name:'Filter practice tools'});
  await filters.getByRole('button',{name:'Revision'}).click();
  await expect(page.locator('.ec-p2-practice-card')).toHaveCount(4);
@@ -296,7 +296,7 @@ test('Formula Sheets filters the original subject reference collection',async({p
  await expect(page.getByRole('heading',{name:'Formula Sheets'})).toBeVisible();
  await expect(page.locator('.ec-p2-formula-sheet')).toHaveCount(5);
  await expect(page.getByText('Original EduCore formula summaries',{exact:false})).toBeVisible();
- await page.getByRole('button',{name:'Physics'}).click();
+ await page.getByRole('group',{name:'Filter by subject'}).getByRole('button',{name:'Physics'}).click();
  await expect(page.locator('.ec-p2-formula-sheet')).toHaveCount(3);
  await expect(page.locator('.ec-p2-formula-sheet').first()).toContainText('PHYSICS / QUICK REFERENCE');
  await page.screenshot({path:testInfo.outputPath('p2-formula-sheets-desktop.png'),fullPage:true});
