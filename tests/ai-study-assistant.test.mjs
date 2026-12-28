@@ -13,7 +13,7 @@ test('AI tutor is optional, server-side and quota-gated per authenticated accoun
  assert.ok(action.includes("https://aiplatform.googleapis.com/v1/projects/")&&action.includes("'/locations/'"));
  assert.ok(action.includes("'x-goog-api-key':key")&&action.includes("supabase.rpc('ec_claim_ai_study_request')"));
  assert.ok(action.includes('store:false')&&action.includes("GEMINI_PROJECT_ID")&&action.includes("GOOGLE_CLOUD_PROJECT"));
- assert.ok(action.includes("type:'system_input'")&&action.includes("type:turn.role==='user'?'user_input':'model_output'"));
+ assert.ok(action.includes('system_instruction:instruction')&&action.includes("type:turn.role==='user'?'user_input':'model_output'"));
  assert.ok(action.includes('await supabase.auth.getUser()')&&action.includes('AbortSignal.timeout(20000)'));
  assert.ok(action.includes('value.length>10')&&action.includes('body.length>2000'));
  assert.ok(!action.includes('NEXT_PUBLIC_GEMINI_API_KEY')&&!action.includes('Authorization')&&!action.includes('generativelanguage.googleapis.com'));
