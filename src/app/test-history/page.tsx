@@ -1,1 +1,2 @@
-import {DemoPage} from '@/components/study/demo-page';import {TestHistory} from '@/components/study/exam-catalogue';export default function Page(){return <DemoPage active="practice"><TestHistory/></DemoPage>}
+import {redirect} from 'next/navigation';
+export default function TestHistory(){redirect('/tests?status=Attempted')}
