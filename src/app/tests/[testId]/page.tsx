@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {notFound,redirect} from 'next/navigation';
+import {notFound} from 'next/navigation';
 import {ArrowLeft,ArrowRight,CalendarDays,Clock3,ClipboardCheck,ShieldCheck} from 'lucide-react';
 import {getExam} from '@/lib/academic-demo';
 import {DemoPage} from '@/components/study/demo-page';
