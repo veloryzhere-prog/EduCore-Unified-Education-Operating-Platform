@@ -10,14 +10,14 @@ test('Student dashboard follows the Filko reference layout with live EduCore con
  await expect(shell).toHaveAttribute('data-student-shell','filko');
  await expect(page.locator('.sb .ec-filko-sidebar-promo')).toBeVisible();
  await expect(page.locator('.tb input[type="search"]')).toHaveAttribute('placeholder','Search courses, notes, lessons and resources');
- const desktopNavigation=page.locator('.sb .nav a');
- await expect(desktopNavigation).toHaveText([
-  'Dashboard','My courses','Digital Library','Practice','Test Series','Schedule','Video Guides','Notifications','Achievements','Profile','Settings'
- ]);
- for(let i=0;i<11;i++){
-  await expect(desktopNavigation.nth(i)).toBeVisible();
-  await expect(desktopNavigation.nth(i).locator('.ec-student-nav-link-content')).toHaveCSS('opacity','1');
- }
+ const desktopNavigation=page.locator('.sb .ec-student-sidebar-nav');
+ await expect(desktopNavigation.locator('.ec-student-nav-start a')).toHaveText('⌂Dashboard');
+ await expect(desktopNavigation.locator('.ec-student-nav-group>summary')).toHaveText(['Learn','Practice','Ask & Connect','More']);
+ await expect(desktopNavigation.locator('.ec-student-nav-group[open]')).toHaveCount(0);
+ await desktopNavigation.locator('.ec-student-nav-group').nth(0).locator('summary').click();
+ await expect(desktopNavigation.locator('.ec-student-nav-group').nth(0).locator('a')).toContainText(['Learning overview','My courses','Explore courses','Study space','Classes & schedule','Digital library','My notes']);
+ await desktopNavigation.locator('.ec-student-nav-group').nth(1).locator('summary').click();
+ await expect(desktopNavigation.locator('.ec-student-nav-group').nth(1).locator('a')).toContainText(['Practice center','Question bank','Test series','Assignments','Test history','Flashcards','Revision']);
  await expect(page.locator('[data-reference-region="welcome"]')).toBeVisible();
  await expect(page.getByRole('link',{name:/View Progress/})).toBeVisible();
  await expect(page.locator('.ec-filko-feature-card')).toHaveCount(3);
@@ -48,6 +48,7 @@ test('Student dashboard follows the Filko reference layout with live EduCore con
 test('Student dashboard stacks the Filko modules and schedule cleanly on mobile',async({page},testInfo)=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto('/qa/student-overview');
+ await expect(page.locator('.ec-cp-mobile-links a')).toHaveText(['Home','Learn','Practice','Ask','More']);
  await expect(page.locator('[data-reference-region="welcome"]')).toBeVisible();
  await expect(page.locator('.ec-filko-feature-card')).toHaveCount(3);
  await expect(page.locator('.ec-filko-feature-art svg')).toHaveCount(3);
@@ -304,4 +305,56 @@ test('Formula Sheets filters the original subject reference collection',async({p
  await expect(page.locator('.ec-p2-formula-sheet')).toHaveCount(3);
  await expect(page.locator('.ec-p2-formula-sheet').first()).toContainText('PHYSICS / QUICK REFERENCE');
  await page.screenshot({path:testInfo.outputPath('p2-formula-sheets-desktop.png'),fullPage:true});
+});
+
+
+test('P3 Ask & Connect hub covers support, discussion and institution update destinations',async({page},testInfo)=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/qa/ask');
+ const hub=page.locator('[data-student-hub="ask"]');
+ await expect(hub).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Ask, share and stay connected.'})).toBeVisible();
+ for(const href of ['/doubts','/community','/ai','/announcements','/notifications','/events','/mentorship','/help']){
+  await expect(hub.locator('.ec-student-hub-card[href="'+href+'"]')).toBeVisible();
+ }
+ await expect(hub.locator('.ec-student-hub-card[href="/doubts"]')).toContainText('Saved on this device');
+ await expect(hub.locator('.ec-student-hub-card[href="/ai"]')).toContainText('EduCore lesson library');
+ await expect(hub.locator('.ec-student-hub-updates')).toContainText('No published institution announcements');
+ await expect(hub.locator('.ec-student-hub-boundary')).toContainText('not sent to teachers or other learners');
+ const askGroup=page.locator('.ec-student-nav-group').filter({has:page.locator('summary', {hasText:'Ask & Connect'})});
+ await expect(askGroup).toHaveAttribute('open','');
+ await expect(askGroup.locator('a[aria-current="page"]')).toContainText('Ask & connect');
+ await page.screenshot({path:testInfo.outputPath('p3-ask-connect-desktop.png'),fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/ask');
+ await expect(page.locator('[data-student-hub="ask"]')).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ await expect(page.locator('.ec-cp-mobile-links a')).toHaveText(['Home','Learn','Practice','Ask','More']);
+ await page.screenshot({path:testInfo.outputPath('p3-ask-connect-mobile.png'),fullPage:true});
+});
+
+test('P4 More hub connects progress, records and personal account destinations',async({page},testInfo)=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/qa/more');
+ const hub=page.locator('[data-student-hub="more"]');
+ await expect(hub).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Your learning, progress and account.'})).toBeVisible();
+ await expect(hub.locator('.ec-student-hub-metrics article')).toHaveCount(3);
+ await expect(hub.locator('.ec-student-hub-metrics')).toContainText('—');
+ for(const href of ['/progress','/performance','/achievements','/certificates','/calendar','/library','/my-notes','/saved-questions','/downloads','/profile','/settings','/account/security','/orders','/courses','/test-history']){
+  await expect(hub.locator('.ec-student-hub-card[href="'+href+'"]')).toBeVisible();
+ }
+ await expect(hub.locator('.ec-student-hub-card[href="/certificates"]')).toContainText('Not an accredited credential');
+ await expect(hub.locator('.ec-student-hub-card[href="/my-notes"]')).toContainText('This device only');
+ await expect(hub.locator('.ec-student-hub-boundary')).toContainText('not official grades, certificates, invoices');
+ const moreGroup=page.locator('.ec-student-nav-group').filter({has:page.locator('summary', {hasText:'More'})});
+ await expect(moreGroup).toHaveAttribute('open','');
+ await expect(moreGroup.locator('a[aria-current="page"]')).toContainText('More');
+ await page.screenshot({path:testInfo.outputPath('p4-more-desktop.png'),fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/more');
+ await expect(page.locator('[data-student-hub="more"]')).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ await expect(page.locator('.ec-cp-mobile-links a')).toHaveText(['Home','Learn','Practice','Ask','More']);
+ await page.screenshot({path:testInfo.outputPath('p4-more-mobile.png'),fullPage:true});
 });
