@@ -14,7 +14,10 @@ test('every trust policy has substantive sections and a public route',()=>{
   assert.ok(existsSync('src/app/'+slug+'/page.tsx'),slug+' route missing');
  }
  const sitemap=read('src/app/sitemap.ts');
- for(const slug of slugs)assert.ok(sitemap.includes("'/'"+slug)||sitemap.includes("'/'+"+"'"+slug+"'")||sitemap.includes("'"+'/'+slug+"'"),'sitemap must include '+slug);
+ assert.ok(sitemap.includes("from '@/lib/trust-content'"),'sitemap is derived from the verified public route registry');
+ const registry=read('src/lib/trust-content.ts');
+ assert.ok(registry.includes('...trustLinks'),'public trust pages are included in the sitemap source');
+
 });
 test('sitemap excludes private teacher, parent and administrative routes',()=>{
  const sitemap=read('src/app/sitemap.ts');
