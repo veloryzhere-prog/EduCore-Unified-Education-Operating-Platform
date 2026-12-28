@@ -318,7 +318,7 @@ test('P3 Ask & Connect hub covers support, discussion and institution update des
  for(const href of ['/doubts','/community','/ai','/announcements','/notifications','/events','/mentorship','/help']){
   await expect(hub.locator('.ec-student-hub-card[href="'+href+'"]')).toBeVisible();
  }
- await expect(hub.locator('.ec-student-hub-card[href="/doubts"]')).toContainText('Saved on this device');
+ await expect(hub.locator('.ec-student-hub-card[href="/doubts"]')).toContainText('Preview only');
  await expect(hub.locator('.ec-student-hub-card[href="/ai"]')).toContainText('EduCore lesson library');
  await expect(hub.locator('.ec-student-hub-updates')).toContainText('No published institution announcements');
  await expect(hub.locator('.ec-student-hub-boundary')).toContainText('not sent to teachers or other learners');
@@ -369,7 +369,7 @@ test('Community hub routes students to authorized course discussion boards',asyn
  await expect(page.getByRole('heading',{name:'Learn together, course by course.'})).toBeVisible();
  await expect(hub.locator('.ec-student-community-card')).toHaveCount(2);
  await expect(hub.locator('.ec-student-community-card').first()).toContainText('JEE Target 2027');
- await expect(hub.locator('.ec-student-community-card').first().locator('a')).toHaveAttribute('href',/discussions\?org=.*&batch=/);
+ await expect(hub.locator('.ec-student-community-card').first().locator('a').first()).toHaveAttribute('href',/discussions\?org=.*&batch=/);
  await expect(hub).toContainText('Institution-scoped');
  await page.screenshot({path:testInfo.outputPath('p3-community-desktop.png'),fullPage:true});
  await page.setViewportSize({width:390,height:844});
@@ -388,7 +388,7 @@ test('My Doubts connects learners to their own questions in active course boards
  await expect(page.getByRole('heading',{name:'Questions, followed through.'})).toBeVisible();
  await expect(hub.locator('.ec-student-community-card')).toHaveCount(1);
  await expect(hub.locator('.ec-student-community-card').first()).toContainText('JEE Target 2027');
- await expect(hub.locator('.ec-student-community-card').first().locator('a')).toHaveAttribute('href',/discussions\?org=.*&batch=.*&mine=1/);
+ await expect(hub.locator('.ec-student-community-card').first().locator('a').first()).toHaveAttribute('href',/discussions\?org=.*&batch=.*&mine=1/);
  await page.screenshot({path:testInfo.outputPath('p3-my-doubts-desktop.png'),fullPage:true});
  await page.setViewportSize({width:390,height:844});
  await page.goto('/qa/doubts');
