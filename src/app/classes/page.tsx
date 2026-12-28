@@ -4,6 +4,9 @@ import {academicContext} from '@/lib/academic/context';
 import {WorkspaceFrame} from '@/components/academic/workspace-frame';
 import {ActionButton} from '@/components/academic/action-button';
 import {classAction} from './actions';
+import {uiSession} from '@/lib/ui-session';
+import {studentHomeData} from '@/lib/student-home-data';
+import {StudentClassSchedule} from '@/components/study/student-class-schedule';
 export const dynamic='force-dynamic';
 
 function dateLabel(value:string){
@@ -22,6 +25,9 @@ function classStatus(item:{published:boolean;starts_at:string;ends_at:string},no
 }
 export default async function Classes({searchParams}:{searchParams:Promise<{org?:string;batch?:string;notice?:string}>}){
  const q=await searchParams;
+ const [session,studentData]=await Promise.all([uiSession(),studentHomeData()]);
+ const enrolledBatch=studentData?.batches.find(item=>(!q.org||item.org_id===q.org)&&(!q.batch||item.id===q.batch));
+ if(session.signedIn&&studentData&&(!q.org&&!q.batch||!!enrolledBatch))return <StudentClassSchedule data={studentData} email={session.email||undefined} batchId={q.batch||undefined}/>;
  const {supabase:s,org,admin,manage,batches,batch,home,name}=await academicContext(q);
  let sessions=s.from('ec_class_sessions').select('*').eq('org_id',org.id).order('starts_at').limit(200);
  if(batch)sessions=sessions.eq('batch_id',batch.id);
