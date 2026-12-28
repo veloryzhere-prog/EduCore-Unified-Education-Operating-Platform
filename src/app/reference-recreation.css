@@ -1020,3 +1020,18 @@
 @media(prefers-reduced-motion:reduce){
  .studio-dashboard-reference *, .studio-dashboard-reference *::before,.studio-dashboard-reference *::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}
 }
+
+/* Desktop geometry tuned to the 1399 × 1024 reference capture. */
+.studio.studio-dashboard-reference{padding:clamp(20px,7.6vh,78px) clamp(18px,4.65vw,65px) clamp(20px,4.5vh,46px)}
+.studio-dashboard-reference .studio-dashboard-frame{min-height:min(900px,calc(100svh - 124px))}
+.studio-dashboard-reference .studio-content{padding:53px 44px 40px 36px!important}
+.studio-dashboard-reference .studio-dashboard-rail-brand{background:transparent}
+.studio-dashboard-reference .studio-dashboard-brand-mark{
+ width:43px;height:43px;border:0;border-radius:50%;background:#151B20;color:#FFF;
+ font-family:Arial,sans-serif;font-size:31px;font-weight:850;font-style:italic;line-height:1;
+}
+.studio-dashboard-reference .studio-dashboard-brand-mark::after{content:"";position:absolute;width:7px;height:7px;margin:25px 0 0 -32px;border-radius:50%;background:#E7C251}
+.ed-dashboard-reference-activity{min-height:184px}
+.ed-dashboard-reference-metric{min-height:130px}
+@media(max-width:1180px){.studio-dashboard-reference .studio-content{padding:40px 28px 32px!important}}
+@media(max-width:760px){.studio-dashboard-reference .studio-content{padding:24px 18px calc(88px + env(safe-area-inset-bottom))!important}}
