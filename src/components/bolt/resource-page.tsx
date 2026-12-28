@@ -1,21 +1,17 @@
 import Link from 'next/link';
-import {ArrowLeft,BookOpen,FileText,PlayCircle} from 'lucide-react';
+import {BookOpen,FileText,PlayCircle,ArrowUpRight} from 'lucide-react';
 import {StudyFrame} from '@/components/study/studio';
 import {ResourceGrid} from './resource-grid';
 import {resources,type Kind} from '@/lib/bolt/resources';
 import {serverClient} from '@/lib/supabase/server';
-const info={notes:{title:'Notes',description:'Chapter-wise published notes for your exam and class.',icon:BookOpen,active:'notes'},pyqs:{title:'Previous year papers',description:'Browse published question papers by exam, subject and year.',icon:FileText,active:'pyqs'},'video-lectures':{title:'All classes',description:'Explore published video lessons by subject and exam.',icon:PlayCircle,active:'lectures'}};
+const info={notes:{title:'Notes',description:'Chapter-wise published notes for your exam and class.',icon:BookOpen,active:'notes'},pyqs:{title:'Previous year papers',description:'Browse published question papers by exam, subject and year.',icon:FileText,active:'pyqs'},'video-lectures':{title:'Recorded lessons',description:'Explore institution-published video lessons by subject and exam.',icon:PlayCircle,active:'lectures'}};
 export async function ResourcePage({kind}:{kind:Kind}){
  const s=await serverClient();
  const [{rows,error},{data:{user}}]=await Promise.all([resources(kind),s.auth.getUser()]);
  const {title,description,icon:Icon,active}=info[kind];
- return <StudyFrame email={user?.email} active={active}>
-  <div className="pt-5">
-   <Link href="/home" className="mb-4 inline-flex items-center gap-2 text-sm text-[#5142c7]"><ArrowLeft size={17}/> Study</Link>
-   <section className="rounded-lg border border-[#e4e4e4] bg-white px-5 py-5"><div className="flex items-center gap-3"><Icon size={22} className="text-[#5142c7]"/><h1 style={{fontSize:22,margin:0}}>{title}</h1></div><p className="mt-2 text-sm">{description}</p></section>
-   <nav aria-label="Resource types" className="mt-4 flex flex-wrap gap-1 border-b border-[#dedee5] bg-white px-3">{(['video-lectures','notes','pyqs'] as const).map(k=><Link key={k} href={'/'+k} aria-current={kind===k?'page':undefined} className={'border-b-2 px-4 py-3 text-sm font-medium '+(kind===k?'border-[#5948c9] text-[#5142c7]':'border-transparent text-[#555562]')}>{info[k].title}</Link>)}</nav>
-   <ResourceGrid kind={kind} rows={rows} error={error}/>
-  </div>
- </StudyFrame>
+ return <StudyFrame email={user?.email} active={active}><div className="ec-campusly-page ec-cp-resource-page">
+  <header className="ph"><div><div className="crumb">STUDY <span aria-hidden="true">/</span> RESOURCES</div><h1>{title}</h1><p>{description}</p></div><Link className="btn" href="/library">Digital library <ArrowUpRight className="i"/></Link></header>
+  <nav aria-label="Resource types" className="ec-cp-resource-tabs">{(['video-lectures','notes','pyqs'] as const).map(k=><Link key={k} href={'/'+k} aria-current={kind===k?'page':undefined}>{info[k].title}</Link>)}</nav>
+  <ResourceGrid kind={kind} rows={rows} error={error}/>
+ </div></StudyFrame>;
 }
-
