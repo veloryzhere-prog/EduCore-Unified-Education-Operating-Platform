@@ -2,6 +2,8 @@
 import {redirect} from 'next/navigation';
 import {revalidatePath} from 'next/cache';
 import {access} from '@/lib/access';
+import {appOrigin} from '@/lib/supabase/config';
+import {supabaseAdminClient} from '@/lib/supabase/admin';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function value(form:FormData,key:string){return String(form.get(key)||'').trim();}
 async function adminContext(form:FormData){
@@ -10,6 +12,7 @@ async function adminContext(form:FormData){
  return {...ctx,org};
 }
 function finish(org:string,error:boolean){revalidatePath('/admin');redirect('/admin?org='+encodeURIComponent(org)+(error?'&notice=failed':'&notice=saved'));}
+function notice(org:string,status:string){revalidatePath('/admin');redirect('/admin?org='+encodeURIComponent(org)+'&notice='+encodeURIComponent(status));}
 export async function createCourse(form:FormData){
  const {supabase,org}=await adminContext(form);const title=value(form,'title');
  if(!title||title.length>180)finish(org,true);
@@ -30,12 +33,26 @@ export async function updateAcademicStatus(form:FormData){
  const {data,error}=await supabase.from(kind==='course'?'ec_courses':'ec_batches').update({status}).eq('org_id',org).eq('id',id).select('id').maybeSingle();
  finish(org,!!error||!data);
 }
-
 const assignable=['admin','teacher','student','parent','finance','support','moderator'];
 async function ownerContext(form:FormData){
  const ctx=await adminContext(form);
  if(!ctx.organizations.some(o=>o.id===ctx.org&&o.roles.includes('owner')))redirect('/workspaces');
  return ctx;
+}
+export async function inviteMember(form:FormData){
+ const {org,user}=await ownerContext(form);
+ const email=value(form,'email').toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||email===String(user.email||'').toLowerCase())notice(org,'invite-failed');
+ const admin=supabaseAdminClient();
+ if(!admin||!process.env.APP_ORIGIN)notice(org,'invite-not-configured');
+ let redirectTo:string;
+ try{redirectTo=new URL('/auth?invite=accepted',appOrigin()).toString()}catch{notice(org,'invite-not-configured')}
+ // The invitation creates an Auth identity only. It never writes memberships,
+ // roles or authorization metadata. An owner grants a role after the invited
+ // person accepts and their verified Auth UUID can be checked.
+ const {data,error}=await admin.auth.admin.inviteUserByEmail(email,{redirectTo});
+ if(error||!data.user)notice(org,'invite-failed');
+ notice(org,'invite-sent');
 }
 export async function grantMemberRole(form:FormData){
  const {supabase,org,user}=await ownerContext(form);
