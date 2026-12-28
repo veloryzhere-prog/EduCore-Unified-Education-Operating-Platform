@@ -1,7 +1,8 @@
 'use client';
+
 import {useEffect,useRef,useState} from 'react';
 import {usePathname,useSearchParams} from 'next/navigation';
-import {EduCoreLoadingMark} from './edu-core-loader';
+import {LoadingPill} from './edu-core-loader';
 
 export function RouteFeedback(){
  const pathname=usePathname(),query=useSearchParams().toString();
@@ -13,6 +14,13 @@ export function RouteFeedback(){
   if(timeout.current)clearTimeout(timeout.current);
   timeout.current=null;
  },[pathname,query]);
+
+ useEffect(()=>{
+  const root=document.documentElement;
+  if(pending)root.setAttribute('data-ec-route-pending','');
+  else root.removeAttribute('data-ec-route-pending');
+  return()=>root.removeAttribute('data-ec-route-pending');
+ },[pending]);
 
  useEffect(()=>{
   function clear(){
@@ -54,10 +62,8 @@ export function RouteFeedback(){
  },[]);
 
  return pending?(
-  <div className="ec-route-loading" role="status" aria-live="polite" aria-busy="true">
-   <div className="ec-route-loading-track" aria-hidden="true"/>
-   <EduCoreLoadingMark compact/>
-   <span className="ec-route-loading-label">Opening your next page</span>
+  <div className="ec-route-loading">
+   <LoadingPill label="Loading your workspace" detail="Just a moment..."/>
   </div>
  ):null;
 }
