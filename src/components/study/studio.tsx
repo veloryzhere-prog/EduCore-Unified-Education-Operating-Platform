@@ -113,8 +113,8 @@ export async function StudyFrame({
    <div className="main">
     <header className="tb">
      <label className="ib burger" htmlFor="ec-campusly-nav" aria-label="Open navigation"><Menu className="i"/></label>
-     <form action="/courses" method="get" className="search">
-      <Search className="i"/><span className="sr">Search courses</span><input name="q" type="search" placeholder={dashboardVariant?'Search for a course, lesson, etc.':'Search courses, lessons and resources'}/>
+     <form action="/library" method="get" className="search">
+      <Search className="i"/><label className="sr" htmlFor="ec-student-global-search">Search courses, notes, lessons and resources</label><input id="ec-student-global-search" name="q" type="search" placeholder="Search courses, notes, lessons and resources"/><kbd className="ec-cp-search-key">↵</kbd>
      </form>
      <span className="sp"/>
      {dashboardVariant&&<div className="ec-filko-top-stats" aria-label="Learning activity">
