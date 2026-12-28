@@ -2,61 +2,63 @@ import Link from 'next/link';
 import {checkoutConfig} from '@/lib/payments/checkout';
 import {beginPayment} from '@/app/account/payments/actions';
 import {notFound} from 'next/navigation';
-import {ArrowLeft,ArrowRight,BookOpen,CalendarDays,Clock,GraduationCap,Info,ShieldCheck} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,BookOpen,CalendarDays,Clock,GraduationCap,Info,ShieldCheck,CheckCircle2,ClipboardList} from 'lucide-react';
 import {serverClient} from '@/lib/supabase/server';
 import {BoltShell} from '@/components/bolt/shell';
 import {categories,price,type BatchListing} from '@/lib/academic/batch-catalog';
 export const dynamic='force-dynamic';
-
 function date(value:string){const d=new Date(value);return Number.isNaN(d.getTime())?value:new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(d)}
-const panel='rounded-xl border border-[#e5e5eb] bg-white p-5 sm:p-6';
-const primary='flex w-full items-center justify-center gap-2 rounded-lg bg-[#5142c7] px-4 py-3 text-sm font-semibold text-white hover:bg-[#4033aa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5142c7]';
-
-export default async function Batch({params,searchParams}:{params:Promise<{slug:string}>;searchParams:Promise<{checkout?:string}>}){
-  const {slug}=await params;
-  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)||slug.length>100)notFound();
-  const s=await serverClient();
-  const r=await s.from('ec_batch_listings').select('*').eq('slug',slug).eq('published',true).maybeSingle();
-  if(r.error)throw Error('Batch details unavailable');
-  if(!r.data)notFound();
-  const b=r.data as BatchListing;
-  const {data:{user}}=await s.auth.getUser();
-  const now=new Date().toISOString();
-  const enrolled=user?await s.from('ec_enrollments').select('batch_id').eq('user_id',user.id).eq('org_id',b.org_id).eq('batch_id',b.batch_id).eq('status','active').lte('starts_at',now).or('ends_at.is.null,ends_at.gt.'+now).maybeSingle():null;
-  const category=categories.find(c=>c.id===b.category)?.label||'EduCore';
-  return <BoltShell>
-    <div className="p1-public-page p1-detail-page p1-batch-detail">
-      <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-8">
-        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-[#666674]"><Link href="/" className="hover:underline">Home</Link><span aria-hidden="true">/</span><Link href="/batches" className="hover:underline">Batches</Link><span aria-hidden="true">/</span><span aria-current="page">{b.title}</span></nav>
-        <Link href="/batches" className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-[#5142c7]"><ArrowLeft size={16}/> All batches</Link>
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="min-w-0 space-y-5">
-            <section className="overflow-hidden rounded-xl border border-[#e5e5eb] bg-white">
-              <div className="flex min-h-[210px] items-center justify-between gap-4 bg-[#eeebff] p-6 text-[#392d90] sm:p-9">
-                <div className="min-w-0"><span className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold">{category}</span><h1 className="mt-3 break-words text-2xl font-bold leading-tight sm:text-4xl">{b.title}</h1><p className="mt-2 text-sm">EduCore learning programme</p></div>
-                <GraduationCap size={72} strokeWidth={1.3} className="hidden shrink-0 sm:block" aria-hidden="true"/>
-              </div>
-              <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
-                <div className="flex gap-3"><CalendarDays size={22} className="shrink-0 text-[#5142c7]"/><div><p className="text-xs text-[#666674]">Starts on</p><p className="font-semibold">{date(b.starts_on)}</p></div></div>
-                <div className="flex gap-3"><Clock size={22} className="shrink-0 text-[#5142c7]"/><div><p className="text-xs text-[#666674]">Valid until</p><p className="font-semibold">{date(b.valid_until)}</p></div></div>
-              </div>
-            </section>
-            <nav aria-label="Batch sections" className="flex flex-wrap gap-2 rounded-lg border border-[#e5e5eb] bg-white p-2 text-sm font-medium">{[['Overview','overview'],['Syllabus','syllabus'],['FAQs','faq']].map(([label,id])=><a key={id} href={'#'+id} className="rounded-md px-4 py-2 text-[#5142c7] hover:bg-[#eeebff]">{label}</a>)}</nav>
-            <section id="overview" className={panel+' scroll-mt-24'}><h2 className="mb-4 text-xl font-semibold">About the batch</h2><p className="whitespace-pre-wrap text-sm leading-7 text-[#555562]">{b.description}</p></section>
-            <section id="syllabus" className={panel+' scroll-mt-24'}><h2 className="mb-4 flex items-center gap-2 text-xl font-semibold"><BookOpen size={22} className="text-[#5142c7]"/> Syllabus</h2><p className="whitespace-pre-wrap text-sm leading-7 text-[#555562]">{b.syllabus||'The academic team has not published the syllabus yet.'}</p></section>
-            <section id="faq" className={panel+' scroll-mt-24'}><h2 className="mb-3 text-xl font-semibold">Frequently asked questions</h2>
-              {[['How do I join?','Contact the institution to confirm admission. Access is available after enrollment.'],['What is the batch validity?',date(b.starts_on)+' to '+date(b.valid_until)+'. Your individual enrollment dates determine access.'],['Can I pay online?',checkoutConfig()?.mode==='live'?'Eligible learners can pay securely after signing in.':'Online payment is not currently enabled for this batch. Contact the institution for admission information.']].map(([question,answer])=><details key={question} className="border-b border-[#ececf0] py-4 last:border-0"><summary className="cursor-pointer text-sm font-medium">{question}</summary><p className="mt-3 text-sm leading-6 text-[#626271]">{answer}</p></details>)}
-            </section>
-          </div>
-          <aside className={panel+' lg:sticky lg:top-24'} aria-label="Enrollment and fees">
-            <p className="text-sm font-medium text-[#666674]">Batch fee</p><p className="mt-1 text-3xl font-bold">{price(b.price_paise)}</p>
-            <div className="my-5 space-y-3 border-y border-[#ececf0] py-4 text-sm"><p className="flex justify-between gap-3"><span className="text-[#626271]">Starts</span><strong>{date(b.starts_on)}</strong></p><p className="flex justify-between gap-3"><span className="text-[#626271]">Validity</span><strong>{date(b.valid_until)}</strong></p></div>
-            {enrolled?.data?<><p className="mb-4 flex items-center gap-2 text-sm font-medium text-[#237c55]"><ShieldCheck size={18}/> Active enrollment</p><Link href={'/study/'+b.batch_id} className={primary}>Open classroom <ArrowRight size={16}/></Link></>:<><div className="mb-4 flex gap-2 rounded-lg bg-[#f4f2ff] p-3 text-xs leading-5 text-[#5142a5]"><Info size={17} className="shrink-0"/><p>{enrolled?.error?'Enrollment status could not be confirmed. Contact support.':checkoutConfig()?.mode==='live'?'Enrollment is activated only after provider-confirmed payment.':'Online payment is not enabled. Admission and enrollment must be confirmed by the institution.'}</p></div>{user&&checkoutConfig()&&!enrolled?.error&&<form action={beginPayment} className="mb-3"><input name="org" type="hidden" value={b.org_id}/><input name="kind" type="hidden" value="batch"/><input name="target" type="hidden" value={b.id}/><button className={primary}>{checkoutConfig()?.mode==='live'?'Pay & enroll':'Try sandbox checkout'}</button></form>}<Link href="/contact" className={primary}>Enquire about this batch <ArrowRight size={16}/></Link><Link href="/courses" className="mt-3 flex justify-center rounded-lg border border-[#dedee5] px-3 py-3 text-sm font-semibold text-[#5142c7]">Browse course applications</Link></>}
-            <Link href="/help" className="mt-5 block text-center text-xs font-medium text-[#626271] hover:underline">Need help with enrollment?</Link>
-          </aside>
-        </div>
+export default async function Batch({params}:{params:Promise<{slug:string}>}){
+ const {slug}=await params;
+ if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)||slug.length>100)notFound();
+ const s=await serverClient();
+ const r=await s.from('ec_batch_listings').select('*').eq('slug',slug).eq('published',true).maybeSingle();
+ if(r.error)throw Error('Batch details unavailable');
+ if(!r.data)notFound();
+ const b=r.data as BatchListing;
+ const {data:{user}}=await s.auth.getUser();
+ const now=new Date().toISOString();
+ const enrolled=user?await s.from('ec_enrollments').select('batch_id').eq('user_id',user.id).eq('org_id',b.org_id).eq('batch_id',b.batch_id).eq('status','active').lte('starts_at',now).or('ends_at.is.null,ends_at.gt.'+now).maybeSingle():null;
+ const category=categories.find(c=>c.id===b.category)?.label||'EduCore';
+ const hasCheckout=!!checkoutConfig();
+ const checkoutMode=checkoutConfig()?.mode;
+ return <BoltShell><main className="p1-public-page p1-detail-page p1-batch-detail">
+  <div className="p1-public-inner">
+   <nav className="p1-breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/batches">Batches</Link><span>/</span><span aria-current="page">{b.title}</span></nav>
+   <header className="p1-page-intro"><div><span className="p1-eyebrow">BATCH DETAILS</span><h1>Choose the right cohort for your schedule.</h1><p>Check the published dates, syllabus and fee. Your individual enrollment is verified separately by EduCore.</p></div><aside className="p1-intro-aside"><strong><ShieldCheck size={15}/> Verified access</strong><span>Only institution-confirmed enrollments unlock the classroom.</span></aside></header>
+   <div className="p1-detail-grid">
+    <div className="p1-detail-main">
+     <section className="p1-batch-hero">
+      <div className="p1-batch-hero-top"><span className="p1-batch-category">{category}</span><span className="p1-batch-published"><CheckCircle2 size={13}/> Published batch</span></div>
+      <h2>{b.title}</h2>
+      <p>{b.description||'The institution has not published a batch description yet. Contact the academic team for additional information.'}</p>
+      <div className="p1-batch-facts">
+       <div><span><CalendarDays size={15}/> START DATE</span><strong>{date(b.starts_on)}</strong></div>
+       <div><span><Clock size={15}/> ACCESS VALID UNTIL</span><strong>{date(b.valid_until)}</strong></div>
+       <div><span><GraduationCap size={15}/> PROGRAMME</span><strong>{category}</strong></div>
       </div>
+     </section>
+     <nav className="p1-detail-tabs" aria-label="Batch information"><a href="#overview">Overview</a><a href="#syllabus">Syllabus</a><a href="#faq">Questions</a></nav>
+     <section id="overview" className="p1-detail-panel"><header><span className="p1-section-kicker">01 / COHORT INFORMATION</span><h2>About this batch</h2></header><div className="p1-detail-prose"><p>{b.description||'Batch information will be provided by the institution.'}</p></div></section>
+     <section id="syllabus" className="p1-detail-panel"><header><span className="p1-section-kicker">02 / WHAT YOU WILL STUDY</span><h2><BookOpen size={19}/> Syllabus</h2></header>{b.syllabus?<div className="p1-detail-prose"><p>{b.syllabus}</p></div>:<p className="p1-detail-muted">The academic team has not published the syllabus yet.</p>}</section>
+     <section id="faq" className="p1-detail-panel"><header><span className="p1-section-kicker">03 / ENROLMENT QUESTIONS</span><h2>Frequently asked questions</h2></header>
+      {[['How do I join?','Contact the institution or submit an eligible checkout request. Classroom access is granted only after enrollment is confirmed.'],['What is the batch validity?',date(b.starts_on)+' to '+date(b.valid_until)+'. Your individual enrollment dates determine access.'],['Can I pay online?',checkoutMode==='live'?'Eligible learners can pay securely after signing in.':'Online payment is not currently enabled for this batch. Contact the institution for admission information.']].map(([question,answer])=><details className="p1-faq-row" key={question}><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}
+     </section>
     </div>
-  </BoltShell>
+    <aside className="p1-detail-aside p1-batch-enrolment" aria-label="Enrollment and fees">
+     <span className="p1-aside-icon"><GraduationCap size={22}/></span>
+     <span className="p1-section-kicker">ENROLMENT</span>
+     <p className="p1-fee-label">Batch fee</p><p className="p1-price">{price(b.price_paise)}</p>
+     <div className="p1-fee-summary"><div><span>Starts</span><strong>{date(b.starts_on)}</strong></div><div><span>Validity</span><strong>{date(b.valid_until)}</strong></div></div>
+     {enrolled?.data?<><p className="p1-active-enrolment"><ShieldCheck size={17}/> Active enrollment confirmed</p><Link href={'/study/'+b.batch_id} className="p1-primary">Open classroom <ArrowRight size={16}/></Link></>:<>
+      <div className="p1-assurance-note"><Info size={17}/><span>{enrolled?.error?'Enrollment status could not be confirmed. Contact support.':checkoutMode==='live'?'Enrollment is activated only after provider-confirmed payment.':'Online payment is not enabled. Admission and enrollment must be confirmed by the institution.'}</span></div>
+      {user&&hasCheckout&&!enrolled?.error&&<form action={beginPayment} className="p1-payment-form"><input name="org" type="hidden" value={b.org_id}/><input name="kind" type="hidden" value="batch"/><input name="target" type="hidden" value={b.id}/><button className="p1-primary">{checkoutMode==='live'?'Pay & enrol':'Try sandbox checkout'} <ArrowRight size={16}/></button></form>}
+      <Link href="/contact" className="p1-secondary">Enquire about this batch <ArrowUpRight size={14}/></Link>
+      <Link href="/courses" className="p1-tertiary">Explore course applications</Link>
+     </>}
+     <Link href="/help" className="p1-help-link">Need help with enrolment? <ArrowRight size={13}/></Link>
+    </aside>
+   </div>
+  </div>
+ </main></BoltShell>;
 }
-
