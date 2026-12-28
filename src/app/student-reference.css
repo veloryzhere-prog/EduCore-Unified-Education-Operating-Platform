@@ -1038,7 +1038,12 @@ body:has(.ec-campusly[data-student-shell="filko"]){background:var(--filko-paper)
  .ec-campusly[data-student-shell="filko"] .ec-filko-top-stats>span{min-height:32px;padding:0 6px;gap:4px}
  .ec-campusly[data-student-shell="filko"] .ec-filko-top-stats small{display:none}
  .ec-campusly[data-student-shell="filko"] .tb .av{width:31px;height:31px}
- .ec-campusly .ec-filko-dashboard{padding-bottom:64px}
+ /* The mobile dock owns a fixed 56px band; the main content scrolls only above it. */
+ .ec-campusly[data-student-shell="filko"] .app{height:calc(100svh - 56px - env(safe-area-inset-bottom));min-height:0}
+ .ec-campusly[data-student-shell="filko"] .main{height:100%;min-height:0;overflow:hidden}
+ .ec-campusly[data-student-shell="filko"] .tb{flex:none}
+ .ec-campusly[data-student-shell="filko"] .ct{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scroll-padding-bottom:24px;padding:0 0 24px!important}
+ .ec-campusly .ec-filko-dashboard{padding-bottom:24px}
  .ec-campusly .ec-filko-hero{margin:18px 12px 0;padding:19px 17px;gap:17px}
  .ec-campusly .ec-filko-salutation{margin-bottom:12px;font-size:13px}
  .ec-campusly .ec-filko-hero-copy h1{max-width:340px;font-size:32px}
@@ -1054,8 +1059,9 @@ body:has(.ec-campusly[data-student-shell="filko"]){background:var(--filko-paper)
  .ec-campusly .ec-cp-timeline-description{grid-column:2;font-size:10px;margin-top:-3px}
  .ec-campusly .ec-filko-schedule-column{padding:21px 16px}
  .ec-campusly .ec-filko-schedule-footer{align-items:flex-start}
- .ec-campusly[data-student-shell="filko"] .ec-cp-mobile-links{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:space-around;min-height:56px;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:#fbf8ed;border-top:1px solid #e7dfcd}
- .ec-campusly[data-student-shell="filko"] .ec-cp-mobile-links a{color:#615d51;font-size:10px}
+ .ec-campusly[data-student-shell="filko"] .ec-cp-mobile-links{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-around;height:calc(56px + env(safe-area-inset-bottom));padding:0 5px env(safe-area-inset-bottom);background:#fbf8ed;border-top:1px solid #e7dfcd}
+ .ec-campusly[data-student-shell="filko"] .ec-cp-mobile-links a{min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 5px;color:#615d51;font-size:10px}
+ .ec-campusly[data-student-shell="filko"] .ec-cp-mobile-links a:focus-visible{outline:2px solid #9b751e;outline-offset:-3px}
 }
 @media(prefers-reduced-motion:reduce){
  .ec-campusly[data-student-shell="filko"] *,.ec-campusly[data-student-shell="filko"] *:before,.ec-campusly[data-student-shell="filko"] *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
