@@ -47,6 +47,10 @@ test('academic pages share server authorization; legacy aliases and auth continu
  const legacyStudent=readFileSync('src/app/student/page.tsx','utf8');
  assert.match(legacyStudent,/redirect\('\/home/,'legacy student route preserves its home destination');
  const workspaces=readFileSync('src/app/workspaces/page.tsx','utf8');
+ assert.match(workspaces,/await access\(\)/);
+ assert.match(workspaces,/entry\.verificationRequired\?'\/security\?next='/);
+ assert.match(workspaces,/org\.roles\.includes\('finance'\)/);
+ assert.match(workspaces,/href="\/home"/);
  assert.match(workspaces,/workspaceEntries\(organizations,aal\)/,'workspaces is a real role-aware selector');
  assert.match(workspaces,/redirect\('\/home\?'/,'legacy planner query is preserved');
  assert.doesNotMatch(workspaces,/if\(!organizations\.length\).*redirect/,'workspace selector does not discard assigned-role users');
@@ -59,5 +63,6 @@ test('academic pages share server authorization; legacy aliases and auth continu
  assert.doesNotMatch(continuation,/phone_confirmed_at|verifyMobile/,'authenticated sessions are not held behind a phone-code gate');
  assert.match(continuation,/redirect\(next\)/,'verified users return to their requested destination');
  assert.match(readFileSync('src/lib/student-home-data.ts','utf8'),/if\(!session.signedIn\)return null/);
- assert.doesNotMatch(readFileSync('src/components/study/studio.tsx','utf8'),/Switch workspace|href="\/workspaces"/);
+ const studio=readFileSync('src/components/study/studio.tsx','utf8');
+ assert.match(studio,/workspace\.organizations\.some\(org=>org\.roles\.some\(role=>\['owner','admin','teacher','parent','finance'\]\.includes\(role\)\)\)\s*&&<Link href="\/workspaces"/);
 });

@@ -47,5 +47,5 @@ export const trustPages={
 } as const;
 export type TrustSlug=keyof typeof trustPages;
 export const trustLinks=Object.entries(trustPages).map(([slug,page])=>({href:'/'+slug,title:page.title}));
-import {requiresAuthentication} from '@/lib/route-policy.mjs';
+import {requiresAuthentication} from './route-policy.mjs';
 export const publicRoutes=[{href:'/',title:'Home'},{href:'/programmes',title:'Programmes'},{href:'/batches',title:'Batches'},{href:'/courses',title:'Courses'},{href:'/centres',title:'Study centres'},{href:'/faculty',title:'Faculty'},{href:'/admission',title:'Admissions'},{href:'/scholarships',title:'Scholarships'},{href:'/notes',title:'Notes'},{href:'/pyqs',title:'Previous year questions'},{href:'/video-lectures',title:'Video lectures'},{href:'/mock-tests',title:'Practice tests'},{href:'/help',title:'Help centre'},{href:'/contact',title:'Contact'},...trustLinks,{href:'/sitemap',title:'Sitemap'}].filter(route=>!requiresAuthentication(route.href));
