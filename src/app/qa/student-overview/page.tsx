@@ -32,6 +32,7 @@ export default function StudentOverviewPreview(){
    {id:'qa-task-3',title:'Complete chemistry flashcards',due_on:null,done:true}
   ],
   completed:lessons.slice(0,3).map(item=>item.id),
+  completedActivity:lessons.slice(0,3).map((item,index)=>({lesson:item.id,completedAt:new Date(Date.now()-(index+1)*24*60*60*1000).toISOString()})),
   goal:'jee',
   announcements:[{id:'qa-announcement-1',org_id:'qa-institute',title:'Your weekly learning update is ready',body:'Review your upcoming classes and use the planner to set a realistic study goal for the week.',created_at:new Date().toISOString()}],
   announcementsUnavailable:false,
