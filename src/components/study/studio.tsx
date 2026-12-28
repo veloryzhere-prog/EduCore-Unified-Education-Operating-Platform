@@ -67,7 +67,7 @@ const titles:Record<string,string>={
  learning:'Course workspace',classes:'Class schedule',lectures:'Recorded lessons',
  live:'Live classes',tests:'Test series','mock-tests':'Practice tests','my-notes':'My notes',
  assessments:'Assignments',achievements:'Explore badges',doubts:'Ask a doubt',community:'Discussions',assistant:'Study assistant',
- announcements:'Announcements',library:'Study library',notes:'My notes',
+ announcements:'Announcements',library:'Study library',notes:'Published notes',
  progress:'My progress',performance:'Performance',notifications:'Notifications',
  profile:'Profile',settings:'Preferences',support:'Help centre'
 };
