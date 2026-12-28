@@ -106,6 +106,14 @@ function StudentDashboard({data,query,signedIn,active}:{
     <p>{todayLabel} <i/> {todayClasses.length?todayClasses.length+' class'+(todayClasses.length===1?'':'es')+' scheduled today':'A good day to make progress'}</p>
    </div>
    <div className="ed-dashboard-header-actions">
+    {batches.length>1&&<form action={active==='study'?'/study':'/home'} method="get" className="ed-dashboard-batch-switch">
+     <label htmlFor="ed-dashboard-batch-switch">BATCH</label>
+     <select id="ed-dashboard-batch-switch" name="batch" defaultValue={batch?.id||''} aria-label="Switch active batch">
+      {batches.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}
+     </select>
+     {query.month&&<input type="hidden" name="month" value={query.month}/>}
+     <button type="submit" aria-label="Apply batch">Go</button>
+    </form>}
     <form action="/library" method="get" className="ed-dashboard-search">
      <Search size={17}/><input name="q" type="search" placeholder="Search your learning space" aria-label="Search your learning space"/><button type="submit" aria-label="Search"><ArrowUpRight size={16}/></button>
     </form>
