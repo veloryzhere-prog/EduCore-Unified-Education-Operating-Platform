@@ -41,6 +41,11 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Build Next.js application
+        run: npm run build
+        env:
+          EDUCORE_PLAYWRIGHT_PREVIEW: '1'
+
       - name: Run student Overview Playwright audit
         run: npm run test:browser -- e2e/student-reference.spec.ts
         env:
@@ -53,6 +58,3 @@ jobs:
           name: educore-student-overview-playwright
           path: test-results/
           if-no-files-found: warn
-
-      - name: Build Next.js application
-        run: npm run build
