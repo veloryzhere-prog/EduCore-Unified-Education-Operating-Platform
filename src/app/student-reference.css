@@ -547,3 +547,61 @@
 @media(max-width:940px){.ec-campusly .ec-codelingo-layout{grid-template-columns:minmax(0,1fr) 230px}}
 @media(max-width:760px){.ec-campusly .ec-codelingo-layout{grid-template-columns:1fr}.ec-campusly .ec-codelingo-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-campusly .ec-codelingo-course-head{align-items:flex-start}}
 @media(max-width:560px){.ec-campusly .ec-codelingo-rail{grid-template-columns:1fr}.ec-campusly .ec-codelingo-course-head{flex-direction:column}.ec-campusly .ec-codelingo-course-score{width:100%;justify-items:start}.ec-campusly .ec-codelingo-course-score>div{max-width:180px}}
+
+
+/* EduBridge CBT reference: scheduled exams, active attempt and results in an orange-accent dashboard. */
+.ec-campusly .ec-edubridge-reference{gap:14px}
+.ec-campusly .ec-edubridge-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ec-campusly .ec-edubridge-head h1{margin:4px 0;color:#343833;font-size:24px;letter-spacing:-.035em}
+.ec-campusly .ec-edubridge-head p{margin:3px 0 0;color:#8a918b;font-size:10px}
+.ec-campusly .ec-edubridge-practice-link{display:inline-flex;align-items:center;gap:5px;color:#d77d2d;font-size:9px;font-weight:800}
+.ec-campusly .ec-edubridge-filters{display:flex;gap:5px;overflow-x:auto;padding:4px 5px;border:1px solid #ecebe7;border-radius:9px;background:#fff;scrollbar-width:thin}
+.ec-campusly .ec-edubridge-filters a{display:inline-flex;align-items:center;gap:6px;min-height:31px;padding:0 10px;border-radius:6px;color:#858b85;font-size:8px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ec-campusly .ec-edubridge-filters a span{color:#a1a69f;font-size:7px}
+.ec-campusly .ec-edubridge-filters a[aria-current=page]{background:#f28c35;color:#fff}
+.ec-campusly .ec-edubridge-filters a[aria-current=page] span{color:#fff3e6}
+.ec-campusly .ec-edubridge-dashboard{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(265px,.8fr);gap:13px;align-items:start}
+.ec-campusly .ec-edubridge-scheduled,.ec-campusly .ec-edubridge-side{display:grid;gap:12px;min-width:0}
+.ec-campusly .ec-edubridge-scheduled{padding:16px 17px;border:1px solid #eaeae5;border-radius:10px;background:#fff}
+.ec-campusly .ec-edubridge-scheduled>header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:7px}
+.ec-campusly .ec-edubridge-scheduled>header>div>span,.ec-campusly .ec-edubridge-side header>span,.ec-campusly .ec-edubridge-help>span{color:#989d96;font-size:8px;font-weight:850;letter-spacing:.12em}
+.ec-campusly .ec-edubridge-scheduled h2{margin:4px 0;color:#373d38;font-size:15px}
+.ec-campusly .ec-edubridge-count{color:#a2a69f;font-size:8px}
+.ec-campusly .ec-edubridge-exam-list{display:grid}
+.ec-campusly .ec-edubridge-exam-row{display:grid;grid-template-columns:35px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #f0f0ed}
+.ec-campusly .ec-edubridge-exam-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:#fff0df;color:#e88a31}
+.ec-campusly .ec-edubridge-exam-copy{display:grid;gap:3px;min-width:0}
+.ec-campusly .ec-edubridge-exam-copy strong{overflow:hidden;color:#3e453f;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.ec-campusly .ec-edubridge-exam-copy small{color:#999f99;font-size:8px}
+.ec-campusly .ec-edubridge-status{width:max-content;margin-top:2px;padding:3px 6px;border-radius:99px;background:#f2f2ef;color:#858c85;font-size:7px;font-weight:750}
+.ec-campusly .ec-edubridge-status.available-now{background:#fff0df;color:#d77c2c}
+.ec-campusly .ec-edubridge-status.in-progress{background:#eaf2ec;color:#63866c}
+.ec-campusly .ec-edubridge-status.upcoming{background:#edf1f7;color:#748aa3}
+.ec-campusly .ec-edubridge-status.attempted{background:#f0edfa;color:#8274b8}
+.ec-campusly .ec-edubridge-exam-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ec-campusly .ec-edubridge-exam-actions>a:first-child{color:#9a9f98;font-size:8px}
+.ec-campusly .ec-edubridge-action{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:29px;padding:0 9px;border:0;border-radius:6px;background:#f28c35;color:#fff!important;font-size:8px;font-weight:750;text-decoration:none;white-space:nowrap}
+.ec-campusly .ec-edubridge-action:hover{background:#d97624}
+.ec-campusly .ec-edubridge-closed{color:#a3a8a2;font-size:8px}
+.ec-campusly .ec-edubridge-side>.card{padding:15px;border:1px solid #eaeae5;border-radius:10px;background:#fff;box-shadow:none}
+.ec-campusly .ec-edubridge-side header{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#e58a32}
+.ec-campusly .ec-edubridge-active{border-top:3px solid #f28c35!important}
+.ec-campusly .ec-edubridge-active h2{margin:12px 0 5px;color:#343b36;font-size:14px}
+.ec-campusly .ec-edubridge-active p{margin:0;color:#8c938d;font-size:8px;line-height:1.55}
+.ec-campusly .ec-edubridge-deadline{display:grid;gap:4px;margin-top:12px;padding:10px;border-radius:7px;background:#fff4e8}
+.ec-campusly .ec-edubridge-deadline small{color:#bf804b;font-size:7px;font-weight:850;letter-spacing:.1em}
+.ec-campusly .ec-edubridge-deadline strong{color:#805630;font-size:9px}
+.ec-campusly .ec-edubridge-continue{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;margin-top:10px;border-radius:7px;background:#f28c35;color:white!important;font-size:9px;font-weight:750}
+.ec-campusly .ec-edubridge-no-active{padding:18px 6px 8px;text-align:center}
+.ec-campusly .ec-edubridge-no-active strong{color:#4e554f;font-size:10px}
+.ec-campusly .ec-edubridge-no-active p{margin:6px 0 0}
+.ec-campusly .ec-edubridge-results{border-top:3px solid #f2b95c!important}
+.ec-campusly .ec-edubridge-result-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.ec-campusly .ec-edubridge-result-metrics>div{display:grid;gap:3px;padding:10px;border-radius:7px;background:#fff8ed}
+.ec-campusly .ec-edubridge-result-metrics strong{color:#b77838;font-size:20px}
+.ec-campusly .ec-edubridge-result-metrics small{color:#99958c;font-size:7px}
+.ec-campusly .ec-edubridge-results>a,.ec-campusly .ec-edubridge-help>a{display:inline-flex;align-items:center;gap:5px;margin-top:10px;color:#d77d2d;font-size:8px;font-weight:800}
+.ec-campusly .ec-edubridge-help h2{margin:5px 0;color:#404740;font-size:12px}
+.ec-campusly .ec-edubridge-help p{margin:0;color:#929992;font-size:8px;line-height:1.6}
+@media(max-width:850px){.ec-campusly .ec-edubridge-dashboard{grid-template-columns:1fr}.ec-campusly .ec-edubridge-side{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-campusly .ec-edubridge-help{grid-column:1/-1}}
+@media(max-width:560px){.ec-campusly .ec-edubridge-side{grid-template-columns:1fr}.ec-campusly .ec-edubridge-help{grid-column:auto}.ec-campusly .ec-edubridge-exam-row{grid-template-columns:31px minmax(0,1fr)}.ec-campusly .ec-edubridge-exam-actions{grid-column:2;justify-content:flex-start}.ec-campusly .ec-edubridge-exam-copy strong{white-space:normal}}
