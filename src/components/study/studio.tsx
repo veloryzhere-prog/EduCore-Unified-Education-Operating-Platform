@@ -26,26 +26,29 @@ const groups=[
 ];
 const dashboardLinks=[
  {id:'home',href:'/home',label:'Dashboard',icon:LayoutDashboard},
- {id:'practice',href:'/practice',label:'Practice',icon:MessageCircle},
+ {id:'courses',href:'/my-batches',label:'My courses',icon:GraduationCap},
+ {id:'library',href:'/library',label:'Digital Library',icon:BookOpen},
+ {id:'practice',href:'/practice',label:'Practice',icon:Target},
+ {id:'tests',href:'/tests',label:'Test Series',icon:ClipboardCheck},
  {id:'schedule',href:'/classes',label:'Schedule',icon:CalendarDays},
- {id:'videos',href:'/video-lectures',label:'Video guides',icon:Video},
+ {id:'videos',href:'/video-lectures',label:'Video Guides',icon:Video},
  {id:'notifications',href:'/notifications',label:'Notifications',icon:Bell},
  {id:'achievements',href:'/achievements',label:'Achievements',icon:Award},
+ {id:'profile',href:'/profile',label:'Profile',icon:UserRound},
  {id:'settings',href:'/settings',label:'Settings',icon:Settings}
 ];
 const aliases:Record<string,string>={
- home:'home',study:'tasks','my-batches':'lessons',courses:'lessons',learning:'lessons',
- classes:'calendar',calendar:'calendar',lectures:'lessons',live:'lessons',library:'lessons',
- notes:'lessons','my-notes':'lessons',books:'lessons',downloads:'lessons',resources:'lessons',
- tests:'lessons','mock-tests':'lessons',practice:'lessons',pyqs:'lessons',dpp:'lessons',
- assessments:'tasks',achievements:'certificates',certificates:'certificates',
- progress:'lessons',performance:'lessons',doubts:'conversation',community:'conversation',
- assistant:'conversation',announcements:'conversation',notifications:'conversation',
- profile:'settings',settings:'settings',security:'settings',support:'conversation'
+ home:'home',study:'tasks','my-batches':'courses',courses:'courses',learning:'courses',
+ classes:'schedule',calendar:'schedule',lectures:'videos',live:'schedule',library:'library',
+ notes:'library','my-notes':'library',books:'library',downloads:'library',resources:'library',
+ tests:'tests','mock-tests':'practice',practice:'practice',pyqs:'library',dpp:'practice',
+ assessments:'tests',achievements:'achievements',certificates:'achievements',
+ progress:'achievements',performance:'achievements',doubts:'practice',community:'practice',
+ assistant:'practice',announcements:'notifications',notifications:'notifications',
+ profile:'profile',settings:'settings',security:'settings',support:'notifications'
 };
 const titles:Record<string,string>={
- home:'Dashboard',lessons:'Lessons',tasks:'My Task',certificates:'Certificate',
- calendar:'Calendar',conversation:'Conversation',settings:'Setting'
+ home:'Dashboard',courses:'My courses',library:'Digital Library',practice:'Practice',tests:'Test Series',schedule:'Schedule',videos:'Video Guides',notifications:'Notifications',achievements:'Achievements',profile:'Profile',settings:'Settings',lessons:'Lessons',tasks:'My Task',certificates:'Certificate',calendar:'Calendar',conversation:'Conversation'
 };
 type RoleLink={key:string;href:string;label:string;Icon:typeof GraduationCap};
 type DashboardStats={lessonsThisWeek:number;streakDays:number};
@@ -74,7 +77,8 @@ export async function StudyFrame({
  roleLinks?:{href:string;label:string}[];dashboardVariant?:'filko';dashboardStats?:DashboardStats
 }){
  const workspace=preview&&process.env.NODE_ENV!=='production'?{organizations:[],aal:undefined}:await access();
- const {organizations,aal}=workspace;
+ const {organizations,aal,user}=workspace;
+ const avatarUrl=typeof user?.user_metadata?.avatar_url==='string'?user.user_metadata.avatar_url:'';
  const workspaceLinks=workspaceEntries(organizations,aal);
  const financeLinks=organizations.filter(org=>org.roles.includes('finance')).map(org=>({
   role:'commerce',org:org.id,href:'/commerce?org='+encodeURIComponent(org.id),
@@ -117,14 +121,14 @@ export async function StudyFrame({
       <span><Clock3 size={16}/><strong>{dashboardStats?.streakDays??0}</strong><small>days</small></span>
      </div>}
      <NotificationShortcut/>
-     <Link className="av" href="/profile" aria-label="Open profile">{initial}</Link>
+     <Link className="av" href="/profile" aria-label="Open profile">{avatarUrl?<img src={avatarUrl} alt="" className="ec-filko-top-avatar"/>:initial}</Link>
      <div className="ec-cp-top-meta"><span className="email">{email||'Student account'}</span><span className="ec-cp-stat-note">{title}</span></div>
     </header>
     <main className="ct" id="main">{children}</main>
    </div>
   </div>
   <nav className="ec-cp-mobile-links" aria-label="Quick student navigation">
-   <Link href="/home">Overview</Link><Link href="/my-batches">Courses</Link><Link href="/classes">Schedule</Link><Link href="/mock-tests">Practice</Link><Link href="/doubts">Ask</Link>
+   <Link href="/home">Home</Link><Link href="/library">Library</Link><Link href="/classes">Schedule</Link><Link href="/notifications">Alerts</Link><Link href="/profile">Profile</Link>
   </nav>
  </div>;
 }
