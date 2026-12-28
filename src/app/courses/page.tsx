@@ -7,8 +7,8 @@ import {StudyFrame} from '@/components/study/studio';
 export const dynamic='force-dynamic';
 export default async function Courses({searchParams}:{searchParams:Promise<{goal?:string;q?:string;price?:string}>}){
  const p=await searchParams;
- const [session,catalog]=await Promise.all([uiSession(),getListings(validGoal(p.goal)?p.goal:'other')]);
  const goal=validGoal(p.goal)?p.goal:'other';
+ const [session,catalog]=await Promise.all([uiSession(),getListings(goal)]);
  const query=typeof p.q==='string'?p.q.slice(0,100).trim():'';
  const filtered=catalog.items.filter(x=>(x.title+' '+x.description).toLowerCase().includes(query.toLowerCase()));
  const goalHref=(id:string)=>'/courses?'+new URLSearchParams({...(id&&id!=='other'?{goal:id}:{}),...(query?{q:query}:{})}).toString();
