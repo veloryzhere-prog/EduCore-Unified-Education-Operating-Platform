@@ -10,9 +10,14 @@ test('Student dashboard follows the Filko reference layout with live EduCore con
  await expect(shell).toHaveAttribute('data-student-shell','filko');
  await expect(page.locator('.sb .ec-filko-sidebar-promo')).toBeVisible();
  await expect(page.locator('.tb input[type="search"]')).toHaveAttribute('placeholder','Search courses, notes, lessons and resources');
- await expect(page.locator('.sb .nav a')).toHaveText([
+ const desktopNavigation=page.locator('.sb .nav a');
+ await expect(desktopNavigation).toHaveText([
   'Dashboard','My courses','Digital Library','Practice','Test Series','Schedule','Video Guides','Notifications','Achievements','Profile','Settings'
  ]);
+ for(let i=0;i<11;i++){
+  await expect(desktopNavigation.nth(i)).toBeVisible();
+  await expect(desktopNavigation.nth(i).locator('.ec-student-nav-link-content')).toHaveCSS('opacity','1');
+ }
  await expect(page.locator('[data-reference-region="welcome"]')).toBeVisible();
  await expect(page.getByRole('link',{name:/View Progress/})).toBeVisible();
  await expect(page.locator('.ec-filko-feature-card')).toHaveCount(3);
@@ -50,13 +55,22 @@ test('Student dashboard stacks the Filko modules and schedule cleanly on mobile'
  const mobileMetrics=await page.evaluate(()=>{
   const search=document.querySelector('.tb .search')?.getBoundingClientRect();
   const card=document.querySelector('.ec-filko-feature-card')?.getBoundingClientRect();
-  return {searchWidth:search?.width||0,cardWidth:card?.width||0};
+  const content=document.querySelector('.main .ct') as HTMLElement|null;
+  const dock=document.querySelector('.ec-cp-mobile-links')?.getBoundingClientRect();
+  const contentRect=content?.getBoundingClientRect();
+  return {
+   searchWidth:search?.width||0,cardWidth:card?.width||0,
+   contentBottom:contentRect?.bottom||0,dockTop:dock?.top||0,
+   scrollHeight:content?.scrollHeight||0,clientHeight:content?.clientHeight||0
+  };
  });
  expect(mobileMetrics.searchWidth).toBeGreaterThan(140);
  expect(mobileMetrics.cardWidth).toBeGreaterThanOrEqual(138);
+ expect(mobileMetrics.contentBottom).toBeLessThanOrEqual(mobileMetrics.dockTop+1);
+ expect(mobileMetrics.scrollHeight).toBeGreaterThan(mobileMetrics.clientHeight);
  await expect(page.locator('[data-reference-region="lessons-progress"]')).toBeVisible();
  await expect(page.locator('[data-reference-region="schedule-calendar"]')).toBeVisible();
  await expect(page.locator('.ec-cp-lesson-timeline').first()).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
- await page.screenshot({path:testInfo.outputPath('filko-student-dashboard-mobile.png'),fullPage:true});
+ await page.screenshot({path:testInfo.outputPath('filko-student-dashboard-mobile.png')});
 });
