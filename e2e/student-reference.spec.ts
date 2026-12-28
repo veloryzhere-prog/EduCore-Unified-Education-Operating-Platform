@@ -251,3 +251,54 @@ test('Test History shows only account attempts and does not fabricate scores',as
  await expect(page.getByText('Once you start a published test from your enrolled batch',{exact:false})).toBeVisible();
  await page.screenshot({path:testInfo.outputPath('p2-test-history-empty.png'),fullPage:true});
 });
+
+
+test('Flashcards uses accessible active recall and saves learned state locally',async({page},testInfo)=>{
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto('/qa/flashcards');
+ await expect(page.getByRole('heading',{name:'Flashcards'})).toBeVisible();
+ await expect(page.locator('.ec-p2-flashcard-workspace')).toBeVisible();
+ const practiceNav=page.locator('.sb .nav a[aria-current="page"]');
+ await expect(practiceNav).toContainText('Practice');
+ const card=page.locator('.ec-p2-flashcard');
+ await expect(card).toHaveAttribute('aria-expanded','false');
+ await page.getByRole('button',{name:'Reveal answer'}).click();
+ await expect(card).toHaveAttribute('aria-expanded','true');
+ await expect(card).toContainText('ANSWER');
+ await page.getByRole('button',{name:'Mark as learned'}).click();
+ await expect(page.getByRole('button',{name:'Learned ✓'})).toHaveAttribute('aria-pressed','true');
+ await page.getByRole('button',{name:'Next card'}).click();
+ await expect(page.locator('.ec-p2-flashcard-counter')).toContainText('02');
+ await expect(page.getByText('This sample flashcard deck and learned state are stored locally',{exact:false})).toBeVisible();
+ await page.screenshot({path:testInfo.outputPath('p2-flashcards-desktop.png'),fullPage:true});
+});
+
+test('Flashcards remains usable inside the mobile scroll viewport',async({page},testInfo)=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/flashcards');
+ await expect(page.getByRole('heading',{name:'Flashcards'})).toBeVisible();
+ await expect(page.locator('.ec-p2-flashcard-workspace')).toBeVisible();
+ const metrics=await page.evaluate(()=>{
+  const content=document.querySelector('.main .ct') as HTMLElement|null;
+  const dock=document.querySelector('.ec-cp-mobile-links')?.getBoundingClientRect();
+  const rect=content?.getBoundingClientRect();
+  return {width:document.documentElement.scrollWidth,viewport:window.innerWidth,contentBottom:rect?.bottom||0,dockTop:dock?.top||0,scrollHeight:content?.scrollHeight||0,clientHeight:content?.clientHeight||0,cardWidth:document.querySelector('.ec-p2-flashcard')?.getBoundingClientRect().width||0};
+ });
+ expect(metrics.width).toBeLessThanOrEqual(metrics.viewport+1);
+ expect(metrics.contentBottom).toBeLessThanOrEqual(metrics.dockTop+1);
+ expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
+ expect(metrics.cardWidth).toBeGreaterThan(300);
+ await page.screenshot({path:testInfo.outputPath('p2-flashcards-mobile.png')});
+});
+
+test('Formula Sheets filters the original subject reference collection',async({page},testInfo)=>{
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto('/qa/formula-sheets');
+ await expect(page.getByRole('heading',{name:'Formula Sheets'})).toBeVisible();
+ await expect(page.locator('.ec-p2-formula-sheet')).toHaveCount(5);
+ await expect(page.getByText('Original EduCore formula summaries',{exact:false})).toBeVisible();
+ await page.getByRole('button',{name:'Physics'}).click();
+ await expect(page.locator('.ec-p2-formula-sheet')).toHaveCount(3);
+ await expect(page.locator('.ec-p2-formula-sheet').first()).toContainText('Physics / QUICK REFERENCE');
+ await page.screenshot({path:testInfo.outputPath('p2-formula-sheets-desktop.png'),fullPage:true});
+});
