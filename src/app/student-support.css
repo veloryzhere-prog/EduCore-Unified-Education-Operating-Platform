@@ -147,3 +147,11 @@ html[data-ec-reduced=true] .studio-reference *,html[data-ec-reduced=true] .studi
 /* The compact 11px primary discussion action needs 4.5:1 (not large-text) contrast. */
 .ec-campusly.ec-student-reference .ec-student-community-card .ec-student-doubt-actions a:first-child{background:#355f50!important;border-color:#355f50!important;color:#fff!important}
 .ec-campusly.ec-student-reference .ec-student-community-card .ec-student-doubt-actions a:first-child:hover{background:#294d40!important;border-color:#294d40!important;color:#fff!important}
+
+/* Private notebook sync indicator and responsive account/local status. */
+.ec-notebook-disclosure{display:flex;align-items:flex-start;gap:11px;flex-wrap:wrap}
+.ec-notebook-disclosure>p{flex:1;min-width:220px}
+.ec-notebook-sync-status{display:inline-flex;align-items:center;gap:6px;max-width:100%;color:#405f4e;font-size:11px;font-weight:700}
+.ec-notebook-sync-status svg{flex:none}
+.ec-notebook-save{display:inline-flex;align-items:center;gap:5px}
+@media(max-width:620px){.ec-notebook-sync-status{width:100%;margin-left:28px}}
