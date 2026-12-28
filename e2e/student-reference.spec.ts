@@ -426,3 +426,31 @@ test('P3 and P4 student workspaces pass serious WCAG accessibility checks on des
   }
  }
 });
+
+
+test('My Notes supports local autosave, search, edit and delete with private sync status',async({page},testInfo)=>{
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto('/qa/notebook');
+ const notebook=page.locator('[data-notebook-ready="true"]');
+ await expect(notebook).toBeVisible();
+ await expect(notebook).toHaveAttribute('data-notebook-cloud','local');
+ await expect(notebook).toContainText('Saved on this device');
+ await page.getByRole('button',{name:'New note'}).click();
+ await page.getByRole('textbox',{name:'Note title'}).fill('Newton laws revision');
+ await page.getByRole('combobox',{name:'Subject'}).selectOption('Physics');
+ await page.getByRole('textbox',{name:'Note content'}).fill('First law: inertia. Second law: F = ma.');
+ await expect(notebook).toContainText('Saved on this device');
+ await page.reload();
+ const restored=page.locator('[data-notebook-ready="true"]');
+ await expect(restored).toContainText('Newton laws revision');
+ await expect(restored).toContainText('Physics');
+ await page.getByRole('searchbox',{name:'Search notes'}).fill('Newton');
+ await expect(restored.locator('.ec-notebook-item')).toHaveCount(1);
+ await page.screenshot({path:testInfo.outputPath('p4-my-notes-desktop.png'),fullPage:true});
+ await page.getByRole('button',{name:'Delete note'}).click();
+ await expect(restored).toContainText('Your notebook is empty.');
+ await page.setViewportSize({width:390,height:844});
+ await expect(restored).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ await page.screenshot({path:testInfo.outputPath('p4-my-notes-mobile.png'),fullPage:true});
+});
