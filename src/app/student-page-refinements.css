@@ -49,3 +49,11 @@
 @media(max-width:850px){.ec-campusly .ec-filko-course-grid{grid-template-columns:1fr}.ec-campusly .ec-filko-course-cover{min-height:112px}}
 @media(max-width:560px){.ec-campusly .ec-filko-courses{padding:22px 14px 30px;gap:23px}.ec-campusly .ec-filko-courses-head{align-items:flex-start;flex-direction:column}.ec-campusly .ec-filko-courses-head-actions{width:100%;justify-content:space-between}.ec-campusly .ec-filko-course-section-head{align-items:flex-start}.ec-campusly .ec-filko-course-card-body{padding:14px}.ec-campusly .ec-filko-course-card h3{min-height:0}}
 @media(prefers-reduced-motion:reduce){.ec-campusly .ec-filko-course-card,.ec-campusly .ec-filko-explore-courses{transition:none}}
+
+/* Library data provenance is visible without distracting from the bookshelf. */
+.ec-campusly .ec-pw-library-source-note{display:flex;align-items:flex-start;gap:12px;padding:11px 13px;border:1px solid #eee4cf;background:#fffdf7}
+.ec-campusly .ec-pw-library-source-note>span{flex:none;padding:5px 7px;background:#f2e8d2;color:#87652b;font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.ec-campusly .ec-pw-library-source-note p{margin:0;color:#7d7566;font-size:10px;line-height:1.55}
+.ec-campusly .ec-pw-library-book-cover{background-position:center;background-size:cover}
+.ec-campusly .ec-pw-library-book-cover small{padding:4px 5px;background:rgba(36,35,31,.58);color:#fff}
+@media(max-width:560px){.ec-campusly .ec-pw-library-source-note{flex-direction:column;gap:7px}}
