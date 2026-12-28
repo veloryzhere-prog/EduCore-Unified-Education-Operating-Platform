@@ -121,7 +121,7 @@ function NavGroups({active,roleWorkspaceLinks,ariaLabel='Student navigation'}:{a
   {roleWorkspaceLinks.length>0&&<section className="ec-v2-role-links"><span>YOUR WORKSPACES</span>{roleWorkspaceLinks.map(({key,href,label,Icon})=><Link href={href} key={key}><Icon size={16}/><span>{label}</span></Link>)}</section>}
  </nav>;
 }
-export async function StudyFrame({children,email,active='home',compact:_compact=false}:{children:ReactNode;email?:string;active?:string;compact?:boolean}){
+export async function StudyFrame({children,email,active='home',compact:_compact=false}:{children:ReactNode;email?:string;active?:string;compact?:boolean;preview?:boolean;fullNavigation?:boolean;roleLinks?:{href:string;label:string}[]}){
  const {organizations,aal}=await access();
  const workspaceLinks=workspaceEntries(organizations,aal);
  const financeLinks=organizations.filter(org=>org.roles.includes('finance')).map(org=>({
