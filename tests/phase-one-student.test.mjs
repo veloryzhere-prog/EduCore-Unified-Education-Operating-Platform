@@ -6,6 +6,8 @@ const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 test('Student home is rebuilt with the approved Filko dashboard hierarchy',()=>{
  const home=read('src/components/study/student-home.tsx');
  const shell=read('src/components/study/studio.tsx');
+ const sidebar=read('src/components/study/student-sidebar.tsx');
+ const nav=read('src/components/study/student-sidebar-nav.tsx');
  const css=read('src/app/campusly-student.css');
  for(const marker of ['ec-filko-dashboard','ec-filko-hero','ec-filko-feature-card','ec-filko-module','ec-filko-scheduled','data-reference-region="welcome"','data-reference-region="lessons-progress"','data-reference-region="schedule-calendar"']){
   assert.ok(home.includes(marker),'missing Filko dashboard section '+marker);
@@ -13,7 +15,10 @@ test('Student home is rebuilt with the approved Filko dashboard hierarchy',()=>{
  assert.ok(home.includes('StudentOverviewView'));
  assert.ok(home.includes('studentHomeData()'));
  assert.ok(shell.includes('ec-campusly'));
- assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
+ assert.ok(shell.includes('<StudentSidebar active={active}/>'));
+ assert.ok(sidebar.includes('<StudentSidebarNav active={active}/>'));
+ assert.ok(sidebar.includes('ec-filko-sidebar-promo'));
+ assert.ok(nav.includes("from 'motion/react'"));
  assert.ok(shell.includes('ec-cp-mobile-links'));
  assert.ok(css.includes('--accent:#8b672f'));
  assert.ok(css.includes('.ec-campusly .sb'));
