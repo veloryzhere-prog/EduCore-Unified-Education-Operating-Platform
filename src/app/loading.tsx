@@ -1,1 +1,5 @@
-export default function Loading(){return <main id="main" className="ec-quality-state" aria-busy="true"><p role="status">Loading page…</p></main>}
+import {LoadingScreen} from '@/components/study/edu-core-loader';
+
+export default function Loading() {
+  return <LoadingScreen/>;
+}

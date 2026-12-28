@@ -73,3 +73,23 @@ test('the shared UI avoids the previous decorative patch-stack signatures',()=>{
   assert.ok(scene.includes('requestAnimationFrame'));
   assert.ok(scene.includes('gl.deleteProgram'));
 });
+
+
+test('full-page and in-app loading use the shared EduCore page-turn animation',()=>{
+  const layout=read('src/app/layout.tsx');
+  const loading=read('src/app/loading.tsx');
+  const loader=read('src/components/study/edu-core-loader.tsx');
+  const route=read('src/components/study/route-feedback.tsx');
+  const css=read('src/app/loading.css');
+  const legacy=read('src/app/recreation.css');
+  assert.ok(layout.includes("import './loading.css';"),'loading styles are imported after the workspace styles');
+  assert.ok(loading.includes('LoadingScreen'),'the route fallback uses the branded screen');
+  assert.ok(loader.includes('EduCoreLoadingMark')&&loader.includes('aria-live="polite"'));
+  assert.ok(route.includes('EduCoreLoadingMark')&&route.includes('Opening your next page'));
+  assert.ok(css.includes('.ec-loading-page--left')&&css.includes('@keyframes ec-loading-write'));
+  assert.ok(css.includes('.ec-loading-progress')&&css.includes('.ec-route-loading-track::after'));
+  assert.ok(css.includes('prefers-reduced-motion:reduce')&&css.includes('data-ec-reduced-motion'));
+  assert.ok(css.includes('#F7F5EE')&&css.includes('#D4A53D'));
+  assert.ok(!legacy.includes('.ec-route-loading{'),'the old violet loader has been removed');
+  assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,'loading CSS blocks balance');
+});
