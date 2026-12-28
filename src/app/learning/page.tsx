@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowRight,ArrowUpRight,BookOpen,CalendarDays,CheckCircle2,ClipboardList,FileText,MessageCircle,Target} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,BookOpen,CalendarDays,CheckCircle2,ClipboardList,MessageCircle,Target} from 'lucide-react';
 import {WorkspaceFrame,Chapter} from '@/components/academic/workspace-frame';
 import {ActionButton} from '@/components/academic/action-button';
 import {academicContext} from '@/lib/academic/context';
