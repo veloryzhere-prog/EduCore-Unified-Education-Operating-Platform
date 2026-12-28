@@ -377,3 +377,20 @@ test('Community hub routes students to authorized course discussion boards',asyn
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
  await page.screenshot({path:testInfo.outputPath('p3-community-mobile.png'),fullPage:true});
 });
+
+
+test('My Doubts connects learners to their own questions in active course boards',async({page},testInfo)=>{
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto('/qa/doubts');
+ const hub=page.locator('[data-student-hub="doubts"]');
+ await expect(hub).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Questions, followed through.'})).toBeVisible();
+ await expect(hub.locator('.ec-student-community-card')).toHaveCount(1);
+ await expect(hub.locator('.ec-student-community-card').first()).toContainText('JEE Target 2027');
+ await expect(hub.locator('.ec-student-community-card').first().locator('a')).toHaveAttribute('href',/discussions\?org=.*&batch=.*&mine=1/);
+ await page.screenshot({path:testInfo.outputPath('p3-my-doubts-desktop.png'),fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/doubts');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ await page.screenshot({path:testInfo.outputPath('p3-my-doubts-mobile.png'),fullPage:true});
+});
