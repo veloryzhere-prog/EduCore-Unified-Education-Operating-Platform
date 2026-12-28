@@ -394,3 +394,14 @@ test('My Doubts connects learners to their own questions in active course boards
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
  await page.screenshot({path:testInfo.outputPath('p3-my-doubts-mobile.png'),fullPage:true});
 });
+
+
+test('My Doubts offers direct create and personal question links in each course',async({page},testInfo)=>{
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto('/qa/doubts');
+ const card=page.locator('.ec-student-doubts-hub .ec-student-community-card').first();
+ await expect(card.locator('a')).toHaveCount(2);
+ await expect(card.locator('a').nth(0)).toHaveAttribute('href',/mine=1$/);
+ await expect(card.locator('a').nth(1)).toHaveAttribute('href',/mine=1&compose=1#new-thread$/);
+ await page.screenshot({path:testInfo.outputPath('p3-my-doubts-actions.png'),fullPage:true});
+});
