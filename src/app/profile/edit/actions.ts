@@ -11,7 +11,17 @@ export async function updateStudentProfile(form:FormData){
  const goal=String(form.get('goal')||'');
  if(name.length<2||name.length>80||!validGoal(goal))redirect('/profile/edit?notice=invalid');
 
- const identity=await supabase.auth.updateUser({data:{full_name:name}});
+ const photo=form.get('avatar');
+ let avatarUrl=typeof user.user_metadata?.avatar_url==='string'?user.user_metadata.avatar_url:'';
+ if(photo instanceof File&&photo.size){
+  if(photo.size>3*1024*1024||!['image/jpeg','image/png','image/webp'].includes(photo.type))redirect('/profile/edit?notice=photo-invalid');
+  const ext=photo.type==='image/png'?'png':photo.type==='image/webp'?'webp':'jpg';
+  const path=user.id+'/profile.'+ext;
+  const uploaded=await supabase.storage.from('student-avatars').upload(path,photo,{upsert:true,contentType:photo.type,cacheControl:'3600'});
+  if(uploaded.error)redirect('/profile/edit?notice=photo-failed');
+  avatarUrl=supabase.storage.from('student-avatars').getPublicUrl(path).data.publicUrl;
+ }
+ const identity=await supabase.auth.updateUser({data:{full_name:name,...(avatarUrl?{avatar_url:avatarUrl}:{})}});
  if(identity.error)redirect('/profile/edit?notice=failed');
 
  const changed=await supabase.from('ec_learner_preferences').update({goal}).eq('user_id',user.id).select('user_id').maybeSingle();
