@@ -1560,3 +1560,81 @@ body:has(.ec-campusly[data-student-reference="true"]:not(.ec-student-route-skele
   min-width:0;height:205px;scroll-snap-align:start;
  }
 }
+
+/* Inner student routes retain the same shell but get their own loading geometry. */
+.ec-student-route-skeleton-content{width:100%;max-width:1440px;margin:0 auto;padding:30px clamp(18px,3vw,42px) 44px;display:grid;gap:22px;align-content:start;color:#302e27}
+.ec-student-skeleton-page-head{display:grid;gap:10px;align-content:start;padding-bottom:8px}
+.ec-student-route-skeleton-content .ec-student-skeleton-bar,
+.ec-student-route-skeleton-content .ec-student-skeleton-book span,
+.ec-student-route-skeleton-content .ec-student-skeleton-book i,
+.ec-student-route-skeleton-content .ec-student-skeleton-book b,
+.ec-student-route-skeleton-content .ec-student-skeleton-assessment-row>i,
+.ec-student-route-skeleton-content .ec-student-skeleton-assessment-row b,
+.ec-student-route-skeleton-content .ec-student-skeleton-assessment-row small,
+.ec-student-route-skeleton-content .ec-student-skeleton-week i,
+.ec-student-route-skeleton-content .ec-student-skeleton-agenda>div>i,
+.ec-student-route-skeleton-content .ec-student-skeleton-agenda b,
+.ec-student-route-skeleton-content .ec-student-skeleton-agenda small,
+.ec-student-route-skeleton-content .ec-student-skeleton-workspace-grid>div>span,
+.ec-student-route-skeleton-content .ec-student-skeleton-workspace-grid b,
+.ec-student-route-skeleton-content .ec-student-skeleton-workspace-grid small,
+.ec-student-route-skeleton-content .ec-student-skeleton-course .cover,
+.ec-student-route-skeleton-content .ec-student-skeleton-course .line,
+.ec-student-route-skeleton-content .ec-student-skeleton-course .action,
+.ec-student-route-skeleton-content .ec-student-skeleton-search,
+.ec-student-route-skeleton-content .ec-student-skeleton-filters i{background:#eee7d6;border:1px solid #e8dfcc}
+.ec-student-route-skeleton-content .ec-student-skeleton-bar{border-radius:4px;animation:ec-student-skeleton-pulse 1.4s ease-in-out infinite alternate}
+.ec-student-skeleton-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ec-student-skeleton-course{display:grid;gap:13px;padding:0 15px 15px;border:1px solid #e8dfcc;background:#fffdf7}
+.ec-student-skeleton-course .cover{height:132px;margin:0 -15px 3px}
+.ec-student-skeleton-course .line{width:72%;height:14px}
+.ec-student-skeleton-course .line.short{width:48%;height:10px}
+.ec-student-skeleton-course .action{width:142px;height:36px;margin-top:4px}
+.ec-student-skeleton-search{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fffdf7}
+.ec-student-skeleton-search span{width:55%;height:12px;border-radius:4px;background:#e9e1ce}
+.ec-student-skeleton-search i{width:70px;height:34px;background:#e8d8b4}
+.ec-student-skeleton-filters{display:flex;gap:8px;flex-wrap:wrap}
+.ec-student-skeleton-filters i{width:78px;height:34px;border-radius:18px}
+.ec-student-skeleton-books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.ec-student-skeleton-book{display:grid;gap:9px;padding:9px;border:1px solid #e8dfcc;background:#fffdf7}
+.ec-student-skeleton-book span{height:148px;background:#e9e1ce!important}
+.ec-student-skeleton-book i{width:75%;height:11px}
+.ec-student-skeleton-book b{width:48%;height:9px}
+.ec-student-skeleton-assessment{display:grid;gap:10px}
+.ec-student-skeleton-assessment-row{display:grid;grid-template-columns:44px minmax(0,1fr) 86px;align-items:center;gap:13px;padding:15px;border:1px solid #e8dfcc;background:#fffdf7}
+.ec-student-skeleton-assessment-row>i{width:42px;height:42px}
+.ec-student-skeleton-assessment-row>span{display:grid;gap:8px}
+.ec-student-skeleton-assessment-row b{width:48%;height:12px}
+.ec-student-skeleton-assessment-row small{width:70%;height:9px}
+.ec-student-skeleton-assessment-row em{height:32px;background:#e9e1ce}
+.ec-student-skeleton-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.ec-student-skeleton-week i{height:78px;border-radius:8px}
+.ec-student-skeleton-agenda{display:grid;gap:10px}
+.ec-student-skeleton-agenda>div{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:13px;padding:14px;border:1px solid #e8dfcc;background:#fffdf7}
+.ec-student-skeleton-agenda>div>i{width:40px;height:40px;background:#e9e1ce}
+.ec-student-skeleton-agenda span{display:grid;gap:8px}
+.ec-student-skeleton-agenda b{width:52%;height:12px}
+.ec-student-skeleton-agenda small{width:78%;height:9px}
+.ec-student-skeleton-workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.ec-student-skeleton-workspace-grid>div{display:grid;gap:11px;padding:16px;border:1px solid #e8dfcc;background:#fffdf7}
+.ec-student-skeleton-workspace-grid>div>span{height:94px}
+.ec-student-skeleton-workspace-grid b{width:68%;height:12px}
+.ec-student-skeleton-workspace-grid small{width:84%;height:9px}
+@keyframes ec-student-skeleton-pulse{from{opacity:.62}to{opacity:1}}
+@media(max-width:850px){
+ .ec-student-skeleton-books{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .ec-student-route-skeleton-content{padding:22px 14px 30px;gap:17px}
+ .ec-student-skeleton-courses{grid-template-columns:1fr}
+ .ec-student-skeleton-course .cover{height:110px}
+ .ec-student-skeleton-books{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .ec-student-skeleton-book span{height:118px}
+ .ec-student-skeleton-assessment-row{grid-template-columns:38px minmax(0,1fr);padding:11px;gap:10px}
+ .ec-student-skeleton-assessment-row em{display:none}
+ .ec-student-skeleton-week{gap:5px}
+ .ec-student-skeleton-week i{height:62px}
+ .ec-student-skeleton-workspace-grid{grid-template-columns:1fr 1fr}
+ .ec-student-skeleton-workspace-grid>div>span{height:70px}
+}
+@media(prefers-reduced-motion:reduce){.ec-student-route-skeleton-content .ec-student-skeleton-bar{animation:none}}
