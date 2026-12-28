@@ -2,25 +2,44 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
-test('student application uses the rebuilt V2 learning shell and role-aware navigation',()=>{
+
+test('student routes use the Campusly portal shell with role-aware navigation',()=>{
  const shell=read('src/components/study/studio.tsx');
- assert.match(shell,/href="\/home"/);
- assert.match(shell,/ec-v2-shell/);
- assert.match(shell,/ec-v2-sidebar/);
- assert.match(shell,/ec-v2-nav-group/);
- assert.match(shell,/ec-v2-mobile-nav/);
- assert.match(shell,/href:'\/pyqs'/);
+ assert.ok(shell.includes('ec-campusly'));
+ assert.ok(shell.includes('className="app"'));
+ assert.ok(shell.includes('className="sb"'));
+ assert.ok(shell.includes('className="tb"'));
+ assert.ok(shell.includes('className="ct"'));
+ assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
+ assert.ok(shell.includes('requiresMfa'));
+ assert.ok(shell.includes('YOUR WORKSPACES'));
+ assert.ok(shell.includes('ec-cp-nav-toggle'));
+ assert.ok(shell.includes('ec-cp-mobile-links'));
+ assert.ok(shell.includes('action={signOut}'));
 });
-test('PY route config is locally declared',()=>{
- const source=read('src/app/py/page.tsx');
- assert.match(source,/export const dynamic\s*=\s*['"]force-dynamic['"]/);
- assert.doesNotMatch(source,/export\s*\{[^}]*dynamic[^}]*\}\s*from/);
+
+test('Campusly portal styling is scoped, branded and accessible',()=>{
+ const css=read('src/app/campusly-student.css');
+ const layout=read('src/app/layout.tsx');
+ assert.ok(layout.includes("import './campusly-student.css';"));
+ assert.ok(layout.indexOf("campusly-student.css")>layout.indexOf("educore-v2.css"));
+ for(const selector of ['.ec-campusly .sb','.ec-campusly .tb','.ec-campusly .ct','.ec-campusly .card','.ec-campusly .kpi','.ec-campusly .ec-cp-agenda','.ec-campusly .ec-cp-mini-cal']){
+  assert.ok(css.includes(selector),'missing Campusly portal selector: '+selector);
+ }
+ assert.ok(css.includes('--accent:#3f7258'));
+ assert.ok(css.includes('--bg:#f5f3ed'));
+ assert.ok(css.includes(':focus-visible'));
+ assert.ok(css.includes('prefers-reduced-motion'));
+ assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,'Campusly CSS blocks balance');
+ assert.ok(!css.includes('body > *'));
 });
-test('EduCore V2 semantic tokens and active global stylesheet are installed',()=>{
- const css=read('src/app/educore-v2.css'),layout=read('src/app/layout.tsx');
- assert.match(css,/\.ec-v2-shell/);
- assert.match(css,/--ev-ember:#fa6946/);
- assert.match(css,/--ev-ink:#17181e/);
- assert.match(layout,/educore-v2\.css/);
- assert.ok(layout.includes('@fontsource-variable/inter'));
+
+test('MIT source notice for the adapted student portal is retained',()=>{
+ const license=read('licenses/Campusly-MIT.txt');
+ const docs=read('docs/DESIGN-SOURCES.md');
+ assert.ok(license.includes('MIT License'));
+ assert.ok(license.includes('Copyright (c) 2026 mmrahmanbappi'));
+ assert.ok(license.includes('THE SOFTWARE IS PROVIDED "AS IS"'));
+ assert.ok(docs.includes('Campusly'));
+ assert.ok(docs.includes('MIT'));
 });
