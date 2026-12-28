@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
- ArrowRight,ArrowUpRight,Award,BookOpen,CalendarDays,CheckCircle2,
- ChevronLeft,ChevronRight,GraduationCap,Target,Video
+ ArrowRight,ArrowUpRight,Award,BookOpen,CalendarDays,
+ ChevronLeft,ChevronRight,GraduationCap,Target
 } from 'lucide-react';
 import {lessons as studyLessons} from '@/lib/study/lessons.mjs';
 import {studentHomeData,type StudentData} from '@/lib/student-home-data';
@@ -13,15 +13,6 @@ type OverviewQuery={batch?:string;month?:string};
 function indiaDate(value:string){
  const d=new Date(value);
  return Number.isNaN(d.getTime())?'':new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
-}
-function displayDate(value:string,style:'short'|'long'='short'){
- const d=new Date(value);
- if(Number.isNaN(d.getTime()))return 'Date not available';
- return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',...(style==='long'?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'short'})}).format(d);
-}
-function displayTime(value:string){
- const d=new Date(value);
- return Number.isNaN(d.getTime())?'':new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'}).format(d);
 }
 function monthKey(year:number,month:number){return year+'-'+String(month).padStart(2,'0')}
 function monthLabel(value:string){
@@ -110,7 +101,6 @@ export function StudentOverviewView({data,query}:{data:StudentData|null;query:Ov
  const calendarHref=batch?scopedLink('/calendar',batch.org_id,batch.id):'/calendar';
  const monthHref=(value:string)=>calendarHref+(calendarHref.includes('?')?'&':'?')+'month='+encodeURIComponent(value);
  const firstName=(data?.displayName||'').trim().split(/\s+/)[0];
- const firstUpcoming=classes.find(item=>Date.parse(item.ends_at)>=now.getTime());
  const hasCompletedLessons=completedLessons>0;
 
  return <div className="ec-lt-overview" data-ec-overview="learner">
