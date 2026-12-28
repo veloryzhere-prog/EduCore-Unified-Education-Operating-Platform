@@ -8,6 +8,7 @@ type Batch={id:string;org_id:string;title:string};
 type Class={id:string;org_id:string;batch_id:string;title:string;starts_at:string;ends_at:string;meeting_url?:string|null};
 type Task={id:string;title:string;due_on:string|null;done:boolean};
 type Announcement={id:string;org_id:string;title:string;body:string;created_at:string};
+type CompletedActivity={lesson:string;completedAt:string};
 
 export type StudentData={
  displayName:string;
@@ -15,6 +16,7 @@ export type StudentData={
  classes:Class[];
  tasks:Task[];
  completed:string[];
+ completedActivity:CompletedActivity[];
  goal:string;
  announcements:Announcement[];
  announcementsUnavailable:boolean;
@@ -23,7 +25,7 @@ export type StudentData={
 };
 
 const empty=():StudentData=>({
- displayName:'',batches:[],classes:[],tasks:[],completed:[],goal:'other',
+ displayName:'',batches:[],classes:[],tasks:[],completed:[],completedActivity:[],goal:'other',
  announcements:[],announcementsUnavailable:false,roleLinks:[],unavailable:false
 });
 
@@ -43,12 +45,15 @@ export const studentHomeData=cache(async function():Promise<StudentData|null>{
    s.from('ec_enrollments').select('org_id,batch_id').eq('user_id',user.id).eq('status','active').lte('starts_at',now).or('ends_at.is.null,ends_at.gt.'+now),
    s.from('ec_learner_preferences').select('goal').eq('user_id',user.id).maybeSingle(),
    s.from('ec_study_tasks').select('id,title,due_on,done').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100),
-   s.from('ec_free_study_progress').select('lesson').eq('user_id',user.id)
+   s.from('ec_free_study_progress').select('lesson,completed_at').eq('user_id',user.id)
   ]);
   view.unavailable=[mr,rr,ar,er,pr,tr,lr].some(x=>!!x.error);
   if(!pr.error)view.goal=pr.data?.goal||'other';
   if(!tr.error)view.tasks=tr.data||[];
-  if(!lr.error)view.completed=(lr.data||[]).map(x=>x.lesson);
+  if(!lr.error){
+    view.completed=(lr.data||[]).map(x=>x.lesson);
+    view.completedActivity=(lr.data||[]).map(x=>({lesson:x.lesson,completedAt:x.completed_at}));
+   }
   if(mr.error||rr.error||ar.error)return view;
 
   const orgs=(mr.data||[]).map(m=>({
