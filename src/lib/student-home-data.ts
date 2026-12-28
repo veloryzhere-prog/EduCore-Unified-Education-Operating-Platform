@@ -5,7 +5,7 @@ import {requiresMfa} from '@/lib/workspaces.mjs';
 import {scopedLink} from '@/lib/os-registry.mjs';
 
 type Batch={id:string;org_id:string;title:string};
-type Class={id:string;org_id:string;batch_id:string;title:string;starts_at:string;ends_at:string};
+type Class={id:string;org_id:string;batch_id:string;title:string;starts_at:string;ends_at:string;meeting_url?:string|null};
 type Task={id:string;title:string;due_on:string|null;done:boolean};
 type Announcement={id:string;org_id:string;title:string;body:string;created_at:string};
 
@@ -96,7 +96,7 @@ export const studentHomeData=cache(async function():Promise<StudentData|null>{
   if(!view.batches.length)return view;
 
   const cr=await s.from('ec_class_sessions')
-   .select('id,org_id,batch_id,title,starts_at,ends_at')
+   .select('id,org_id,batch_id,title,starts_at,ends_at,meeting_url')
    .in('batch_id',view.batches.map(b=>b.id))
    .eq('published',true)
    .gte('ends_at',now)
