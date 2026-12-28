@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowRight,BookOpen,GraduationCap,ShieldCheck,Info,ClipboardList,CheckCircle2} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,BookOpen,GraduationCap,ShieldCheck,Info,ClipboardList,CheckCircle2} from 'lucide-react';
 import {admissionAction} from '@/app/admissions/actions';
 import {ActionButton} from '@/components/academic/action-button';
 import {notFound} from 'next/navigation';
@@ -21,44 +21,17 @@ export default async function Course({params}:{params:Promise<{id:string}>}){
   {title:'Submit an admission request',detail:'The institution receives your request for review.'},
   {title:'Wait for an institution decision',detail:'Course access is granted only after the institution confirms eligibility.'}
  ];
- return <BoltShell><main className="p1-public-page p1-detail-page p1-course-detail">
-  <div className="p1-public-inner">
-   <nav className="p1-breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/courses">Courses</Link><span>/</span><span aria-current="page">{c.title}</span></nav>
-   <header className="p1-page-intro"><div><span className="p1-eyebrow">PROGRAMME OVERVIEW</span><h1>Understand the course before you apply.</h1><p>Review the published information and follow the institution’s admission process. Submitting a request does not automatically enrol you.</p></div><aside className="p1-intro-aside"><strong><ShieldCheck size={15}/> Institution reviewed</strong><span>Course access is confirmed by the institution—not by this page.</span></aside></header>
-   <div className="p1-detail-grid">
-    <div className="p1-detail-main">
-     <section className="p1-programme-hero">
-      <div className="p1-programme-symbol"><GraduationCap size={30}/></div>
-      <span className="p1-programme-kicker">{goalName(c.goal)} <span aria-hidden="true">/</span> PUBLISHED PROGRAMME</span>
-      <h2>{c.title}</h2>
-      <p>{c.description||'The academic team has not published a course description yet. Contact the institution for the current programme outline.'}</p>
-      <div className="p1-programme-facts"><span><CheckCircle2 size={14}/> Published listing</span><span><ShieldCheck size={14}/> Reviewed admission</span></div>
-     </section>
-     <nav className="p1-detail-tabs" aria-label="Course information"><a href="#overview">Overview</a><a href="#admission">Admission process</a><a href="#faq">Questions</a></nav>
-     <section id="overview" className="p1-detail-panel">
-      <header><span className="p1-section-kicker">01 / COURSE INFORMATION</span><h2>About this course</h2></header>
-      <div className="p1-detail-prose"><p>{c.description||'More course details will be provided by the academic team.'}</p></div>
-     </section>
-     <section id="admission" className="p1-detail-panel">
-      <header><span className="p1-section-kicker">02 / WHAT HAPPENS NEXT</span><h2>Admission process</h2><p>Three clear steps from request to institution confirmation.</p></header>
-      <ol className="p1-admission-steps">{steps.map((step,index)=><li key={step.title}><span className="p1-step-number">{String(index+1).padStart(2,'0')}</span><div><strong>{step.title}</strong><p>{step.detail}</p></div></li>)}</ol>
-     </section>
-     <section id="faq" className="p1-detail-panel">
-      <header><span className="p1-section-kicker">03 / CLARITY FIRST</span><h2>Frequently asked questions</h2></header>
-      {[['Does submitting a request enrol me?','No. Your request must be reviewed before course access can be granted.'],['Is payment collected here?','No payment is created by submitting an admission request.'],['Where can I check my application?','Sign in and open My applications to review your application status.']].map(([question,answer])=><details className="p1-faq-row" key={question}><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}
-     </section>
-    </div>
-    <aside className="p1-detail-aside p1-course-apply" aria-label="Course application">
-     <span className="p1-aside-icon"><ClipboardList size={22}/></span>
-     <span className="p1-section-kicker">YOUR NEXT STEP</span>
-     <h2>Request course admission</h2>
-     <p>Send a request to the institution. You can track its status from your applications page.</p>
-     <div className="p1-assurance-note"><Info size={17}/><span>No payment or enrolment is created by submitting this request.</span></div>
-     {user?<><form action={admissionAction}><input type="hidden" name="op" value="apply"/><input type="hidden" name="id" value={c.id}/><ActionButton className="p1-primary" pending="Submitting request…">Request admission <ArrowRight size={16}/></ActionButton></form><Link href="/admissions" className="p1-secondary">View my applications</Link></>:<Link className="p1-primary" href="/auth">Sign in to apply <ArrowRight size={16}/></Link>}
-     <p className="p1-aside-footnote"><ShieldCheck size={15}/> Access is granted only after institution approval.</p>
-     <Link href="/help#access" className="p1-help-link">How course access works <ArrowRight size={13}/></Link>
-    </aside>
-   </div>
+ return <div className="ec-v2-detail-page">
+  <div className="ec-v2-public-breadcrumb"><Link href="/">HOME</Link><span>/</span><Link href="/courses">COURSES</Link><span>/</span><span>{c.title.toUpperCase()}</span></div>
+  <header className="ec-v2-detail-intro"><div><span className="ec-v2-eyebrow">PROGRAMME OVERVIEW / {goalName(c.goal).toUpperCase()}</span><h1>A clear path<br/><em>starts with context.</em></h1><p>Review the published information, understand the admission process and decide whether this programme fits your next milestone.</p></div><div className="ec-v2-detail-stamp"><ShieldCheck size={20}/><strong>Institution reviewed</strong><span>Admission and classroom access are confirmed by the institution.</span></div></header>
+  <div className="ec-v2-detail-layout">
+   <main className="ec-v2-detail-main">
+    <section className="ec-v2-programme-banner"><span>EDUCORE / PUBLISHED PROGRAMME</span><div className="ec-v2-programme-mark"><GraduationCap size={34}/></div><small>{goalName(c.goal)}</small><h2>{c.title}</h2><p>{c.description||'The academic team has not published a course description yet. Contact the institution for the current programme outline.'}</p><div className="ec-v2-programme-foot"><span><CheckCircle2 size={14}/> Published listing</span><span><ShieldCheck size={14}/> Institution reviewed</span><span><BookOpen size={14}/> Programme details</span></div></section>
+    <section className="ec-v2-detail-section" id="overview"><header><span>01 / COURSE INFORMATION</span><h2>About this course</h2></header><p>{c.description||'More course details will be provided by the academic team.'}</p></section>
+    <section className="ec-v2-detail-section" id="admission"><header><span>02 / WHAT HAPPENS NEXT</span><h2>The admission process</h2><p>Three clear steps from your request to an institution decision.</p></header><ol className="ec-v2-admission-list">{steps.map((step,index)=><li key={step.title}><span>{String(index+1).padStart(2,'0')}</span><div><strong>{step.title}</strong><p>{step.detail}</p></div><ArrowUpRight size={16}/></li>)}</ol></section>
+    <section className="ec-v2-detail-section" id="faq"><header><span>03 / CLARITY FIRST</span><h2>Common questions</h2></header>{[['Does submitting a request enrol me?','No. Your request must be reviewed before course access can be granted.'],['Is payment collected here?','No payment is created by submitting an admission request.'],['Where can I check my application?','Sign in and open My applications to review your application status.']].map(([question,answer])=><details className="ec-v2-faq" key={question}><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</section>
+   </main>
+   <aside className="ec-v2-admission-aside"><span className="ec-v2-eyebrow">YOUR NEXT STEP / APPLY</span><span className="ec-v2-admission-icon"><ClipboardList size={22}/></span><h2>Request course admission.</h2><p>Send a request to the institution. You can track its status from your applications page.</p><div className="ec-v2-notice"><Info size={17}/><span>No payment or enrolment is created by submitting this request.</span></div>{user?<><form action={admissionAction}><input type="hidden" name="op" value="apply"/><input type="hidden" name="id" value={c.id}/><ActionButton className="ec-v2-button ec-v2-button-dark" pending="Submitting request…">Request admission <ArrowRight size={16}/></ActionButton></form><Link href="/admissions" className="ec-v2-secondary-button">View my applications <ArrowUpRight size={15}/></Link></>:<Link className="ec-v2-button ec-v2-button-dark" href="/auth">Sign in to apply <ArrowRight size={16}/></Link>}<small className="ec-v2-assurance"><ShieldCheck size={14}/> Access is granted only after institution approval.</small><Link href="/help#access" className="ec-v2-aside-link">How course access works <ArrowUpRight size={14}/></Link></aside>
   </div>
- </main></BoltShell>;
+ </div>;
 }
