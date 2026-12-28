@@ -428,3 +428,66 @@
 @media(max-width:1000px){.ec-campusly .ec-planner-reference-grid{grid-template-columns:minmax(0,1fr) 260px}.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>.blank,.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>a.date{min-height:57px}}
 @media(max-width:760px){.ec-campusly .ec-planner-reference-grid{grid-template-columns:1fr}.ec-campusly .ec-planner-reference-side{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-campusly .ec-planner-quick-card{grid-column:1/-1}}
 @media(max-width:560px){.ec-campusly .ec-planner-reference-side{grid-template-columns:1fr}.ec-campusly .ec-planner-quick-card{grid-column:auto}.ec-campusly .ec-planner-calendar-primary{padding:12px}.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>.blank,.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>a.date{min-height:42px;padding:6px}.ec-campusly .ec-planner-selected-date{align-items:flex-start;flex-direction:column}}
+
+
+/* LearnAI Progress reference: one truthful learning trend, active courses, badges and certificates. */
+.ec-campusly .ec-progress-reference{gap:14px}
+.ec-campusly .ec-progress-reference-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.ec-campusly .ec-progress-reference-heading h1{margin:0;color:#303a34;font-size:27px;letter-spacing:-.04em}
+.ec-campusly .ec-progress-reference-heading p{margin:5px 0 0;color:#8b928c;font-size:11px}
+.ec-campusly .ec-progress-reference-heading .crumb{font-size:9px;letter-spacing:.08em}
+.ec-campusly .ec-progress-total{display:grid;justify-items:end;gap:1px}
+.ec-campusly .ec-progress-total strong{color:#465c50;font-size:31px;line-height:1}
+.ec-campusly .ec-progress-total span{color:#8b948d;font-size:9px}
+.ec-campusly .ec-progress-reference-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.82fr);gap:13px;align-items:start}
+.ec-campusly .ec-progress-reference-main,.ec-campusly .ec-progress-reference-side{display:grid;gap:13px;min-width:0}
+.ec-campusly .ec-progress-reference .card{border-color:#e8eae6;border-radius:11px;background:#fff;box-shadow:none}
+.ec-campusly .ec-progress-reference-chart{padding:17px 18px}
+.ec-campusly .ec-progress-reference-chart>header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ec-campusly .ec-progress-reference-chart>header>div>span,.ec-campusly .ec-progress-course-spaces>header>div>span{color:#969c96;font-size:8px;font-weight:800;letter-spacing:.12em}
+.ec-campusly .ec-progress-reference-chart h2,.ec-campusly .ec-progress-course-spaces h2{margin:4px 0;color:#343d37;font-size:16px}
+.ec-campusly .ec-progress-reference-chart>header p{margin:3px 0 0;color:#919891;font-size:9px}
+.ec-campusly .ec-progress-chart-filter{padding:6px 9px;border:1px solid #e8ebe7;border-radius:7px;color:#7d867e;font-size:8px}
+.ec-campusly .ec-progress-chart-legend{display:flex;align-items:center;gap:6px;margin-top:14px;color:#909891;font-size:8px}
+.ec-campusly .ec-progress-chart-legend i{width:7px;height:7px;border-radius:50%;background:#efc65b}
+.ec-campusly .ec-progress-bars{height:190px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;align-items:end;margin-top:8px;padding:0 2px 22px;border-bottom:1px solid #eceeea;background:repeating-linear-gradient(to top,transparent 0,transparent 44px,#f0f1ee 45px,#f0f1ee 46px)}
+.ec-campusly .ec-progress-bar-column{height:100%;display:grid;grid-template-rows:minmax(0,1fr) 17px;gap:5px;align-items:end;min-width:0;text-align:center}
+.ec-campusly .ec-progress-bar-track{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.ec-campusly .ec-progress-bar-track i{width:min(26px,75%);min-height:3px;border-radius:5px 5px 2px 2px;background:#f1cd6c;transition:height .25s ease}
+.ec-campusly .ec-progress-bar-column:nth-child(3n) .ec-progress-bar-track i{background:#e8bd58}
+.ec-campusly .ec-progress-bar-track span{position:absolute;top:2px;color:#8c948d;font-size:7px}
+.ec-campusly .ec-progress-bar-column small{color:#929a93;font-size:7px}
+.ec-campusly .ec-progress-chart-empty{margin:6px 0 0;color:#919891;font-size:8px}
+.ec-campusly .ec-progress-course-spaces{padding:15px 17px}
+.ec-campusly .ec-progress-course-spaces>header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:7px}
+.ec-campusly .ec-progress-course-spaces>header>a{display:inline-flex;align-items:center;gap:4px;color:#8eaa87;font-size:8px;font-weight:750}
+.ec-campusly .ec-progress-course-spaces article{display:grid;grid-template-columns:34px minmax(0,1fr) 22px;align-items:center;gap:9px;padding:10px 0;border-top:1px solid #eff0ed}
+.ec-campusly .ec-progress-course-spaces article>span{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#eff3e9;color:#7c9a71}
+.ec-campusly .ec-progress-course-spaces article>div{display:grid;gap:3px;min-width:0}
+.ec-campusly .ec-progress-course-spaces article strong{overflow:hidden;color:#414a43;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.ec-campusly .ec-progress-course-spaces article small{color:#969d96;font-size:8px}
+.ec-campusly .ec-progress-course-spaces article>a{display:grid;place-items:center;color:#8eaa87}
+.ec-campusly .ec-progress-subject-card{padding:15px}
+.ec-campusly .ec-progress-subject-card>header>span,.ec-campusly .ec-progress-card-eyebrow{color:#969d96;font-size:8px;font-weight:800;letter-spacing:.1em}
+.ec-campusly .ec-progress-subject-card>header h2,.ec-campusly .ec-progress-task-card h2,.ec-campusly .ec-progress-badges-card h2,.ec-campusly .ec-progress-certificates-card h2{margin:4px 0;color:#374139;font-size:14px}
+.ec-campusly .ec-progress-subject-card>header p,.ec-campusly .ec-progress-task-card p,.ec-campusly .ec-progress-badges-card p,.ec-campusly .ec-progress-certificates-card p{margin:4px 0 10px;color:#8e968f;font-size:8px;line-height:1.55}
+.ec-campusly .ec-progress-subject-list{display:grid}
+.ec-campusly .ec-progress-subject-list article{display:grid;grid-template-columns:minmax(0,1fr) 37px;gap:6px;padding:9px 0;border-top:1px solid #f0f1ee}
+.ec-campusly .ec-progress-subject-list article>div:first-child{display:flex;justify-content:space-between;gap:7px;grid-column:1/-1}
+.ec-campusly .ec-progress-subject-list strong{color:#465047;font-size:9px}
+.ec-campusly .ec-progress-subject-list small{color:#a0a69f;font-size:8px}
+.ec-campusly .ec-progress-subject-list b{color:#829b77;font-size:8px;text-align:right}
+.ec-campusly .ec-progress-subject-track{height:5px;overflow:hidden;border-radius:99px;background:#eff1ed}
+.ec-campusly .ec-progress-subject-track i{display:block;height:100%;border-radius:99px;background:#a8bf9c}
+.ec-campusly .ec-progress-inline-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;color:#7f9b76!important;font-size:8px;font-weight:800}
+.ec-campusly .ec-progress-task-card{padding:15px}
+.ec-campusly .ec-progress-mini-icon{display:grid;place-items:center;width:34px;height:34px;margin-bottom:9px;border-radius:9px;background:#f1edf9;color:#8d7ac4}
+.ec-campusly .ec-progress-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.ec-campusly .ec-progress-badges-card,.ec-campusly .ec-progress-certificates-card{display:flex;align-items:center;gap:13px;padding:17px}
+.ec-campusly .ec-progress-feature-icon{width:55px;height:55px;display:grid;place-items:center;flex:none;border-radius:14px}
+.ec-campusly .ec-progress-feature-icon.honey{background:#fff5d9;color:#c79b40}
+.ec-campusly .ec-progress-feature-icon.sage{background:#edf3e9;color:#7d9a73}
+.ec-campusly .ec-progress-badges-card h2,.ec-campusly .ec-progress-certificates-card h2{margin:4px 0}
+.ec-campusly .ec-progress-badges-card p,.ec-campusly .ec-progress-certificates-card p{margin:3px 0}
+@media(max-width:920px){.ec-campusly .ec-progress-reference-grid{grid-template-columns:1fr}.ec-campusly .ec-progress-reference-side{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.ec-campusly .ec-progress-reference-side,.ec-campusly .ec-progress-bottom-grid{grid-template-columns:1fr}.ec-campusly .ec-progress-bars{gap:4px;height:150px}.ec-campusly .ec-progress-bar-column small{font-size:6px}.ec-campusly .ec-progress-badges-card,.ec-campusly .ec-progress-certificates-card{align-items:flex-start}}
