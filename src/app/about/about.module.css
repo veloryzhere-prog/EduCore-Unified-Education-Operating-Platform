@@ -41,7 +41,7 @@
 .previewBrand{display:flex;align-items:center;gap:7px;color:#34434e;font-size:12px;letter-spacing:-.04em}
 .previewBrandMark{width:22px;height:22px;display:grid;place-items:center;border-radius:5px;background:var(--accent);color:#fff;font-size:11px;font-weight:800}
 .previewSearch{width:min(230px,42%);height:27px;display:flex;align-items:center;gap:7px;padding:0 8px;border:1px solid #e9edef;border-radius:4px;color:#99a4aa;font-size:9px}
-.previewSearch kbd{margin-left:auto;padding:2px 4px;border:1px solid #e8edef;border-radius:3px;color:#8d999f;font:8px inherit}
+.previewSearch kbd{margin-left:auto;padding:2px 4px;border:1px solid #e8edef;border-radius:3px;color:#8d999f;font-size:8px;font-family:inherit}
 .previewProfile{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#edf4f1;color:var(--accent);font-size:8px;font-weight:800}
 .previewBody{min-height:345px;display:grid;grid-template-columns:143px minmax(0,1fr);background:#fbfcfc}
 .previewSidebar{display:flex;flex-direction:column;gap:5px;padding:21px 10px 13px;border-right:1px solid #edf0f1;background:#fff}
