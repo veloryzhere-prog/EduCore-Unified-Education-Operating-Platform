@@ -22,5 +22,5 @@ test('EduCore V2 semantic tokens and active global stylesheet are installed',()=
  assert.match(css,/--ev-ember:#fa6946/);
  assert.match(css,/--ev-ink:#17181e/);
  assert.match(layout,/educore-v2\.css/);
- assert.match(layout,/@fontsource-variable\\/inter/);
+ assert.ok(layout.includes('@fontsource-variable/inter'));
 });
