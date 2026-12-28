@@ -33,5 +33,7 @@ export async function deletePersonalNote(id:string):Promise<{ok:boolean}>{
  if(authError||!user)return {ok:false};
  const {data,error}=await supabase.from('ec_personal_notes').delete()
   .eq('id',id).eq('user_id',user.id).select('id').maybeSingle();
- return {ok:!error&&!!data};
+ // A note that was created and deleted before its first sync has no cloud row.
+ // With the authenticated user filter, no visible row is a safe idempotent delete.
+ return {ok:!error};
 }
