@@ -23,7 +23,7 @@ type Module={
 const modules:Module[]=[
  {title:'Question bank',description:'Build a focused set by subject, chapter and difficulty.',href:'/question-bank',group:'Practice',tag:'BUILD A SET',icon:Search,count:'FILTERABLE QUESTIONS'},
  {title:'Daily practice',description:'Work through chapter-sized practice sets at your own pace.',href:'/dpp',group:'Practice',tag:'CHAPTER BASED',icon:ClipboardList,count:'CHAPTER PRACTICE'},
- {title:'Exam-style papers',description:'Try original EduCore sample questions inspired by common exam formats.',href:'/pyqs',group:'Practice',tag:'ORIGINAL SAMPLES',icon:FileText,count:'NOT PAST PAPERS'},
+ {title:'Previous-year papers',description:'Find institution-published papers and exam resources when your batch has access to them.',href:'/pyqs',group:'Practice',tag:'PUBLISHED RESOURCES',icon:FileText,count:'INSTITUTION UPLOADS'},
  {title:'Custom practice',description:'Choose how many questions to attempt and start a focused session.',href:'/question-bank',group:'Practice',tag:'YOUR SESSION',icon:Target,count:'5 · 10 · 20 · 30 QUESTIONS'},
  {title:'Flashcards',description:'Recall a concept, reveal the answer and mark what you know.',href:'/flashcards',group:'Revision',tag:'ACTIVE RECALL',icon:BrainCircuit,count:'SAMPLE DECKS'},
  {title:'Mistake notebook',description:'Revisit questions you most recently answered incorrectly.',href:'/mistakes',group:'Revision',tag:'REVIEW QUEUE',icon:RotateCcw,count:'YOUR RECENT MISTAKES'},
@@ -60,7 +60,7 @@ export function StudentPracticeHub(){
  const filtered=useMemo(()=>modules.filter(item=>
   (group==='All'||item.group===group)&&
   (item.title+' '+item.description+' '+item.tag).toLowerCase().includes(query.trim().toLowerCase())
- ),[group,subject,query]);
+ ),[group,query]);
  const practiceCount=questions.length;
  const lessonCount=lessons.length;
  const subjectCounts=subjects.map(name=>({name,count:questions.filter(item=>item.subject===name).length}));
