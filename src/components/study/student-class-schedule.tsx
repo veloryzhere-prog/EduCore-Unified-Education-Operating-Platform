@@ -4,14 +4,15 @@ import {StudyFrame} from './studio';
 import type {StudentData} from '@/lib/student-home-data';
 function date(value:string){return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(new Date(value))}
 function time(value:string){return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'}).format(new Date(value))}
-export function StudentClassSchedule({data,email,batchId}:{data:StudentData;email?:string;batchId?:string}){
- const batch=data.batches.find(item=>item.id===batchId)||data.batches[0];
+export function StudentClassSchedule({data,email,batchId,orgId}:{data:StudentData;email?:string;batchId?:string;orgId?:string}){
+ const scoped=data.batches.filter(item=>!orgId||item.org_id===orgId);
+ const batch=scoped.find(item=>item.id===batchId)||scoped[0];
  const classes=data.classes.filter(item=>!batch||item.batch_id===batch.id);
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const todayClasses=classes.filter(item=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(item.starts_at))===today);
  return <StudyFrame email={email} active="classes"><div className="ec-campusly-page ec-student-class-schedule">
   <header className="ph"><div><div className="crumb">LEARNING <span aria-hidden="true">/</span> CLASS SCHEDULE</div><h1>Class schedule</h1><p>Your upcoming published lessons, class times and meeting links.</p></div><div className="row"><Link href="/calendar" className="btn"><CalendarDays className="i"/> Academic calendar</Link><Link href="/my-batches" className="btn"><ArrowUpRight className="i"/> My courses</Link></div></header>
-  {data.batches.length>1&&<form action="/classes" method="get" className="ec-cp-batch-select"><label htmlFor="student-class-batch">Course</label><select name="batch" id="student-class-batch" defaultValue={batch?.id||''}>{data.batches.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><button className="btn" type="submit">Show schedule</button></form>}
+  {scoped.length>1&&<form action="/classes" method="get" className="ec-cp-batch-select"><label htmlFor="student-class-batch">Course</label><select name="batch" id="student-class-batch" defaultValue={batch?.id||''}>{scoped.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><button className="btn" type="submit">Show schedule</button></form>}
   {data.unavailable&&<p className="ec-cp-warning" role="status">Some course records could not be refreshed.</p>}
   <section className="g g3">
    <article className="card kpi"><span className="l"><CalendarDays className="i"/> Upcoming sessions</span><span className="v">{classes.length}</span><span className="d">Published classes in this course</span></article>
