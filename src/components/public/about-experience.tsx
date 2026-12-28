@@ -3,7 +3,7 @@
 import {useEffect,useRef,type CSSProperties,type ReactNode} from 'react';
 import {
   ArrowDown,ArrowUpRight,BookOpen,Check,ClipboardCheck,GraduationCap,
-  Instagram,MessageCircle,NotebookPen,Play,Target,Users
+  Camera,MessageCircle,NotebookPen,Play,Target,Users
 } from 'lucide-react';
 import styles from '@/app/about/about.module.css';
 
@@ -214,7 +214,7 @@ export function AboutExperience(){
       <div className={styles.footerSocial}>
         <span>THE PROFILE SHARED FOR EDUCORE</span>
         <a href="https://www.instagram.com/rahuldev.educore/" target="_blank" rel="noreferrer noopener" aria-label="Open Rahul Dev EduCore Instagram profile">
-          <Instagram size={16}/><b>@rahuldev.educore</b><ArrowUpRight size={14}/>
+          <Camera size={16}/><b>@rahuldev.educore</b><ArrowUpRight size={14}/>
         </a>
       </div>
       <p className={styles.copyright}>© EduCore. A connected learning experience.</p>
