@@ -96,3 +96,17 @@ test('P3 My Doubts uses institution-scoped discussion data for signed-in student
  assert.ok(action.includes('ec_discussions')&&action.includes("op==='lock'"));
  assert.ok(hub.includes('No active course')&&hub.includes('do not post personal or sensitive details'));
 });
+
+
+test('P3 My Doubts actions preserve author-only filtering through create and reply redirects',()=>{
+ const page=read('src/app/discussions/page.tsx');
+ const actions=read('src/app/discussions/actions.ts');
+ const hub=read('src/components/study/student-doubts-hub.tsx');
+ assert.ok(page.includes("mine=q.mine==='1'")&&page.includes('thread.author_id===user.id'));
+ assert.ok(page.includes("mine:mine?'1':undefined")&&page.includes('Questions you started in this course'));
+ assert.ok(actions.includes("val(f,'mine')==='1'?'&mine=1':''"));
+ assert.ok(actions.includes("+batch+mine+'&notice='"));
+ assert.ok(page.includes("name=\"mine\" value=\"1\"" )===false);
+ assert.ok(page.includes("name=\"mine\" value=\"1\"" )===false);
+ assert.ok(hub.includes("&mine=1&compose=1#new-thread"));
+});
