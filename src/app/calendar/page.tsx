@@ -1,4 +1,7 @@
 import {redirect} from 'next/navigation';
+import {uiSession} from '@/lib/ui-session';
+import {studentHomeData} from '@/lib/student-home-data';
+import {StudentAcademicCalendar} from '@/components/study/student-academic-calendar';
 import {ArrowRight,CalendarDays,ClipboardCheck,FileText} from 'lucide-react';
 import Link from 'next/link';
 import {academicContext} from '@/lib/academic/context';
@@ -7,7 +10,9 @@ import {WorkspaceFrame} from '@/components/academic/workspace-frame';
 export const dynamic='force-dynamic';
 export default async function CalendarPage({searchParams}:{searchParams:Promise<{org?:string;batch?:string}>}){
  const q=await searchParams;
- if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1'&&!q.org&&!q.batch)redirect('/events');
+ const [session,studentData]=await Promise.all([uiSession(),studentHomeData()]);
+ const enrolledBatch=studentData?.batches.find(item=>(!q.org||item.org_id===q.org)&&(!q.batch||item.id===q.batch));
+ if(session.signedIn&&studentData&&(!q.org&&!q.batch||!!enrolledBatch))return <StudentAcademicCalendar query={{batch:q.batch}}/>;
  const {supabase,org,admin,manage,batches,batch,home,name}=await academicContext(q);
  if(!batch)return <WorkspaceFrame name={name} org={org.id} batches={batches} active="/calendar" title="Academic calendar" description="Choose an authorised course to view its published timetable." home={home} staff={manage} admin={admin}><div className="ec-campusly-page"><header className="ph"><div><div className="crumb">STUDY <span aria-hidden="true">/</span> CALENDAR</div><h1>Academic calendar</h1><p>Choose an authorised course to see its published classes, examinations and deadlines.</p></div></header><section className="card ec-cp-empty"><strong>No authorised course selected.</strong><p>Your academic calendar is connected to your active course enrolments.</p><Link className="btn pri" href="/my-batches">View my courses <ArrowRight className="i"/></Link></section></div></WorkspaceFrame>;
  const [exams,assignments,classes]=await Promise.all([
