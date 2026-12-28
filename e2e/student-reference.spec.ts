@@ -358,3 +358,22 @@ test('P4 More hub connects progress, records and personal account destinations',
  await expect(page.locator('.ec-cp-mobile-links a')).toHaveText(['Home','Learn','Practice','Ask','More']);
  await page.screenshot({path:testInfo.outputPath('p4-more-mobile.png'),fullPage:true});
 });
+
+
+test('Community hub routes students to authorized course discussion boards',async({page},testInfo)=>{
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto('/qa/community');
+ const hub=page.locator('[data-student-hub="community"]');
+ await expect(hub).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Learn together, course by course.'})).toBeVisible();
+ await expect(hub.locator('.ec-student-community-card')).toHaveCount(2);
+ await expect(hub.locator('.ec-student-community-card').first()).toContainText('JEE Target 2027');
+ await expect(hub.locator('.ec-student-community-card').first().locator('a')).toHaveAttribute('href',/discussions\?org=.*&batch=/);
+ await expect(hub).toContainText('Institution-scoped');
+ await page.screenshot({path:testInfo.outputPath('p3-community-desktop.png'),fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/community');
+ await expect(page.locator('.ec-student-community-card')).toHaveCount(2);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ await page.screenshot({path:testInfo.outputPath('p3-community-mobile.png'),fullPage:true});
+});
