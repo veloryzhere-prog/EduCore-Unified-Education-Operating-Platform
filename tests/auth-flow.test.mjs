@@ -202,7 +202,7 @@ test('recorded lectures, mock tests and live classes contain no demo fallback',(
   assert.ok(!live.includes('Newton’s laws — sample classroom'));
   assert.ok(livePreview.includes("redirect('/live')"));
   assert.ok(studentShell.includes("lectures:'videos'")&&studentShell.includes("'video-lectures':'videos'"),'recorded lessons remain available through the Video Guides destination');
-  assert.ok(studentShell.includes("'mock-tests':'practice'")&&studentShell.includes("live:'schedule'"),'tests and live classes map to their dedicated destinations');
+  assert.ok(studentShell.includes("'mock-tests':'tests'")&&studentShell.includes("live:'classes'"),'tests and live classes map to their dedicated destinations');
   assert.ok(home.includes('data-reference-region="schedule-calendar"'));
   assert.ok(!home.includes('RecentLecture'));
   assert.ok(!classes.includes('EDUCORE_LIVE_STUDENT_DATA'));
