@@ -1,28 +1,31 @@
 import Link from 'next/link';
-import {ArrowRight,BookOpen,CalendarDays,GraduationCap,Video,FileText,ClipboardList} from 'lucide-react';
-import {AcademicHub} from '@/components/study/academic-library';
+import {Search,BookOpen,FileText,ClipboardList,Video,Calculator,ArrowUpRight,ArrowRight,GraduationCap} from 'lucide-react';
 import {StudyFrame} from '@/components/study/studio';
-import {serverClient} from '@/lib/supabase/server';
+import {books,subjects} from '@/lib/academic-demo';
+import {lessons} from '@/lib/study/lessons.mjs';
 export const dynamic='force-dynamic';
-type Batch={id:string;slug:string;title:string;category:string|null;description:string|null;price_paise:number|null;starts_on:string|null};
-function price(value:number|null){return value===null?'Price on request':value===0?'Free':'₹'+(value/100).toLocaleString('en-IN',{maximumFractionDigits:0})}
-export default async function Page({searchParams}:{searchParams:Promise<{q?:string}>}){
- const params=await searchParams,s=await serverClient();
- const {data:rows,error}=await s.from('ec_batch_listings').select('id,slug,title,category,description,price_paise,starts_on').eq('published',true).order('starts_on').limit(100);
- const batches=(rows||[]) as Batch[],query=(params.q||'').trim().toLowerCase();
- const shown=batches.filter(b=>!query||[b.title,b.category,b.description].join(' ').toLowerCase().includes(query));
- return <StudyFrame active="library"><div className="ec-filko-page ec-filko-library">
-  <header className="ec-filko-library-heading"><div><span className="ec-planner-section-kicker">LEARN · DISCOVER · GROW</span><h1>Digital Library</h1><p>Explore learning batches, recorded lessons, books and practice resources in one place.</p></div><span className="ec-filko-library-count"><GraduationCap size={19}/><strong>{batches.length}</strong><small>published batches</small></span></header>
-  <section className="ec-filko-library-hero"><div><span className="ec-filko-library-kicker">FIND YOUR NEXT CLASS</span><h2>Make your next<br/><em>big move.</em></h2><p>Compare available batches, explore the syllabus and choose a learning path that fits your goals.</p><form action="/library" className="ec-filko-library-search"><BookOpen size={16}/><input name="q" type="search" defaultValue={params.q||''} placeholder="Search courses, subjects and batches"/><button type="submit">Search</button></form></div><div className="ec-filko-library-hero-art" aria-hidden="true"><span className="orbit"/><span className="orbit orbit-two"/><span className="hero-book"><BookOpen size={44}/></span><span className="hero-cap"><GraduationCap size={30}/></span><span className="hero-star">✳</span></div></section>
-  <section className="ec-filko-catalog-section"><header className="ec-filko-catalog-heading"><div><span className="ec-planner-section-kicker">EXPLORE BATCHES</span><h2>Find the right batch</h2><p>Published courses from your connected institutions.</p></div><span>{shown.length} available</span></header>
-   {error?<div className="ec-filko-library-empty"><strong>Batch catalogue temporarily unavailable</strong><p>Browse your study resources below while the catalogue reconnects.</p></div>:shown.length?<div className="ec-filko-batch-grid">{shown.map((batch,i)=><article className={'ec-filko-batch-card batch-tone-'+(i%4)} key={batch.id}><div className="ec-filko-batch-art"><span>{batch.category||'STUDY BATCH'}</span><GraduationCap size={39}/><b>{String(i+1).padStart(2,'0')}</b></div><div className="ec-filko-batch-copy"><span className="ec-filko-batch-eyebrow">EDUCORE COURSE</span><h3>{batch.title}</h3><p>{batch.description||'Explore the course syllabus, schedule and learning outcomes.'}</p><div className="ec-filko-batch-meta"><span><CalendarDays size={13}/> {batch.starts_on?new Date(batch.starts_on).toLocaleDateString('en-IN'):'Flexible start'}</span></div><footer><strong>{price(batch.price_paise)}</strong><Link href={'/batches/'+batch.slug}>Explore batch <ArrowRight size={14}/></Link></footer></div></article>)}</div>:<div className="ec-filko-library-empty"><BookOpen size={24}/><strong>No published batches yet</strong><p>Your institution's published batches will appear here. Browse self-study resources below.</p><Link href="/my-batches">View my courses <ArrowRight size={14}/></Link></div>}
+const resources=[
+ {title:'Notes',description:'Chapter-wise notes and study material',href:'/notes',icon:FileText,meta:'STUDY MATERIAL'},
+ {title:'Daily practice',description:'Practice questions organised by chapter',href:'/dpp',icon:ClipboardList,meta:'DPP'},
+ {title:'Test series',description:'Assess your preparation with tests',href:'/tests',icon:GraduationCap,meta:'ASSESSMENTS'},
+ {title:'Video lectures',description:'Watch recorded lessons and explanations',href:'/video-lectures',icon:Video,meta:'LECTURES'},
+ {title:'Formula sheets',description:'Quick-reference formulas for revision',href:'/formula-sheets',icon:Calculator,meta:'REVISION'},
+];
+export default async function Library({searchParams}:{searchParams:Promise<{q?:string;subject?:string}>}){
+ const params=await searchParams;
+ const query=(params.q||'').trim().toLowerCase();
+ const subject=params.subject||'All';
+ const filteredBooks=books.filter((book:any)=>(subject==='All'||book.subject===subject)&&(!query||(book.title+' '+book.subject).toLowerCase().includes(query)));
+ const filteredLessons=lessons.filter((lesson:any)=>(subject==='All'||lesson.subject===subject)&&(!query||(lesson.title+' '+lesson.subject).toLowerCase().includes(query)));
+ return <StudyFrame active="library"><div className="ec-pw-library">
+  <header className="ec-pw-library-head"><div><span className="ec-pw-library-kicker">STUDY MATERIAL</span><h1>Library</h1><p>Find your notes, practice sets, tests and recorded lessons in one place.</p></div><div className="ec-pw-library-count"><BookOpen size={18}/><strong>{books.length+lessons.length}</strong><span>learning resources</span></div></header>
+  <section className="ec-pw-library-search-panel">
+   <div><span className="ec-pw-library-kicker">YOUR STUDY SPACE</span><h2>What would you like to study?</h2><p>Search by subject, chapter or resource title.</p></div>
+   <form action="/library" method="get" className="ec-pw-library-search"><Search size={19}/><input aria-label="Search library resources" name="q" type="search" defaultValue={params.q||''} placeholder="Search notes, books, chapters and topics"/><button type="submit">Search</button></form>
   </section>
-  <section className="ec-filko-resource-section"><header><div><span className="ec-planner-section-kicker">YOUR STUDY TOOLKIT</span><h2>Browse resources</h2><p>Quick access to the resources already available in EduCore.</p></div></header><div className="ec-filko-resource-tools">
-   <Link href="/video-lectures"><span><Video size={17}/></span><strong>Video guides</strong><small>Recorded lessons</small><ArrowRight size={13}/></Link>
-   <Link href="/notes"><span><FileText size={17}/></span><strong>Notes</strong><small>Chapter-wise notes</small><ArrowRight size={13}/></Link>
-   <Link href="/practice"><span><ClipboardList size={17}/></span><strong>Practice</strong><small>Question practice</small><ArrowRight size={13}/></Link>
-   <Link href="/formula-sheets"><span><BookOpen size={17}/></span><strong>Formula sheets</strong><small>Quick revision</small><ArrowRight size={13}/></Link>
-  </div></section>
-  <section className="ec-filko-free-library"><header><div><span className="ec-planner-section-kicker">SELF-PACED LEARNING</span><h2>Digital study collections</h2><p>Continue with books, questions and revision tools in your library.</p></div><Link href="/books">Open books <ArrowRight size={14}/></Link></header><AcademicHub initialQuery={params.q||''}/></section>
+  <nav className="ec-pw-library-subjects" aria-label="Filter by subject">{['All',...subjects].map(item=><Link key={item} aria-current={subject===item?'page':undefined} href={'/library?subject='+encodeURIComponent(item)+(query?'&q='+encodeURIComponent(query):'')}>{item}</Link>)}</nav>
+  <section className="ec-pw-library-section"><header><div><span className="ec-pw-library-kicker">QUICK ACCESS</span><h2>Study resources</h2></div></header><div className="ec-pw-library-tools">{resources.map(({title,description,href,icon:Icon,meta})=><Link href={href} key={href} className="ec-pw-library-tool"><span className="ec-pw-library-tool-icon"><Icon size={21}/></span><span className="ec-pw-library-tool-meta">{meta}</span><strong>{title}</strong><small>{description}</small><ArrowUpRight size={17} className="ec-pw-library-tool-arrow"/></Link>)}</div></section>
+  <section className="ec-pw-library-section"><header><div><span className="ec-pw-library-kicker">DIGITAL BOOKS</span><h2>Explore your books</h2><p>{filteredBooks.length} collections</p></div><Link href="/books">View all books <ArrowRight size={15}/></Link></header><div className="ec-pw-library-books">{filteredBooks.map((book:any,index:number)=><Link className="ec-pw-library-book" href={'/books/'+book.id} key={book.id}><span className={'ec-pw-library-book-cover cover-'+(index%4)}><BookOpen size={25}/><small>EDUCORE STUDY MODULE</small><strong>{book.title}</strong><em>{book.subject}</em></span><span className="ec-pw-library-book-info"><strong>{book.title}</strong><small>{book.subject} · {book.lessons.length} chapters</small></span></Link>)}</div></section>
+  <section className="ec-pw-library-section"><header><div><span className="ec-pw-library-kicker">CHAPTER RESOURCES</span><h2>Browse lessons and notes</h2><p>{filteredLessons.length} chapters available</p></div><Link href="/notes">All notes <ArrowRight size={15}/></Link></header><div className="ec-pw-library-chapters">{filteredLessons.slice(0,12).map((lesson:any)=><Link href={'/notes/'+lesson.id} key={lesson.id}><span><FileText size={17}/></span><span><strong>{lesson.title}</strong><small>{lesson.subject} · {lesson.minutes} min</small></span><ArrowUpRight size={16}/></Link>)}</div>{!filteredBooks.length&&!filteredLessons.length&&<p className="ec-pw-library-empty">No resources match this search. Try another subject or keyword.</p>}</section>
  </div></StudyFrame>;
 }
