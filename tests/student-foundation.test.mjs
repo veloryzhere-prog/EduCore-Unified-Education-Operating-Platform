@@ -15,7 +15,7 @@ test('student routes use one shared Dashboard sidebar component',()=>{
  assert.ok(sidebar.includes('action={signOut}'));
  assert.ok(!shell.includes('YOUR WORKSPACES'));
  assert.ok(nav.includes('aria-current={selected?\'page\':undefined}'));
- assert.ok(nav.includes('from \'motion/react\''));
+ assert.ok(nav.includes('ec-student-nav-link-content')&&!nav.includes('initial=')&&!nav.includes('animate='));
  assert.ok(shell.includes('ec-cp-nav-toggle')&&shell.includes('ec-cp-mobile-links'));
 });
 
