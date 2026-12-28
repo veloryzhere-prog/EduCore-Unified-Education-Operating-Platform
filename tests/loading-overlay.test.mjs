@@ -12,7 +12,8 @@ test('student page transitions use a compact pill over a softly blurred page',()
   const css=read('src/app/loading.css');
 
   assert.ok(layout.includes("import './loading.css';"));
-  assert.ok(loading.includes('LoadingScreen'));
+  assert.ok(loading.includes('return null'));
+  assert.ok(layout.includes('<RouteFeedback/>'));
   assert.ok(loader.includes('LoadingPill'));
   assert.ok(loader.includes("label = 'Loading your workspace'"));
   assert.ok(loader.includes("detail = 'Just a moment...'"));
@@ -22,6 +23,9 @@ test('student page transitions use a compact pill over a softly blurred page',()
   assert.ok(route.includes("setPending(true)"));
   assert.ok(route.includes("data-ec-route-pending"));
   assert.ok(css.includes('.ec-route-loading{'));
+  assert.ok(css.includes('position:fixed;inset:0'));
+  assert.ok(css.includes('background:rgba(35,34,30,.12)'));
+  assert.ok(!loading.includes('LoadingScreen'));
   assert.ok(css.includes('backdrop-filter:blur(3px)'));
   assert.ok(css.includes('border-radius:999px'));
   assert.ok(css.includes('@keyframes ec-loading-dot'));
