@@ -6,6 +6,7 @@ export function StudentDoubtsHub({data}:{data:StudentData|null}){
  return <div className="ec-campusly-page ec-student-hub ec-student-doubts-hub" data-student-hub="doubts">
   <header className="ec-student-hub-heading"><div><span className="ec-student-hub-kicker">STUDENT SPACE / MY DOUBTS</span><h1>Questions, followed through.</h1><p>Ask your course community, return to your own threads and follow replies in one place.</p></div></header>
   <section className="ec-student-community-list" aria-label="Your course doubt boards">
+   {!data&&<p className="ec-student-hub-empty" role="status">Course membership information could not be loaded. Shared doubts are not available until the signed-in account can be verified.</p>}
    {data?.unavailable&&<p className="ec-student-hub-empty" role="status">Your active course enrolments could not be refreshed. Your questions are unavailable until those records load successfully.</p>}
    {data&&!data.unavailable&&batches.length===0&&<p className="ec-student-hub-empty">No active course is linked to this account yet. Join an institution course to ask and follow shared course questions.</p>}
    {batches.map(batch=><article className="ec-student-community-card" key={batch.org_id+':'+batch.id}>
