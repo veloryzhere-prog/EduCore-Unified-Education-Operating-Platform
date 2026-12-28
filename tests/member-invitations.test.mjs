@@ -40,6 +40,6 @@ test('invitation acceptance uses the SSR token-hash callback and an allowed orig
  assert.ok(config.includes('function appOrigin()')&&config.includes('APP_ORIGIN'));
  assert.ok(setup.includes('SUPABASE_SECRET_KEY')&&setup.includes('Invite user')&&setup.includes('email template'));
  assert.ok(setup.includes('/auth/callback?token_hash=')&&setup.includes('type=invite'));
- assert.ok(setup.includes('does not create an organization membership or grant a role'));
+ assert.ok(setup.includes('does **not** create an organization membership or grant a role'));
  assert.ok(env.includes('SUPABASE_SECRET_KEY='));
 });
