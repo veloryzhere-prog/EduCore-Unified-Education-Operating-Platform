@@ -2,10 +2,9 @@ import Link from 'next/link';
 import {type ReactNode} from 'react';
 import {
  ArrowUpRight,BarChart3,BookOpen,BriefcaseBusiness,CheckCircle2,ChevronDown,ChevronRight,CircleHelp,
- FileText,Folder,GraduationCap,Home,Layers,LogOut,Menu,Search,Settings,ShieldCheck,Star,UserRound,Users,Wallet
+ FileText,Folder,Home,Layers,LogOut,Menu,Search,Settings,ShieldCheck,Star,UserRound,Users,Wallet
 } from 'lucide-react';
 import type {LucideIcon} from 'lucide-react';
-import {Button} from '@/components/ui/button';
 import {signOut} from '@/app/auth/actions';
 import {access} from '@/lib/access';
 import {workspaceEntries} from '@/lib/os-registry.mjs';
@@ -98,10 +97,10 @@ export async function StudyFrame({
   return {key:entry.role+entry.org,href:entry.verificationRequired?'/security?next='+encodeURIComponent(entry.href):entry.href,label:(entry.verificationRequired?'Verify access · ':'')+meta.label+suffix,Icon:meta.icon};
  });
  const normalized=aliases[active]||active;
- const title=titles[normalized]||groups.flatMap(group=>group.links).find(link=>link.id===normalized)?.label||'Student workspace';
+ const title=titles[normalized]||primaryLinks.find(link=>link.id===normalized)?.label||favoriteLinks.find(link=>link.id===normalized)?.label||spaceLinks.find(link=>link.id===normalized)?.label||'Workspace';
  const initial=(email||'S').slice(0,1).toUpperCase();
  const rawName=(email||'Student').split('@')[0].replace(/[._-]+/g,' ').trim();
- const profileName=rawName?rawName.split(/\\s+/).map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join(' '):'Student';
+ const profileName=rawName?rawName.split(' ').filter(Boolean).map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join(' '):'Student';
  return <div className="ec-campusly ec-student-reference" data-app="campusly" data-student-reference="true" data-home-dashboard={dashboardVariant||undefined}>
   <input className="ec-cp-nav-toggle" id="ec-campusly-nav" type="checkbox" aria-label="Toggle navigation"/>
   <div className="app">
@@ -151,6 +150,7 @@ export async function StudyFrame({
    <Link href="/home">Overview</Link><Link href="/my-batches">Courses</Link><Link href="/classes">Schedule</Link><Link href="/practice">Practice</Link><Link href="/doubts">Ask</Link>
   </nav>
  </div>;
+}
 export function StudyCard({
  id,subject,title,minutes,completed=false,description,icon:Icon=BookOpen,layout='default'
 }:{
