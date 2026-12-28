@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowRight,CalendarDays,CheckCircle2,ChevronLeft,ChevronRight,Clock3,ListTodo,Plus,Trash2} from 'lucide-react';
+import {ArrowRight,CalendarDays,CheckCircle2,ChevronLeft,ChevronRight,Clock3,ListTodo,Plus,Target,Trash2} from 'lucide-react';
 import {StudyFrame} from './studio';
 import {studentHomeData} from '@/lib/student-home-data';
 import {uiSession} from '@/lib/ui-session';
