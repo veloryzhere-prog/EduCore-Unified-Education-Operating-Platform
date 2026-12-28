@@ -15,7 +15,6 @@ test('Student dashboard follows the Filko reference layout with live EduCore con
  await expect(desktopNavigation.locator('.ec-student-nav-group>summary')).toHaveText(['Learn','Practice','Ask & Connect','More']);
  await expect(desktopNavigation.locator('.ec-student-nav-group[open]')).toHaveCount(1);
  await expect(desktopNavigation.locator('.ec-student-nav-group').nth(0)).toHaveAttribute('open','');
- await desktopNavigation.locator('.ec-student-nav-group').nth(0).locator('summary').click();
  await expect(desktopNavigation.locator('.ec-student-nav-group').nth(0).locator('a')).toContainText(['Learning overview','My courses','Explore courses','Study space','Classes & schedule','Digital library','My notes']);
  await desktopNavigation.locator('.ec-student-nav-group').nth(1).locator('summary').click();
  await expect(desktopNavigation.locator('.ec-student-nav-group').nth(1).locator('a')).toContainText(['Practice center','Question bank','Test series','Assignments','Test history','Flashcards','Revision']);
