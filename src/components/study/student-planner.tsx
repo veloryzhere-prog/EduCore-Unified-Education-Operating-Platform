@@ -20,7 +20,9 @@ export async function StudentPlanner({query}:{query:Query}){
  const done=tasks.filter(item=>item.done);
  const classes=(data?.classes||[]).filter(item=>!batch||item.batch_id===batch.id);
  const selectedMonth=/^\d{4}-\d{2}$/.test(query.month||'')?query.month!:todayKey().slice(0,7);
- const selectedDate=/^\d{4}-\d{2}-\d{2}$/.test(query.date||'')&&query.date!.startsWith(selectedMonth)?query.date!:todayKey();
+ const today=todayKey();
+ const fallbackDate=today.startsWith(selectedMonth)?today:selectedMonth+'-01';
+ const selectedDate=/^\d{4}-\d{2}-\d{2}$/.test(query.date||'')&&query.date!.startsWith(selectedMonth)?query.date!:fallbackDate;
  const [year,month]=selectedMonth.split('-').map(Number);
  const monthLabel=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',month:'long',year:'numeric'}).format(new Date(Date.UTC(year,month-1,15,12)));
  const firstWeekday=new Date(Date.UTC(year,month-1,1)).getUTCDay();
