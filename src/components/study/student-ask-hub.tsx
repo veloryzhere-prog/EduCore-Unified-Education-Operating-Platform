@@ -4,7 +4,7 @@ import type {StudentData} from '@/lib/student-home-data';
 
 const modules=[
  {title:'My doubts',description:'Write a question, organise your thinking and keep your own working together.',href:'/doubts',source:'Saved on this device',kind:'local',Icon:MessageCircle},
- {title:'Student community',description:'Explore sample discussions and collect ideas for your next study session.',href:'/community',source:'Saved on this device',kind:'local',Icon:Users},
+ {title:'Student community',description:'Open course discussions for your active EduCore batches, with a local preview when no active course is linked.',href:'/community',source:'Course-scoped discussions',kind:'institution',Icon:Users},
  {title:'Study assistant',description:'Search EduCore lesson explanations by topic, subject or concept.',href:'/ai',source:'EduCore lesson library',kind:'library',Icon:Sparkles},
  {title:'Announcements',description:'Read updates published for your active institution memberships.',href:'/announcements',source:'Institution-published',kind:'institution',Icon:Megaphone},
  {title:'Notifications',description:'Check upcoming classes, institution notices and delivery preferences.',href:'/notifications',source:'Account-scoped',kind:'institution',Icon:Bell},
@@ -33,6 +33,6 @@ export function StudentAskHub({data}:{data:StudentData|null}){
    <header><div><span className="ec-student-hub-kicker">FROM YOUR INSTITUTION</span><h2>Latest announcements</h2><p>Only published notices returned for your active, permitted institution memberships appear here.</p></div><Link href="/announcements">All announcements <ArrowRight size={15}/></Link></header>
    {data?.announcementsUnavailable?<p className="ec-student-hub-empty" role="status">Institution announcements could not be refreshed. Try again later.</p>:updates.length?<div className="ec-student-hub-update-list">{updates.slice(0,3).map(item=><article key={item.id}><span>{new Date(item.created_at).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short'})}</span><div><strong>{item.title}</strong><p>{item.body}</p></div></article>)}</div>:<p className="ec-student-hub-empty">No published institution announcements are available for this account yet.</p>}
   </section>
-  <p className="ec-student-hub-boundary">Doubts, community posts, event registrations and mentorship planning are local preview tools. They are not sent to teachers or other learners and do not create live bookings. Institution announcements and notifications use account-scoped records.</p>
+  <p className="ec-student-hub-boundary">Doubts, event registrations and mentorship planning remain local preview tools. For students with active enrolments, Community opens authenticated, institution-scoped course discussions. Institution announcements and notifications use account-scoped records.</p>
  </div>;
 }
