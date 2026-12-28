@@ -20,14 +20,15 @@ test('P1 My Courses is an enrolment workspace built only from account-scoped rec
 
 test('P1 Digital Library supports real search/filter behaviour and labels preview content honestly',()=>{
  const page=read('src/app/library/page.tsx');
- const css=read('src/app/student-page-refinements.css');
- assert.ok(page.includes('books.filter')&&page.includes('lessons.filter'));
- assert.ok(page.includes('name="q"')&&page.includes('subject='));
- assert.ok(page.includes('Sample collection'));
- assert.ok(page.includes('not publisher-issued eBooks, licensed past papers or institution-uploaded material'));
- assert.ok(page.includes('EDUCORE SAMPLE MODULE'));
- assert.ok(page.includes('coverImages[book.subject]'));
  const view=read('src/components/study/student-library-page.tsx');
+ const css=read('src/app/student-page-refinements.css');
+ assert.ok(page.includes('StudentLibraryView'));
+ assert.ok(view.includes('books.filter')&&view.includes('lessons.filter'));
+ assert.ok(view.includes('name="q"')&&view.includes('subject='));
+ assert.ok(view.includes('Sample collection'));
+ assert.ok(view.includes('not publisher-issued eBooks, licensed past papers or institution-uploaded material'));
+ assert.ok(view.includes('EDUCORE SAMPLE MODULE'));
+ assert.ok(view.includes('coverImages[book.subject]'));
  assert.ok(view.includes('export async function StudentLibraryView')&&view.includes('baseHref=preview?'));
  assert.ok(read('src/app/qa/student-library/page.tsx').includes("process.env.NODE_ENV==='production'"));
  assert.ok(css.includes('.ec-pw-library-source-note'));
