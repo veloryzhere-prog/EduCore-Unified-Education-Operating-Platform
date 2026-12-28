@@ -14,7 +14,7 @@ test('member invitations use the Supabase Auth Admin API only on the trusted ser
  assert.ok(invite.includes('supabaseAdminClient()'));
  assert.ok(invite.includes('admin.auth.admin.inviteUserByEmail'));
  assert.ok(invite.includes("new URL('/home?notice=invite-accepted',appOrigin())"));
- assert.ok(invite.includes('email.toLowerCase()')&&invite.includes('email.length>254'));
+ assert.ok(invite.includes("value(form,'email').toLowerCase()")&&invite.includes('email.length>254'));
  assert.ok(!invite.includes("from('ec_memberships')")&&!invite.includes("from('ec_roles')")&&!invite.includes('ec_grant_member_role'));
  assert.ok(actions.includes("ctx.aal!=='aal2'")&&actions.includes("o.roles.includes('owner')"));
 });
@@ -38,7 +38,7 @@ test('invitation acceptance uses the SSR token-hash callback and an allowed orig
  assert.ok(callback.includes("'invite'")&&callback.includes('verifyOtp({token_hash:tokenHash,type:emailType})'));
  assert.ok(callback.includes("response.headers.set('Location','/auth/continue?next='+encodeURIComponent(next))"));
  assert.ok(config.includes('function appOrigin()')&&config.includes('APP_ORIGIN'));
- assert.ok(setup.includes('SUPABASE_SECRET_KEY')&&setup.includes('Invite user email template'));
+ assert.ok(setup.includes('SUPABASE_SECRET_KEY')&&setup.includes('Invite user')&&setup.includes('email template'));
  assert.ok(setup.includes('/auth/callback?token_hash=')&&setup.includes('type=invite'));
  assert.ok(setup.includes('does not create an organization membership or grant a role'));
  assert.ok(env.includes('SUPABASE_SECRET_KEY='));
