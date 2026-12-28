@@ -454,3 +454,20 @@ test('My Notes supports local autosave, search, edit and delete with private syn
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
  await page.screenshot({path:testInfo.outputPath('p4-my-notes-mobile.png'),fullPage:true});
 });
+
+
+test('AI tutor preview remains server-gated and exposes an accessible question composer',async({page})=>{
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto('/qa/ai-tutor');
+ const tutor=page.locator('[data-ai-tutor="true"]');
+ await expect(tutor).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Work through a question.'})).toBeVisible();
+ await expect(tutor).toContainText('What would you like to understand?');
+ await expect(page.getByRole('textbox',{name:'Your study question'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Send study question'})).toBeDisabled();
+ await expect(tutor).toContainText('Prompts are sent to Google Gemini');
+ await page.screenshot({path:testInfo.outputPath('p4-ai-tutor-preview.png'),fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/ai-tutor');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});
