@@ -21,7 +21,7 @@ test('Campusly student portal CSS is loaded after the previous shared UI layers'
 });
 test('Campusly design tokens, layout and interactive components are scoped to the student portal',()=>{
  const css=read('src/app/campusly-student.css');
- for(const token of ['--accent:#3f7258','--bg:#f5f3ed','--surface:#fffefa','--ink:#242c26','--c1:#3f7258'])assert.ok(css.includes(token),'missing token '+token);
+ for(const token of ['--accent:#8b672f','--bg:#f7f5ee','--surface:#fffefa','--ink:#2c2a24','--c1:#788b70'])assert.ok(css.includes(token),'missing token '+token);
  for(const selector of ['.ec-campusly .app','.ec-campusly .sb','.ec-campusly .tb','.ec-campusly .ct','.ec-campusly .card','.ec-campusly .kpi','.ec-campusly .ec-cp-agenda','.ec-campusly .ec-cp-mini-cal','.ec-campusly .ec-v2-assessment-grid','.ec-campusly .ec-v2-profile-page','.ec-campusly .ed-library-page']){
   assert.ok(css.includes(selector),'missing Campusly surface '+selector);
  }
