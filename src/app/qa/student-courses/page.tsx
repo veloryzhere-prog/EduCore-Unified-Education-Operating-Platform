@@ -8,7 +8,7 @@ function at(days:number,hour:number){
  return date.toISOString();
 }
 export default function StudentCoursesPreview(){
- if(process.env.NODE_ENV==='production')notFound();
+ if(process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1')notFound();
  const data:StudentData={
   displayName:'Aarav Mehta',
   batches:[
