@@ -196,3 +196,5 @@
  .ec-campusly .ec-lt-overview *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
  .ec-campusly .ec-lt-welcome-primary:hover{transform:none}
 }
+
+.ec-lt-qa-label{margin:0 0 10px;padding:6px 9px;border:1px solid #e6d4a8;border-radius:7px;background:#fff9e8;color:#876b2f;font-size:9px;font-weight:800;letter-spacing:.1em}
