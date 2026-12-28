@@ -7,7 +7,7 @@ test('previous EduCore public landing page is restored with its original section
  const home=read('src/app/page.tsx');
  const nav=read('src/components/public/landing-navigation.tsx');
  const promo=read('src/components/public/landing-promo-banner.tsx');
- const footer=read('src/components/public/pw-footer.tsx');
+ const footer=read('src/components/pw-reference/navigation.tsx');
  const css=read('src/app/landing-page.css');
  assert.ok(home.includes('EduCoreLandingNav'));
  assert.ok(home.includes('LandingPromoBanner'));
