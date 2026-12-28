@@ -1,0 +1,8 @@
+import {notFound} from 'next/navigation';
+import {StudyFrame} from '@/components/study/studio';
+import {RevisionTools} from '@/components/study/academic-library';
+export const dynamic='force-dynamic';
+export default function FormulaSheetsPreview(){
+ if(process.env.NODE_ENV==='production')notFound();
+ return <StudyFrame preview email="student.preview@educore.invalid" active="practice"><RevisionTools mode="formula"/></StudyFrame>;
+}
