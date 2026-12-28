@@ -322,3 +322,65 @@
  .ec-campusly .ec-aakash-next{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.ec-campusly .ec-aakash-day:hover{transform:none}}
+
+/* Codelingo-style course workspace: keep lessons central, tools secondary, and chapters scannable. */
+.ec-campusly .ec-v2-course-workspace{gap:17px}
+.ec-campusly .ec-v2-course-workspace .academy-metrics{gap:9px}
+.ec-campusly .ec-v2-course-workspace .academy-metrics>div{border:1px solid #e9e1d1;border-top:3px solid #b28c43;border-radius:12px;background:#fffefa;box-shadow:0 3px 12px rgba(57,47,26,.025)}
+.ec-campusly .ec-v2-course-workspace .academy-metrics>div:nth-child(2){border-top-color:#8b9c7e}
+.ec-campusly .ec-v2-course-workspace .academy-metrics>div:nth-child(3){border-top-color:#8fa5b6}
+.ec-campusly .ec-v2-course-workspace .academy-metrics span{color:#918673}
+.ec-campusly .ec-v2-course-workspace .academy-metrics strong{color:#473b29}
+.ec-campusly .ec-v2-course-workspace>.panel{border-color:#e9e1d1;border-radius:13px;background:#fffefa}
+.ec-campusly .ec-v2-course-workspace>.panel h2,.ec-campusly .ec-v2-course-workspace>.panel h3{color:#3b352b}
+.ec-campusly .ec-v2-course-workspace .course-list>div{border-color:#eee8dc}
+.ec-campusly .ec-v2-course-workspace .course-list a{color:#8e6c35}
+.ec-campusly .ec-v2-course-workspace .p1-selected-course-heading{border-color:#e8dec9;border-radius:15px;background:#f3eddf}
+.ec-campusly .ec-v2-course-workspace .p1-selected-course-heading>div>span{color:#987c4e;font-size:8px;font-weight:800;letter-spacing:.14em}
+.ec-campusly .ec-v2-course-workspace .p1-selected-course-heading h2{color:#342f26;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.045em}
+.ec-campusly .ec-v2-course-workspace .p1-selected-course-heading p{color:#7d7361;font-size:10px;line-height:1.6}
+.ec-campusly .ec-v2-course-workspace .p1-selected-course-heading>a{color:#8e6c35}
+.ec-campusly .ec-v2-course-workspace .p1-learning-actions a{border-color:#e8e1d3;border-radius:9px;background:#fffefa;color:#6f6452}
+.ec-campusly .ec-v2-course-workspace .p1-learning-actions a:hover{border-color:#d7c59d;background:#faf6ec;color:#85632f}
+.ec-campusly .ec-v2-course-workspace .academy-chapter{border-color:#e9e1d1;border-radius:12px;background:#fffefa;box-shadow:0 3px 12px rgba(57,47,26,.025)}
+.ec-campusly .ec-v2-course-workspace .academy-chapter>summary{min-height:66px}
+.ec-campusly .ec-v2-course-workspace .academy-chapter>summary strong{color:#3d372d;font-size:12px}
+.ec-campusly .ec-v2-course-workspace .academy-chapter>summary small{color:#8e8371;font-size:9px}
+.ec-campusly .ec-v2-course-workspace .academy-chapter[open]>summary{border-color:#e9e1d1;background:#f7f3e9}
+.ec-campusly .ec-v2-course-workspace .academy-chapter-content>.panel{border-color:#eee8dc;border-radius:10px;background:#fcfaf5}
+.ec-campusly .ec-v2-course-workspace .academy-chapter-content .panel h4{color:#3d372d;font-size:13px}
+.ec-campusly .ec-v2-course-workspace .academy-chapter-content .panel p{color:#7f7769;font-size:10px;line-height:1.75}
+.ec-campusly .ec-v2-course-workspace .academy-chapter-content .button.secondary{border-color:#e6decf;background:#fffefa;color:#806337}
+.ec-campusly .ec-v2-course-workspace .academy-chapter-content .fields :is(input,select,textarea){border-color:#e6decf;border-radius:8px;background:#fffefa}
+.ec-campusly .ec-v2-course-workspace .academy-chapter-content .fields .button{background:#91703a}
+.ec-campusly .ec-v2-course-workspace .academy-chapter-content .fields .button:hover{background:#765a2f}
+
+/* LearnAI-inspired milestone cards, translated into EduCore's honest local-activity model. */
+.ec-campusly .ec-student-badges .ec-badge-overview{border-color:#e8dec9;border-radius:15px;background:#f3eddf}
+.ec-campusly .ec-student-badges .ec-badge-overview-icon{background:#f6edda;color:#a17b3b}
+.ec-campusly .ec-student-badges .ec-badge-overview-copy h2{color:#342f26;letter-spacing:-.04em}
+.ec-campusly .ec-student-badges .ec-badge-overview-copy p{color:#766e5e}
+.ec-campusly .ec-student-badges .ec-badge-overview-progress strong{color:#5b4727}
+.ec-campusly .ec-student-badges .ec-badge-overview-progress>div{background:#e8deca}
+.ec-campusly .ec-student-badges .ec-badge-overview-progress>div i{background:#a98543}
+.ec-campusly .ec-student-badges .ec-badge-toolbar h2{color:#39342b}
+.ec-campusly .ec-student-badges .ec-badge-toolbar p{color:#8a806f}
+.ec-campusly .ec-student-badges .ec-badge-filters button{border-color:#e8e1d3;background:#fffefa;color:#817765}
+.ec-campusly .ec-student-badges .ec-badge-filters button[aria-pressed=true]{border-color:#96733a;background:#96733a;color:#fff}
+.ec-campusly .ec-student-badges .ec-badge-card{border-color:#e9e1d1;border-radius:13px;background:#fffefa;box-shadow:0 3px 12px rgba(57,47,26,.025)}
+.ec-campusly .ec-student-badges .ec-badge-card.earned{border-color:#d7c69f;background:#fffdf8}
+.ec-campusly .ec-student-badges .ec-badge-card h3{color:#383229}
+.ec-campusly .ec-student-badges .ec-badge-card p{color:#847b6b}
+.ec-campusly .ec-student-badges .ec-badge-card .bar{background:#eee7db}
+.ec-campusly .ec-student-badges .ec-badge-card .bar i{background:#a98543}
+.ec-campusly .ec-student-badges .ec-badge-card footer{border-color:#eee8dc;color:#88795c}
+.ec-campusly .ec-student-badges .ec-badge-note{border-color:#e9e1d1;background:#faf7ef;color:#887e6c}
+
+/* Ronas-style learner summary/profile panels use quiet academic data hierarchy. */
+.ec-campusly .ec-v2-profile-page>.card,.ec-campusly .ec-v2-profile-page .ec-v2-profile-section{border-color:#e9e1d1;border-radius:13px;background:#fffefa}
+.ec-campusly .ec-v2-profile-page .ec-v2-profile-hero{border:1px solid #e8dec9;border-radius:15px;background:#f3eddf;color:#342f26}
+.ec-campusly .ec-v2-profile-page .ec-v2-profile-hero h2{color:#342f26}
+.ec-campusly .ec-v2-profile-page .ec-v2-profile-hero p{color:#7d7361}
+.ec-campusly .ec-v2-profile-page .ec-v2-profile-avatar{border-color:#e7dcc6;background:#f8f2e5;color:#94713a}
+.ec-campusly .ec-v2-profile-page .ec-v2-profile-section h2{color:#39342b}
+.ec-campusly .ec-v2-profile-page .ec-v2-profile-section p,.ec-campusly .ec-v2-profile-page .ec-v2-profile-section small{color:#887e6d}
