@@ -16,7 +16,7 @@ test('Phase 0: student workspace uses the refined, responsive academic design sy
  assert.ok(css.includes('@media(max-width:640px)'));
  assert.ok(css.includes('prefers-reduced-motion'));
  assert.ok(shell.includes('href="/courses"'));
- assert.ok(shell.includes("my-notes:'lessons'")&&shell.includes("notes:'lessons'"));
+ assert.ok(shell.includes("'my-notes':'lessons'")&&shell.includes("notes:'lessons'"));
  assert.ok(shell.includes("achievements:'certificates'"));
  assert.ok(shell.includes("assistant:'conversation'"));
  for(const label of ['Dashboard','Lessons','My Task','Certificate','Calendar','Conversation','Setting'])assert.ok(shell.includes("label:'"+label+"'"));
@@ -100,7 +100,7 @@ test('Phase 1: personal notes and published notes are separate, with scope discl
  const shell=read('src/components/study/studio.tsx');
  const notebook=read('src/components/study/student-notebook.tsx');
  const route=read('src/app/my-notes/page.tsx');
- assert.ok(shell.includes("my-notes:'lessons'"));
+ assert.ok(shell.includes("'my-notes':'lessons'"));
  assert.ok(shell.includes("notes:'lessons'"));
  assert.ok(notebook.includes('educore:private-notebook:v1'));
  assert.ok(notebook.includes('writeLocal'));
