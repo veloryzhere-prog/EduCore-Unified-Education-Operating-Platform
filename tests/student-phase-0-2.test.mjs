@@ -44,7 +44,8 @@ test('Phase 1: Overview, Planner, My Courses and course discovery are distinct p
  assert.ok(home.includes('StudentHome'));
  assert.ok(study.includes('StudentPlanner'));
  assert.ok(!study.includes('StudentHome'));
- assert.ok(planner.includes('ec_study_tasks'));
+ assert.ok(planner.includes('studentHomeData()'));
+ assert.ok(read('src/lib/student-home-data.ts').includes("s.from('ec_study_tasks')"));
  assert.ok(planner.includes('op" value="add"'));
  assert.ok(planner.includes('op" value="toggle"'));
  assert.ok(planner.includes('op" value="delete"'));
@@ -88,7 +89,7 @@ test('Phase 1: personal notes and published notes are separate, with scope discl
  assert.ok(shell.includes("href:'/notes'"));
  assert.ok(notebook.includes('educore:private-notebook:v1'));
  assert.ok(notebook.includes('writeLocal'));
- assert.ok(notebook.includes('saved on this device'));
+ assert.ok(notebook.includes('Saved on this device'));
  assert.ok(notebook.includes('Published notes'));
  assert.ok(route.includes('StudentNotebook'));
 });
