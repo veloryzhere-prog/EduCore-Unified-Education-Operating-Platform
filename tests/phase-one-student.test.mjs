@@ -13,7 +13,7 @@ test('Student home is rebuilt with the Campusly portal composition',()=>{
  assert.ok(shell.includes('ec-campusly'));
  assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
  assert.ok(shell.includes('ec-cp-mobile-links'));
- assert.ok(css.includes('--accent:#3f7258'));
+ assert.ok(css.includes('--accent:#8b672f'));
  assert.ok(css.includes('.ec-campusly .sb'));
  assert.ok(css.includes('.ec-campusly .ct'));
  assert.ok(css.includes('prefers-reduced-motion'));
