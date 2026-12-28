@@ -26,8 +26,8 @@ test('Campusly portal styling is scoped, branded and accessible',()=>{
  for(const selector of ['.ec-campusly .sb','.ec-campusly .tb','.ec-campusly .ct','.ec-campusly .card','.ec-campusly .kpi','.ec-campusly .ec-cp-agenda','.ec-campusly .ec-cp-mini-cal']){
   assert.ok(css.includes(selector),'missing Campusly portal selector: '+selector);
  }
- assert.ok(css.includes('--accent:#3f7258'));
- assert.ok(css.includes('--bg:#f5f3ed'));
+ assert.ok(css.includes('--accent:#8b672f'));
+ assert.ok(css.includes('--bg:#f7f5ee'));
  assert.ok(css.includes(':focus-visible'));
  assert.ok(css.includes('prefers-reduced-motion'));
  assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,'Campusly CSS blocks balance');
