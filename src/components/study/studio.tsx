@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {type ReactNode} from 'react';
 import {
- ArrowUpRight,Bell,BookOpen,CalendarDays,ChevronDown,ClipboardCheck,Compass,
+ ArrowUpRight,Bell,BookOpen,CalendarDays,ChevronDown,ClipboardCheck,Compass,LayoutGrid,Settings,
  FileText,GraduationCap,Headphones,LogOut,MessageCircle,NotebookPen,Search,
  ShieldCheck,ShoppingBag,Target,UserRound,Users,Building2,Wallet,Video,
 } from 'lucide-react';
@@ -107,6 +107,17 @@ const roleMeta:Record<string,{label:string;icon:typeof GraduationCap}>={
  admin:{label:'Institute administration',icon:Building2},
  commerce:{label:'Finance workspace',icon:Wallet}
 };
+function CompactStudentNav({active}:{active:string}){
+ const items=[
+  {href:'/home',label:'Dashboard',Icon:LayoutGrid,current:active==='home'||active==='study'},
+  {href:'/library',label:'Digital library',Icon:BookOpen,current:active==='library'},
+  {href:'/calendar',label:'Lesson calendar',Icon:CalendarDays,current:active==='calendar'},
+  {href:'/settings',label:'Preferences',Icon:Settings,current:active==='settings'}
+ ];
+ return <nav className="studio-dashboard-icon-nav" aria-label="Student shortcuts">
+  {items.map(({href,label,Icon,current})=><Link href={href} key={href} title={label} aria-label={label} aria-current={current?'page':undefined}><Icon size={21} strokeWidth={2}/></Link>)}
+ </nav>;
+}
 function NavGroups({active,roleWorkspaceLinks,ariaLabel='Student navigation'}:{active:string;roleWorkspaceLinks:RoleLink[];ariaLabel?:string}){
  const normalized=aliases[active]||active;
  return <nav aria-label={ariaLabel} className="studio-nav">
@@ -122,8 +133,8 @@ function NavGroups({active,roleWorkspaceLinks,ariaLabel='Student navigation'}:{a
  </nav>;
 }
 export async function StudyFrame({
- children,email,active='home',preview:_legacyPreview=false,fullNavigation:_legacyFullNavigation=false,roleLinks:_legacyRoleLinks=[]
-}:{children:ReactNode;email?:string;active?:string;preview?:boolean;fullNavigation?:boolean;roleLinks?:{href:string;label:string}[]}){
+ children,email,active='home',preview:_legacyPreview=false,fullNavigation:_legacyFullNavigation=false,roleLinks:_legacyRoleLinks=[],compact=false
+}:{children:ReactNode;email?:string;active?:string;preview?:boolean;fullNavigation?:boolean;roleLinks?:{href:string;label:string}[];compact?:boolean}){
  const {organizations,aal}=await access();
  const workspaceLinks=workspaceEntries(organizations,aal);
  const financeLinks=organizations.filter(org=>org.roles.includes('finance')).map(org=>({
@@ -138,6 +149,25 @@ export async function StudyFrame({
  const normalized=aliases[active]||active;
  const title=titles[normalized]||groups.flatMap(group=>group.links).find(link=>link.id===normalized)?.label||'Your learning space';
  const inMore=groups.find(group=>group.id==='more')!.links.some(link=>link.id===normalized);
+ if(compact)return <div className="studio studio-reference studio-dashboard-reference">
+  <div className="studio-dashboard-frame">
+   <PersistentRail>
+    <Link href="/home" className="studio-dashboard-rail-brand" aria-label="EduCore dashboard"><span className="studio-dashboard-brand-mark"><GraduationCap size={27}/></span></Link>
+    <CompactStudentNav active={active}/>
+    <div className="studio-rail-end studio-dashboard-rail-end">
+     <Link href="/help" title="Help centre" aria-label="Help centre"><Headphones size={18}/></Link>
+     <form action={signOut}><button title="Sign out" aria-label="Sign out"><LogOut size={18}/></button></form>
+    </div>
+   </PersistentRail>
+   <div className="studio-main"><main id="main" className="studio-content">{children}</main></div>
+  </div>
+  <nav className="studio-dashboard-mobile-nav" aria-label="Student shortcuts">
+   <Link href="/home" aria-current={active==='home'||active==='study'?'page':undefined}><LayoutGrid size={19}/><span>Home</span></Link>
+   <Link href="/library"><BookOpen size={19}/><span>Library</span></Link>
+   <Link href="/calendar"><CalendarDays size={19}/><span>Calendar</span></Link>
+   <Link href="/settings"><Settings size={19}/><span>Settings</span></Link>
+  </nav>
+ </div>;
  return <div className="studio studio-reference">
   <header className="studio-global-header">
    <Link href="/home" className="studio-global-brand" aria-label="EduCore home"><span className="studio-brand-mark"><GraduationCap size={21}/></span><strong>EduCore</strong><span className="studio-brand-caption">STUDENT SPACE</span></Link>
