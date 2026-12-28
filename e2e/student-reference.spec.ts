@@ -10,7 +10,7 @@ test('Student dashboard follows the Filko reference layout with live EduCore con
  await expect(shell).toHaveAttribute('data-home-dashboard','filko');
  await expect(shell).toHaveAttribute('data-student-shell','filko');
  await expect(page.locator('.sb .ec-filko-sidebar-promo')).toBeVisible();
- await expect(page.locator('.tb input[type="search"]')).toHaveAttribute('placeholder','Search courses, notes, lessons and resources');
+ await expect(page.locator('.tb input[type="search"]')).toHaveAttribute('placeholder','Search the study library');
  const desktopNavigation=page.locator('.sb .ec-student-sidebar-nav');
  await expect(desktopNavigation.locator('.ec-student-nav-start a')).toContainText('Dashboard');
  await expect(desktopNavigation.locator('.ec-student-nav-group>summary')).toHaveText(['Learn','Practice','Ask & Connect','More']);

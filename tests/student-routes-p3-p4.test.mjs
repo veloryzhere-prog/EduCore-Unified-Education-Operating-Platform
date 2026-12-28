@@ -11,7 +11,7 @@ test('P3 Ask and Connect has a dedicated authenticated route and CI-only preview
  assert.ok(hub.includes('data-student-hub="ask"'));
  for(const href of ['/doubts','/community','/ai','/announcements','/notifications','/events','/mentorship','/help'])assert.ok(hub.includes(href),'missing Ask & Connect destination '+href);
  assert.ok(hub.includes('data?.announcements')&&hub.includes('announcementsUnavailable'));
- assert.ok(hub.includes('not sample records'));
+ assert.ok(hub.includes('signed-in accounts without an active course see an enrolment-required state, not sample records')&&hub.includes("courseDestination&&signedIn?'Course enrolment required'"));
  const community=read('src/app/community/[[...thread]]/page.tsx');
  const communityHub=read('src/components/study/student-community-hub.tsx');
  assert.ok(community.includes('if(session.signedIn)')&&community.includes('StudentCommunityHub'));
@@ -79,7 +79,7 @@ test('P3 and P4 route destinations are organised into the five student workspace
  assert.ok(nav.includes("replace(/^\\\\/+|\\\\/+$/g,'')")===false);
  assert.ok(nav.includes("replace(/^\\/+|\\/+$/g,'')"));
  assert.ok(sidebar.includes('studentNavigationGroups.map')&&sidebar.includes('aria-current={selected?\'page\':undefined}'));
- assert.ok(shell.includes('<Link href="/ask">Ask</Link><Link href="/more">More</Link>'));
+ assert.ok(shell.includes("id:'ask',href:'/ask',label:'Ask'")&&shell.includes("id:'more',href:'/more',label:'More'")&&shell.includes("activeDock===item.id?'page':undefined"));
 });
 
 
