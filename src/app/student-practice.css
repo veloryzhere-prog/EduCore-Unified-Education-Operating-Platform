@@ -243,3 +243,38 @@
 .ec-campusly .ec-p2-session-result-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:560px){.ec-campusly .ec-p2-session-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ec-campusly .ec-p2-session-nav.is-finish{border-color:#d7c18e;background:#f5ecd7;color:#725723}
+
+/* Question Bank — a compact filter-first workspace for original sample practice. */
+.ec-campusly .ec-p2-question-bank{display:grid;gap:15px}
+.ec-campusly .ec-p2-question-bank .ec-page-heading{margin-bottom:1px}
+.ec-campusly .ec-p2-question-bank .ec-surface{border:1px solid #e8e0cf;background:#fffefa;box-shadow:none}
+.ec-campusly .ec-p2-question-bank .ec-catalog-search{min-height:43px;display:flex;align-items:center;gap:9px;padding:0 11px;border:1px solid #e8dfcd;background:#fffdf8;color:#9b8459}
+.ec-campusly .ec-p2-question-bank .ec-catalog-search input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:#302e27;font-size:10px}
+.ec-campusly .ec-p2-question-bank .ec-d-filters{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin-top:14px}
+.ec-campusly .ec-p2-question-bank .ec-d-filters label{display:grid;gap:5px;min-width:125px;color:#8a7c62;font-size:8px;font-weight:800;letter-spacing:.05em}
+.ec-campusly .ec-p2-question-bank .ec-d-filters select{min-height:35px;min-width:0;padding:0 8px;border:1px solid #e7dfd1;background:#fffefa;color:#4b4437;font-size:9px}
+.ec-campusly .ec-p2-question-bank .ec-p2-reset-filters{min-height:34px;padding:0 10px;border:1px solid #e7dfd1;background:#f9f5eb;color:#796641;font-size:8px;font-weight:750}
+.ec-campusly .ec-p2-question-bank .ec-d-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid #eee8dc;color:#847a67;font-size:9px}
+.ec-campusly .ec-p2-question-bank .ec-action{min-height:36px;padding:0 12px;background:#302e27;color:#fffdf7;font-size:9px}
+.ec-campusly .ec-p2-question-bank .ec-lesson-row{display:flex;align-items:center;justify-content:space-between;gap:13px;padding:13px 3px;border-bottom:1px solid #f0ebdf}
+.ec-campusly .ec-p2-question-bank .ec-lesson-row:last-child{border-bottom:0}
+.ec-campusly .ec-p2-question-bank .ec-lesson-row>div{min-width:0}
+.ec-campusly .ec-p2-question-bank .ec-lesson-row small{color:#9a8050;font-size:8px;font-weight:800;letter-spacing:.08em}
+.ec-campusly .ec-p2-question-bank .ec-lesson-row p{margin:4px 0 0;color:#403b32;font-size:10px;line-height:1.55}
+.ec-campusly .ec-p2-question-bank .ec-outline{min-height:32px;padding:0 9px;border:1px solid #e6ddca;background:#fffdf7;color:#725c35;font-size:8px;font-weight:750;white-space:nowrap}
+.ec-campusly .ec-p2-question-bank .ec-d-question-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#8b795a;font-size:9px}
+.ec-campusly .ec-p2-question-bank .ec-d-options{display:grid;gap:7px;margin:14px 0}
+.ec-campusly .ec-p2-question-bank .ec-d-options button{min-height:43px;padding:9px 12px;border:1px solid #e7dfd1;background:#fffefa;color:#4c4639;text-align:left;font-size:10px}
+.ec-campusly .ec-p2-question-bank .ec-d-options button[aria-pressed=true]{border-color:#c9aa69;background:#fbf3e2}
+.ec-campusly .ec-p2-question-bank .ec-d-options button[data-state=correct]{border-color:#b7c8aa;background:#f1f6ed;color:#46643e}
+.ec-campusly .ec-p2-question-bank .ec-d-options button[data-state=wrong]{border-color:#d6b0a4;background:#fbefeb;color:#8d5042}
+.ec-campusly .ec-p2-question-bank .ec-d-feedback{display:grid;gap:6px;padding:13px;border:1px solid #ead9bd;background:#fbf5e9;color:#795d30;font-size:10px}
+.ec-campusly .ec-p2-question-bank .ec-d-feedback.correct{border-color:#d4e2ce;background:#f1f7ed;color:#4f6a46}
+.ec-campusly .ec-p2-question-bank .ec-d-feedback p{margin:0;color:#6f6758;line-height:1.6}
+.ec-campusly .ec-p2-question-bank .ec-d-feedback a{color:#80602d;font-size:9px;font-weight:750}
+@media(max-width:560px){
+ .ec-campusly .ec-p2-question-bank .ec-d-filters label{flex:1 1 calc(50% - 8px);min-width:0}
+ .ec-campusly .ec-p2-question-bank .ec-d-pagination{align-items:flex-start;flex-wrap:wrap}
+ .ec-campusly .ec-p2-question-bank .ec-lesson-row{align-items:flex-start}
+ .ec-campusly .ec-p2-question-bank .ec-lesson-row p{font-size:9px}
+}
