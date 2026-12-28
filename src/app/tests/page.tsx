@@ -34,7 +34,7 @@ export default async function Tests({searchParams}:{searchParams:Promise<{notice
  const submitted=attempts.filter(attempt=>!!attempt.submitted_at);
  const averageScore=submitted.length?Math.round(submitted.reduce((sum,attempt)=>sum+(attempt.max_score>0?attempt.score/attempt.max_score*100:0),0)/submitted.length):0;
  return <StudyFrame email={user.email} active="tests"><div className="ec-v2-assessment-page ec-edubridge-reference">
-  <header className="ec-edubridge-head"><div><span className="ec-v2-eyebrow">ASSESSMENT / YOUR EXAM HISTORY</span><h1>CBT Dashboard</h1><p>Review scheduled examinations, continue an active attempt and check your saved results.</p></div><Link href="/mock-tests" className="ec-edubridge-practice-link">Free practice <ArrowUpRight size={15}/></Link></header>
+  <header className="ec-edubridge-head"><div><span className="ec-v2-eyebrow">ASSESSMENT / YOUR EXAM HISTORY</span><h1>CBT Dashboard</h1><p>Review scheduled examinations, continue an active attempt and check your saved results.</p></div><Link href="/practice" className="ec-edubridge-practice-link">Practice & revision <ArrowUpRight size={15}/></Link></header>
   {params.notice&&<p role="status" className="ec-v2-data-warning">This examination could not be started. Check eligibility and timing.</p>}
   <nav className="ec-edubridge-filters" aria-label="Test status">{['All tests',...groups].map(item=><Link key={item} href={item==='All tests'?'/tests':'/tests?status='+encodeURIComponent(item)} aria-current={item===selected?'page':undefined}>{item}<span>{item==='All tests'?exams.length:exams.filter(exam=>group(exam)===item).length}</span></Link>)}</nav>
   <div className="ec-edubridge-dashboard">
