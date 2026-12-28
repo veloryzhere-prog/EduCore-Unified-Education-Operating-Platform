@@ -19,6 +19,7 @@ test('AI tutor is optional, server-side and quota-gated per authenticated accoun
  assert.ok(tutor.includes('Prompts are sent to Google Gemini')&&tutor.includes('EduCore does not save this chat history'));
  assert.ok(sql.includes('enable row level security')&&sql.includes('revoke all on public.ec_ai_study_usage'));
  assert.ok(sql.includes('requests<4')&&sql.includes('requests<60')&&sql.includes('auth.uid()'));
+ assert.ok(sql.includes('pg_advisory_xact_lock')&&sql.includes('if coalesce(v_daily,0)>=60 or coalesce(v_minutely,0)>=4 then return false; end if;'));
 });
 
 test('AI tutor rejects malformed history before provider use',()=>{
