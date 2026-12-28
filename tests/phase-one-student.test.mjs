@@ -18,7 +18,8 @@ test('Student home is rebuilt with the approved Filko dashboard hierarchy',()=>{
  assert.ok(shell.includes('<StudentSidebar active={active}/>'));
  assert.ok(sidebar.includes('<StudentSidebarNav active={active}/>'));
  assert.ok(sidebar.includes('ec-filko-sidebar-promo'));
- assert.ok(nav.includes("from 'motion/react'"));
+ assert.ok(nav.includes('ec-student-nav-link-content')&&nav.includes("aria-current={selected?'page':undefined}"));
+  assert.ok(!nav.includes('initial=')&&!nav.includes('animate='));
  assert.ok(shell.includes('ec-cp-mobile-links'));
  assert.ok(css.includes('--accent:#8b672f'));
  assert.ok(css.includes('.ec-campusly .sb'));
