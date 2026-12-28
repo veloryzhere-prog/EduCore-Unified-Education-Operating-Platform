@@ -12,6 +12,12 @@ const items={
  notes:{id:'notes',href:'/my-notes',label:'My notes',icon:FileText},
  practice:{id:'practice',href:'/practice',label:'Practice center',icon:Target},
  questionBank:{id:'questionBank',href:'/question-bank',label:'Question bank',icon:ClipboardCheck},
+ dpp:{id:'dpp',href:'/dpp',label:'Daily practice',icon:Target},
+ previousYear:{id:'previousYear',href:'/pyqs',label:'Previous-year resources',icon:BookOpen},
+ mistakes:{id:'mistakes',href:'/mistakes',label:'Mistake notebook',icon:BookMarked},
+ savedQuestions:{id:'savedQuestions',href:'/saved-questions',label:'Saved questions',icon:BookMarked},
+ formulas:{id:'formulas',href:'/formula-sheets',label:'Formula sheets',icon:FileText},
+ ncert:{id:'ncert',href:'/ncert',label:'NCERT resources',icon:BookOpen},
  tests:{id:'tests',href:'/tests',label:'Test series',icon:ClipboardList},
  assignments:{id:'assignments',href:'/assessments',label:'Assignments',icon:FileBadge},
  testHistory:{id:'testHistory',href:'/test-history',label:'Test history',icon:Archive},
@@ -47,7 +53,7 @@ export const studentNavigationItems=Object.values(items);
 export type StudentNavigationId=keyof typeof items;
 export const studentNavigationGroups=[
  {id:'learn',label:'Learn',items:[items.learning,items.courses,items.catalogue,items.study,items.classes,items.library,items.notes]},
- {id:'practice',label:'Practice',items:[items.practice,items.questionBank,items.tests,items.assignments,items.testHistory,items.flashcards,items.revision]},
+ {id:'practice',label:'Practice',items:[items.practice,items.questionBank,items.dpp,items.previousYear,items.tests,items.assignments,items.testHistory,items.flashcards,items.mistakes,items.savedQuestions,items.formulas,items.ncert,items.revision]},
  {id:'ask',label:'Ask & Connect',items:[items.ask,items.doubts,items.community,items.assistant,items.announcements,items.events,items.mentorship,items.help,items.records]},
  {id:'more',label:'More',items:[items.more,items.progress,items.performance,items.achievements,items.certificates,items.calendar,items.notifications,items.profile,items.preferences,items.security,items.downloads,items.books,items.store,items.orders,items.bookmarks]}
 ] as const;
@@ -58,8 +64,8 @@ const aliases:Record<string,StudentNavigationId>={
  learning:'learning','my-batches':'courses',courses:'catalogue',study:'study',lecture:'study','video-lectures':'study',
  classes:'classes',schedule:'classes',live:'classes',calendar:'calendar',
  library:'library',resources:'library',notes:'notes','my-notes':'notes',books:'books',downloads:'downloads',bookmarks:'bookmarks',
- practice:'practice','question-bank':'questionBank','mock-tests':'tests',tests:'tests',assessments:'assignments','test-history':'testHistory','test-pass':'tests',
- dpp:'practice',py:'practice',pyqs:'practice',flashcards:'flashcards',revision:'revision',mistakes:'practice','saved-questions':'practice','formula-sheets':'practice',ncert:'practice',
+ practice:'practice','question-bank':'questionBank','dpp':'dpp',pyqs:'previousYear',py:'previousYear','mock-tests':'tests',tests:'tests',assessments:'assignments','test-history':'testHistory','test-pass':'tests',
+ flashcards:'flashcards',revision:'revision',mistakes:'mistakes','saved-questions':'savedQuestions','formula-sheets':'formulas',ncert:'ncert',
  ask:'ask',doubts:'doubts',discussions:'community',community:'community',ai:'assistant',assistant:'assistant',announcements:'announcements',events:'events',mentorship:'mentorship',support:'help',help:'help',
  'account':'records',records:'records',
  more:'more',progress:'progress',performance:'performance',analysis:'performance',reports:'performance',achievements:'achievements',certificates:'certificates',leaderboard:'performance',notifications:'notifications',
