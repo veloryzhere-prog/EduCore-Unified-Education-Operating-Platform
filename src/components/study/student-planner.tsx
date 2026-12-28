@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import {ArrowRight,ArrowUpRight,CalendarDays,CheckCircle2,Clock3,ListTodo,Plus,Trash2} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,CalendarDays,CheckCircle2,ChevronLeft,ChevronRight,Clock3,ListTodo,Plus,Trash2} from 'lucide-react';
 import {StudyFrame} from './studio';
 import {studentHomeData} from '@/lib/student-home-data';
 import {uiSession} from '@/lib/ui-session';
 import {studyAction} from '@/app/study/actions';
 
-type Query={batch?:string;org?:string;notice?:string};
+type Query={batch?:string;org?:string;notice?:string;month?:string};
 function day(value:string){const d=new Date(value);return Number.isNaN(d.getTime())?'Date unavailable':new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short'}).format(d)}
 function clock(value:string){const d=new Date(value);return Number.isNaN(d.getTime())?'':new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'}).format(d)}
 function dueDate(value:string){return new Date(value+'T23:59:59+05:30').getTime()}
@@ -22,6 +22,25 @@ export async function StudentPlanner({query}:{query:Query}){
  const dueSoon=open.filter(item=>item.due_on&&dueDate(item.due_on)>=now);
  const noDate=open.filter(item=>!item.due_on);
  const classes=(data?.classes||[]).filter(item=>!batch||item.batch_id===batch.id).slice(0,7);
+ const selectedMonth=/^\d{4}-\d{2}$/.test(query.month||'')?query.month!:new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit'}).format(new Date());
+ const [calendarYear,calendarMonth]=selectedMonth.split('-').map(Number);
+ const monthLabel=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',month:'long',year:'numeric'}).format(new Date(Date.UTC(calendarYear,calendarMonth-1,15,12)));
+ const firstWeekday=(new Date(Date.UTC(calendarYear,calendarMonth-1,1)).getUTCDay()+6)%7;
+ const daysInMonth=new Date(Date.UTC(calendarYear,calendarMonth,0)).getUTCDate();
+ const calendarSlots:(number|null)[]=[...Array.from({length:firstWeekday},()=>null),...Array.from({length:daysInMonth},(_,index)=>index+1)];
+ while(calendarSlots.length%7)calendarSlots.push(null);
+ const previousMonth=new Date(Date.UTC(calendarYear,calendarMonth-2,1));
+ const nextMonth=new Date(Date.UTC(calendarYear,calendarMonth,1));
+ const monthHref=(value:string)=>{
+  const params=new URLSearchParams();
+  if(batch){params.set('org',batch.org_id);params.set('batch',batch.id)}
+  params.set('month',value);
+  return '/study?'+params.toString();
+ };
+ const todayKey=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const classDays=new Set(classes.map(item=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(item.starts_at))));
+ const dueDays=new Set(open.filter(item=>item.due_on).map(item=>item.due_on!));
+
  const notice=query.notice==='saved'?'Your planner has been updated.':query.notice==='failed'?'That change could not be saved. Please try again.':'';
  const TaskRow=({task}:{task:(typeof tasks)[number]})=><article className="ec-planner-task">
   <form action={studyAction}><input type="hidden" name="op" value="toggle"/><input type="hidden" name="id" value={task.id}/><input type="hidden" name="done" value={String(!task.done)}/><input type="hidden" name="returnTo" value="/study"/><button className={'ec-planner-check'+(task.done?' done':'')} aria-label={task.done?'Reopen '+task.title:'Complete '+task.title}>{task.done?<CheckCircle2 size={19}/>:<span/>}</button></form>
@@ -53,7 +72,13 @@ export async function StudentPlanner({query}:{query:Query}){
     </section>
    </main>
    <aside className="ec-planner-side">
-    <section className="card"><header><div><span className="ec-planner-section-kicker">YOUR TIMETABLE</span><h2>Upcoming classes</h2></div><CalendarDays size={19}/></header>
+    <section className="card ec-planner-calendar">
+     <header className="ec-planner-calendar-heading"><div><span className="ec-planner-section-kicker">YOUR STUDY MONTH</span><h2>\${monthLabel}</h2></div><div className="ec-planner-calendar-controls"><Link href={monthHref(previousMonth.getUTCFullYear()+'-'+String(previousMonth.getUTCMonth()+1).padStart(2,'0'))} aria-label="Previous planner month"><ChevronLeft size={16}/></Link><Link href={monthHref(nextMonth.getUTCFullYear()+'-'+String(nextMonth.getUTCMonth()+1).padStart(2,'0'))} aria-label="Next planner month"><ChevronRight size={16}/></Link></div></header>
+     <div className="ec-planner-month-grid" aria-label={monthLabel}>{['M','T','W','T','F','S','S'].map((value,index)=><span className="weekday" key={value+index}>{value}</span>)}{calendarSlots.map((date,index)=>{if(date===null)return <span className="blank" key={'blank-'+index}/>;const key=selectedMonth+'-'+String(date).padStart(2,'0');return <span key={date} className={'date'+(key===todayKey?' today':'')+(classDays.has(key)?' has-class':'')+(dueDays.has(key)?' has-task':'')} aria-label={key+(classDays.has(key)?' class':'')+(dueDays.has(key)?' study task':'')}>{date}</span>})}</div>
+     <div className="ec-planner-calendar-legend"><span><i className="today-dot"/>Today</span><span><i className="class-dot"/>Class</span><span><i className="task-dot"/>Due task</span></div>
+     <Link className="ec-cp-panel-link" href={batch?'/calendar?org='+encodeURIComponent(batch.org_id)+'&batch='+encodeURIComponent(batch.id):'/calendar'}>Open full academic calendar <ArrowRight className="i"/></Link>
+    </section>
+   <section className="card ec-planner-upcoming"><header><div><span className="ec-planner-section-kicker">YOUR TIMETABLE</span><h2>Upcoming classes</h2></div><CalendarDays size={19}/></header>
      {batches.length>1&&<form action="/study" method="get" className="ec-planner-batch"><label htmlFor="planner-batch">Course</label><input type="hidden" name="org" value={batch?.org_id||""}/><select name="batch" id="planner-batch" defaultValue={batch?.id||''}>{scopedBatches.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><button className="btn">Show</button></form>}
      {classes.length?classes.map(item=><article className="ec-planner-class" key={item.id}><div className="ec-planner-class-date"><strong>{day(item.starts_at)}</strong><span>{clock(item.starts_at)}</span></div><div><strong>{item.title}</strong><small>{batches.find(x=>x.id===item.batch_id)?.title||'Your course'}</small></div></article>):<div className="ec-cp-empty"><strong>No upcoming classes listed.</strong><p>Published sessions for your enrolled course will appear here.</p></div>}
      <Link href={batch?'/classes?org='+encodeURIComponent(batch.org_id)+'&batch='+encodeURIComponent(batch.id):'/classes'} className="ec-cp-panel-link">Open class schedule <ArrowRight className="i"/></Link>
