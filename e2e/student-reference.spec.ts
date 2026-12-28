@@ -167,6 +167,7 @@ test('Practice Center presents distinct practice, revision and reference tools o
  await expect(page.locator('.ec-campusly[data-student-reference="true"]:not(.ec-student-route-skeleton)')).toBeVisible();
  await expect(page.getByRole('heading',{name:'Practice & revision'})).toBeVisible();
  await expect(page.locator('.ec-p2-practice-card')).toHaveCount(10);
+ await expect(page.locator('.ec-p2-practice[data-p2-ready="true"]')).toBeVisible();
  await expect(page.getByText('PUBLISHED RESOURCES')).toBeVisible();
  await expect(page.getByText('SAVED ON THIS DEVICE',{exact:true})).toBeVisible();
  const filters=page.getByRole('group',{name:'Filter practice tools'});
@@ -213,6 +214,7 @@ test('Practice session scores sample answers, retries mistakes and updates devic
  await page.setViewportSize({width:1280,height:900});
  await page.goto('/qa/question-bank');
  await expect(page.getByRole('heading',{name:'Question Bank'})).toBeVisible();
+ await expect(page.locator('.ec-p2-question-bank[data-p2-ready="true"]')).toBeVisible();
  const search=page.getByRole('searchbox',{name:'Search question or chapter'});
  await search.fill('A car travels 60 m in 5 s');
  await expect(page.locator('.ec-lesson-row')).toHaveCount(1);
@@ -258,6 +260,7 @@ test('Flashcards uses accessible active recall and saves learned state locally',
  await page.goto('/qa/flashcards');
  await expect(page.getByRole('heading',{name:'Flashcards'})).toBeVisible();
  await expect(page.locator('.ec-p2-flashcard-workspace')).toBeVisible();
+ await expect(page.locator('.ec-p2-revision-tools[data-p2-ready="true"]')).toBeVisible();
  const practiceNav=page.locator('.sb .nav a[aria-current="page"]');
  await expect(practiceNav).toContainText('Practice');
  const card=page.locator('.ec-p2-flashcard');
@@ -295,6 +298,7 @@ test('Formula Sheets filters the original subject reference collection',async({p
  await page.goto('/qa/formula-sheets');
  await expect(page.getByRole('heading',{name:'Formula Sheets'})).toBeVisible();
  await expect(page.locator('.ec-p2-formula-sheet')).toHaveCount(5);
+ await expect(page.locator('.ec-p2-revision-tools[data-p2-ready="true"]')).toBeVisible();
  await expect(page.getByText('Original EduCore formula summaries',{exact:false})).toBeVisible();
  await page.getByRole('group',{name:'Filter by subject'}).getByRole('button',{name:'Physics'}).click();
  await expect(page.locator('.ec-p2-formula-sheet')).toHaveCount(3);
