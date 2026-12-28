@@ -63,6 +63,14 @@ function StudentDashboard({data,query,signedIn,active}:{data:StudentData|null;qu
     <form action="/courses" method="get" className="ed-dashboard-reference-search">
      <Search size={18}/><input name="q" type="search" placeholder="Search courses..." aria-label="Search courses"/><button type="submit" aria-label="Search courses"><ArrowUpRight size={16}/></button>
     </form>
+    {batches.length>1&&<form action={active==='study'?'/study':'/home'} method="get" className="p1-batch-switch">
+     <label htmlFor="p1-active-batch">Active course</label>
+     <select id="p1-active-batch" name="batch" defaultValue={batch?.id||''}>
+      {batches.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}
+     </select>
+     {query.month&&<input type="hidden" name="month" value={query.month}/>}
+     <button type="submit">Switch</button>
+    </form>}
     <Link href="/profile" className="ed-dashboard-reference-avatar" aria-label="Open student profile">{initial}</Link>
    </div>
   </header>
@@ -95,7 +103,7 @@ function StudentDashboard({data,query,signedIn,active}:{data:StudentData|null;qu
       <Link href="/my-batches" className="ed-dashboard-reference-metric"><span>Active batches</span><strong>{batches.length}</strong><small>Current enrolments</small><i><ArrowUpRight size={15}/></i></Link>
      </div>
     </section>
-    <section className="p1-courses-panel">
+    <section className="ed-dashboard-reference-course p1-courses-panel">
      <header className="ed-dashboard-reference-section-title"><div><span className="p1-section-kicker">PICK UP WHERE YOU LEFT OFF</span><h2>Your courses</h2></div><Link href="/my-batches">All courses <ArrowRight size={14}/></Link></header>
      {batches.length?<div className="p1-batch-list">{batches.slice(0,4).map((item,index)=><article className="p1-batch-row" key={item.org_id+':'+item.id}>
       <span className="p1-batch-mark"><GraduationCap size={21}/></span>
