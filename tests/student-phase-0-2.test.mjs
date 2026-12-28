@@ -29,6 +29,9 @@ test('Phase 0: student route loading preserves the dashboard shell without block
  assert.ok(fallback.includes('studentRoutePrefixes'));
  assert.ok(fallback.includes('ec-student-route-skeleton'));
  assert.ok(fallback.includes('data-student-shell="filko"'));
+ assert.ok(fallback.includes('routeTemplate(pathname)')&&fallback.includes('PageSkeleton template={template}'));
+ assert.ok(fallback.includes("return 'courses'")&&fallback.includes("return 'library'")&&fallback.includes("return 'assessment'")&&fallback.includes("return 'schedule'"));
+ assert.ok(read('src/app/student-reference.css').includes('.ec-student-skeleton-courses')&&read('src/app/student-reference.css').includes('.ec-student-skeleton-books'));
  assert.ok(route.includes('<div className="ec-route-progress"'));
  assert.ok(route.includes('window.scrollTo(0,0)'));
  assert.ok(route.includes('scrollIntoView'));
