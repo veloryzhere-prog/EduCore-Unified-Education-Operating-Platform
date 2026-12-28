@@ -27,7 +27,8 @@ test('P1 Digital Library supports real search/filter behaviour and labels previe
  assert.ok(page.includes('not publisher-issued eBooks, licensed past papers or institution-uploaded material'));
  assert.ok(page.includes('EDUCORE SAMPLE MODULE'));
  assert.ok(page.includes('coverImages[book.subject]'));
- assert.ok(page.includes('export async function StudentLibraryView')&&page.includes('baseHref=preview?'));
+ const view=read('src/components/study/student-library-page.tsx');
+ assert.ok(view.includes('export async function StudentLibraryView')&&view.includes('baseHref=preview?'));
  assert.ok(read('src/app/qa/student-library/page.tsx').includes("process.env.NODE_ENV==='production'"));
  assert.ok(css.includes('.ec-pw-library-source-note'));
 });
