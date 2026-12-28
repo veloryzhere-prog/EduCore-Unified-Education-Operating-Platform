@@ -26,7 +26,7 @@ test('Student Overview follows the selected reference regions and seven-item she
  assert.ok(home.includes('studentHomeData()'));
  assert.ok(home.includes('query.batch'));
  assert.ok(home.includes('query.month'));
- assert.ok(home.includes('href="/calendar"'));
+ assert.ok(home.includes("scopedLink('/calendar'"));
  assert.ok(referenceCss.includes('.ec-campusly .ec-lt-overview'));
  assert.ok(referenceCss.includes('.ec-lt-line-chart'));
 });
