@@ -85,12 +85,12 @@ test('student pages share one canonical Dashboard sidebar with responsive motion
   const config=read('src/components/study/student-navigation.ts');
   const css=read('src/app/student-reference.css');
   const portalCss=read('src/app/campusly-student.css');
-  for(const label of ['Dashboard','My courses','Digital Library','Practice','Test Series','Schedule','Video Guides','Notifications','Achievements','Profile','Settings'])assert.ok(config.includes("label:'"+label+"'"));
+ for(const label of ["Dashboard","Learning overview","My courses","Explore courses","Study space","Video Guides","Classes & schedule","Digital library","My notes","Practice center","Question bank","Daily practice","Previous-year resources","Test series","Assignments","Test history","Flashcards","Mistake notebook","Saved questions","Formula sheets","NCERT resources","Revision","Ask & connect","My doubts","Community","Study assistant","Announcements","Events","Mentorship","Help centre","Academic records & support","More","Learning progress","Performance","Achievements","Certificates","Academic calendar","Notifications","Profile","Preferences","Account security","Downloads","Books","Store","Orders","Bookmarks"])assert.ok(config.includes("label:'"+label+"'"));
   assert.ok(shell.includes('<StudentSidebar active={active}/>'));
   assert.ok(sidebar.includes('<StudentSidebarNav active={active}/>'));
   assert.ok(sidebar.includes('ec-filko-sidebar-promo')&&sidebar.includes('action={signOut}'));
   assert.ok(!shell.includes('YOUR WORKSPACES')&&!shell.includes('workspaceEntries(organizations,aal)'));
-  assert.ok(config.includes("study:'practice'")&&config.includes("whiteboard:'practice'")&&config.includes("bookmarks:'library'"));
+  assert.ok(config.includes("study:'study'")&&config.includes("whiteboard:'study'")&&config.includes("bookmarks:'bookmarks'"));
   assert.ok(config.includes("'video-lectures':'videos'"));
   assert.ok(nav.includes('ec-student-nav-link-content')&&!nav.includes('initial=')&&!nav.includes('animate='));
   assert.ok(nav.includes("aria-current={selected?'page':undefined}"));
