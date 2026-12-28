@@ -48,7 +48,7 @@ test('class schedule, progress and announcements use the same Campusly portal sh
  const announcements=read('src/app/announcements/page.tsx');
  const calendar=read('src/app/calendar/page.tsx');
  for(const page of [classes,progress,announcements,calendar]){
-  assert.ok(page.includes('<StudyFrame'),'page uses shared student shell');
+  assert.ok(page.includes('<StudyFrame')||page.includes('<WorkspaceFrame'),'page uses shared role-aware workspace shell');
   assert.ok(page.includes('ec-cp-dashboard'),'page uses Campusly page canvas');
  }
  assert.ok(classes.includes('classAction'));
