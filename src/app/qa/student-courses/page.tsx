@@ -4,7 +4,7 @@ import {EnrolledBatches} from '@/components/study/account-learning';
 import type {StudentData} from '@/lib/student-home-data';
 function at(days:number,hour:number){
  const date=new Date(Date.now()+days*86400000);
- date.setUTCHours(hour-5,30,0,0);
+ date.setUTCHours(hour-6,30,0,0);
  return date.toISOString();
 }
 export default function StudentCoursesPreview(){
