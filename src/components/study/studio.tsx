@@ -48,7 +48,7 @@ const groups=[
 ];
 const aliases:Record<string,string>={
  practice:'mock-tests',assistant:'assistant',lectures:'lectures',live:'live',
- security:'profile',resources:'library',classes:'classes',calendar:'classes',
+ security:'profile',resources:'library',classes:'classes',calendar:'calendar',
  books:'library',downloads:'library',pyqs:'mock-tests',dpp:'mock-tests',
  whiteboard:'learning','my-batches':'my-batches','test-history':'tests',
  'saved-questions':'mock-tests','question-bank':'mock-tests','formula-sheets':'library',
