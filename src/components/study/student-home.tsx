@@ -62,7 +62,8 @@ function StudentDashboard({data,query,signedIn,active}:{data:StudentData|null;qu
  const todayDay=todayKey.slice(0,7)===selectedMonth?Number(todayKey.slice(-2)):0;
  const previousMonth=new Date(Date.UTC(year,monthNumber-2,1));
  const nextMonth=new Date(Date.UTC(year,monthNumber,1));
- const monthHref=(value:string)=>'/calendar?'+new URLSearchParams({month:value,...(batch?{batch:batch.id}:{})}).toString();
+ const calendarBase=batch?scopedLink('/calendar',batch.org_id,batch.id):'/calendar';
+ const monthHref=(value:string)=>calendarBase+(calendarBase.includes('?')?'&':'?')+'month='+encodeURIComponent(value);
  const prevHref=monthHref(monthKey(previousMonth.getUTCFullYear(),previousMonth.getUTCMonth()+1));
  const nextHref=monthHref(monthKey(nextMonth.getUTCFullYear(),nextMonth.getUTCMonth()+1));
  const greetingName=data?.displayName?.trim().split(/\\s+/)[0];
