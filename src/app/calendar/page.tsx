@@ -34,6 +34,6 @@ export default async function CalendarPage({searchParams}:{searchParams:Promise<
    <article className="card kpi"><span className="l"><ClipboardCheck className="i"/> Published exams</span><span className="v">{exams.data?.length||0}</span><span className="d ec-cp-stat-note">Scheduled assessments</span></article>
    <article className="card kpi"><span className="l"><FileText className="i"/> Assignment deadlines</span><span className="v">{assignments.data?.length||0}</span><span className="d ec-cp-stat-note">Published coursework</span></article>
   </section>
-  <AcademicCalendar events={events} initialDate={/^\\d{4}-\\d{2}$/.test(q.month||'')?q.month+'-01':undefined}/>
+  <AcademicCalendar events={events} initialDate={/^\d{4}-\d{2}$/.test(q.month||'')?q.month+'-01':undefined}/>
  </div></WorkspaceFrame>;
 }
