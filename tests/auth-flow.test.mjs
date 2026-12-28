@@ -85,13 +85,13 @@ test('student pages share one canonical Dashboard sidebar with responsive motion
   const config=read('src/components/study/student-navigation.ts');
   const css=read('src/app/student-reference.css');
   const portalCss=read('src/app/campusly-student.css');
-  for(const label of ['Dashboard','My courses','Digital Library','Practice','Test Series','Schedule','Video Guides','Notifications','Achievements','Profile','Settings'])assert.ok(config.includes("label:'"+label+"'"));
+  for(const label of ['Dashboard','My courses','Digital library','Practice center','Test series','Classes & schedule','Study space','Notifications','Achievements','Profile','Preferences'])assert.ok(config.includes("label:'"+label+"'"));
   assert.ok(shell.includes('<StudentSidebar active={active}/>'));
   assert.ok(sidebar.includes('<StudentSidebarNav active={active}/>'));
   assert.ok(sidebar.includes('ec-filko-sidebar-promo')&&sidebar.includes('action={signOut}'));
   assert.ok(!shell.includes('YOUR WORKSPACES')&&!shell.includes('workspaceEntries(organizations,aal)'));
-  assert.ok(config.includes("study:'practice'")&&config.includes("whiteboard:'practice'")&&config.includes("bookmarks:'library'"));
-  assert.ok(config.includes("'video-lectures':'videos'"));
+  assert.ok(config.includes("study:'study'")&&config.includes("whiteboard:'study'")&&config.includes("bookmarks:'bookmarks'"));
+  assert.ok(config.includes("'video-lectures':'study'"));
   assert.ok(nav.includes('ec-student-nav-link-content')&&!nav.includes('initial=')&&!nav.includes('animate='));
   assert.ok(nav.includes("aria-current={selected?'page':undefined}"));
   assert.ok(css.includes('.ec-student-nav-link:active')&&css.includes('prefers-reduced-motion'));
@@ -201,8 +201,8 @@ test('recorded lectures, mock tests and live classes contain no demo fallback',(
   assert.ok(live.includes("eq('published',true)"));
   assert.ok(!live.includes('Newton’s laws — sample classroom'));
   assert.ok(livePreview.includes("redirect('/live')"));
-  assert.ok(studentShell.includes("lectures:'videos'")&&studentShell.includes("'video-lectures':'videos'"),'recorded lessons remain available through the Video Guides destination');
-  assert.ok(studentShell.includes("'mock-tests':'practice'")&&studentShell.includes("live:'schedule'"),'tests and live classes map to their dedicated destinations');
+  assert.ok(studentShell.includes("lectures:'study'")&&studentShell.includes("'video-lectures':'study'"),'recorded lessons resolve to the Study space destination');
+  assert.ok(studentShell.includes("'mock-tests':'tests'")&&studentShell.includes("live:'classes'"),'tests and live classes map to their dedicated destinations');
   assert.ok(home.includes('data-reference-region="schedule-calendar"'));
   assert.ok(!home.includes('RecentLecture'));
   assert.ok(!classes.includes('EDUCORE_LIVE_STUDENT_DATA'));
