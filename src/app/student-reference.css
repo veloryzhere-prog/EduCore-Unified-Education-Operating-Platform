@@ -491,3 +491,59 @@
 .ec-campusly .ec-progress-badges-card p,.ec-campusly .ec-progress-certificates-card p{margin:3px 0}
 @media(max-width:920px){.ec-campusly .ec-progress-reference-grid{grid-template-columns:1fr}.ec-campusly .ec-progress-reference-side{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.ec-campusly .ec-progress-reference-side,.ec-campusly .ec-progress-bottom-grid{grid-template-columns:1fr}.ec-campusly .ec-progress-bars{gap:4px;height:150px}.ec-campusly .ec-progress-bar-column small{font-size:6px}.ec-campusly .ec-progress-badges-card,.ec-campusly .ec-progress-certificates-card{align-items:flex-start}}
+
+
+/* Codelingo course-workspace reference: course canvas with a compact goal/rules/progress rail. */
+.ec-campusly .ec-codelingo-workspace{gap:13px}
+.ec-campusly .ec-codelingo-course-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;border:1px solid #dedaf2;border-radius:11px;background:#f1effb}
+.ec-campusly .ec-codelingo-kicker{color:#8e87b8;font-size:8px;font-weight:850;letter-spacing:.13em}
+.ec-campusly .ec-codelingo-course-head h1{margin:5px 0;color:#2f3344;font-size:24px;letter-spacing:-.04em}
+.ec-campusly .ec-codelingo-course-head p{margin:0;color:#7d7e91;font-size:10px;line-height:1.55}
+.ec-campusly .ec-codelingo-course-score{width:140px;display:grid;gap:4px;justify-items:end;flex:none}
+.ec-campusly .ec-codelingo-course-score strong{color:#5d53a1;font-size:24px}
+.ec-campusly .ec-codelingo-course-score span{color:#85839a;font-size:8px}
+.ec-campusly .ec-codelingo-course-score>div{width:100%;height:6px;overflow:hidden;border-radius:99px;background:#e3e0f0}
+.ec-campusly .ec-codelingo-course-score>div i{display:block;height:100%;border-radius:99px;background:#8b7bd3}
+.ec-campusly .ec-codelingo-tabs{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:0 8px;border-bottom:1px solid #e8e8ee;scrollbar-width:thin}
+.ec-campusly .ec-codelingo-tabs a{display:inline-flex;align-items:center;min-height:39px;padding:0 12px;border-bottom:2px solid transparent;color:#848595;font-size:9px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ec-campusly .ec-codelingo-tabs a[aria-current=page],.ec-campusly .ec-codelingo-tabs a:hover{border-color:#8a7bd0;color:#6658b1}
+.ec-campusly .ec-codelingo-layout{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:13px;align-items:start}
+.ec-campusly .ec-codelingo-main,.ec-campusly .ec-codelingo-rail{display:grid;gap:13px;min-width:0}
+.ec-campusly .ec-codelingo-course-banner{display:flex;align-items:center;justify-content:space-between;gap:13px;min-height:112px;padding:17px 19px;border:1px solid #dedaf2;border-radius:10px;background:#e9e6f7}
+.ec-campusly .ec-codelingo-course-banner>div>span{color:#8c85b8;font-size:7px;font-weight:850;letter-spacing:.13em}
+.ec-campusly .ec-codelingo-course-banner h2{margin:5px 0;color:#34354c;font-size:19px;letter-spacing:-.03em}
+.ec-campusly .ec-codelingo-course-banner p{margin:0;color:#77768e;font-size:9px}
+.ec-campusly .ec-codelingo-course-banner-mark{width:62px;height:62px;display:grid;place-items:center;border:1px solid #d9d4f0;border-radius:16px;background:#f7f6fc;color:#8172ca}
+.ec-campusly .ec-codelingo-curriculum{display:grid;gap:11px}
+.ec-campusly .ec-codelingo-curriculum>header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:3px 2px}
+.ec-campusly .ec-codelingo-curriculum>header h2{margin:4px 0;color:#363b45;font-size:16px}
+.ec-campusly .ec-codelingo-curriculum>header p{margin:0;color:#92959a;font-size:9px}
+.ec-campusly .ec-codelingo-count{padding:5px 8px;border:1px solid #e6e6ed;border-radius:7px;color:#888997;font-size:8px}
+.ec-campusly .ec-codelingo-author-tools{padding:14px;border-color:#e6e6ec;border-radius:10px;background:#fff}
+.ec-campusly .ec-codelingo-author-tools h3{font-size:12px}
+.ec-campusly .ec-codelingo-activity{margin:9px 0;padding:13px;border-color:#ececf1;border-radius:9px;background:#fcfcfe;box-shadow:none}
+.ec-campusly .ec-codelingo-activity>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.ec-campusly .ec-codelingo-activity>header>div>span{color:#9a9bad;font-size:7px;font-weight:800;letter-spacing:.1em}
+.ec-campusly .ec-codelingo-activity>header h3{margin:3px 0;color:#3b3d4a;font-size:12px}
+.ec-campusly .ec-codelingo-activity-state{padding:4px 7px;border-radius:99px;background:#f0eff8;color:#7f73c3;font-size:7px;font-weight:750}
+.ec-campusly .ec-codelingo-activity-state.done{background:#eaf3ed;color:#628a70}
+.ec-campusly .ec-codelingo-resource-links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ec-campusly .ec-codelingo-rail-card{display:grid;gap:7px;padding:14px;border-color:#e6e6ec;border-radius:10px;background:#fff;box-shadow:none}
+.ec-campusly .ec-codelingo-rail-card h2{margin:0;color:#3c3f4b;font-size:13px}
+.ec-campusly .ec-codelingo-rail-card p{margin:0;color:#858896;font-size:8px;line-height:1.6}
+.ec-campusly .ec-codelingo-rail-card>strong{color:#7367b9;font-size:8px}
+.ec-campusly .ec-codelingo-progress{height:6px;overflow:hidden;border-radius:99px;background:#efedf7}
+.ec-campusly .ec-codelingo-progress i{display:block;height:100%;border-radius:99px;background:#8c7bd1}
+.ec-campusly .ec-codelingo-rail-card ul{display:grid;gap:7px;margin:2px 0 0;padding-left:16px;color:#858896;font-size:8px;line-height:1.55}
+.ec-campusly .ec-codelingo-rail-card>a{display:flex;align-items:center;gap:7px;padding:7px 0;border-top:1px solid #f0f0f4;color:#766ab8;font-size:8px;font-weight:700;text-decoration:none}
+.ec-campusly .ec-codelingo-rail-card>a:first-of-type{margin-top:2px}
+.ec-campusly .ec-codelingo-roster{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #f1f1f4}
+.ec-campusly .ec-codelingo-roster span{color:#888b97;font-size:8px}
+.ec-campusly .ec-codelingo-roster strong{color:#6f7e6d;font-size:8px}
+.ec-campusly .ec-codelingo-admin{border-color:#e6e6ec;background:#fff}
+.ec-campusly .ec-codelingo-empty{padding:20px;border-color:#e4e2ef;background:#f8f7fc}
+.ec-campusly .ec-codelingo-empty h1{margin:5px 0;color:#37394a;font-size:22px}
+.ec-campusly .ec-codelingo-empty>p{color:#898b99;font-size:10px}
+@media(max-width:940px){.ec-campusly .ec-codelingo-layout{grid-template-columns:minmax(0,1fr) 230px}}
+@media(max-width:760px){.ec-campusly .ec-codelingo-layout{grid-template-columns:1fr}.ec-campusly .ec-codelingo-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-campusly .ec-codelingo-course-head{align-items:flex-start}}
+@media(max-width:560px){.ec-campusly .ec-codelingo-rail{grid-template-columns:1fr}.ec-campusly .ec-codelingo-course-head{flex-direction:column}.ec-campusly .ec-codelingo-course-score{width:100%;justify-items:start}.ec-campusly .ec-codelingo-course-score>div{max-width:180px}}
