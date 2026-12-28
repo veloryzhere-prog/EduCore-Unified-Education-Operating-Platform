@@ -57,6 +57,106 @@ export function AcademicHub({initialQuery=''}:{initialQuery?:string}={}){
 }
 export function Books({id}:{id?:string}){const b=books.find(b=>b.id===id);const [done,D]=useState<string[]>([]);useEffect(()=>D(readIds()),[]);return <div className="ec-app-page"><PageHeading title={b?.title||'Digital Books'} description="Original sample study modules." actions={b?<ActionLink variant="outline" href="/books">All books</ActionLink>:undefined}/>{b?<div className="ec-reader-grid"><aside className="ec-surface"><h2>Contents</h2>{b.lessons.map(id=><a className="ec-reader-anchor" key={id} href={'#'+id}>{lessons.find(l=>l.id===id)?.title}</a>)}</aside><div>{b.lessons.map(id=>{const l=lessons.find(x=>x.id===id);return l?<Surface id={id} key={id}><h2>{l.title}</h2>{l.sections.map(([h,t])=><section className="ec-reader-section" key={h}><h3>{h}</h3><p>{t}</p></section>)}<div className="ec-filter-row"><button className="ec-outline" onClick={()=>{markRead(id);D(readIds())}}><CheckCircle2 size={16}/> {done.includes(id)?'Read':'Mark read'}</button><a className="ec-outline" href={'/sample-notes/'+id}><Download size={16}/> PDF</a></div></Surface>:null})}</div></div>:<div className="ec-batch-grid">{books.map(x=><article className="ec-batch-card" key={x.id}><div className="ec-book-cover" style={{backgroundColor:x.color,backgroundImage:`linear-gradient(180deg,rgba(20,35,27,.32),rgba(20,35,27,.9)),url(${bookCoverImages[x.subject]||bookCoverImages.Physics})`}}><BookOpen size={44}/><small>EDUCOR STUDY MODULE</small><h2>{x.title}</h2><span>Sample edition</span></div><div className="ec-batch-copy"><h3>{x.subject}</h3><p>{x.lessons.length} chapters</p><ActionLink href={'/books/'+x.id}>Read book <ChevronRight size={16}/></ActionLink></div></article>)}</div>}</div>}
 export function Notes({id}:{id?:string}){const [subject,S]=useState('All'),[query,Q]=useState(''),[read,R]=useState<string[]>([]);useEffect(()=>R(readIds()),[]);const l=lessons.find(x=>x.id===id);return <div className="ec-app-page"><PageHeading title={l?.title||'Notes'} description={l?l.subject+' · Original chapter notes':'Chapter-wise learning resources'} actions={<ActionLink variant="outline" href={l?'/notes':'/library'}>{l?'All notes':'Library'}</ActionLink>}/>{l?<div className="ec-reader-grid"><aside className="ec-surface"><h2>On this page</h2>{l.sections.map(([h],i)=><a key={i} href={'#note-'+i} className="ec-reader-anchor">{h}</a>)}</aside><Surface>{l.sections.map(([h,t],i)=><section id={'note-'+i} key={h} className="ec-reader-section"><h2>{h}</h2><p>{t}</p></section>)}<div className="ec-filter-row"><button className="ec-outline" onClick={()=>{markRead(l.id);R(readIds())}}>{read.includes(l.id)?'Read ✓':'Mark as read'}</button><a className="ec-outline" href={'/sample-notes/'+l.id}><Download size={16}/> Download PDF</a><ActionLink href={'/dpp/'+l.id}>Practise chapter</ActionLink></div></Surface></div>:<><div className="ec-catalog-search"><Search size={18}/><input type="search" aria-label="Search chapters" placeholder="Search notes" value={query} onChange={e=>Q(e.target.value)}/></div><div className="ec-filter-row">{['All',...subjects].map(s=><button className={subject===s?'selected':''} aria-pressed={subject===s} key={s} onClick={()=>S(s)}>{s}</button>)}</div><div className="ec-batch-grid">{lessons.filter(x=>(subject==='All'||x.subject===subject)&&x.title.toLowerCase().includes(query.toLowerCase())).map(x=><article className="ec-batch-card" key={x.id}><div className="ec-resource-art"><FileText size={32}/><span>{x.subject}</span></div><div className="ec-batch-copy"><h3>{x.title}</h3><p>{x.minutes} min · {read.includes(x.id)?'Read':'Chapter notes'}</p><ActionLink variant="outline" href={'/notes/'+x.id}>Read notes</ActionLink></div></article>)}</div>{!lessons.some(x=>(subject==='All'||x.subject===subject)&&x.title.toLowerCase().includes(query.toLowerCase()))&&<EmptyState title="No matching notes" action={<button className="ec-outline" onClick={()=>{S('All');Q('')}}>Clear filters</button>}/>}</>}</div>}
-export function QuestionPractice({items,title}:{items:Question[];title:string}){const [index,I]=useState(0),[answer,A]=useState(''),[checked,C]=useState(false),[saved,S]=useState<string[]>([]),[status,T]=useState('');useEffect(()=>S(savedQuestions()),[]);const q=items[index];function next(i:number){I(i);A('');C(false);T('')}if(!q)return <EmptyState title="No questions in this collection" description="Explore the question bank to begin." action={<ActionLink href="/question-bank">Question bank</ActionLink>}/>;return <Surface><div className="ec-d-question-head"><span>{q.subject} · {q.chapter} · {q.difficulty}</span><button className="ec-outline" aria-pressed={saved.includes(q.id)} onClick={()=>S(toggleSaved(q.id))}><Bookmark size={16}/> {saved.includes(q.id)?'Saved':'Save'}</button></div><p>Question {index+1} of {items.length} · {title}</p><h2>{q.prompt}</h2>{q.type==='mcq'?<div className="ec-d-options">{q.options.map((o,j)=><button key={j} disabled={checked} aria-pressed={answer===String(j)} data-state={checked&&String(j)===q.answer?'correct':checked&&answer===String(j)?'wrong':undefined} onClick={()=>A(String(j))}>{String.fromCharCode(65+j)}. {o}</button>)}</div>:<label className="ec-form">Numerical answer<input aria-label="Numerical answer" inputMode="decimal" maxLength={24} disabled={checked} value={answer} onChange={e=>A(e.target.value)} placeholder="Enter a number"/></label>}{checked?<div className={'ec-d-feedback '+(isCorrect(q,answer)?'correct':'wrong')} role="status"><strong>{isCorrect(q,answer)?'Correct answer':'Review the solution'}</strong><p>{q.explanation}</p>{status&&<small>{status}</small>}<Link href={'/notes/'+q.lesson}>Read chapter notes →</Link></div>:<button className="ec-action" disabled={!answer.trim()} onClick={()=>{C(true);T(recordPractice(q,answer)?'':'Progress is not saved in this browser.')}}>Check answer</button>}<div className="ec-d-pagination"><button className="ec-outline" disabled={index===0} onClick={()=>next(index-1)}>Previous</button><span>{index+1} / {items.length}</span><button className="ec-outline" disabled={index===items.length-1} onClick={()=>next(index+1)}>Next question</button></div></Surface>}
+type CheckedPracticeResponse={answer:string;correct:boolean};
+export function QuestionPractice({items,title}:{items:Question[];title:string}){
+ const [sessionItems,setSessionItems]=useState(items);
+ const [index,setIndex]=useState(0);
+ const [answer,setAnswer]=useState('');
+ const [drafts,setDrafts]=useState<Record<string,string>>({});
+ const [checked,setChecked]=useState(false);
+ const [saved,setSaved]=useState<string[]>([]);
+ const [status,setStatus]=useState('');
+ const [responses,setResponses]=useState<Record<string,CheckedPracticeResponse>>({});
+ const [finished,setFinished]=useState(false);
+ useEffect(()=>setSaved(savedQuestions()),[]);
+ const question=sessionItems[index];
+ const answered=Object.keys(responses).length;
+ const correct=Object.values(responses).filter(item=>item.correct).length;
+ const incorrect=answered-correct;
+ const accuracy=answered?Math.round(correct/answered*100):0;
+ const progress=sessionItems.length?Math.round(answered/sessionItems.length*100):0;
+ const missed=sessionItems.filter(item=>responses[item.id]&&!responses[item.id].correct);
+ function go(nextIndex:number){
+  const next=sessionItems[nextIndex];
+  if(!next||nextIndex<0||nextIndex>=sessionItems.length)return;
+  setIndex(nextIndex);
+  setAnswer(responses[next.id]?.answer??drafts[next.id]??'');
+  setChecked(!!responses[next.id]);
+  setStatus('');
+ }
+ function checkAnswer(){
+  if(!question||!answer.trim()||checked)return;
+  const isAnswerCorrect=isCorrect(question,answer);
+  const persisted=recordPractice(question,answer);
+  setResponses(current=>({...current,[question.id]:{answer,correct:isAnswerCorrect}}));
+  setDrafts(current=>({...current,[question.id]:answer}));
+  setChecked(true);
+  setStatus(persisted?'Saved to your practice history on this device.':'Your answer is checked for this session, but local history could not be saved.');
+ }
+ function retryWrong(){
+  if(!missed.length)return;
+  setSessionItems(missed);
+  setIndex(0);
+  setAnswer('');
+  setDrafts({});
+  setChecked(false);
+  setResponses({});
+  setFinished(false);
+  setStatus('');
+ }
+ function restartSet(){
+  setSessionItems(items);
+  setIndex(0);
+  setAnswer('');
+  setDrafts({});
+  setChecked(false);
+  setResponses({});
+  setFinished(false);
+  setStatus('');
+ }
+ if(!question&&!finished)return <EmptyState title="No questions in this collection" description="Explore the question bank to begin." action={<ActionLink href="/question-bank">Question bank</ActionLink>}/>;
+ if(finished)return <section className="ec-p2-session-complete" aria-labelledby="ec-p2-session-complete-title">
+  <div className="ec-p2-session-complete-mark"><CheckCircle2 size={28}/></div>
+  <span className="ec-p2-session-kicker">PRACTICE SESSION COMPLETE</span>
+  <h2 id="ec-p2-session-complete-title">Good work. Keep the momentum.</h2>
+  <p>You completed {answered} of {sessionItems.length} questions in this session.</p>
+  <div className="ec-p2-session-result-grid">
+   <article><small>CORRECT</small><strong>{correct}</strong></article>
+   <article><small>NEEDS REVIEW</small><strong>{incorrect}</strong></article>
+   <article><small>ACCURACY</small><strong>{accuracy}%</strong></article>
+  </div>
+  <div className="ec-p2-session-complete-actions">
+   {missed.length>0&&<button type="button" className="ec-p2-primary-action" onClick={retryWrong}>Retry {missed.length} missed <RotateCcw size={15}/></button>}
+   <button type="button" className="ec-p2-secondary-action" onClick={restartSet}>Redo this set</button>
+   <Link className="ec-p2-secondary-action" href="/question-bank">Back to question bank</Link>
+  </div>
+  <small className="ec-p2-local-disclaimer">This practice summary is stored locally on this device. It is not an institution-issued result.</small>
+ </section>;
+ return <section className="ec-p2-session" aria-label={title}>
+  <header className="ec-p2-session-head">
+   <div><span className="ec-p2-session-kicker">ORIGINAL SAMPLE QUESTIONS</span><h2>{title}</h2><p>Check each answer to record your local practice progress.</p></div>
+   <span className="ec-p2-session-counter">{String(index+1).padStart(2,'0')} <i>/</i> {String(sessionItems.length).padStart(2,'0')}</span>
+  </header>
+  <div className="ec-p2-session-progress" aria-label={answered+' of '+sessionItems.length+' questions checked'}><span style={{width:progress+'%'}}/></div>
+  <div className="ec-p2-session-meta"><span>{question.subject}</span><span>{question.chapter}</span><span>{question.difficulty}</span><span>{answered} checked</span></div>
+  <div className="ec-p2-session-question">
+   <div className="ec-p2-session-question-top"><span>QUESTION {String(index+1).padStart(2,'0')}</span><button type="button" className="ec-p2-save-question" aria-pressed={saved.includes(question.id)} onClick={()=>setSaved(toggleSaved(question.id))}><Bookmark size={15} fill={saved.includes(question.id)?'currentColor':'none'}/>{saved.includes(question.id)?'Saved':'Save question'}</button></div>
+   <h3>{question.prompt}</h3>
+   {question.type==='mcq'?<div className="ec-p2-session-options">{question.options.map((option,optionIndex)=>{
+    const value=String(optionIndex),selected=answer===value,correctAnswer=checked&&value===question.answer,wrongAnswer=checked&&selected&&!correctAnswer;
+    return <button type="button" key={optionIndex} disabled={checked} aria-pressed={selected} className={correctAnswer?'is-correct':wrongAnswer?'is-wrong':selected?'is-selected':''} onClick={()=>{setAnswer(value);setDrafts(current=>({...current,[question.id]:value}))}}><span>{String.fromCharCode(65+optionIndex)}</span><strong>{option}</strong>{correctAnswer?<CheckCircle2 size={17}/>:wrongAnswer?<Target size={17}/>:null}</button>;
+   })}</div>:<label className="ec-p2-numerical-answer">Your answer<input aria-label="Numerical answer" inputMode="decimal" maxLength={24} disabled={checked} value={answer} onChange={event=>{setAnswer(event.target.value);setDrafts(current=>({...current,[question.id]:event.target.value}))}} placeholder="Enter a number"/></label>}
+   {checked&&<div className={'ec-p2-session-feedback '+(responses[question.id]?.correct?'correct':'review')} role="status"><span className="ec-p2-session-feedback-icon">{responses[question.id]?.correct?<CheckCircle2 size={18}/>:<Target size={18}/>}</span><div><strong>{responses[question.id]?.correct?'Correct answer':'Let’s review this one'}</strong><p>{question.explanation}</p><Link href={'/notes/'+question.lesson}>Review the chapter notes <ArrowRight size={13}/></Link></div></div>}
+   {!checked?<button type="button" className="ec-p2-check-answer" disabled={!answer.trim()} onClick={checkAnswer}>Check answer <ArrowRight size={15}/></button>:<button type="button" className="ec-p2-check-answer" onClick={()=>index===sessionItems.length-1?setFinished(true):go(index+1)}>{index===sessionItems.length-1?'Finish session':'Next question'} <ArrowRight size={15}/></button>}
+   {status&&<small className="ec-p2-session-save-status" role="status">{status}</small>}
+  </div>
+  <footer className="ec-p2-session-footer">
+   <button type="button" className="ec-p2-session-nav" disabled={index===0} onClick={()=>go(index-1)}>Previous</button>
+   <div><strong>{answered}</strong><span>/{sessionItems.length} checked</span></div>
+   <button type="button" className="ec-p2-session-nav" disabled={index===sessionItems.length-1} onClick={()=>go(index+1)}>Skip for now <ArrowRight size={14}/></button>
+  </footer>
+  <small className="ec-p2-local-disclaimer">Original EduCore sample content · Practice history and saved questions remain on this device.</small>
+ </section>;
+}
 export function QuestionBank({mode='bank',id}:{mode?:'bank'|'py'|'dpp'|'saved'|'mistakes'|'custom';id?:string}){const [subject,S]=useState('All'),[difficulty,D]=useState('All'),[chapter,H]=useState('All'),[query,Q]=useState(''),[count,N]=useState(10),[session,U]=useState<Question[]|null>(null),[ids,B]=useState<string[]>([]);useEffect(()=>{B(mode==='saved'?savedQuestions():mode==='mistakes'?mistakes():[])},[mode]);const title=mode==='py'?'Previous Year Questions':mode==='dpp'?'Daily Practice Problems':mode==='saved'?'Saved Questions':mode==='mistakes'?'Mistake Notebook':mode==='custom'?'Custom Practice':'Question Bank';const source=questions.filter(q=>(!id||q.lesson===id||q.id===id)&&((mode!=='saved'&&mode!=='mistakes')||ids.includes(q.id)));const chapters=[...new Set(source.filter(q=>subject==='All'||q.subject===subject).map(q=>q.chapter))];const filtered=source.filter(q=>(subject==='All'||q.subject===subject)&&(difficulty==='All'||q.difficulty===difficulty)&&(chapter==='All'||q.chapter===chapter)&&[q.prompt,q.chapter,q.subject].join(' ').toLowerCase().includes(query.toLowerCase()));return <div className="ec-app-page"><PageHeading title={title} description={mode==='py'?'Original exam-style practice questions — not authentic previous-year papers.':mode==='mistakes'?'Questions you last answered incorrectly. Retry to clear them.':'Original sample academic questions; practice history is stored on this device.'} actions={<ActionLink variant="outline" href="/library">Library</ActionLink>}/>{mode==='dpp'&&!id?<div className="ec-batch-grid">{lessons.map(l=><Surface key={l.id}><span className="ec-preview-tag">{l.subject}</span><h2>{l.title}</h2><p>{questions.filter(q=>q.lesson===l.id).length} questions · Chapter practice</p><ActionLink href={'/dpp/'+l.id}>Start DPP</ActionLink></Surface>)}</div>:session?<><button className="ec-outline" onClick={()=>{U(null);B(mode==='saved'?savedQuestions():mode==='mistakes'?mistakes():[])}}>← Back to filters</button><QuestionPractice key={session.map(q=>q.id).join()} items={session} title={title}/></>:<><Surface><div className="ec-catalog-search"><Search size={18}/><input type="search" aria-label="Search questions" placeholder="Search question or chapter" value={query} onChange={e=>Q(e.target.value)}/></div><div className="ec-d-filters"><label>Subject<select value={subject} onChange={e=>{S(e.target.value);H('All')}}>{['All',...subjects].map(x=><option key={x}>{x}</option>)}</select></label><label>Chapter<select value={chapter} onChange={e=>H(e.target.value)}>{['All',...chapters].map(x=><option key={x}>{x}</option>)}</select></label><label>Difficulty<select value={difficulty} onChange={e=>D(e.target.value)}>{['All','Easy','Medium'].map(x=><option key={x}>{x}</option>)}</select></label><label>Questions<select value={count} onChange={e=>N(Number(e.target.value))}>{[5,10,20,30].map(x=><option key={x}>{x}</option>)}</select></label></div><div className="ec-d-pagination"><span>{filtered.length} matching questions</span><button className="ec-action" disabled={!filtered.length} onClick={()=>U(filtered.slice(0,count))}>Start practice <ArrowRight size={16}/></button></div></Surface>{filtered.length?<Surface>{filtered.map(q=><div className="ec-lesson-row" key={q.id}><div><small>{q.subject} · {q.difficulty}</small><p>{q.prompt}</p></div><button className="ec-outline" onClick={()=>U([q])}>Practise</button></div>)}</Surface>:<EmptyState title="No matching questions" action={<button className="ec-outline" onClick={()=>{S('All');H('All');D('All');Q('');B(mode==='saved'?savedQuestions():mode==='mistakes'?mistakes():[])}}>Refresh collection</button>}/>}</>}</div>}
 export function RevisionTools({mode}:{mode:'formula'|'flashcards'|'ncert'|'revision'}){const [subject,S]=useState('All'),[index,I]=useState(0),[flip,F]=useState(false),[known,K]=useState<string[]>([]);useEffect(()=>K(readLocal<string[]>(keys.cards,[])),[]);const cards=flashcards.filter(x=>subject==='All'||x.subject===subject),c=cards[index];return <div className="ec-app-page"><PageHeading title={{formula:'Formula Sheets',flashcards:'Flashcards',ncert:'NCERT Resources',revision:'Revision'}[mode]} description="Review concepts with focused study tools." actions={<ActionLink variant="outline" href="/library">Library</ActionLink>}/>{mode==='ncert'?<Surface><h2>Official NCERT textbooks</h2><p>Access the publisher's official textbook portal. Educor does not reproduce or claim ownership of these textbooks.</p><a className="ec-action" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noreferrer">Open NCERT textbook portal</a><p>Explore original companion notes in Educor.</p><ActionLink variant="outline" href="/notes">Chapter notes</ActionLink></Surface>:mode==='revision'?<div className="ec-academic-resource-grid">{tools.filter(t=>['/formula-sheets','/flashcards','/mistakes','/saved-questions','/practice','/notes'].includes(t[1])).map(([title,href,desc])=><Link key={href} href={href} className="ec-academic-tile"><BookOpen size={23}/><div><h2>{title}</h2><p>{desc}</p></div><ChevronRight size={16}/></Link>)}</div>:<><div className="ec-filter-row">{['All',...subjects].map(s=><button key={s} className={subject===s?'selected':''} onClick={()=>{S(s);I(0);F(false)}} aria-pressed={subject===s}>{s}</button>)}</div>{mode==='formula'?<div className="ec-batch-grid">{formulaSheets.filter(x=>subject==='All'||x.subject===subject).map(x=><Surface key={x.chapter}><h2>{x.chapter}</h2>{x.items.map(([h,f])=><div className="ec-formula" key={h}><small>{h}</small><strong>{f}</strong></div>)}</Surface>)}</div>:c?<Surface><div className="ec-d-pagination"><small>{index+1} of {cards.length} · {c.subject}</small><small>{cards.filter(x=>known.includes(x.id)).length} learned</small></div><button className="ec-flashcard" aria-label={flip?'Show question':'Reveal answer'} onClick={()=>F(!flip)}><small>{flip?'ANSWER':'QUESTION'}</small><strong>{flip?c.back:c.front}</strong>{flip&&<span>{c.explanation}</span>}<small>Click to {flip?'show question':'reveal answer'}</small></button><div className="ec-d-pagination"><button className="ec-outline" disabled={!index} onClick={()=>{I(i=>i-1);F(false)}}>Previous</button><button className="ec-outline" onClick={()=>{const next=known.includes(c.id)?known.filter(x=>x!==c.id):[...known,c.id];K(next);writeLocal(keys.cards,next)}}>{known.includes(c.id)?'Learned ✓':'Mark learned'}</button><button className="ec-action" disabled={index===cards.length-1} onClick={()=>{I(i=>i+1);F(false)}}>Next</button></div></Surface>:<EmptyState title="No flashcards for this subject"/>}</>}</div>}
