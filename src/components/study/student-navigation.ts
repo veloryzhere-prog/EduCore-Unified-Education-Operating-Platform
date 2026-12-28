@@ -62,9 +62,9 @@ export type StudentNavigationGroupId=typeof studentNavigationGroups[number]['id'
 
 const aliases:Record<string,StudentNavigationId>={
  home:'home',dashboard:'home',student:'home',
- learning:'learning','my-batches':'courses',courses:'catalogue',study:'study',whiteboard:'study',lecture:'study',lectures:'videos','video-lectures':'videos',
+ learning:'learning','my-batches':'courses',courses:'catalogue',batches:'catalogue',study:'study',whiteboard:'study',lecture:'study',lectures:'videos','video-lectures':'videos',
  classes:'classes',schedule:'classes',live:'classes',calendar:'calendar',
- library:'library',resources:'library',notes:'notes','my-notes':'notes',books:'books',downloads:'downloads',bookmarks:'bookmarks',
+ library:'library',resources:'library',notes:'library','my-notes':'notes',books:'books',downloads:'downloads',bookmarks:'bookmarks',
  practice:'practice','question-bank':'questionBank','dpp':'dpp',pyqs:'previousYear',py:'previousYear','mock-tests':'tests',tests:'tests',assessments:'assignments','test-history':'testHistory','test-pass':'tests',
  flashcards:'flashcards',revision:'revision',mistakes:'mistakes','saved-questions':'savedQuestions','formula-sheets':'formulas',ncert:'ncert',
  ask:'ask',doubts:'doubts',discussions:'community',community:'community',ai:'assistant',assistant:'assistant',announcements:'announcements',events:'events',mentorship:'mentorship',support:'help',help:'help',

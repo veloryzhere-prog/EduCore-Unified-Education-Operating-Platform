@@ -1,34 +1,15 @@
 import {createServerClient} from '@supabase/ssr';
 import {NextRequest,NextResponse} from 'next/server';
 import {publicConfig} from '@/lib/supabase/config';
+import {requiresAuthentication,legacyDestination} from '@/lib/route-policy.mjs';
 
 type RefreshedCookie={name:string;value:string;options?:any};
-const protectedRoots=[
- '/home','/study','/batch','/batches','/courses','/lectures','/lecture','/notes','/pyqs','/py',
- '/video-lectures','/mock-tests','/tests','/books','/question-bank','/formula-sheets','/flashcards',
- '/ncert','/revision','/saved-questions','/mistakes','/practice','/doubts','/community','/ai',
- '/library','/my-batches','/live','/bookmarks','/downloads','/profile','/events','/admissions',
- '/mentorship','/announcements','/notifications','/achievements','/settings','/store','/cart',
- '/wishlist','/orders','/subscriptions','/test-pass','/performance','/dpp','/resources',
- '/certificates','/account','/teacher','/parent','/admin','/finance','/institution-workspaces',
- '/learning','/classes','/assessments','/discussions','/whiteboard','/calendar','/commerce','/security'
-];
-function needsAuth(path:string){return protectedRoots.some(root=>path===root||path.startsWith(root+'/'))}
-
-function legacyDestination(path:string){
- if(path==='/live/preview'||path.startsWith('/live/preview/'))return '/live';
- if(path==='/batch'||path.startsWith('/batch/'))return '/my-batches';
- if(path==='/lectures'||path==='/lecture'||path.startsWith('/lecture/'))return '/video-lectures';
- if(path==='/py')return '/pyqs';
- if(['/practice','/dpp'].some(root=>path===root||path.startsWith(root+'/')))return '/tests';
- if(['/question-bank','/formula-sheets','/flashcards','/ncert','/revision','/saved-questions','/mistakes','/bookmarks','/downloads'].some(root=>path===root||path.startsWith(root+'/')))return '/resources';
- return null;
-}
 function locationFor(request:NextRequest,path:string,cookies:RefreshedCookie[]=[]){
  const destination=request.nextUrl.pathname+request.nextUrl.search;
  const target=new URL(path,request.url);
  target.searchParams.set('next',destination);
  const result=NextResponse.redirect(target);
+ result.headers.set('Cache-Control','private, no-store');
  for(const cookie of cookies)result.cookies.set(cookie.name,cookie.value,cookie.options);
  return result;
 }
@@ -37,7 +18,7 @@ export async function proxy(request:NextRequest){
  let response=NextResponse.next({request});
  const refreshed:RefreshedCookie[]=[];
  const pathname=request.nextUrl.pathname;
- // Old sample-data routes now resolve to the real, published learning catalogues.
+ // Only retired compatibility routes redirect; distinct learning pages remain reachable.
  const legacy=legacyDestination(pathname);
  if(legacy){
   const destination=new URL(legacy,request.url);
@@ -46,7 +27,7 @@ export async function proxy(request:NextRequest){
  }
  // OAuth endpoints manage their own PKCE and redirect cookies.
  if(pathname==='/auth/google'||pathname==='/auth/callback')return response;
- const protectedRoute=needsAuth(pathname);
+ const protectedRoute=requiresAuthentication(pathname);
  const hasAuth=request.cookies.getAll().some(cookie=>/^sb-.*-auth-token(?:\.\d+)?$/.test(cookie.name));
  if(!hasAuth){if(protectedRoute)return locationFor(request,'/auth');return response}
  if(!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||!process.env.NEXT_PUBLIC_SUPABASE_URL){if(protectedRoute)return locationFor(request,'/auth');return response}

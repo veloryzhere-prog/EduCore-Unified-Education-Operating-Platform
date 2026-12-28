@@ -39,7 +39,7 @@ export async function registerAccount(form:FormData){
   options:{captchaToken:captchaToken||undefined,data:{full_name:fullName||undefined,phone_number:mobile}}
  });
  if(error)return fail(error.message.toLowerCase().includes('captcha')?'captcha':'register');
- // Disable Supabase Phone confirmations for password-only registration; never start an OTP screen.
+ // Do not bypass configured confirmation requirements. Registration is incomplete until a session is established.
  if(!data.session)return fail('confirmation');
  redirect('/auth/continue?next='+nextQuery(next));
 }

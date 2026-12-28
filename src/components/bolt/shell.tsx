@@ -7,7 +7,7 @@ import {uiSession} from '@/lib/ui-session';
 const publicLinks=[['Courses','/courses'],['Batches','/batches'],['Study library','/library'],['About EduCore','/about']] as const;
 export async function BoltShell({children,active='courses'}:{children:ReactNode;active?:string}){
  const session=await uiSession();
- if(session.signedIn)return <StudyFrame active={active}>{children}</StudyFrame>;
+ if(session.signedIn)return <StudyFrame email={session.email||undefined} active={active}>{children}</StudyFrame>;
  return <div className="ec-v2-public-shell">
   <header className="ec-v2-public-nav">
    <Link href="/" className="ec-v2-brand"><span className="ec-v2-brand-symbol">e</span><span><strong>EduCore</strong><small>LEARNING, IN MOTION</small></span></Link>

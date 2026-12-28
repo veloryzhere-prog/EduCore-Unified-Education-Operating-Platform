@@ -12,7 +12,7 @@ export default async function Auth({searchParams}:{searchParams:Promise<{mode?:s
  if(session.signedIn)redirect('/auth/continue?next='+encodeURIComponent(next));
  const mode=q.mode==='register'?'register':q.mode==='forgot'?'forgot':'login';
  const ready=!!(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
- const errorText=q.error==='credentials'?'That mobile number/email and password combination was not recognised.':q.error==='phone'?'Enter a valid Indian mobile number.':q.error==='register'?'We could not create the account. Check the mobile number and password.':q.error==='confirmation'?'Phone confirmations are enabled in Supabase. Turn OFF “Enable phone confirmations” under Authentication → Sign In / Providers → Phone.':q.error==='captcha'?'Complete the security check and try again.':q.error==='reset'?'Unable to send the reset link. Please try again.':'';
+ const errorText=q.error==='credentials'?'That mobile number/email and password combination was not recognised.':q.error==='phone'?'Enter a valid Indian mobile number.':q.error==='register'?'We could not create the account. Check the mobile number and password.':q.error==='confirmation'?'Your account requires confirmation before you can sign in. Follow the configured verification process or contact EduCore support.':q.error==='captcha'?'Complete the security check and try again.':q.error==='reset'?'Unable to send the reset link. Please try again.':'';
  return <main className="pw-reference pw-login" id="main"><div className="pw-login-container">
   <div className="please-1"><Link href="/" aria-label="EduCore homepage" className="pw-login-badge"><GraduationCap size={65} strokeWidth={1.5}/><strong>EduCore</strong></Link></div>
   <div className="please-2">

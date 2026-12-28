@@ -1,17 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {requiresAuthentication,legacyDestination} from '../src/lib/route-policy.mjs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('landing navigation opens authentication before every student destination',()=>{
+test('landing navigation opens authentication only for protected destinations',()=>{
   const home=read('src/app/page.tsx');
   const gate=read('src/components/public/landing-auth-gate.tsx');
   const nav=read('src/components/public/landing-navigation.tsx');
   const css=read('src/app/landing-page.css');
   assert.ok(home.includes('<LandingAuthGate signedIn={session.signedIn} initialNext={next}'));
   assert.ok(home.includes('<LandingPhoneLogin signedIn={session.signedIn}/>'));
-  assert.ok(gate.includes("'batches'")&&gate.includes("'courses'")&&gate.includes("event.preventDefault()"));
+  assert.ok(gate.includes('requiresAuthentication(url.pathname)')&&gate.includes("event.preventDefault()"));
+  assert.equal(requiresAuthentication('/batches'),false);assert.equal(requiresAuthentication('/courses'),false);assert.equal(requiresAuthentication('/notes'),true);
   assert.ok(gate.includes('role="dialog"')&&gate.includes('aria-modal="true"'));
   assert.ok(gate.includes('/auth/google?next='));
   assert.ok(nav.includes('All Courses')&&nav.includes('data-auth-modal'));
@@ -37,7 +39,7 @@ test('mobile + password registration and sign-in are the primary authentication 
 test('student routes require an authenticated session, not phone verification',()=>{
   const proxy=read('src/proxy.ts'),session=read('src/lib/ui-session.ts'),access=read('src/lib/access.ts');
   const complete=read('src/app/auth/complete-profile/page.tsx'),cont=read('src/app/auth/continue/page.tsx');
-  assert.ok(proxy.includes("'/batches'")&&proxy.includes("'/courses'"));
+  assert.ok(proxy.includes('requiresAuthentication(pathname)')&&proxy.includes('supabase.auth.getUser()'));
   assert.ok(proxy.includes('supabase.auth.getUser()'));
   assert.ok(!proxy.includes('phone_confirmed_at')&&!session.includes('phoneVerified'));
   assert.ok(!session.includes('phone_confirmed_at')&&!access.includes('phone_confirmed_at'));
@@ -116,17 +118,10 @@ test('student resources, notifications and profile use only real user-scoped dat
   assert.ok(profile.includes('user.phone||')&&!profile.includes('phone_confirmed_at'));
 });
 
-test('legacy sample catalogue routes redirect to canonical, protected catalogues',()=>{
+test('only retired aliases redirect while distinct learning pages stay reachable',()=>{
   const proxy=read('src/proxy.ts');
-  const aliases=[
-    "path==='/batch'||path.startsWith('/batch/')",
-    "path==='/lectures'||path==='/lecture'||path.startsWith('/lecture/')",
-    "path==='/py'",
-    "'/practice','/dpp'",
-    "'/question-bank','/formula-sheets','/flashcards'"
-  ];
-  for(const alias of aliases)assert.ok(proxy.includes(alias));
-  assert.ok(!proxy.includes("if(['/library','/books'"),'dedicated library and book routes must not be redirected to resources');
+  for(const [from,to] of [['/batch','/my-batches'],['/lectures','/video-lectures'],['/lecture','/video-lectures'],['/py','/pyqs']])assert.equal(legacyDestination(from),to);
+  for(const route of ['/practice','/dpp','/question-bank','/formula-sheets','/flashcards','/library','/books','/revision']){assert.equal(legacyDestination(route),null);assert.equal(requiresAuthentication(route),true);}
   assert.ok(proxy.includes('return NextResponse.redirect(destination)'));
   assert.ok(!proxy.includes('phone_confirmed_at'));
 });
@@ -208,17 +203,15 @@ test('recorded lectures, mock tests and live classes contain no demo fallback',(
   assert.ok(!classes.includes('EDUCORE_LIVE_STUDENT_DATA'));
 });
 
-test('legacy bookmarks and demo downloads no longer expose static sample lectures',()=>{
-  const proxy=read('src/proxy.ts');
-  assert.ok(proxy.includes("'/bookmarks','/downloads'"));
-  assert.ok(proxy.includes("path==='/live/preview'||path.startsWith('/live/preview/')"));
-  assert.ok(proxy.includes("return '/resources'"));
+test('bookmarks and downloads keep their dedicated protected destinations',()=>{
+  for(const route of ['/bookmarks','/downloads']){assert.equal(legacyDestination(route),null);assert.equal(requiresAuthentication(route),true);}
+  assert.equal(legacyDestination('/live/preview'),'/live');
 });
 
 test('landing popup protects workspace and institutional URLs',()=>{
   const gate=read('src/components/public/landing-auth-gate.tsx');
   const roots=['classes','assessments','calendar','teacher','parent','admin','commerce','finance','security'];
-  for(const root of roots)assert.ok(gate.includes("'"+root+"'"));
+  assert.ok(gate.includes('requiresAuthentication(url.pathname)'));for(const root of roots)assert.equal(requiresAuthentication('/'+root),true);
 });
 
 test('published practice tests cannot be started before their scheduled opening time',()=>{

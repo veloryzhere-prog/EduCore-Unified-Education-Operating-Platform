@@ -38,3 +38,9 @@ export function scopedLink(path,org,batch){
  if(batch)query.set('batch',batch);
  return base+'?'+query.toString()+(hash?'#'+hash:'');
 }
+
+/** Keep explicit deep links. A default staff/guardian sign-in opens role selection.
+ * @param {string} next @param {{roles:string[]}[]} organizations */
+export function defaultSignInDestination(next,organizations){
+ return next==='/home'&&organizations.some(org=>org.roles.some(role=>['owner','admin','teacher','parent','finance'].includes(role)))?'/workspaces':next;
+}

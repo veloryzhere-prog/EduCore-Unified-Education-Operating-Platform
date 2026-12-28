@@ -74,5 +74,5 @@ test('P3 and P4 route destinations are organised into the five student workspace
  assert.ok(nav.includes("replace(/^\\\\/+|\\\\/+$/g,'')")===false);
  assert.ok(nav.includes("replace(/^\\/+|\\/+$/g,'')"));
  assert.ok(sidebar.includes('studentNavigationGroups.map')&&sidebar.includes('aria-current={selected?\'page\':undefined}'));
- assert.ok(shell.includes('<Link href="/ask">Ask</Link><Link href="/more">More</Link>'));
+ assert.ok(shell.includes("id:'ask',href:'/ask',label:'Ask'")&&shell.includes("id:'more',href:'/more',label:'More'")&&shell.includes("activeDock===item.id?'page':undefined"));
 });

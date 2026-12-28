@@ -5,13 +5,12 @@ import {Password} from '@/components/bolt/password';
 import {ActionButton} from '@/components/academic/action-button';
 import {TurnstileField} from '@/components/auth/turnstile-field';
 import {passwordSignIn,registerAccount} from '@/app/auth/actions';
-const protectedRoots=['home','study','batch','batches','courses','lectures','lecture','notes','pyqs','py','video-lectures','mock-tests','tests','books','question-bank','formula-sheets','flashcards','ncert','revision','saved-questions','mistakes','practice','doubts','community','ai','library','my-batches','live','bookmarks','downloads','profile','events','admissions','mentorship','announcements','notifications','achievements','settings','store','cart','wishlist','orders','subscriptions','test-pass','performance','dpp','resources','classes','assessments','discussions','whiteboard','calendar','teacher','parent','admin','commerce','finance','account','learning','institution-workspaces','security'];
-function protectedPath(path:string){return protectedRoots.some(root=>path==='/'+root||path.startsWith('/'+root+'/'))}
+import {requiresAuthentication} from '@/lib/route-policy.mjs';
 function authMessage(error:string|undefined,notice:string|undefined){
  if(error==='credentials')return 'That mobile number/email and password combination was not recognised.';
  if(error==='phone')return 'Enter a valid Indian mobile number.';
  if(error==='register')return 'We could not create this account. Check the mobile number and password, then try again.';
- if(error==='confirmation')return 'Phone confirmations are still enabled in Supabase. Turn OFF “Enable phone confirmations” under Authentication → Sign In / Providers → Phone, then try again.';
+ if(error==='confirmation')return 'Your account requires confirmation before you can sign in. Follow the configured verification process or contact EduCore support.';
  if(error==='captcha')return 'Complete the security check and try again.';
  if(notice==='created')return 'Your account is ready. Sign in with your mobile number and password.';
  return '';
@@ -44,16 +43,17 @@ export function LandingAuthGate({children,signedIn,initialNext='/home',initialMo
   return()=>{document.removeEventListener('keydown',onKeyDown);document.body.style.overflow=previousOverflow;previouslyFocused?.focus()}
  },[open]);
  function capture(event:React.MouseEvent<HTMLDivElement>){
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   const target=event.target as HTMLElement|null,anchor=target?.closest('a[href]') as HTMLAnchorElement|null;
   if(!anchor||anchor.target==='_blank'||anchor.hasAttribute('download'))return;
   const url=new URL(anchor.href,window.location.origin);
   if(url.origin!==window.location.origin||signedIn)return;
   const authMode=url.searchParams.get('mode');
   if(anchor.hasAttribute('data-auth-modal')||url.pathname==='/login'||(url.pathname==='/auth'&&['login','register'].includes(authMode||''))){
-   event.preventDefault();openAuth('/home',authMode==='register'?'register':'login');return;
+   event.preventDefault();openAuth(url.searchParams.get('next')||'/home',authMode==='register'?'register':'login');return;
   }
   if(url.pathname==='/auth'&&authMode==='forgot')return;
-  if(!protectedPath(url.pathname))return;
+  if(!requiresAuthentication(url.pathname))return;
   const destination=url.pathname+url.search+url.hash;event.preventDefault();openAuth(destination,'login');
  }
  const authModal=<div className="ec-auth-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setOpen(false)}}>

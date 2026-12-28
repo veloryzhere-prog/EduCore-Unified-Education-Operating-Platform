@@ -1,45 +1,39 @@
 import {test,expect} from '@playwright/test';
 
-test('editorial homepage, 3D artwork and public resource navigation',async({page})=>{
+test('public discovery works without authentication; protected links preserve destination',async({page})=>{
  await page.goto('/');
- await expect(page.getByRole('heading',{level:1})).toContainText('Make room for');
- await expect(page.getByRole('heading',{name:'Choose your learning path.'})).toBeVisible();
- await expect(page.getByRole('searchbox',{name:'Search courses'})).toBeVisible();
- const art=page.getByRole('img',{name:/sculptural three-dimensional loop/});
- await expect(art).toBeVisible();
- await expect(art.locator('canvas')).toHaveAttribute('data-render','ready');
- await expect(page.getByRole('link',{name:'Explore courses'}).first()).toHaveAttribute('href','/batches');
- await page.goto('/notes');
- await expect(page.getByRole('heading',{level:1})).toHaveText('Notes');
- await page.getByRole('searchbox',{name:'Search chapters'}).fill('physics');
- await page.goto('/register');
- await expect(page.getByRole('heading',{level:1})).toContainText('Create your account');
- await page.getByRole('button',{name:'Show password'}).first().click();
- await expect(page.locator('input[name=password]')).toHaveAttribute('type','text');
+ await expect(page.getByRole('heading',{level:1})).toBeVisible();
+ await page.getByRole('button',{name:'All Courses'}).click();
+ await page.getByRole('link',{name:'IIT JEE',exact:true}).first().click();
+ await expect(page).toHaveURL(/\/batches\?category=jee/);
+ await expect(page.getByRole('heading',{level:1})).toBeVisible();
+ await expect(page.getByRole('dialog')).toHaveCount(0);
+ await page.goto('/courses');
+ await expect(page.getByRole('heading',{name:'Explore courses'})).toBeVisible();
+ await page.goto('/');
+ await expect(page.getByRole('link',{name:'Study Store'})).toHaveAttribute('href','/store');
+ await page.getByRole('link',{name:'Study Resources'}).first().click();
+ await expect(page.getByRole('dialog')).toBeVisible();
+ await page.getByRole('button',{name:'Close sign in'}).click();
+ await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
-test('mobile homepage fits the viewport and category navigation opens',async({page})=>{
+test('mobile public navigation fits the viewport',async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto('/');
- await expect(page.getByRole('img',{name:/sculptural three-dimensional loop/})).toBeVisible();
- const menu=page.getByRole('button',{name:'Toggle navigation'});
+ const menu=page.getByRole('button',{name:'Open menu'});
  await expect(menu).toBeVisible();
  await menu.click();
- const navigation=page.locator('#ec-mobile-navigation');
- await expect(navigation).toBeVisible();
- await navigation.getByRole('button',{name:/Categories/}).click();
- await expect(navigation.getByRole('link',{name:'IIT JEE'})).toBeVisible();
+ await page.getByRole('button',{name:'All Courses'}).last().click();
+ await expect(page.getByRole('link',{name:'IIT JEE',exact:true}).first()).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
 });
 
-test('free lesson and practice',async({page})=>{
- await page.goto('/study/motion');
- await page.getByRole('button',{name:'B. 12 m/s',exact:true}).click();
- await page.getByRole('button',{name:'Check answer',exact:true}).click();
- await expect(page.getByRole('status')).toContainText('Correct');
-});
-
-test('protected learning redirects',async({page})=>{
- await page.goto('/learning');
- await expect(page).toHaveURL(/\/auth(?:\?|$)/);
+test('protected routes retain their own intended destination',async({page})=>{
+ for(const route of ['/learning','/practice','/dpp','/question-bank','/flashcards','/my-notes','/ask','/more','/workspaces','/admin']){
+  await page.goto(route+'?ref=qa');
+  await expect(page).toHaveURL(/\/auth\?/);
+  const destination=new URL(page.url()).searchParams.get('next');
+  expect(destination).toBe(route+'?ref=qa');
+ }
 });
