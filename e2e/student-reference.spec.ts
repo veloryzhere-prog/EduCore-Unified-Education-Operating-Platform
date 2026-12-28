@@ -167,7 +167,7 @@ test('Practice Center presents distinct practice, revision and reference tools o
  await expect(page.locator('.ec-campusly[data-student-reference="true"]:not(.ec-student-route-skeleton)')).toBeVisible();
  await expect(page.getByRole('heading',{name:'Practice & revision'})).toBeVisible();
  await expect(page.locator('.ec-p2-practice-card')).toHaveCount(10);
- await expect(page.getByText('ORIGINAL SAMPLES')).toBeVisible();
+ await expect(page.getByText('PUBLISHED RESOURCES')).toBeVisible();
  await expect(page.getByText('SAVED ON THIS DEVICE')).toBeVisible();
  const filters=page.getByRole('group',{name:'Filter practice tools'});
  await filters.getByRole('button',{name:'Revision'}).click();
