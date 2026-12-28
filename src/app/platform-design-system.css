@@ -1,18 +1,28 @@
-/* EduCore blank UI mode.
-   Visual output is intentionally hidden platform-wide.
-   Route handlers, server components, data access, authentication, permissions,
-   server actions, API routes and database operations are not modified.
-   Re-enable the interface by replacing this file's rules with the design system. */
-
-html,
-body {
-  min-height: 100%;
-  margin: 0;
-  background: #ffffff !important;
-  color: #ffffff !important;
+:root{
+ --ed-canvas:#F6F4EC;--ed-paper:#FFFEFA;--ed-ink:#242A24;--ed-muted:#687269;
+ --ed-line:#E4E4DA;--ed-mint:#E4EEE6;--ed-pink:#F7E8E5;--ed-lilac:#ECEAF4;
+ --ed-honey:#F0D57C;--ed-green:#315B45;--ed-green-dark:#244735;
 }
-
-body > * {
-  display: none !important;
-}
-
+html{background:var(--ed-canvas);color:var(--ed-ink);font-family:"Inter Variable",Inter,ui-sans-serif,system-ui,sans-serif}
+body{min-height:100vh;margin:0;background:var(--ed-canvas);color:var(--ed-ink);font-family:"Inter Variable",Inter,ui-sans-serif,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #547B5F;outline-offset:3px}
+::selection{background:#F0D57C;color:#242A24}
+/* Shared buttons */
+.studio-reference button,.academy-shell button,.bolt-site button{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
+.studio-reference :is(a,button):active,.academy-shell :is(a,button):active{transform:translateY(1px)}
+/* Tables, activity feeds */
+:is(.studio-reference,.ei-shell,.academy-shell,.pw-reference,.bolt-site,.ed-account,.ed-discussion-reference-page,.ed-cbt-page) table{border-collapse:separate;border-spacing:0}
+:is(.studio-reference,.ei-shell,.academy-shell,.pw-reference,.bolt-site,.ed-account,.ed-discussion-reference-page,.ed-cbt-page) th{color:#59655D;font-weight:650;text-align:left}
+:is(.studio-reference,.ei-shell,.academy-shell,.pw-reference,.bolt-site,.ed-account,.ed-discussion-reference-page,.ed-cbt-page) td,
+:is(.studio-reference,.ei-shell,.academy-shell,.pw-reference,.bolt-site,.ed-account,.ed-discussion-reference-page,.ed-cbt-page) th{padding:11px 13px;border-bottom:1px solid var(--ed-line)}
+/* Shared form controls */
+:is(.studio-reference,.ei-shell,.academy-shell,.pw-reference,.bolt-site,.ed-account) :is(input,select,textarea){accent-color:var(--ed-green)}
+:is(.studio-reference,.ei-shell,.academy-shell,.pw-reference,.bolt-site,.ed-account) :is(input,select,textarea):focus{border-color:#72927B;box-shadow:0 0 0 3px #E7EFE8;outline:0}
+/* Shared role-family foundations */
+.studio-reference:not(.studio-dashboard-reference){--ed-shell-canvas:var(--ed-canvas);--ed-shell-paper:var(--ed-paper);color:var(--ed-ink)}
+.ei-shell,.academy-shell,.pw-reference,.bolt-site,.ed-account,.ed-discussion-reference-page,.ed-cbt-page{color:var(--ed-ink)}
+:is(.studio-reference,.ei-shell,.academy-shell,.pw-reference,.bolt-site,.ed-account) .button-primary{background:var(--ed-green);color:#fff;border-color:var(--ed-green)}
+/* Responsive behaviour */
+@media(max-width:760px){:is(.studio-reference,.ei-shell,.academy-shell,.pw-reference,.bolt-site,.ed-account) table{display:block;max-width:100%;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
