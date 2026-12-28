@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
-import {ArrowRight,BookOpen,CalendarDays,CheckCircle2,Edit3,GraduationCap,ShieldCheck,UserRound} from 'lucide-react';
+import {ArrowRight,BookOpen,CheckCircle2,Edit3,GraduationCap,UserRound} from 'lucide-react';
 import {StudyFrame} from '@/components/study/studio';
 import {serverClient} from '@/lib/supabase/server';
 import {goalName} from '@/lib/consumer/goals';
