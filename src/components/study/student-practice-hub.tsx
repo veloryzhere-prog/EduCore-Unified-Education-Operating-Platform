@@ -49,7 +49,6 @@ function readSnapshot():Snapshot{
 export function StudentPracticeHub(){
  const [snapshot,setSnapshot]=useState<Snapshot|null>(null);
  const [query,setQuery]=useState('');
- const [subject,setSubject]=useState('All');
  const [group,setGroup]=useState<'All'|'Practice'|'Revision'|'Reference'>('All');
  useEffect(()=>{
   const refresh=()=>setSnapshot(readSnapshot());
@@ -60,7 +59,6 @@ export function StudentPracticeHub(){
  },[]);
  const filtered=useMemo(()=>modules.filter(item=>
   (group==='All'||item.group===group)&&
-  (subject==='All'||(subject==='Study skills'?item.group==='Reference':item.description+' '+item.title).toLowerCase().includes(subject.toLowerCase()))&&
   (item.title+' '+item.description+' '+item.tag).toLowerCase().includes(query.trim().toLowerCase())
  ),[group,subject,query]);
  const practiceCount=questions.length;
@@ -114,7 +112,7 @@ export function StudentPracticeHub(){
      <div className="ec-p2-practice-card-foot"><small>{item.count}</small><Link href={item.href} aria-label={'Open '+item.title}><ArrowRight size={17}/></Link></div>
     </article>})}
    </div>
-   {filtered.length===0&&<div className="ec-p2-practice-empty" role="status"><Search size={23}/><strong>No tools match this search.</strong><p>Try a different term or clear your filters.</p><button type="button" onClick={()=>{setQuery('');setGroup('All');setSubject('All')}}>Clear filters</button></div>}
+   {filtered.length===0&&<div className="ec-p2-practice-empty" role="status"><Search size={23}/><strong>No tools match this search.</strong><p>Try a different term or clear your filters.</p><button type="button" onClick={()=>{setQuery('');setGroup('All')}}>Clear filters</button></div>}
   </section>
 
   <section className="ec-p2-practice-bottom">
