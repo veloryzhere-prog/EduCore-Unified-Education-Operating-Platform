@@ -198,3 +198,96 @@
 }
 
 .ec-lt-qa-label{margin:0 0 10px;padding:6px 9px;border:1px solid #e6d4a8;border-radius:7px;background:#fff9e8;color:#876b2f;font-size:9px;font-weight:800;letter-spacing:.1em}
+
+/* Planner and learning-route reference treatments */
+.ec-campusly .ec-planner-calendar{border-color:#e9e1d1;background:#fffefa}
+.ec-campusly .ec-planner-calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ec-campusly .ec-planner-calendar-heading h2{margin:4px 0 0;color:#342f26;font-size:16px;letter-spacing:-.025em}
+.ec-campusly .ec-planner-calendar-controls{display:flex;gap:5px}
+.ec-campusly .ec-planner-calendar-controls a{width:28px;height:28px;display:grid;place-items:center;border:1px solid #ece5d8;border-radius:8px;color:#877248}
+.ec-campusly .ec-planner-calendar-controls a:hover{background:#f8f1df;border-color:#d5c08e}
+.ec-campusly .ec-planner-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.ec-campusly .ec-planner-month-grid>span{position:relative;min-height:31px;display:grid;place-items:center;border-radius:8px;color:#544d41;font-size:10px}
+.ec-campusly .ec-planner-month-grid>span.weekday{min-height:22px;color:#a09684;font-size:8px;font-weight:800}
+.ec-campusly .ec-planner-month-grid>span.blank{min-height:31px}
+.ec-campusly .ec-planner-month-grid>span.today{background:#a8823c;color:#fff;font-weight:800}
+.ec-campusly .ec-planner-month-grid>span.has-class:not(.today){background:#edf2e8;color:#71866b;font-weight:800}
+.ec-campusly .ec-planner-month-grid>span.has-task:not(.today){background:#f7eedb;color:#99763c;font-weight:800}
+.ec-campusly .ec-planner-month-grid>span.has-class.has-task:not(.today){background:#e9eee2;color:#6c7d62;outline:1px solid #e0c68e}
+.ec-campusly .ec-planner-calendar-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;color:#928775;font-size:8px}
+.ec-campusly .ec-planner-calendar-legend span{display:flex;align-items:center;gap:5px}
+.ec-campusly .ec-planner-calendar-legend i{width:6px;height:6px;border-radius:50%;background:#a8823c}
+.ec-campusly .ec-planner-calendar-legend i.class-dot{background:#8c9e7e}
+.ec-campusly .ec-planner-calendar-legend i.task-dot{background:#d2a24b}
+.ec-campusly .ec-planner-upcoming{border-color:#e9e1d1}
+.ec-campusly .ec-study-planner .ec-planner-summary article{border-color:#e9e1d1;border-radius:13px;background:#fffefa;box-shadow:0 3px 12px rgba(57,47,26,.025)}
+.ec-campusly .ec-study-planner .ec-planner-summary article>span svg{color:#b28c43}
+.ec-campusly .ec-study-planner .ec-planner-summary article>strong{color:#51432a}
+.ec-campusly .ec-study-planner .ec-planner-create,.ec-campusly .ec-study-planner .ec-planner-list{border-color:#e9e1d1;background:#fffefa}
+.ec-campusly .ec-study-planner .ec-planner-section-kicker{color:#97845f;font-size:9px;letter-spacing:.13em}
+.ec-campusly .ec-study-planner .ec-planner-create h2,.ec-campusly .ec-study-planner .ec-planner-list h2,.ec-campusly .ec-study-planner .ec-planner-side h2{color:#342f26}
+.ec-campusly .ec-study-planner .ec-planner-form .btn.pri{background:#96733a;border-color:#96733a}
+.ec-campusly .ec-study-planner .ec-planner-form .btn.pri:hover{background:#795d2d;border-color:#795d2d}
+.ec-campusly .ec-study-planner .ec-planner-task{border-color:#eee8dd;border-radius:10px}
+.ec-campusly .ec-study-planner .ec-planner-task:hover{border-color:#d8c59b;background:#fcfaf4}
+.ec-campusly .ec-study-planner .ec-planner-task-copy strong{color:#383329}
+.ec-campusly .ec-study-planner .ec-planner-task-copy small{color:#8f8574}
+.ec-campusly .ec-study-planner .ec-planner-side>section{border-color:#e9e1d1;background:#fffefa}
+.ec-campusly .ec-study-planner .ec-planner-guidance{background:#f4f0e5;border-color:#e8dec9}
+.ec-campusly .ec-study-planner .ec-planner-upcoming>header svg{color:#a07c40}
+.ec-campusly .ec-study-planner .ec-planner-class-date{background:#f3eddf;color:#826536}
+.ec-campusly .ec-study-planner .ec-planner-class>div:last-child strong{color:#39342b}
+.ec-campusly .ec-study-planner .ec-planner-class>div:last-child small{color:#908675}
+.ec-campusly .ec-study-planner .ec-planner-guidance>a{color:#80622e}
+
+.ec-campusly .ec-v2-assessment-page{gap:17px}
+.ec-campusly .ec-v2-assessment-page .ec-v2-section-head{padding-bottom:5px}
+.ec-campusly .ec-v2-assessment-page .ec-v2-section-head h1{color:#342f26;letter-spacing:-.04em}
+.ec-campusly .ec-v2-assessment-page .ec-v2-eyebrow{color:#977c4c}
+.ec-campusly .ec-v2-assessment-filters{border-color:#e9e1d1;border-radius:11px;background:#fffefa}
+.ec-campusly .ec-v2-assessment-filters a{border-radius:8px;color:#7e7667}
+.ec-campusly .ec-v2-assessment-filters a[aria-current=page]{background:#94713a;color:#fff}
+.ec-campusly .ec-v2-assessment-filters a[aria-current=page] span{color:#f4e8c8}
+.ec-campusly .ec-v2-assessment-card{border-color:#e9e1d1;border-radius:14px;background:#fffefa;box-shadow:0 3px 12px rgba(57,47,26,.025);transition:border-color .18s,transform .18s,box-shadow .18s}
+.ec-campusly .ec-v2-assessment-card:hover{transform:translateY(-2px);border-color:#d6c297;box-shadow:0 8px 20px rgba(57,47,26,.07)}
+.ec-campusly .ec-v2-assessment-card>header>span{background:#f4eddd;color:#a17c3f}
+.ec-campusly .ec-v2-assessment-card>header>small{background:#f3f0e8;color:#827766}
+.ec-campusly .ec-v2-assessment-card h2{color:#39342b}
+.ec-campusly .ec-v2-assessment-facts svg{color:#a58a58}
+.ec-campusly .ec-v2-assessment-card>footer{border-color:#eee8dd}
+.ec-campusly .ec-v2-assessment-card .ec-v2-button-dark{background:#91703a}
+.ec-campusly .ec-v2-assessment-card .ec-v2-button-dark:hover{background:#765a2f}
+.ec-campusly .ec-v2-assessment-card .ec-v2-inline-link{color:#8c6c35}
+.ec-campusly .ec-v2-empty-large{border-color:#e7decd;background:#fffefa}
+.ec-campusly .ed-cbt-page{--cbt-accent:#a47b36;--cbt-accent-soft:#f5eddc}
+.ec-campusly .ed-cbt-page .ed-cbt-nav button[aria-current=page],.ec-campusly .ed-cbt-page .ed-cbt-question-number.active{background:#a47b36;border-color:#a47b36;color:#fff}
+.ec-campusly .ed-cbt-page .ed-cbt-progress i{background:#a47b36}
+.ec-campusly .ed-cbt-page .ed-cbt-primary{background:#94713a;border-color:#94713a}
+.ec-campusly .ed-cbt-page .ed-cbt-primary:hover{background:#765a2f;border-color:#765a2f}
+
+.ec-campusly .ec-cp-progress-page .card{border-color:#e9e1d1;background:#fffefa}
+.ec-campusly .ec-cp-progress-page .ec-cp-progress-ring{background:conic-gradient(#a98543 var(--ec-pct),#eee7db 0)}
+.ec-campusly .ec-cp-progress-page .ec-cp-progress-row .pill.p-good{background:#e8efe4;color:#69815f}
+.ec-campusly .ec-cp-progress-page .ec-cp-progress-row .pill.p-mute{background:#f4f0e8;color:#817866}
+.ec-campusly .ec-cp-progress-page .ec-cp-progress-row>a{color:#96743a}
+.ec-campusly .ec-cp-progress-page .ec-cp-task-progress>div strong{color:#51432a}
+.ec-campusly .ec-cp-progress-page .bar{background:#eee8dc}
+.ec-campusly .ec-cp-progress-page .bar i{background:#a98543}
+.ec-campusly .ec-cp-progress-page .ec-cp-course-mark{background:#eef1e7;color:#7b8c6d}
+.ec-campusly .ec-cp-progress-page .btn{border-color:#e6decf;background:#fffefa;color:#6f5b37}
+.ec-campusly .ec-cp-progress-page .btn.pri{border-color:#96733a;background:#96733a;color:#fff}
+
+@media(max-width:760px){
+ .ec-campusly .ec-study-planner .ec-planner-layout{grid-template-columns:1fr}
+ .ec-campusly .ec-study-planner .ec-planner-form{grid-template-columns:1fr}
+ .ec-campusly .ec-study-planner .ec-planner-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .ec-campusly .ec-study-planner .ec-planner-summary article{padding:12px}
+ .ec-campusly .ec-study-planner .ec-planner-summary article>strong{font-size:24px}
+ .ec-campusly .ec-study-planner .ec-planner-summary article>small{font-size:10px}
+ .ec-campusly .ec-v2-assessment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ .ec-campusly .ec-study-planner .ec-planner-summary{grid-template-columns:1fr}
+ .ec-campusly .ec-v2-assessment-grid{grid-template-columns:1fr}
+ .ec-campusly .ec-v2-assessment-page .ec-v2-section-head{align-items:flex-start}
+}
