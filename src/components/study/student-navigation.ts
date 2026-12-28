@@ -82,7 +82,7 @@ export function resolveStudentNavigationGroup(active:string):StudentNavigationGr
  const id=resolveStudentNavigation(active);
  if(id==='home')return 'learn';
  for(const group of studentNavigationGroups)if(group.items.some(item=>item.id===id))return group.id;
- return 'start';
+ return 'learn';
 }
 export function studentNavigationLabel(active:string):string{
  const id=resolveStudentNavigation(active);
