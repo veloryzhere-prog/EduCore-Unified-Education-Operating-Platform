@@ -6,6 +6,8 @@ import {notFound} from 'next/navigation';
 import {BoltShell} from '@/components/bolt/shell';
 import {serverClient} from '@/lib/supabase/server';
 import {goalName} from '@/lib/consumer/goals';
+import {uiSession} from '@/lib/ui-session';
+import {StudyFrame} from '@/components/study/studio';
 export const dynamic='force-dynamic';
 export default async function Course({params}:{params:Promise<{id:string}>}){
  const {id}=await params;
@@ -15,13 +17,13 @@ export default async function Course({params}:{params:Promise<{id:string}>}){
  if(r.error)throw Error('Course details unavailable');
  if(!r.data)notFound();
  const c=r.data;
- const {data:{user}}=await s.auth.getUser();
+ const [{data:{user}},session]=await Promise.all([s.auth.getUser(),uiSession()]);
  const steps=[
   {title:'Sign in to your EduCore account',detail:'Your request is attached to your signed-in account.'},
   {title:'Submit an admission request',detail:'The institution receives your request for review.'},
   {title:'Wait for an institution decision',detail:'Course access is granted only after the institution confirms eligibility.'}
  ];
- return <div className="ec-v2-detail-page">
+ const content=<div className="ec-campusly-page ec-course-detail ec-v2-detail-page">
   <div className="ec-v2-public-breadcrumb"><Link href="/">HOME</Link><span>/</span><Link href="/courses">COURSES</Link><span>/</span><span>{c.title.toUpperCase()}</span></div>
   <header className="ec-v2-detail-intro"><div><span className="ec-v2-eyebrow">PROGRAMME OVERVIEW / {goalName(c.goal).toUpperCase()}</span><h1>A clear path<br/><em>starts with context.</em></h1><p>Review the published information, understand the admission process and decide whether this programme fits your next milestone.</p></div><div className="ec-v2-detail-stamp"><ShieldCheck size={20}/><strong>Institution reviewed</strong><span>Admission and classroom access are confirmed by the institution.</span></div></header>
   <div className="ec-v2-detail-layout">
@@ -34,4 +36,5 @@ export default async function Course({params}:{params:Promise<{id:string}>}){
    <aside className="ec-v2-admission-aside"><span className="ec-v2-eyebrow">YOUR NEXT STEP / APPLY</span><span className="ec-v2-admission-icon"><ClipboardList size={22}/></span><h2>Request course admission.</h2><p>Send a request to the institution. You can track its status from your applications page.</p><div className="ec-v2-notice"><Info size={17}/><span>No payment or enrolment is created by submitting this request.</span></div>{user?<><form action={admissionAction}><input type="hidden" name="op" value="apply"/><input type="hidden" name="id" value={c.id}/><ActionButton className="ec-v2-button ec-v2-button-dark" pending="Submitting request…">Request admission <ArrowRight size={16}/></ActionButton></form><Link href="/admissions" className="ec-v2-secondary-button">View my applications <ArrowUpRight size={15}/></Link></>:<Link className="ec-v2-button ec-v2-button-dark" href="/auth">Sign in to apply <ArrowRight size={16}/></Link>}<small className="ec-v2-assurance"><ShieldCheck size={14}/> Access is granted only after institution approval.</small><Link href="/help#access" className="ec-v2-aside-link">How course access works <ArrowUpRight size={14}/></Link></aside>
   </div>
  </div>;
+ return session.signedIn?<StudyFrame email={session.email||undefined} active="courses">{content}</StudyFrame>:content;
 }
