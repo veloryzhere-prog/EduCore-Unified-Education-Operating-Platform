@@ -143,3 +143,7 @@ html[data-ec-reduced=true] .studio-reference *,html[data-ec-reduced=true] .studi
 
 .ec-student-community-card .ec-student-doubt-actions a:first-child{background:#355f50!important;border-color:#355f50!important;color:#fff!important}
 .ec-student-community-card .ec-student-doubt-actions a:first-child:hover{background:#294d40!important;border-color:#294d40!important;color:#fff!important}
+
+/* The compact 11px primary discussion action needs 4.5:1 (not large-text) contrast. */
+.ec-campusly.ec-student-reference .ec-student-community-card .ec-student-doubt-actions a:first-child{background:#355f50!important;border-color:#355f50!important;color:#fff!important}
+.ec-campusly.ec-student-reference .ec-student-community-card .ec-student-doubt-actions a:first-child:hover{background:#294d40!important;border-color:#294d40!important;color:#fff!important}
