@@ -20,12 +20,12 @@ test('AI tutor is optional, server-side and quota-gated per authenticated accoun
  assert.ok(!action.includes("from('ec_ai_study_usage').insert")&&!action.includes('prompt_text'));
  assert.ok(tutor.includes('Prompts are sent to Google Gemini in stateless mode')&&tutor.includes('the Interactions API does not persist this conversation'));
  assert.ok(sql.includes('enable row level security')&&sql.includes('revoke all on public.ec_ai_study_usage'));
- assert.ok(sql.includes('requests<4')&&sql.includes('requests<60')&&sql.includes('auth.uid()'));
+ assert.ok(sql.includes('coalesce(v_minutely,0)>=4')&&sql.includes('coalesce(v_daily,0)>=60')&&sql.includes('auth.uid()'));
  assert.ok(sql.includes('pg_advisory_xact_lock')&&sql.includes('if coalesce(v_daily,0)>=60 or coalesce(v_minutely,0)>=4 then return false; end if;'));
 });
 
 test('AI tutor rejects malformed history before provider use',()=>{
  const action=read('src/app/ai/actions.ts');
  assert.ok(action.includes('function validHistory(value:unknown)'));
- assert.ok(action.indexOf('if(!validHistory(input))')<action.indexOf("fetch('https://generativelanguage.googleapis.com"));
+ assert.ok(action.indexOf('if(!validHistory(input))')<action.indexOf('const endpoint='));
 });
