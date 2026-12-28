@@ -44,6 +44,31 @@ function activityMetrics(activity:StudentData['completedActivity']):DashboardSta
  return {lessonsThisWeek,streakDays};
 }
 
+
+function FeaturedLessonArt({variant}:{variant:number}){
+ if(variant===0)return <svg viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+  <path d="M18 119H202" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".45"/>
+  <path d="M28 96C66 72 91 72 125 54" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="4 7" opacity=".42"/>
+  <path d="M119 53l10 1-4 9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  <circle cx="72" cy="101" r="13" fill="#fffdf4" stroke="currentColor" strokeWidth="3"/><circle cx="72" cy="101" r="4" fill="currentColor"/>
+  <circle cx="151" cy="76" r="19" fill="#fffdf4" stroke="currentColor" strokeWidth="3"/><circle cx="151" cy="76" r="6" fill="currentColor"/>
+  <path d="M39 133h34m-9-8l9 8-9 8M128 133h53" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".5"/>
+ </svg>;
+ if(variant===1)return <svg viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+  <path d="M110 13v23m-8-8l8 8 8-8M110 137v-23m-8 8l8-8 8 8M19 75h24m-8-8l8 8-8 8M201 75h-24m8-8l-8 8 8 8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+  <rect x="70" y="44" width="80" height="62" rx="9" fill="#fff8e7" stroke="currentColor" strokeWidth="3"/>
+  <path d="M86 63h48M86 76h34" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".5"/>
+  <circle cx="110" cy="91" r="5" fill="currentColor"/><path d="M51 119h118" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".3"/>
+ </svg>;
+ return <svg viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+  <path d="M26 118L108 49l81 69" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity=".55"/>
+  <path d="M41 116h148" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".38"/>
+  <circle cx="112" cy="75" r="18" fill="#fffdf4" stroke="currentColor" strokeWidth="3"/>
+  <path d="M106 69l13 6-13 6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+  <path d="M135 52l11-9m-4 0l4 0 0 4M145 70l17-3m-6-4l6 4-4 6M151 91l12 8m-7-1l7 1-1-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity=".65"/>
+ </svg>;
+}
+
 export function StudentOverviewView({data,query,stats}:{data:StudentData|null;query:OverviewQuery;stats:DashboardStats}){
  const batches=data?.batches||[];
  const batch=batches.find(item=>item.id===query.batch)||batches[0];
@@ -86,7 +111,7 @@ export function StudentOverviewView({data,query,stats}:{data:StudentData|null;qu
     {featuredLessons.map((lesson,index)=><Link href={'/study/'+lesson.id} className={'ec-filko-feature-card feature-'+(index+1)} key={lesson.id}>
      <span className="ec-filko-feature-number">{String(index+1).padStart(2,'0')}</span>
      <strong>{lesson.title}</strong>
-     <span className={'ec-filko-feature-art art-'+(index+1)} role="img" aria-label={index===0?'Illustration of a student walking':index===1?'Illustration of a globe':'Illustration of Big Ben'}/>
+     <span className={'ec-filko-feature-art art-'+(index+1)} role="img" aria-label={index===0?'Motion diagram':index===1?'Newton force diagram':'Kinetic energy illustration'}><FeaturedLessonArt variant={index}/></span>
     </Link>)}
    </div>
   </section>

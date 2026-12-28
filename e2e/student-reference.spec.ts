@@ -6,6 +6,8 @@ test('Student dashboard follows the Filko reference layout with live EduCore con
  const shell=page.locator('[data-student-reference="true"]');
  await expect(shell).toBeVisible();
  await expect(shell).toHaveAttribute('data-home-dashboard','filko');
+ await expect(shell).toHaveAttribute('data-student-shell','filko');
+ await expect(page.locator('.sb .ec-filko-sidebar-promo')).toBeVisible();
  await expect(page.locator('.tb input[type="search"]')).toHaveAttribute('placeholder','Search courses, notes, lessons and resources');
  await expect(page.locator('.sb .nav a')).toHaveText([
   'Dashboard','My courses','Digital Library','Practice','Test Series','Schedule','Video Guides','Notifications','Achievements','Profile','Settings'
@@ -13,6 +15,7 @@ test('Student dashboard follows the Filko reference layout with live EduCore con
  await expect(page.locator('[data-reference-region="welcome"]')).toBeVisible();
  await expect(page.getByRole('link',{name:/View Progress/})).toBeVisible();
  await expect(page.locator('.ec-filko-feature-card')).toHaveCount(3);
+ await expect(page.locator('.ec-filko-feature-art svg')).toHaveCount(3);
  await expect(page.getByRole('heading',{name:'Scheduled'})).toBeVisible();
  await expect(page.locator('.ec-cp-lesson-timeline')).toHaveCount(5);
  for(const region of ['dashboard-heading','welcome','lessons-progress','schedule-calendar']){
@@ -38,6 +41,7 @@ test('Student dashboard stacks the Filko modules and schedule cleanly on mobile'
  await page.goto('/qa/student-overview');
  await expect(page.locator('[data-reference-region="welcome"]')).toBeVisible();
  await expect(page.locator('.ec-filko-feature-card')).toHaveCount(3);
+ await expect(page.locator('.ec-filko-feature-art svg')).toHaveCount(3);
  await expect(page.locator('[data-reference-region="lessons-progress"]')).toBeVisible();
  await expect(page.locator('[data-reference-region="schedule-calendar"]')).toBeVisible();
  await expect(page.locator('.ec-cp-lesson-timeline').first()).toBeVisible();

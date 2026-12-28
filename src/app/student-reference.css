@@ -887,53 +887,53 @@ body:has(.ec-lt-overview) .ec-campusly.ec-student-reference .ec-cp-mobile-links 
 
 
 /* Filko-inspired Student Dashboard — only enabled by StudyFrame on /home. */
-.ec-campusly[data-home-dashboard="filko"]{
+.ec-campusly[data-student-shell="filko"]{
  --filko-paper:#fffdf4;--filko-panel:#eee9d7;--filko-ink:#252522;--filko-muted:#77766e;
  --filko-line:#e9e3d2;--filko-purple:#8d6abe;--filko-yellow:#ffba18;background:var(--filko-paper);color:var(--filko-ink)
 }
-body:has(.ec-campusly[data-home-dashboard="filko"]){background:var(--filko-paper);color:var(--filko-ink)}
-.ec-campusly[data-home-dashboard="filko"] .app{grid-template-columns:226px minmax(0,1fr);min-height:100svh;background:var(--filko-paper)}
-.ec-campusly[data-home-dashboard="filko"] .sb{position:sticky;top:0;height:100svh;min-height:680px;gap:18px;padding:25px 13px 15px;background:#fbf8ed;border-right:1px solid #e8e1cf;box-shadow:none}
-.ec-campusly[data-home-dashboard="filko"] .sb .brand{gap:0;padding:0 14px;color:#242421;font-size:27px;font-weight:500;letter-spacing:-.075em}
-.ec-campusly[data-home-dashboard="filko"] .sb .brand .mk{display:none}
-.ec-campusly[data-home-dashboard="filko"] .sb .brand strong{font-weight:520}
-.ec-campusly[data-home-dashboard="filko"] .sb .brand small{display:none}
-.ec-campusly[data-home-dashboard="filko"] .sb .nav{gap:0;margin-top:22px}
-.ec-campusly[data-home-dashboard="filko"] .sb .nav .lbl{display:none}
-.ec-campusly[data-home-dashboard="filko"] .sb .nav a{position:relative;min-height:47px;display:flex;align-items:center;gap:13px;padding:10px 14px;border-radius:8px;color:#56554f;font-size:13px;font-weight:480;transition:background .18s ease,color .18s ease,transform .18s ease}
-.ec-campusly[data-home-dashboard="filko"] .sb .nav a .i{width:17px;height:17px;flex:none;color:#8970b3;stroke-width:1.65}
-.ec-campusly[data-home-dashboard="filko"] .sb .nav a:hover{background:#f2ecdc;color:#282720;transform:translateX(2px)}
-.ec-campusly[data-home-dashboard="filko"] .sb .nav a[aria-current="page"]{background:transparent;color:#22221f;font-weight:680}
-.ec-campusly[data-home-dashboard="filko"] .sb .nav a[aria-current="page"] .i{fill:#8c69bd;color:#8c69bd;stroke:#8c69bd}
-.ec-campusly[data-home-dashboard="filko"] .ec-filko-sidebar-promo{position:relative;display:grid;gap:12px;margin:auto 1px 1px;padding:31px 15px 15px;border:1px solid #f0b51a;background:#ffbd1c;color:#201f1b;text-align:center;min-height:183px}
-.ec-campusly[data-home-dashboard="filko"] .ec-filko-promo-mark{position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:48px;height:48px;display:grid;place-items:center;border:2px solid #2b2a27;border-radius:50%;background:#fffdf4;color:#24231f}
-.ec-campusly[data-home-dashboard="filko"] .ec-filko-sidebar-promo h2{max-width:180px;margin:0 auto;font-size:21px;font-weight:580;line-height:1.15;letter-spacing:-.06em}
-.ec-campusly[data-home-dashboard="filko"] .ec-filko-promo-button{width:100%;min-height:36px;padding:7px 9px;border:1px solid #ded4bb;border-radius:0;background:#fffdf4;color:#262520;font-size:11px;font-weight:570;box-shadow:none}
-.ec-campusly[data-home-dashboard="filko"] .ec-filko-promo-button:hover{background:#f8f0d9;color:#25241f}
-.ec-campusly[data-home-dashboard="filko"] .sb .foot{margin-top:0;padding:10px 12px 0;border-top:1px solid #e9e2d1;color:#77746b;font-size:10px;opacity:1}
-.ec-campusly[data-home-dashboard="filko"] .sb .foot a:hover{color:#282720}
-.ec-campusly[data-home-dashboard="filko"] .main{min-width:0;background:var(--filko-paper)}
-.ec-campusly[data-home-dashboard="filko"] .tb{position:relative;isolation:isolate;overflow:hidden;z-index:10;min-height:106px;padding:19px 25px 19px 43px;display:flex;align-items:center;gap:13px;background:#fbf8ed;border-bottom:1px solid #eee8d8;backdrop-filter:none}
-.ec-campusly[data-home-dashboard="filko"] .tb:before{position:absolute;z-index:-1;pointer-events:none;content:"";width:460px;height:460px;top:-345px;left:-10px;border:1px solid rgba(224,171,39,.72);border-radius:50%}
-.ec-campusly[data-home-dashboard="filko"] .tb:after{position:absolute;z-index:-1;pointer-events:none;content:"";width:440px;height:440px;top:-342px;left:390px;border:1px solid rgba(224,171,39,.65);border-radius:50%}
-.ec-campusly[data-home-dashboard="filko"] .tb .burger{display:none}
-.ec-campusly[data-home-dashboard="filko"] .tb .search{position:relative;z-index:1;min-height:38px;max-width:560px;flex:1;padding:5px 0;border:0;border-radius:0;background:transparent;color:#3e3c35}
-.ec-campusly[data-home-dashboard="filko"] .tb .search .i{width:15px;height:15px;color:#504e47;stroke-width:1.6}
-.ec-campusly[data-home-dashboard="filko"] .tb .search input{width:100%;border:0;outline:0;background:transparent;color:#302f2a;font-size:13px;box-shadow:none}
-.ec-campusly[data-home-dashboard="filko"] .tb .search input::placeholder{color:#57554d;opacity:1}
-.ec-campusly[data-home-dashboard="filko"] .tb .search input:focus{outline:none;box-shadow:none}
-.ec-campusly[data-home-dashboard="filko"] .tb .sp{flex:1}
-.ec-campusly[data-home-dashboard="filko"] .ec-filko-top-stats{position:relative;z-index:1;display:flex;align-items:center;gap:5px;flex:none}
-.ec-campusly[data-home-dashboard="filko"] .ec-filko-top-stats>span{min-height:38px;display:flex;align-items:center;gap:7px;padding:0 10px;background:#f1ecd9;color:#272620;font-size:11px}
-.ec-campusly[data-home-dashboard="filko"] .ec-filko-top-stats svg{width:16px;height:16px;color:#292821;stroke-width:1.8}
-.ec-campusly[data-home-dashboard="filko"] .ec-filko-top-stats>span:first-child svg{color:#d8472c;fill:#f8b12a}
-.ec-campusly[data-home-dashboard="filko"] .ec-filko-top-stats strong{font-size:11px;font-weight:650;font-variant-numeric:tabular-nums}
-.ec-campusly[data-home-dashboard="filko"] .ec-filko-top-stats small{font-size:10px;color:#46443c}
-.ec-campusly[data-home-dashboard="filko"] .tb .ib:not(.burger){width:35px;height:35px;border:0;border-radius:50%;background:#eee9d8;color:#6f5b91}
-.ec-campusly[data-home-dashboard="filko"] .tb .av{position:relative;z-index:1;width:39px;height:39px;display:grid;place-items:center;border:1px solid #e0d8c5;border-radius:0;background:#8e6cbd;color:white;font-size:14px;font-weight:650;box-shadow:none}
-.ec-campusly[data-home-dashboard="filko"] .ec-cp-top-meta{display:none}
-.ec-campusly[data-home-dashboard="filko"] .ct{width:100%;max-width:none;margin:0;padding:0!important;gap:0;background:var(--filko-paper)}
-.ec-campusly[data-home-dashboard="filko"] .ec-cp-mobile-links{display:none}
+body:has(.ec-campusly[data-student-shell="filko"]){background:var(--filko-paper);color:var(--filko-ink)}
+.ec-campusly[data-student-shell="filko"] .app{grid-template-columns:226px minmax(0,1fr);min-height:100svh;background:var(--filko-paper)}
+.ec-campusly[data-student-shell="filko"] .sb{position:sticky;top:0;height:100svh;min-height:680px;gap:18px;padding:25px 13px 15px;background:#fbf8ed;border-right:1px solid #e8e1cf;box-shadow:none}
+.ec-campusly[data-student-shell="filko"] .sb .brand{gap:0;padding:0 14px;color:#242421;font-size:27px;font-weight:500;letter-spacing:-.075em}
+.ec-campusly[data-student-shell="filko"] .sb .brand .mk{display:none}
+.ec-campusly[data-student-shell="filko"] .sb .brand strong{font-weight:520}
+.ec-campusly[data-student-shell="filko"] .sb .brand small{display:none}
+.ec-campusly[data-student-shell="filko"] .sb .nav{gap:0;margin-top:22px}
+.ec-campusly[data-student-shell="filko"] .sb .nav .lbl{display:none}
+.ec-campusly[data-student-shell="filko"] .sb .nav a{position:relative;min-height:47px;display:flex;align-items:center;gap:13px;padding:10px 14px;border-radius:8px;color:#56554f;font-size:13px;font-weight:480;transition:background .18s ease,color .18s ease,transform .18s ease}
+.ec-campusly[data-student-shell="filko"] .sb .nav a .i{width:17px;height:17px;flex:none;color:#8970b3;stroke-width:1.65}
+.ec-campusly[data-student-shell="filko"] .sb .nav a:hover{background:#f2ecdc;color:#282720;transform:translateX(2px)}
+.ec-campusly[data-student-shell="filko"] .sb .nav a[aria-current="page"]{background:transparent;color:#22221f;font-weight:680}
+.ec-campusly[data-student-shell="filko"] .sb .nav a[aria-current="page"] .i{fill:#8c69bd;color:#8c69bd;stroke:#8c69bd}
+.ec-campusly[data-student-shell="filko"] .ec-filko-sidebar-promo{position:relative;display:grid;gap:12px;margin:auto 1px 1px;padding:31px 15px 15px;border:1px solid #f0b51a;background:#ffbd1c;color:#201f1b;text-align:center;min-height:183px}
+.ec-campusly[data-student-shell="filko"] .ec-filko-promo-mark{position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:48px;height:48px;display:grid;place-items:center;border:2px solid #2b2a27;border-radius:50%;background:#fffdf4;color:#24231f}
+.ec-campusly[data-student-shell="filko"] .ec-filko-sidebar-promo h2{max-width:180px;margin:0 auto;font-size:21px;font-weight:580;line-height:1.15;letter-spacing:-.06em}
+.ec-campusly[data-student-shell="filko"] .ec-filko-promo-button{width:100%;min-height:36px;padding:7px 9px;border:1px solid #ded4bb;border-radius:0;background:#fffdf4;color:#262520;font-size:11px;font-weight:570;box-shadow:none}
+.ec-campusly[data-student-shell="filko"] .ec-filko-promo-button:hover{background:#f8f0d9;color:#25241f}
+.ec-campusly[data-student-shell="filko"] .sb .foot{margin-top:0;padding:10px 12px 0;border-top:1px solid #e9e2d1;color:#77746b;font-size:10px;opacity:1}
+.ec-campusly[data-student-shell="filko"] .sb .foot a:hover{color:#282720}
+.ec-campusly[data-student-shell="filko"] .main{min-width:0;background:var(--filko-paper)}
+.ec-campusly[data-student-shell="filko"] .tb{position:relative;isolation:isolate;overflow:hidden;z-index:10;min-height:106px;padding:19px 25px 19px 43px;display:flex;align-items:center;gap:13px;background:#fbf8ed;border-bottom:1px solid #eee8d8;backdrop-filter:none}
+.ec-campusly[data-student-shell="filko"] .tb:before{position:absolute;z-index:-1;pointer-events:none;content:"";width:460px;height:460px;top:-345px;left:-10px;border:1px solid rgba(224,171,39,.72);border-radius:50%}
+.ec-campusly[data-student-shell="filko"] .tb:after{position:absolute;z-index:-1;pointer-events:none;content:"";width:440px;height:440px;top:-342px;left:390px;border:1px solid rgba(224,171,39,.65);border-radius:50%}
+.ec-campusly[data-student-shell="filko"] .tb .burger{display:none}
+.ec-campusly[data-student-shell="filko"] .tb .search{position:relative;z-index:1;min-height:38px;max-width:560px;flex:1;padding:5px 0;border:0;border-radius:0;background:transparent;color:#3e3c35}
+.ec-campusly[data-student-shell="filko"] .tb .search .i{width:15px;height:15px;color:#504e47;stroke-width:1.6}
+.ec-campusly[data-student-shell="filko"] .tb .search input{width:100%;border:0;outline:0;background:transparent;color:#302f2a;font-size:13px;box-shadow:none}
+.ec-campusly[data-student-shell="filko"] .tb .search input::placeholder{color:#57554d;opacity:1}
+.ec-campusly[data-student-shell="filko"] .tb .search input:focus{outline:none;box-shadow:none}
+.ec-campusly[data-student-shell="filko"] .tb .sp{flex:1}
+.ec-campusly[data-student-shell="filko"] .ec-filko-top-stats{position:relative;z-index:1;display:flex;align-items:center;gap:5px;flex:none}
+.ec-campusly[data-student-shell="filko"] .ec-filko-top-stats>span{min-height:38px;display:flex;align-items:center;gap:7px;padding:0 10px;background:#f1ecd9;color:#272620;font-size:11px}
+.ec-campusly[data-student-shell="filko"] .ec-filko-top-stats svg{width:16px;height:16px;color:#292821;stroke-width:1.8}
+.ec-campusly[data-student-shell="filko"] .ec-filko-top-stats>span:first-child svg{color:#d8472c;fill:#f8b12a}
+.ec-campusly[data-student-shell="filko"] .ec-filko-top-stats strong{font-size:11px;font-weight:650;font-variant-numeric:tabular-nums}
+.ec-campusly[data-student-shell="filko"] .ec-filko-top-stats small{font-size:10px;color:#46443c}
+.ec-campusly[data-student-shell="filko"] .tb .ib:not(.burger){width:35px;height:35px;border:0;border-radius:50%;background:#eee9d8;color:#6f5b91}
+.ec-campusly[data-student-shell="filko"] .tb .av{position:relative;z-index:1;width:39px;height:39px;display:grid;place-items:center;border:1px solid #e0d8c5;border-radius:0;background:#8e6cbd;color:white;font-size:14px;font-weight:650;box-shadow:none}
+.ec-campusly[data-student-shell="filko"] .ec-cp-top-meta{display:none}
+.ec-campusly[data-student-shell="filko"] .ct{width:100%;max-width:none;margin:0;padding:0!important;gap:0;background:var(--filko-paper)}
+.ec-campusly[data-student-shell="filko"] .ec-cp-mobile-links{display:none}
 .ec-campusly .ec-filko-dashboard{width:100%;max-width:1660px;margin:0 auto;padding:0 0 36px;color:var(--filko-ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif}
 .ec-campusly .ec-filko-warning{margin:18px 28px 0;padding:10px 14px;border:1px solid #e4d6ac;background:#fff8e8;color:#6e5a2f;font-size:12px}
 .ec-campusly .ec-filko-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(320px,.95fr) minmax(500px,1.15fr);align-items:center;gap:25px;min-height:324px;margin:49px 18px 0 44px;padding:27px 28px;background:#eee9d7;border:0;border-radius:0;box-shadow:none}
@@ -951,10 +951,7 @@ body:has(.ec-campusly[data-home-dashboard="filko"]){background:var(--filko-paper
 .ec-campusly .ec-filko-feature-card.feature-3{background:#8e6cbc;color:#fff}
 .ec-campusly .ec-filko-feature-number{position:relative;z-index:2;font-size:13px;font-weight:570;line-height:1}
 .ec-campusly .ec-filko-feature-card>strong{position:relative;z-index:2;display:block;max-width:145px;margin-top:24px;font-size:20px;font-weight:520;line-height:1.08;letter-spacing:-.045em}
-.ec-campusly .ec-filko-feature-art{position:absolute;z-index:1;left:0;right:0;bottom:0;display:block;width:100%;aspect-ratio:171/170;background-image:url('https://cdn.dribbble.com/userupload/47266256/file/22349cda6dda09013a819ac6a4ff24db.png?resize=1600x1200');background-repeat:no-repeat;background-size:935.67% 705.88%;pointer-events:none}
-.ec-campusly .ec-filko-feature-art.art-1{background-position:57.66% 29.13%}
-.ec-campusly .ec-filko-feature-art.art-2{background-position:70.54% 29.13%}
-.ec-campusly .ec-filko-feature-art.art-3{background-position:83.41% 29.13%}
+/* Featured lesson scenes are rendered as inline SVG. */
 .ec-campusly .ec-filko-content-grid{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(320px,1fr);align-items:stretch;margin-top:55px;border-top:1px solid #eee8d8}
 .ec-campusly .ec-filko-module-column{min-width:0;padding:27px 40px 38px 44px}
 .ec-campusly .ec-filko-module.ec-surface{min-width:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
@@ -1008,8 +1005,8 @@ body:has(.ec-campusly[data-home-dashboard="filko"]){background:var(--filko-paper
 .ec-campusly .ec-filko-schedule-footer>a{display:inline-flex;align-items:center;gap:3px;flex:none;color:#776545;font-size:9px;text-decoration:none}
 .ec-campusly .ec-filko-empty{padding:18px;border:1px dashed #ded6c4;color:#817b6e;font-size:11px}
 @media(max-width:1180px){
- .ec-campusly[data-home-dashboard="filko"] .app{grid-template-columns:210px minmax(0,1fr)}
- .ec-campusly[data-home-dashboard="filko"] .tb{padding-left:30px}
+ .ec-campusly[data-student-shell="filko"] .app{grid-template-columns:210px minmax(0,1fr)}
+ .ec-campusly[data-student-shell="filko"] .tb{padding-left:30px}
  .ec-campusly .ec-filko-hero{grid-template-columns:minmax(250px,.85fr) minmax(400px,1.15fr);margin-left:30px;padding:23px}
  .ec-campusly .ec-filko-feature-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
  .ec-campusly .ec-filko-feature-card{height:245px;padding:12px 10px 0}
@@ -1018,11 +1015,11 @@ body:has(.ec-campusly[data-home-dashboard="filko"]){background:var(--filko-paper
  .ec-campusly .ec-filko-schedule-column{padding-left:26px;padding-right:25px}
 }
 @media(max-width:900px){
- .ec-campusly[data-home-dashboard="filko"] .app{grid-template-columns:1fr}
- .ec-campusly[data-home-dashboard="filko"] .sb{position:fixed;top:0;bottom:0;left:0;z-index:31;width:min(285px,86vw);height:100dvh;min-height:0;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.7,.2,1);box-shadow:14px 0 40px rgba(35,31,21,.12)}
- .ec-campusly[data-home-dashboard="filko"] .ec-cp-nav-toggle:checked~.app .sb{transform:translateX(0)}
- .ec-campusly[data-home-dashboard="filko"] .tb{min-height:76px;padding:12px 17px}
- .ec-campusly[data-home-dashboard="filko"] .tb .burger{display:grid}
+ .ec-campusly[data-student-shell="filko"] .app{grid-template-columns:1fr}
+ .ec-campusly[data-student-shell="filko"] .sb{position:fixed;top:0;bottom:0;left:0;z-index:31;width:min(285px,86vw);height:100dvh;min-height:0;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.7,.2,1);box-shadow:14px 0 40px rgba(35,31,21,.12)}
+ .ec-campusly[data-student-shell="filko"] .ec-cp-nav-toggle:checked~.app .sb{transform:translateX(0)}
+ .ec-campusly[data-student-shell="filko"] .tb{min-height:76px;padding:12px 17px}
+ .ec-campusly[data-student-shell="filko"] .tb .burger{display:grid}
  .ec-campusly .ec-filko-hero{grid-template-columns:minmax(0,1fr);gap:18px;margin:26px 18px 0;padding:24px;min-height:0}
  .ec-campusly .ec-filko-hero-copy{max-width:600px}
  .ec-campusly .ec-filko-primary-button{margin-top:20px}
@@ -1031,16 +1028,16 @@ body:has(.ec-campusly[data-home-dashboard="filko"]){background:var(--filko-paper
  .ec-campusly .ec-filko-module-column{padding:25px 24px}
  .ec-campusly .ec-filko-schedule-column{padding:24px;border-left:0;border-top:1px solid #eee8d8}
  .ec-campusly .ec-filko-scheduled{max-width:760px}
- .ec-campusly[data-home-dashboard="filko"] .ec-cp-mobile-links{display:flex}
+ .ec-campusly[data-student-shell="filko"] .ec-cp-mobile-links{display:flex}
 }
 @media(max-width:560px){
- .ec-campusly[data-home-dashboard="filko"] .tb{gap:8px}
- .ec-campusly[data-home-dashboard="filko"] .tb .search{min-width:0}
- .ec-campusly[data-home-dashboard="filko"] .tb .search input{font-size:11px}
- .ec-campusly[data-home-dashboard="filko"] .ec-filko-top-stats{gap:3px}
- .ec-campusly[data-home-dashboard="filko"] .ec-filko-top-stats>span{min-height:32px;padding:0 6px;gap:4px}
- .ec-campusly[data-home-dashboard="filko"] .ec-filko-top-stats small{display:none}
- .ec-campusly[data-home-dashboard="filko"] .tb .av{width:31px;height:31px}
+ .ec-campusly[data-student-shell="filko"] .tb{gap:8px}
+ .ec-campusly[data-student-shell="filko"] .tb .search{min-width:0}
+ .ec-campusly[data-student-shell="filko"] .tb .search input{font-size:11px}
+ .ec-campusly[data-student-shell="filko"] .ec-filko-top-stats{gap:3px}
+ .ec-campusly[data-student-shell="filko"] .ec-filko-top-stats>span{min-height:32px;padding:0 6px;gap:4px}
+ .ec-campusly[data-student-shell="filko"] .ec-filko-top-stats small{display:none}
+ .ec-campusly[data-student-shell="filko"] .tb .av{width:31px;height:31px}
  .ec-campusly .ec-filko-dashboard{padding-bottom:64px}
  .ec-campusly .ec-filko-hero{margin:18px 12px 0;padding:19px 17px;gap:17px}
  .ec-campusly .ec-filko-salutation{margin-bottom:12px;font-size:13px}
@@ -1057,11 +1054,11 @@ body:has(.ec-campusly[data-home-dashboard="filko"]){background:var(--filko-paper
  .ec-campusly .ec-cp-timeline-description{grid-column:2;font-size:10px;margin-top:-3px}
  .ec-campusly .ec-filko-schedule-column{padding:21px 16px}
  .ec-campusly .ec-filko-schedule-footer{align-items:flex-start}
- .ec-campusly[data-home-dashboard="filko"] .ec-cp-mobile-links{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:space-around;min-height:56px;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:#fbf8ed;border-top:1px solid #e7dfcd}
- .ec-campusly[data-home-dashboard="filko"] .ec-cp-mobile-links a{color:#615d51;font-size:10px}
+ .ec-campusly[data-student-shell="filko"] .ec-cp-mobile-links{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:space-around;min-height:56px;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:#fbf8ed;border-top:1px solid #e7dfcd}
+ .ec-campusly[data-student-shell="filko"] .ec-cp-mobile-links a{color:#615d51;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){
- .ec-campusly[data-home-dashboard="filko"] *,.ec-campusly[data-home-dashboard="filko"] *:before,.ec-campusly[data-home-dashboard="filko"] *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .ec-campusly[data-student-shell="filko"] *,.ec-campusly[data-student-shell="filko"] *:before,.ec-campusly[data-student-shell="filko"] *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
 /* Student account and catalogue refinements */
@@ -1232,7 +1229,7 @@ body:has(.ec-campusly[data-home-dashboard="filko"]){background:var(--filko-paper
 /* EduCore dashboard craft pass — restore the reference's visual scale and hierarchy.
    The previous pass compressed the reference into tiny type, short cards and excessive
    empty margins. Keep the Filko-inspired composition, but make every control legible. */
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"]{
+.ec-campusly.ec-student-reference[data-student-shell="filko"]{
   --sbw:248px;
   --filko-ink:#29271f;
   --filko-muted:#777264;
@@ -1241,58 +1238,58 @@ body:has(.ec-campusly[data-home-dashboard="filko"]){background:var(--filko-paper
   background:#faf8f1;
   color:var(--filko-ink);
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .sb{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .sb{
   padding:25px 16px 18px;
   gap:24px;
   background:#fffdf8;
   border-right-color:#e9e4d8;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .brand{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .brand{
   padding:5px 10px;
   gap:11px;
   font-size:19px;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .brand .mk{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .brand .mk{
   width:34px;height:34px;border-radius:10px;
   background:#d9ad43;color:#28251e;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .brand small{font-size:11px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .nav{gap:5px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .nav a{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .brand small{font-size:11px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .nav{gap:5px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .nav a{
   min-height:45px;padding:10px 12px;gap:12px;border-radius:9px;
   color:#716c60;font-size:13px;font-weight:540;
   transition:background .22s ease,color .22s ease,transform .22s cubic-bezier(.2,.7,.2,1);
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .nav a .i{width:18px;height:18px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .nav a:hover{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .nav a .i{width:18px;height:18px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .nav a:hover{
   background:#f6f0df;color:#5e4b20;transform:translateX(2px)
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .nav a[aria-current=page]{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .nav a[aria-current=page]{
   background:#f5e9c8;color:#75571c;font-weight:700;
   box-shadow:inset 3px 0 0 #d6aa43;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .tb{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .tb{
   min-height:70px;padding:12px clamp(22px,3vw,44px);
   background:rgba(255,253,247,.94);border-bottom:1px solid #eae4d7;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .tb .search{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .tb .search{
   min-height:43px;max-width:560px;padding:8px 14px;border-radius:11px;
   background:#fff;border-color:#e5dfd2;gap:10px;
   transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .tb .search:focus-within{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .tb .search:focus-within{
   border-color:#c5a354;background:#fff;box-shadow:0 0 0 4px rgba(214,170,67,.13)
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .tb .search input{font-size:13px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .tb .ib:not(.burger){
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .tb .search input{font-size:13px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .tb .ib:not(.burger){
   width:39px;height:39px;border:1px solid #eee7d8;background:#fff;color:#77602b;
   transition:transform .2s ease,background .2s ease;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .tb .ib:hover{transform:translateY(-2px);background:#fbf3df}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-dashboard{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .tb .ib:hover{transform:translateY(-2px);background:#fbf3df}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-dashboard{
   max-width:1680px;padding:0 0 52px;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-hero{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-hero{
   grid-template-columns:minmax(290px,.92fr) minmax(0,1.08fr);
   gap:clamp(24px,3vw,48px);min-height:350px;
   margin:28px clamp(22px,3vw,44px) 0;padding:34px clamp(28px,3.4vw,50px);
@@ -1300,145 +1297,211 @@ body:has(.ec-campusly[data-home-dashboard="filko"]){background:var(--filko-paper
   box-shadow:0 10px 28px rgba(72,58,27,.045);
   animation:ec-dashboard-arrive .7s cubic-bezier(.2,.75,.25,1) both;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-hero:after{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-hero:after{
   right:-115px;top:-245px;width:470px;height:470px;
   border:1px solid rgba(179,139,49,.19);
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-salutation{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-salutation{
   margin-bottom:18px;font-size:17px;color:#5d5544;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-hero-copy h1{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-hero-copy h1{
   max-width:490px;font-size:clamp(36px,3.4vw,51px);
   line-height:1.04;letter-spacing:-.055em;font-weight:520;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-primary-button{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-primary-button{
   min-height:46px;margin-top:32px;padding:0 19px;gap:14px;
   border-radius:9px;background:#29271f;border-color:#29271f;
   font-size:13px;box-shadow:0 5px 12px rgba(41,39,31,.12);
   transition:transform .24s cubic-bezier(.2,.7,.2,1),box-shadow .24s ease,background .24s ease;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-primary-button:hover{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-primary-button:hover{
   transform:translateY(-3px);background:#4b412b;box-shadow:0 10px 22px rgba(41,39,31,.18)
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-cards{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-cards{
   grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:650px;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-card{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-card{
   height:286px;padding:17px 16px 0;border-radius:11px;
   box-shadow:0 7px 18px rgba(62,49,25,.07);
   transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s ease,filter .32s ease;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-card:nth-child(1){animation:ec-card-arrive .7s .10s both}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-card:nth-child(2){animation:ec-card-arrive .7s .19s both}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-card:nth-child(3){animation:ec-card-arrive .7s .28s both}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-card:hover{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-card:nth-child(1){animation:ec-card-arrive .7s .10s both}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-card:nth-child(2){animation:ec-card-arrive .7s .19s both}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-card:nth-child(3){animation:ec-card-arrive .7s .28s both}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-card:hover{
   transform:translateY(-8px) rotate(-.35deg);box-shadow:0 18px 34px rgba(62,49,25,.17);filter:saturate(1.04)
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-number{font-size:14px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-card>strong{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-number{font-size:14px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-card>strong{
   max-width:175px;margin-top:26px;font-size:clamp(19px,1.55vw,23px);line-height:1.08;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-art{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-art{
   transition:transform .55s cubic-bezier(.2,.7,.2,1);
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-card:hover .ec-filko-feature-art{transform:scale(1.055) translateY(-3px)}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-content-grid{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-card:hover .ec-filko-feature-art{transform:scale(1.055) translateY(-3px)}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-content-grid{
   grid-template-columns:minmax(0,1.62fr) minmax(340px,.9fr);
   margin-top:34px;border-top:1px solid #e9e2d2;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-module-column{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-module-column{
   padding:31px clamp(26px,3vw,46px) 42px;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-module-heading{margin-bottom:21px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-module-title>span{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-module-title h2{font-size:25px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-progress-summary{min-width:220px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-progress-track{height:9px;background:#eee7d6}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-progress-track span{transform-origin:left;animation:ec-progress-arrive .9s .25s both}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-progress-summary strong{font-size:14px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-lesson-timeline{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-module-heading{margin-bottom:21px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-module-title>span{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-module-title h2{font-size:25px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-progress-summary{min-width:220px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-progress-track{height:9px;background:#eee7d6}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-progress-track span{transform-origin:left;animation:ec-progress-arrive .9s .25s both}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-progress-summary strong{font-size:14px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-lesson-timeline{
   grid-template-columns:52px minmax(180px,1fr) minmax(180px,.9fr);
   gap:17px;padding:14px 9px;border-bottom:1px solid #eee9dd;border-radius:9px;
   transition:background .22s ease,transform .22s cubic-bezier(.2,.7,.2,1);
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-lesson-timeline:hover{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-lesson-timeline:hover{
   transform:translateX(4px);background:#fbf5e7;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-timeline-icon{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-timeline-icon{
   width:46px;height:46px;border-radius:10px;background:#fbf4df;border-color:#e8d9b5;color:#856b34;
   transition:transform .22s ease,background .22s ease;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-lesson-timeline:hover .ec-cp-timeline-icon{transform:rotate(-5deg) scale(1.04);background:#f5e8c6}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-timeline-title strong{font-size:14px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-timeline-title small{font-size:11px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-timeline-description{font-size:12px;line-height:1.5}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-module-footer{margin-top:17px;font-size:12px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-schedule-column{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-lesson-timeline:hover .ec-cp-timeline-icon{transform:rotate(-5deg) scale(1.04);background:#f5e8c6}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-timeline-title strong{font-size:14px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-timeline-title small{font-size:11px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-timeline-description{font-size:12px;line-height:1.5}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-module-footer{margin-top:17px;font-size:12px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-schedule-column{
   padding:34px clamp(24px,2.8vw,42px) 38px;border-left-color:#e9e2d2;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-scheduled-heading{margin-bottom:22px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-scheduled-heading h2{font-size:24px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-see-all{font-size:12px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-day-group{gap:11px;margin-bottom:22px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-day-group h3{font-size:13px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-event-card{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-scheduled-heading{margin-bottom:22px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-scheduled-heading h2{font-size:24px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-see-all{font-size:12px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-day-group{gap:11px;margin-bottom:22px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-day-group h3{font-size:13px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-event-card{
   min-height:88px;padding:16px;border-radius:10px;background:#f1ead5;
   transition:transform .22s ease,background .22s ease,box-shadow .22s ease;
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-event-card:hover{
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-event-card:hover{
   transform:translateY(-2px);background:#f7f0dd;box-shadow:0 8px 18px rgba(62,49,25,.07)
 }
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-event-main strong{font-size:14px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-event-main>span{font-size:12px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-event-type{font-size:10px;border-radius:6px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-schedule-footer{padding:15px;border-radius:10px;background:#fffaf0}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-schedule-footer strong{font-size:12px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-schedule-footer small{font-size:10px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-schedule-footer>a{font-size:11px}
-.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-search-key{font-size:11px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-event-main strong{font-size:14px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-event-main>span{font-size:12px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-event-type{font-size:10px;border-radius:6px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-schedule-footer{padding:15px;border-radius:10px;background:#fffaf0}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-schedule-footer strong{font-size:12px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-schedule-footer small{font-size:10px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-schedule-footer>a{font-size:11px}
+.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-search-key{font-size:11px}
 @keyframes ec-dashboard-arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 @keyframes ec-card-arrive{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes ec-progress-arrive{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:1180px){
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-hero{grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);margin:24px 22px 0;padding:25px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-card{height:258px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-content-grid{grid-template-columns:minmax(0,1.4fr) minmax(300px,.9fr)}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-lesson-timeline{grid-template-columns:48px minmax(0,1fr)}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-timeline-description{grid-column:2}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-hero{grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);margin:24px 22px 0;padding:25px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-card{height:258px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-content-grid{grid-template-columns:minmax(0,1.4fr) minmax(300px,.9fr)}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-lesson-timeline{grid-template-columns:48px minmax(0,1fr)}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-timeline-description{grid-column:2}
 }
 @media(max-width:900px){
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-hero{grid-template-columns:1fr;gap:23px;margin:22px 18px 0}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-cards{max-width:720px;justify-content:start}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-content-grid{grid-template-columns:1fr;margin-top:28px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-module-column{padding:25px 22px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-schedule-column{padding:25px 22px;border-left:0;border-top:1px solid #e9e2d2}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-hero{grid-template-columns:1fr;gap:23px;margin:22px 18px 0}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-cards{max-width:720px;justify-content:start}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-content-grid{grid-template-columns:1fr;margin-top:28px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-module-column{padding:25px 22px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-schedule-column{padding:25px 22px;border-left:0;border-top:1px solid #e9e2d2}
 }
 @media(max-width:560px){
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .tb{min-height:60px;padding:9px 11px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .tb .search{min-height:39px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .tb .search input{font-size:11px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-hero{margin:15px 10px 0;padding:20px 17px;border-radius:12px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-salutation{font-size:14px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-hero-copy h1{font-size:34px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-primary-button{min-height:42px;margin-top:21px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-card{height:205px;padding:12px 10px 0}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-card>strong{margin-top:17px;font-size:16px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-number{font-size:11px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-module-column,.ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-schedule-column{padding:21px 13px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-module-title h2{font-size:21px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-progress-summary{min-width:120px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-lesson-timeline{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:12px 4px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-timeline-icon{width:38px;height:38px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-timeline-title strong{font-size:12px}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-cp-timeline-description{font-size:10px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .tb{min-height:60px;padding:9px 11px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .tb .search{min-height:39px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .tb .search input{font-size:11px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-hero{margin:15px 10px 0;padding:20px 17px;border-radius:12px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-salutation{font-size:14px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-hero-copy h1{font-size:34px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-primary-button{min-height:42px;margin-top:21px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-card{height:205px;padding:12px 10px 0}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-card>strong{margin-top:17px;font-size:16px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-number{font-size:11px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-module-column,.ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-schedule-column{padding:21px 13px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-module-title h2{font-size:21px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-progress-summary{min-width:120px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-lesson-timeline{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:12px 4px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-timeline-icon{width:38px;height:38px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-timeline-title strong{font-size:12px}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-cp-timeline-description{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-hero,
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-card,
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-progress-track span{animation:none!important}
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-card,
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-feature-art,
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .nav a,
- .ec-campusly.ec-student-reference[data-home-dashboard="filko"] .ec-filko-event-card{transition:none!important}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-hero,
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-card,
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-progress-track span{animation:none!important}
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-card,
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-feature-art,
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .nav a,
+ .ec-campusly.ec-student-reference[data-student-shell="filko"] .ec-filko-event-card{transition:none!important}
+}
+
+
+/* All student routes share the exact Dashboard frame and its warm design tokens. */
+.ec-campusly[data-student-shell="filko"]{
+ --filko-paper:#fffdf4;--filko-panel:#eee9d7;--filko-ink:#252522;--filko-muted:#77766e;
+ --filko-line:#e9e3d2;--filko-purple:#8d6abe;--filko-yellow:#ffba18;
+ --bg:#fffdf4;--surface:#fffef9;--surface-2:#f5f0e3;--line:#e9e2d2;
+ --sb-bg:#fbf8ed;--sb-text:#6e685a;--sb-ink:#242421;--sb-line:#e8e1cf;
+ --sb-hover:#f2ecdc;--sb-active:#f2ecdc;--sb-active-text:#2b2922;
+ --accent:#96733a;--accent-soft:#f4e9c9;--accent-ink:#65491f;
+ background:var(--filko-paper);color:var(--filko-ink);
+}
+.ec-campusly .ec-filko-feature-art{
+ position:absolute;z-index:1;left:0;right:0;bottom:0;width:100%;height:52%;
+ display:grid;place-items:center;aspect-ratio:auto;
+ background:none!important;background-image:none!important;background-size:auto!important;background-position:center!important;
+ pointer-events:none;opacity:.96;
+}
+.ec-campusly .ec-filko-feature-art svg{
+ position:relative;z-index:1;width:clamp(76px,7.5vw,112px);height:auto;
+ color:currentColor;stroke-width:1.15;overflow:visible;filter:drop-shadow(0 5px 7px rgba(55,43,24,.08));
+}
+.ec-campusly .ec-filko-feature-art.art-1{color:#9a7740}
+.ec-campusly .ec-filko-feature-art.art-2{color:#74551d}
+.ec-campusly .ec-filko-feature-art.art-3{color:#fff9ee}
+.ec-campusly .ec-filko-feature-card>strong{
+ max-width:100%;min-height:3.22em;overflow:hidden;overflow-wrap:anywhere;
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;text-wrap:balance;
+}
+.ec-student-route-skeleton{min-height:100svh;pointer-events:none;user-select:none}
+.ec-student-route-skeleton .sb{min-height:100svh}
+.ec-student-route-skeleton .ec-student-skeleton-nav-item{min-height:47px;display:flex;align-items:center;gap:13px;padding:10px 14px;border-radius:8px;color:#56554f;font-size:13px}
+.ec-student-route-skeleton .ec-student-skeleton-nav-item i{width:17px;height:17px;flex:none;border-radius:5px;background:#e9dfc8}
+.ec-student-route-skeleton .ec-student-skeleton-nav-item.is-active{background:#f2ecdc}
+.ec-student-route-skeleton .ec-student-skeleton-nav-item span{width:110px;height:11px;border-radius:3px;background:#e9e1ce;color:transparent}
+.ec-student-route-skeleton .ec-filko-sidebar-promo{min-height:183px}
+.ec-student-route-skeleton .ec-filko-promo-mark i{width:18px;height:18px;border:2px solid #d7c28d;border-radius:50%}
+.ec-student-route-skeleton .ec-student-skeleton-button{display:block;width:100%;height:36px;border:1px solid #eadfbd;background:#fff8e6}
+.ec-student-route-skeleton .tb .search{justify-content:flex-start;gap:10px}
+.ec-student-route-skeleton .tb .search>i{width:15px;height:15px;border-radius:50%;background:#e5dcc7}
+.ec-student-route-skeleton .tb .search>span{width:min(360px,65%);height:11px;border-radius:3px;background:#eee7d6;color:transparent}
+.ec-student-route-skeleton .ec-student-skeleton-activity{display:flex;gap:5px}
+.ec-student-route-skeleton .ec-student-skeleton-activity i{width:88px;height:38px;background:#f1ecd9}
+.ec-student-route-skeleton .ec-filko-hero{min-height:324px}
+.ec-student-route-skeleton .ec-filko-hero-copy{gap:12px}
+.ec-student-route-skeleton .ec-filko-feature-card{justify-content:flex-start;gap:12px}
+.ec-student-route-skeleton .ec-student-skeleton-art{width:76%;height:44%;margin:auto auto 0;border-radius:50%;background:rgba(255,255,255,.18)}
+.ec-student-route-skeleton .ec-filko-content-grid{min-height:310px}
+.ec-student-route-skeleton .ec-filko-module-column{min-width:0}
+.ec-student-route-skeleton .ec-filko-module{padding:26px 0}
+.ec-student-route-skeleton .ec-filko-module-heading{display:flex;justify-content:space-between;gap:16px}
+.ec-student-route-skeleton .ec-filko-lesson-list{display:grid;gap:14px}
+.ec-student-route-skeleton .ec-student-skeleton-row{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #eee8d8}
+.ec-student-route-skeleton .ec-student-skeleton-row>i{width:42px;height:42px;border-radius:10px;background:#f1ead5}
+.ec-student-route-skeleton .ec-student-skeleton-row>span{display:grid;gap:8px}
+.ec-student-route-skeleton .ec-student-skeleton-row b,.ec-student-route-skeleton .ec-student-skeleton-row small{height:11px;border-radius:3px;background:#eee7d6}
+.ec-student-route-skeleton .ec-student-skeleton-row b{width:60%}
+.ec-student-route-skeleton .ec-student-skeleton-row small{width:82%}
+.ec-student-skeleton-bar{display:block;border-radius:3px;background:#eae2cf}
+.ec-student-skeleton-status{position:fixed;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:560px){
+ .ec-student-route-skeleton .ec-student-skeleton-activity{display:none}
+ .ec-student-route-skeleton .ec-filko-hero{min-height:0}
+ .ec-student-route-skeleton .ec-filko-feature-card{height:205px}
+ .ec-student-route-skeleton .ec-student-skeleton-row{grid-template-columns:40px minmax(0,1fr)}
 }

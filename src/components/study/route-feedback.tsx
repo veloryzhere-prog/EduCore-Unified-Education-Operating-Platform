@@ -2,18 +2,29 @@
 
 import {useEffect,useRef,useState} from 'react';
 import {usePathname,useSearchParams} from 'next/navigation';
-import {LoadingPill} from './edu-core-loader';
 
 export function RouteFeedback(){
  const pathname=usePathname(),query=useSearchParams().toString();
+ const routeKey=pathname+(query?'?'+query:'');
+ const previousRoute=useRef(routeKey);
  const [pending,setPending]=useState(false);
  const timeout=useRef<ReturnType<typeof setTimeout>|null>(null);
 
  useEffect(()=>{
+  if(previousRoute.current!==routeKey){
+   previousRoute.current=routeKey;
+   const hash=window.location.hash;
+   const anchor=hash?document.getElementById(decodeURIComponent(hash.slice(1))):null;
+   if(anchor)window.requestAnimationFrame(()=>anchor.scrollIntoView({block:'start'}));
+   else{
+    window.scrollTo(0,0);
+    document.querySelectorAll<HTMLElement>('.ec-campusly .main,.ec-campusly .ct').forEach(node=>{node.scrollTop=0});
+   }
+  }
   setPending(false);
   if(timeout.current)clearTimeout(timeout.current);
   timeout.current=null;
- },[pathname,query]);
+ },[routeKey]);
 
  useEffect(()=>{
   const root=document.documentElement;
@@ -62,8 +73,9 @@ export function RouteFeedback(){
  },[]);
 
  return pending?(
-  <div className="ec-route-loading">
-   <LoadingPill label="Loading your workspace" detail="Just a moment..."/>
+  <div className="ec-route-progress" role="status" aria-live="polite">
+   <span className="ec-route-progress-label">Loading next page</span>
+   <i aria-hidden="true"/>
   </div>
  ):null;
 }

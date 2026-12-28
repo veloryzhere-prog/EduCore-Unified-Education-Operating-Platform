@@ -3,7 +3,7 @@ import {type ReactNode} from 'react';
 import {
  ArrowUpRight,Award,Bell,BookOpen,CalendarDays,CheckCircle2,CheckSquare,Clock3,ClipboardCheck,FileText,
  Flame,GraduationCap,Headphones,LayoutDashboard,LogOut,Menu,MessageCircle,
- Search,Settings,ShieldCheck,Target,UserRound,Users,Wallet,Video,Sparkles,Zap
+ Search,Settings,ShieldCheck,Target,UserRound,Users,Wallet,Video,Zap
 } from 'lucide-react';
 import type {LucideIcon} from 'lucide-react';
 import {Button} from '@/components/ui/button';
@@ -93,17 +93,17 @@ export async function StudyFrame({
  const normalized=aliases[active]||active;
  const title=titles[normalized]||groups.flatMap(group=>group.links).find(link=>link.id===normalized)?.label||'Student workspace';
  const initial=(email||'S').slice(0,1).toUpperCase();
- return <div className="ec-campusly ec-student-reference" data-app="campusly" data-student-reference="true" data-home-dashboard={dashboardVariant||undefined}>
+ return <div className="ec-campusly ec-student-reference" data-app="campusly" data-student-reference="true" data-student-shell="filko" data-home-dashboard={dashboardVariant||undefined}>
   <input className="ec-cp-nav-toggle" id="ec-campusly-nav" type="checkbox" aria-label="Toggle navigation"/>
   <div className="app">
    <aside className="sb" aria-label="Main navigation">
     <Link href="/home" className="brand"><span className="mk">e</span><span><strong>EduCore</strong><small>Student workspace</small></span></Link>
-    <IconNav active={active} roleWorkspaceLinks={roleWorkspaceLinks} dashboardVariant={!!dashboardVariant}/>
-    {dashboardVariant?<section className="ec-filko-sidebar-promo">
+    <IconNav active={active} roleWorkspaceLinks={roleWorkspaceLinks} dashboardVariant/>
+    <section className="ec-filko-sidebar-promo">
      <span className="ec-filko-promo-mark"><Zap size={25}/></span>
      <h2>Your next level starts here</h2>
      <Button asChild className="ec-filko-promo-button"><Link href="/courses">Explore courses <ArrowUpRight size={15}/></Link></Button>
-    </section>:<Link href="/courses" className="ec-cp-upskill"><span><Sparkles className="i"/></span><strong>Upskill now</strong><ArrowUpRight className="i"/></Link>}
+    </section>
     <div className="foot">
      <Link href="/help">Help centre</Link><br/>
      <form action={signOut}><button type="submit" className="ec-cp-signout"><LogOut className="i"/> Sign out</button></form>
