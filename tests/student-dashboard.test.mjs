@@ -47,7 +47,7 @@ test('Overview progress and activity are sourced from authenticated EduCore reco
  assert.ok(!home.includes('data?.tasks'),'planner tasks are kept on the dedicated Study Planner route');
  assert.ok(!home.includes('data?.announcements'),'institution updates remain on their dedicated route');
  assert.ok(!home.includes('96.5%')&&!home.includes('70.4%'));
- assert.ok(!home.includes('studyHours')&&!home.includes('126'));
+ assert.ok(!home.includes('studyHours')&&!home.includes('fakeXp'));
 });
 
 test('Other student surfaces keep their dedicated routes and existing server operations',()=>{
