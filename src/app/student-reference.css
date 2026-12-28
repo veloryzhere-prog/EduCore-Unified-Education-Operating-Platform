@@ -360,3 +360,71 @@
  .ec-campusly .ec-lt-welcome-stats{grid-column:1;grid-row:2;gap:9px;flex-wrap:wrap}
  .ec-campusly .ec-lt-welcome-stats small{font-size:7px}
 }
+
+
+/* AI Study Studio planner reference: month view first, utilities to the right, daily tasks below. */
+.ec-campusly .ec-study-planner-reference{gap:14px}
+.ec-campusly .ec-planner-reference-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,.85fr);gap:14px;align-items:start}
+.ec-campusly .ec-planner-reference-main,.ec-campusly .ec-planner-reference-side{display:grid;gap:12px;min-width:0}
+.ec-campusly .ec-planner-calendar-primary{padding:18px 20px;border-color:#e6e8e5;border-radius:11px;background:#fff}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-calendar-heading{margin-bottom:16px}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-calendar-heading h2{font-size:20px;color:#343b37}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-calendar-heading .ec-planner-section-kicker{font-size:8px}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid{gap:5px;text-align:center}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>.weekday{min-height:30px;color:#818982;font-size:9px;font-weight:750}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>.blank{min-height:73px}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>a.date{position:relative;min-height:73px;display:flex;align-items:flex-start;justify-content:flex-start;padding:9px 10px;border:1px solid #edf0ed;border-radius:7px;background:#fff;color:#515a54;font-size:11px;text-decoration:none;transition:background .15s,border-color .15s}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>a.date:hover{border-color:#b8cfc4;background:#f7fbf8}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>a.date.today{border-color:#b4cec1;background:#eff6f1;color:#4d7969;font-weight:800}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>a.date.selected{border-color:#759b8c;background:#eaf2ed;color:#436d5e;font-weight:800;box-shadow:inset 0 0 0 1px #759b8c}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>a.date.has-class:not(.selected){background:#f5faf7}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>a.date.has-task:not(.selected){background:#fff8ef}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>a.date>i{position:absolute;bottom:8px;left:10px;width:6px;height:6px;border-radius:50%;background:#72a18d}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>a.date.has-task>i{left:20px;background:#e1a05e}
+.ec-campusly .ec-planner-calendar-primary .ec-planner-calendar-legend{font-size:9px;gap:15px;margin-top:12px}
+.ec-campusly .ec-planner-selected-date{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:11px 13px;border-radius:8px;background:#f7f9f7;color:#7e8780}
+.ec-campusly .ec-planner-selected-date>div{display:grid;gap:3px}
+.ec-campusly .ec-planner-selected-date>div span{font-size:7px;font-weight:800;letter-spacing:.1em}
+.ec-campusly .ec-planner-selected-date>div strong{color:#414a44;font-size:12px}
+.ec-campusly .ec-planner-selected-date>span{font-size:9px}
+.ec-campusly .ec-planner-reference-side>section{padding:14px;border:1px solid #e7eae6;border-radius:10px;background:#fff}
+.ec-campusly .ec-planner-reference-side h2{margin:3px 0;color:#3a423d;font-size:13px}
+.ec-campusly .ec-planner-reference-side small{color:#929a93;font-size:8px;font-weight:800;letter-spacing:.08em}
+.ec-campusly .ec-planner-reference-side p{margin:7px 0 0;color:#89918b;font-size:9px;line-height:1.55}
+.ec-campusly .ec-planner-reference-side header{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.ec-campusly .ec-planner-side-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;flex:none}
+.ec-campusly .ec-planner-side-icon.activity{background:#fff0e9;color:#e18a62}
+.ec-campusly .ec-planner-side-icon.assistant{background:#f0ebff;color:#8a71d7}
+.ec-campusly .ec-planner-side-icon.quick{background:#e8f4ed;color:#62a07e}
+.ec-campusly .ec-planner-activity-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ec-campusly .ec-planner-activity-stats>div{display:grid;gap:3px;padding:10px;border-radius:7px;background:#f8faf8}
+.ec-campusly .ec-planner-activity-stats strong{color:#3f4942;font-size:20px}
+.ec-campusly .ec-planner-activity-stats span{color:#8b948c;font-size:8px}
+.ec-campusly .ec-planner-activity-bar{height:6px;margin-top:11px;overflow:hidden;border-radius:99px;background:#eef1ed}
+.ec-campusly .ec-planner-activity-bar i{display:block;height:100%;border-radius:99px;background:#80a895}
+.ec-campusly .ec-planner-assistant-card>small{display:block;margin-top:10px}
+.ec-campusly .ec-planner-assistant-card>h2{font-size:14px}
+.ec-campusly .ec-planner-assistant-card>a{display:inline-flex;align-items:center;gap:5px;margin-top:11px;color:#7d6ac7;font-size:9px;font-weight:800}
+.ec-campusly .ec-planner-quick-card form{display:grid;gap:6px}
+.ec-campusly .ec-planner-quick-card label{margin-top:3px;color:#7e8780;font-size:8px;font-weight:750}
+.ec-campusly .ec-planner-quick-card input{width:100%;min-width:0;min-height:36px;border:1px solid #e8ebe7;border-radius:7px;background:#fff;padding:7px 9px;color:#3b443e;font:inherit;font-size:10px}
+.ec-campusly .ec-planner-quick-card .btn{justify-content:center;margin-top:5px;min-height:35px;border-color:#6f9b88;background:#6f9b88;color:#fff;font-size:9px}
+.ec-campusly .ec-planner-next-class{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid #e7eae6;border-radius:9px;background:#fff}
+.ec-campusly .ec-planner-next-class>span{display:grid;place-items:center;width:33px;height:33px;border-radius:9px;background:#eff5f1;color:#6e9782}
+.ec-campusly .ec-planner-next-class>div{display:grid;gap:3px;min-width:0}
+.ec-campusly .ec-planner-next-class small{color:#909992;font-size:7px;font-weight:800;letter-spacing:.08em}
+.ec-campusly .ec-planner-next-class strong{overflow:hidden;color:#414a44;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.ec-campusly .ec-planner-next-class p{margin:0;color:#939a94;font-size:8px}
+.ec-campusly .ec-planner-next-class>a{display:inline-flex;align-items:center;gap:4px;margin-left:auto;color:#67917c;font-size:9px;font-weight:750}
+.ec-campusly .ec-planner-reference-tasks{padding:17px 19px;border-color:#e7eae6;border-radius:10px;background:#fff}
+.ec-campusly .ec-planner-reference-tasks>header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.ec-campusly .ec-planner-reference-tasks>header h2{margin:3px 0 0;color:#3c453f;font-size:15px}
+.ec-campusly .ec-planner-reference-tasks>header p{margin:3px 0 0;color:#949b95;font-size:9px}
+.ec-campusly .ec-planner-reference-tasks .ec-planner-task{min-height:57px;border-radius:8px}
+.ec-campusly .ec-planner-reference-tasks .ec-planner-task-copy strong{font-size:10px}
+.ec-campusly .ec-planner-reference-tasks .ec-planner-task-copy small{font-size:8px}
+.ec-campusly .ec-planner-unplanned,.ec-campusly .ec-planner-completed{margin-top:12px;padding-top:10px;border-top:1px solid #eff0ed}
+.ec-campusly .ec-planner-unplanned summary,.ec-campusly .ec-planner-completed summary{color:#68736b;font-size:9px}
+@media(max-width:1000px){.ec-campusly .ec-planner-reference-grid{grid-template-columns:minmax(0,1fr) 260px}.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>.blank,.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>a.date{min-height:57px}}
+@media(max-width:760px){.ec-campusly .ec-planner-reference-grid{grid-template-columns:1fr}.ec-campusly .ec-planner-reference-side{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-campusly .ec-planner-quick-card{grid-column:1/-1}}
+@media(max-width:560px){.ec-campusly .ec-planner-reference-side{grid-template-columns:1fr}.ec-campusly .ec-planner-quick-card{grid-column:auto}.ec-campusly .ec-planner-calendar-primary{padding:12px}.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>.blank,.ec-campusly .ec-planner-calendar-primary .ec-planner-month-grid>a.date{min-height:42px;padding:6px}.ec-campusly .ec-planner-selected-date{align-items:flex-start;flex-direction:column}}
