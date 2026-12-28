@@ -1207,3 +1207,13 @@ details{border-bottom:1px solid var(--line);padding:12px 0}.ec-campusly summary{
 .ed-cbt-page :is(button,a,input):focus-visible{outline:3px solid #bd9b5b!important;outline-offset:3px!important}
 @media(max-width:760px){.ec-campusly .ec-assistant-lesson-grid{grid-template-columns:1fr}.ec-campusly .ec-assistant-search{grid-template-columns:18px minmax(0,1fr)}.ec-campusly .ec-assistant-search button{grid-column:1/-1;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.ed-cbt-page *{transition:none!important}}
+
+/* Timed assessment urgency and unsaved-choice state. */
+.ec-campusly .ed-cbt-page .ed-cbt-unsaved{padding:9px 11px;border:1px solid #ead9ad;background:#fff8e8;color:#79602d;font-size:11px;line-height:1.5}
+.ec-campusly .ed-cbt-page .ed-cbt-timer-card.urgent{border-color:#d9b66f!important;background:#fff8e9!important}
+.ec-campusly .ed-cbt-page .ed-cbt-timer-card.urgent .ed-cbt-clock{border-color:#c99b42!important}
+.ec-campusly .ed-cbt-page .ed-cbt-timer-card.urgent .ed-cbt-clock strong{color:#8c6224!important}
+.ec-campusly .ed-cbt-page .ed-cbt-timer-card.expired{border-color:#d9aaa0!important;background:#fcf0ec!important}
+.ec-campusly .ed-cbt-page .ed-cbt-timer-card.expired .ed-cbt-clock{border-color:#c77f70!important}
+.ec-campusly .ed-cbt-page .ed-cbt-timer-card.expired .ed-cbt-clock strong{color:#9c5144!important}
+.ec-campusly .ed-cbt-page .ed-cbt-palette button.unsaved{outline:2px dashed #c79b47;outline-offset:1px;background:#fff7e5;color:#775523}
