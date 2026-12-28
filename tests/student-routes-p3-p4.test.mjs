@@ -110,3 +110,14 @@ test('P3 My Doubts actions preserve author-only filtering through create and rep
  assert.ok(page.includes('name="mine" value="1"'));
  assert.ok(hub.includes("&mine=1&compose=1#new-thread"));
 });
+
+test('P4 personal notebook uses RLS-scoped account sync with a local fallback',()=>{
+ const component=read('src/components/study/student-notebook.tsx');
+ const loader=read('src/lib/personal-notes.ts');
+ const actions=read('src/app/my-notes/actions.ts');
+ const migration=read('supabase/personal-notes.sql');
+ assert.ok(component.includes('writeLocal(key,notes)')&&component.includes('syncPersonalNotes(notes)'));
+ assert.ok(loader.includes("from('ec_personal_notes')")&&loader.includes(".eq('user_id',user.id)"));
+ assert.ok(actions.includes('await supabase.auth.getUser()')&&actions.includes(".eq('user_id',user.id)"));
+ assert.ok(migration.includes('enable row level security')&&migration.includes('auth.uid()'));
+});
