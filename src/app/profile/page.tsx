@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {redirect} from 'next/navigation';
 import {ArrowRight,BookOpen,CalendarDays,CheckCircle2,Edit3,GraduationCap,ShieldCheck,UserRound} from 'lucide-react';
 import {StudyFrame} from '@/components/study/studio';
 import {serverClient} from '@/lib/supabase/server';
@@ -9,7 +10,7 @@ export default async function Profile({searchParams}:{searchParams:Promise<{noti
  const q=await searchParams;
  const s=await serverClient();
  const {data:{user},error}=await s.auth.getUser();
- if(error||!user)return null;
+ if(error||!user)redirect('/auth');
  const [pref,progress,tasks,enrolments]=await Promise.all([
   s.from('ec_learner_preferences').select('goal').eq('user_id',user.id).maybeSingle(),
   s.from('ec_free_study_progress').select('lesson',{count:'exact',head:true}).eq('user_id',user.id),
