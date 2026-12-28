@@ -92,10 +92,11 @@ function IconNav({active,roleWorkspaceLinks}:{active:string;roleWorkspaceLinks:R
  </nav>;
 }
 export async function StudyFrame({
- children,email,active='home',compact:_compact=false,preview:_preview=false,
+ children,email,active='home',compact:_compact=false,preview=false,
  fullNavigation:_fullNavigation=false,roleLinks:_roleLinks=[]
 }:{children:ReactNode;email?:string;active?:string;compact?:boolean;preview?:boolean;fullNavigation?:boolean;roleLinks?:{href:string;label:string}[]}){
- const {organizations,aal}=await access();
+ const workspace=preview&&process.env.NODE_ENV!=='production'?{organizations:[],aal:undefined}:await access();
+ const {organizations,aal}=workspace;
  const workspaceLinks=workspaceEntries(organizations,aal);
  const financeLinks=organizations.filter(org=>org.roles.includes('finance')).map(org=>({
   role:'commerce',org:org.id,href:'/commerce?org='+encodeURIComponent(org.id),
