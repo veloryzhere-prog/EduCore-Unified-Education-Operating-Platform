@@ -35,7 +35,7 @@ test('P3 labels local community and source-search tools honestly and retains sco
  assert.ok(engagement.includes('Posts are not sent to teachers or other students'));
  assert.ok(engagement.includes('Sample discussion'));
  assert.ok(ai.includes('This is library search, not a generative AI conversation'));
- assert.ok(support.includes("rpc('ec_open_ticket'")===false ? actions.includes("rpc('ec_open_ticket'")) : true);
+ assert.ok(support.includes("hidden('ticket')")&&actions.includes("rpc('ec_open_ticket'"));
  assert.ok(actions.includes("rpc('ec_open_ticket'")&&actions.includes("rpc('ec_resolve_ticket'"));
  assert.ok(actions.includes("aal==='aal2'")&&actions.includes("op==='resolve'&&support"));
 });
