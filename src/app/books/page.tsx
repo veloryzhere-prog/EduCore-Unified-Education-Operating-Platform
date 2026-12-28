@@ -1,1 +1,1 @@
-import {DemoPage} from '@/components/study/demo-page';import {Books} from '@/components/study/academic-library';export default function Page(){return <DemoPage active="library"><Books/></DemoPage>}
+import {DemoPage} from '@/components/study/demo-page';import {Books} from '@/components/study/academic-library';export default function Page(){return <DemoPage active="books"><Books/></DemoPage>}
