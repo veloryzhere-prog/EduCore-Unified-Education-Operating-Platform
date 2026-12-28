@@ -10,13 +10,15 @@ test('AI tutor is optional, server-side and quota-gated per authenticated accoun
  const sql=read('supabase/ai-study-assistant.sql');
  assert.ok(page.includes("process.env.EDUCORE_AI_ENABLED==='enabled'")&&page.includes('process.env.GEMINI_API_KEY'));
  assert.ok(page.includes('StudentAiTutor')&&page.includes('verified EduCore study library'));
- assert.ok(action.includes("https://generativelanguage.googleapis.com/v1beta/interactions"));
+ assert.ok(action.includes("https://aiplatform.googleapis.com/v1/projects/")&&action.includes("'/locations/'"));
  assert.ok(action.includes("'x-goog-api-key':key")&&action.includes("supabase.rpc('ec_claim_ai_study_request')"));
+ assert.ok(action.includes('store:false')&&action.includes("GEMINI_PROJECT_ID")&&action.includes("GOOGLE_CLOUD_PROJECT"));
+ assert.ok(action.includes("type:'system_input'")&&action.includes("type:turn.role==='user'?'user_input':'model_output'"));
  assert.ok(action.includes('await supabase.auth.getUser()')&&action.includes('AbortSignal.timeout(20000)'));
  assert.ok(action.includes('value.length>10')&&action.includes('body.length>2000'));
- assert.ok(!action.includes('NEXT_PUBLIC_GEMINI_API_KEY')&&!action.includes('Authorization'));
+ assert.ok(!action.includes('NEXT_PUBLIC_GEMINI_API_KEY')&&!action.includes('Authorization')&&!action.includes('generativelanguage.googleapis.com'));
  assert.ok(!action.includes("from('ec_ai_study_usage').insert")&&!action.includes('prompt_text'));
- assert.ok(tutor.includes('Prompts are sent to Google Gemini')&&tutor.includes('EduCore does not save this chat history'));
+ assert.ok(tutor.includes('Prompts are sent to Google Gemini in stateless mode')&&tutor.includes('the Interactions API does not persist this conversation'));
  assert.ok(sql.includes('enable row level security')&&sql.includes('revoke all on public.ec_ai_study_usage'));
  assert.ok(sql.includes('requests<4')&&sql.includes('requests<60')&&sql.includes('auth.uid()'));
  assert.ok(sql.includes('pg_advisory_xact_lock')&&sql.includes('if coalesce(v_daily,0)>=60 or coalesce(v_minutely,0)>=4 then return false; end if;'));
