@@ -3,23 +3,23 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('previous EduCore public landing page is restored with its original sections',()=>{
+test('EduCore public homepage uses its original editorial identity and keeps working learning entry points',()=>{
  const home=read('src/app/page.tsx');
  const nav=read('src/components/public/landing-navigation.tsx');
  const promo=read('src/components/public/landing-promo-banner.tsx');
- const footer=read('src/components/pw-reference/navigation.tsx');
- const css=read('src/app/landing-page.css');
+ const catalogue=read('src/components/public/landing-catalogue.tsx');
+ const css=read('src/app/public-editorial.css');
  assert.ok(home.includes('EduCoreLandingNav'));
  assert.ok(home.includes('LandingPromoBanner'));
  assert.ok(home.includes('LandingAuthGate'));
  assert.ok(home.includes('LandingPhoneLogin'));
- assert.ok(home.includes('PWFooter'));
- assert.ok(home.includes('ec-pw-hero'));
- assert.ok(home.includes('ec-pw-exam-strip'));
+ assert.ok(home.includes('aria-label="Policies and support"')&&home.includes('trustLinks.map'));
+ assert.ok(home.includes('ec-public-hero')&&home.includes('/brand/educore-learning-hero.webp'));
+ assert.ok(home.includes('ec-public-path-grid')&&home.includes('getListings(\'other\')'));
  assert.ok(nav.includes('All Courses'));
  assert.ok(promo.includes('Previous announcement')&&promo.includes('Next announcement'));
- assert.ok(footer.includes('EduCore'));
- assert.ok(css.includes('.ec-pw-hero'));
+ assert.ok(catalogue.includes('items.filter')&&catalogue.includes('aria-pressed')&&catalogue.includes('Course details'));
+ assert.ok(css.includes('.ec-public-hero'));
  assert.ok(css.includes('prefers-reduced-motion'));
  assert.ok(!home.includes('ec-v2-home-hero'));
 });

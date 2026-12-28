@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('editorial home links real published data, not fabricated courses or counts',()=>{
+ const home=read('src/app/page.tsx'),catalogue=read('src/components/public/landing-catalogue.tsx');
+ assert.match(home,/getListings\('other'\)/);
+ assert.match(home,/<LandingCatalogue items={catalog.items} unavailable={catalog.unavailable}/);
+ assert.match(read('src/lib/consumer/catalog.ts'),/eq\('published',true\)/);
+ assert.match(catalogue,/items\.filter\(item=>item\.goal===goal\)/);
+ assert.match(catalogue,/filtered\.slice\(currentPage\*pageSize/);
+ assert.match(catalogue,/setGoal\(item.id\);setPage\(0\)/);
+ assert.match(catalogue,/No courses have been published yet/);
+ assert.match(catalogue,/temporarily unavailable/);
+ assert.match(catalogue,/href={'\/courses\/'\+item.id}/);
+ assert.doesNotMatch(home,/unsplash|180k|135\+/i);
+ assert.ok(existsSync(new URL('../public/brand/educore-learning-hero.webp',import.meta.url)));
+});
+test('public route frames maintain authenticated shells and published gates',()=>{
+ const courses=read('src/app/courses/page.tsx'),batches=read('src/app/batches/page.tsx');
+ assert.match(courses,/session\.signedIn\?<StudyFrame/);
+ for(const page of [courses,batches,read('src/app/courses/[id]/page.tsx'),read('src/app/batches/[slug]/page.tsx')])assert.match(page,/<PublicCatalogueFrame>{content}<\/PublicCatalogueFrame>/);
+ assert.match(courses,/goalHref\(goal,''\)/);
+ assert.match(batches,/eq\('published',true\)/);
+ assert.match(read('src/app/courses/[id]/page.tsx'),/eq\('published',true\)/);
+ assert.match(read('src/app/batches/[slug]/page.tsx'),/eq\('published',true\)/);
+ assert.match(read('src/components/public/catalogue-frame.tsx'),/<LandingAuthGate signedIn={false}>/);
+});
+test('public editorial CSS is responsive, scoped, and respects motion preference',()=>{
+ const css=read('src/app/public-editorial.css');
+ assert.match(read('src/app/layout.tsx'),/import '\.\/public-editorial.css'/);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+ assert.match(css,/data-ec-reduced-motion/);
+ assert.match(css,/@media\(max-width:620px\)/);
+ assert.match(css,/:focus-visible/);
+ assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length);
+ const nav=read('src/components/public/landing-navigation.tsx');
+ assert.match(nav,/event\.key!=='Escape'/);
+ assert.match(nav,/aria-expanded={categoriesOpen}/);
+ assert.match(nav,/aria-expanded={mobileOpen}/);
+ assert.match(nav,/aria-controls="ec-public-nav-links"/);
+ assert.match(read('src/components/public/landing-promo-banner.tsx'),/onClick=\{\(\)=>move\(1\)\}/);
+});

@@ -1,107 +1,64 @@
 import Link from 'next/link';
+import {ArrowRight,ArrowUpRight,Atom,BookOpen,CalendarDays,ClipboardCheck,GraduationCap,MessageCircle,MonitorPlay,NotebookPen,Search,Stethoscope} from 'lucide-react';
 import {uiSession} from '@/lib/ui-session';
 import {safeNextPath} from '@/lib/auth-redirect';
-import {
-  ArrowRight,ArrowUpRight,BookOpen,CalendarDays,ClipboardCheck,MessageCircle,
-  MonitorPlay,NotebookPen,Phone,Send
-} from 'lucide-react';
+import {getListings} from '@/lib/consumer/catalog';
+import {trustLinks} from '@/lib/trust-content';
 import {EduCoreLandingNav} from '@/components/public/landing-navigation';
 import {LandingPromoBanner} from '@/components/public/landing-promo-banner';
 import {LandingAuthGate} from '@/components/public/landing-auth-gate';
 import {LandingPhoneLogin} from '@/components/public/landing-phone-login';
-import {PWFooter} from '@/components/pw-reference/navigation';
+import {LandingCatalogue} from '@/components/public/landing-catalogue';
 
 export const dynamic='force-dynamic';
 
-const exams=[
-  {name:'IIT JEE',label:'ENGINEERING ENTRANCE',copy:'Build strong concepts and prepare with a focused study routine.',href:'/batches?category=jee',tone:'blue',image:'https://images.unsplash.com/photo-1758270705172-07b53627dfcb?auto=format&fit=crop&w=500&q=80',alt:'Students studying together'},
-  {name:'NEET',label:'MEDICAL ENTRANCE',copy:'Bring lessons, revision and question practice together.',href:'/batches?category=neet',tone:'pink',image:'https://images.unsplash.com/photo-1681927819878-8911f99b4d45?auto=format&fit=crop&w=500&q=80',alt:'Student reading study material'},
-  {name:'Class 11 & 12',label:'SCHOOL LEARNING',copy:'Stay on track with school subjects and board preparation.',href:'/batches?category=class-11',tone:'yellow',image:'https://images.unsplash.com/photo-1682203533347-10b924b3c253?auto=format&fit=crop&w=500&q=80',alt:'Student learning at a desk'},
-  {name:'Study Resources',label:'LEARN AT YOUR PACE',copy:'Revisit notes, previous questions and recorded lessons.',href:'/notes',tone:'green',image:'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=500&q=80',alt:'Notebook and study materials'}
-];
-
-const tools=[
-  {icon:MonitorPlay,title:'Live & recorded classes',copy:'Attend lessons and return to recordings whenever you need another look.',href:'/lectures'},
-  {icon:ClipboardCheck,title:'Tests & practice',copy:'Check understanding with structured tests and question practice.',href:'/mock-tests'},
-  {icon:NotebookPen,title:'Notes & resources',copy:'Keep revision material and previous questions close at hand.',href:'/notes'},
-  {icon:MessageCircle,title:'Doubt support',copy:'Ask questions and get help when a concept needs more attention.',href:'/doubts'}
-];
-
+const pathways=[
+ {title:'IIT JEE',copy:'Engineering entrance preparation',href:'/batches?category=jee',Icon:Atom,tone:'lilac'},
+ {title:'NEET',copy:'Medical entrance preparation',href:'/batches?category=neet',Icon:Stethoscope,tone:'yellow'},
+ {title:'Class 11',copy:'Build strong school fundamentals',href:'/batches?category=class-11',Icon:BookOpen,tone:'peach'},
+ {title:'Class 12',copy:'Board preparation and revision',href:'/batches?category=class-12',Icon:GraduationCap,tone:'cream'}
+] as const;
 const resources=[
-  {title:'Revision notes',copy:'Important concepts organised for quick revision.',href:'/notes',icon:NotebookPen},
-  {title:'Previous year questions',copy:'Practise with exam-oriented question sets.',href:'/pyqs',icon:BookOpen},
-  {title:'Mock tests',copy:'Build confidence through focused practice.',href:'/mock-tests',icon:ClipboardCheck}
+ {title:'Learn',copy:'Return to recorded lessons and explore published learning material.',href:'/video-lectures',Icon:MonitorPlay},
+ {title:'Practise',copy:'Find tests and structured question practice.',href:'/mock-tests',Icon:ClipboardCheck},
+ {title:'Revise',copy:'Find notes, previous questions and revision resources.',href:'/notes',Icon:NotebookPen},
+ {title:'Plan & connect',copy:'Organise your study routine and reach course support.',href:'/study',Icon:CalendarDays}
+] as const;
+const footerGroups=[
+ {title:'Discover',links:[['All courses','/courses'],['All batches','/batches'],['Programmes','/programmes'],['Study centres','/centres'],['Admissions','/admission'],['Scholarships','/scholarships']]},
+ {title:'Study',links:[['Notes','/notes'],['Previous year questions','/pyqs'],['Recorded lessons','/video-lectures'],['Mock tests','/mock-tests'],['Ask a doubt','/doubts'],['Study store','/store']]},
+ {title:'EduCore',links:[['About us','/about'],['Faculty','/faculty'],['Results','/results'],['Contact','/contact'],['Help centre','/help'],['My applications','/admissions']]}
 ];
 
 export default async function Home({searchParams}:{searchParams:Promise<{next?:string;authMode?:string;authError?:string;authNotice?:string}>}){
-  const [session,q]=await Promise.all([uiSession(),searchParams]);
-  const next=safeNextPath(q.next);
-  const initialMode=q.authMode==='register'?'register':'login';
-  return <LandingAuthGate signedIn={session.signedIn} initialNext={next} initialMode={initialMode} initialAuthError={q.authError} initialAuthNotice={q.authNotice}><div className="pw-reference ec-pw-home">
-    <EduCoreLandingNav signedIn={session.signedIn}/>
-    <main id="main">
-      <LandingPromoBanner/>
-      <section className="ec-pw-hero-wrap" aria-labelledby="ec-pw-hero-title">
-        <div className="ec-pw-hero">
-          <div className="ec-pw-hero-copy">
-            <h1 id="ec-pw-hero-title">A MORE <em>CONNECTED</em><br/>LEARNING PLATFORM</h1>
-            <p>Classes, practice and support—all in one learning space.</p>
-            <LandingPhoneLogin signedIn={session.signedIn}/>
-            <div className="ec-pw-app-badges" aria-label="EduCore app information">
-              <span><b>▶</b><span><small>GET STARTED ON</small><strong>EduCore Web</strong></span></span>
-              <span><b>◉</b><span><small>STUDY FROM</small><strong>Any device</strong></span></span>
-            </div>
-          </div>
-          <div className="ec-pw-hero-visual">
-            <div className="ec-pw-hero-glow"/>
-            <div className="ec-pw-device" aria-label="Illustrative EduCore app interface">
-              <div className="ec-pw-device-notch"/>
-              <div className="ec-pw-device-head"><span>EduCore<span>.</span></span><i/></div>
-              <div className="ec-pw-device-greeting">Good morning</div>
-              <div className="ec-pw-device-course">Your learning today</div>
-              <div className="ec-pw-device-subject"><span>PHYSICS</span><b>Motion in a straight line</b><small>Lesson 04 · 32 min</small></div>
-              <div className="ec-pw-device-progress"><i/></div>
-              <div className="ec-pw-device-bottom"><span><BookOpen size={12}/> Learn</span><span><ClipboardCheck size={12}/> Practice</span><span><CalendarDays size={12}/> Plan</span></div>
-            </div>
-            <div className="ec-pw-teacher">
-              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=90" alt="Educator standing confidently" width="900" height="1200"/>
-            </div>
-            <div className="ec-pw-visual-tag"><span/> LEARN · PRACTISE · PROGRESS</div>
-          </div>
-        </div>
-      </section>
-
-      <aside className="ec-pw-social-rail" aria-label="Quick learning links">
-        <Link href="/lectures" aria-label="Video lectures"><MonitorPlay size={17}/></Link>
-        <Link href="/notes" aria-label="Study resources"><BookOpen size={16}/></Link>
-        <Link href="/doubts" aria-label="Ask a doubt"><Send size={16}/></Link>
-        <Link href="/contact" aria-label="Contact EduCore"><MessageCircle size={16}/></Link>
-      </aside>
-      <Link href="/contact" className="ec-pw-call" aria-label="Contact EduCore support"><Phone size={21}/></Link>
-
-      <section className="ec-pw-exams" aria-labelledby="ec-pw-exams-title">
-        <div className="ec-pw-section-title"><h2 id="ec-pw-exams-title">Explore Exam <em>Categories</em></h2><Link href="/batches">View all <ArrowRight size={15}/></Link></div>
-        <div className="ec-pw-exam-strip">
-          <Link href="/batches" className="ec-pw-popular"><span>Most Popular</span><ArrowRight size={16}/></Link>
-          {exams.map((exam,index)=><Link href={exam.href} className={`ec-pw-exam-card tone-${exam.tone}`} key={exam.name}>
-            <div className="ec-pw-exam-card-copy"><strong>{exam.name}</strong><small>{exam.label}</small><span>Explore <ArrowUpRight size={13}/></span></div>
-            <div className="ec-pw-exam-card-art"><img src={exam.image} alt={exam.alt} loading="lazy" width="500" height="400"/><b>{index===0?'JEE':index===1?'NEET':index===2?'11–12':'NOTES'}</b><i/></div>
-          </Link>)}
-        </div>
-      </section>
-
-      <section className="ec-pw-benefits">
-        <div className="ec-pw-benefits-intro"><span className="ec-pw-eyebrow">YOUR LEARNING, CONNECTED</span><h2>Everything that supports your learning, in one place.</h2><p>Move between teaching, practice and support without losing sight of the goal you are working towards.</p><Link href="/study">Explore your learning space <ArrowRight size={15}/></Link></div>
-        <div className="ec-pw-benefit-grid">{tools.map(({icon:Icon,title,copy,href},index)=><Link href={href} className="ec-pw-benefit" key={title}><span className="ec-pw-benefit-icon"><Icon size={20}/></span><small>0{index+1}</small><b>{title}</b><p>{copy}</p><ArrowUpRight className="ec-pw-benefit-arrow" size={16}/></Link>)}</div>
-      </section>
-
-      <section className="ec-pw-resources">
-        <div className="ec-pw-resource-heading"><span className="ec-pw-eyebrow">STUDY ANYTIME, ANYWHERE</span><h2>Keep useful resources within reach.</h2><p>Return to the ideas that matter with a focused library of study material.</p></div>
-        <div className="ec-pw-resource-cards">{resources.map(({title,copy,href,icon:Icon})=><Link href={href} key={href}><span><Icon size={21}/></span><b>{title}</b><p>{copy}</p><ArrowUpRight size={16}/></Link>)}</div>
-      </section>
-
-      <section className="ec-pw-final-cta"><div><span className="ec-pw-eyebrow">START WITH YOUR NEXT STEP</span><h2>Make your next study session count.</h2><p>Find a programme and build a learning routine that works for you.</p></div><Link href="/batches">Explore programmes <ArrowRight size={16}/></Link></section>
-    </main>
-    <PWFooter/>
-  </div></LandingAuthGate>;
+ const [session,q,catalog]=await Promise.all([uiSession(),searchParams,getListings('other')]);
+ const next=safeNextPath(q.next);
+ const initialMode=q.authMode==='register'?'register':'login';
+ return <LandingAuthGate signedIn={session.signedIn} initialNext={next} initialMode={initialMode} initialAuthError={q.authError} initialAuthNotice={q.authNotice}><div className="ec-public-editorial">
+  <EduCoreLandingNav signedIn={session.signedIn}/>
+  <main id="main" className="ec-public-main">
+   <section className="ec-public-hero" aria-labelledby="ec-public-title">
+    <div className="ec-public-hero-copy">
+     <span className="ec-public-overline"><span aria-hidden="true"/> Your next chapter starts here</span>
+     <h1 id="ec-public-title">Learn with<br/>direction.<br/><em>Go further.</em></h1>
+     <p>Find the right programme, build your study routine and stay connected to the people and resources that help you progress.</p>
+     <div className="ec-public-hero-actions"><Link className="ec-public-button ec-public-primary" href="/courses">Explore courses <ArrowUpRight size={18}/></Link><Link className="ec-public-button ec-public-outline" href={session.signedIn?'/home':'/auth?mode=register'} data-auth-modal={session.signedIn?undefined:'true'}>{session.signedIn?'My learning':'Create account'} <ArrowRight size={17}/></Link></div>
+     <form className="ec-public-search" role="search" action="/courses" method="get"><Search size={20} aria-hidden="true"/><input type="search" name="q" aria-label="Find a course" placeholder="Search for a course or subject" maxLength={100}/><button type="submit" aria-label="Search courses"><ArrowRight size={21}/></button></form>
+    </div>
+    <figure className="ec-public-hero-art"><img src="/brand/educore-learning-hero.webp" width={1200} height={800} alt="Two illustrated learners exploring ideas with books and a telescope" fetchPriority="high"/><figcaption><span>Make curiosity your advantage.</span><span aria-hidden="true">✳</span></figcaption></figure>
+   </section>
+   <section className="ec-public-pathways" aria-labelledby="ec-public-pathways-title">
+    <div className="ec-public-section-head"><div><h2 id="ec-public-pathways-title">Choose your <em>learning path.</em></h2><p>Start with the goal that matters to you.</p></div><Link className="ec-public-text-link" href="/batches">Browse all batches <ArrowUpRight size={17}/></Link></div>
+    <div className="ec-public-path-grid">{pathways.map(({title,copy,href,Icon,tone})=><Link key={href} href={href} className={'ec-public-path-card ec-public-tone-'+tone}><span className="ec-public-path-icon"><Icon size={31} strokeWidth={1.65}/></span><div><h3>{title}</h3><p>{copy}</p></div><ArrowUpRight className="ec-public-card-arrow" size={23}/></Link>)}</div>
+   </section>
+   <LandingCatalogue items={catalog.items} unavailable={catalog.unavailable}/>
+   <LandingPromoBanner/>
+   <section className="ec-public-resources" aria-labelledby="ec-public-resources-title">
+    <div className="ec-public-section-head"><div><h2 id="ec-public-resources-title">A little progress,<br/><em>every day.</em></h2><p>One learning space for lessons, practice, planning and revision.</p></div><Link className="ec-public-text-link" href="/study">Open study space <ArrowUpRight size={17}/></Link></div>
+    <div className="ec-public-resource-grid">{resources.map(({title,copy,href,Icon})=><Link className="ec-public-resource-card" href={href} key={href}><Icon size={30} strokeWidth={1.7}/><h3>{title}</h3><p>{copy}</p><ArrowUpRight size={19}/></Link>)}</div>
+   </section>
+   <section className="ec-public-account" aria-labelledby="ec-public-account-title"><div><h2 id="ec-public-account-title">{session.signedIn?'Pick up where you left off.':'Ready for your next step?'}</h2><p>{session.signedIn?'Return to your personal learning dashboard.':'One EduCore account connects your classes, resources and study tools.'}</p><Link className="ec-public-button ec-public-primary" href={session.signedIn?'/home':'/auth?mode=register'} data-auth-modal={session.signedIn?undefined:'true'}>{session.signedIn?'Open dashboard':'Create account'} <ArrowRight size={17}/></Link></div><div className="ec-public-account-form"><h3>{session.signedIn?'Continue learning':'Already have an account?'}</h3><LandingPhoneLogin signedIn={session.signedIn}/></div></section>
+  </main>
+  <footer className="ec-public-footer"><div className="ec-public-footer-main"><div><Link href="/" className="ec-public-wordmark" aria-label="EduCore home">EduCore<span>.</span></Link><p>Learn with direction.</p><Link href="/help" className="ec-public-text-link"><MessageCircle size={17}/> Help centre</Link></div>{footerGroups.map(group=><div key={group.title}><h3>{group.title}</h3>{group.links.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}</div>)}</div><nav aria-label="Policies and support" className="ec-public-policy">{trustLinks.map(link=><Link href={link.href} key={link.href}>{link.title}</Link>)}<Link href="/sitemap">Sitemap</Link></nav><div className="ec-public-footer-bottom"><span>EduCore · VÉLORYZ Studio</span><span>Original illustration for EduCore</span></div></footer>
+ </div></LandingAuthGate>;
 }

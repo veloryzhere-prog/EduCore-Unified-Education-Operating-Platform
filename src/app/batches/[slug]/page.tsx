@@ -5,6 +5,7 @@ import {notFound} from 'next/navigation';
 import {ArrowRight,ArrowUpRight,BookOpen,CalendarDays,Clock,GraduationCap,Info,ShieldCheck,CheckCircle2,ClipboardList} from 'lucide-react';
 import {serverClient} from '@/lib/supabase/server';
 import {BoltShell} from '@/components/bolt/shell';
+import {PublicCatalogueFrame} from '@/components/public/catalogue-frame';
 import {categories,price,type BatchListing} from '@/lib/academic/batch-catalog';
 export const dynamic='force-dynamic';
 function date(value:string){const d=new Date(value);return Number.isNaN(d.getTime())?value:new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(d)}
@@ -22,7 +23,7 @@ export default async function Batch({params}:{params:Promise<{slug:string}>}){
  const category=categories.find(c=>c.id===b.category)?.label||'EduCore';
  const hasCheckout=!!checkoutConfig();
  const checkoutMode=checkoutConfig()?.mode;
- return <BoltShell active="batches"><div className="ec-v2-detail-page ec-v2-batch-detail-page">
+ const content=<div className="ec-v2-detail-page ec-v2-batch-detail-page">
   <div className="ec-v2-public-breadcrumb"><Link href="/">HOME</Link><span>/</span><Link href="/batches">BATCHES</Link><span>/</span><span>{b.title.toUpperCase()}</span></div>
   <header className="ec-v2-detail-intro"><div><span className="ec-v2-eyebrow">COHORT OVERVIEW / {category.toUpperCase()}</span><h1>A stronger routine.<br/><em>A shared schedule.</em></h1><p>Check the published dates, syllabus and fee. Your individual enrolment is verified separately by the institution.</p></div><div className="ec-v2-detail-stamp"><ShieldCheck size={20}/><strong>Verified access</strong><span>Only institution-confirmed enrolments unlock the classroom.</span></div></header>
   <div className="ec-v2-detail-layout">
@@ -43,5 +44,6 @@ export default async function Batch({params}:{params:Promise<{slug:string}>}){
     <Link href="/help" className="ec-v2-aside-link">Need help with enrolment? <ArrowUpRight size={14}/></Link>
    </aside>
   </div>
- </div></BoltShell>;
+ </div>;
+ return user?<BoltShell active="batches">{content}</BoltShell>:<PublicCatalogueFrame>{content}</PublicCatalogueFrame>;
 }

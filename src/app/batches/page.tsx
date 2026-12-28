@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import {BoltShell} from '@/components/bolt/shell';
+import {PublicCatalogueFrame} from '@/components/public/catalogue-frame';
+import {uiSession} from '@/lib/ui-session';
 import {serverClient} from '@/lib/supabase/server';
 import {categories,price,type BatchListing} from '@/lib/academic/batch-catalog';
 import {BookOpen,CalendarDays,ArrowRight,ArrowUpRight,Search,SlidersHorizontal,GraduationCap,Clock3} from 'lucide-react';
 export const dynamic='force-dynamic';
 function formatDate(value:string){const d=new Date(value);return Number.isNaN(d.getTime())?value:new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(d)}
 export default async function Batches({searchParams}:{searchParams:Promise<{category?:string;q?:string;price?:string;real?:string}>}){
- const p=await searchParams;
+ const [p,session]=await Promise.all([searchParams,uiSession()]);
  const category=categories.some(c=>c.id===p.category)?p.category||'':'';
  const query=typeof p.q==='string'?p.q.trim().slice(0,120):'';
  const fee=p.price==='free'||p.price==='paid'?p.price:'';
@@ -18,7 +20,7 @@ export default async function Batches({searchParams}:{searchParams:Promise<{cate
  const r=await req;
  const rows=((r.data||[]) as BatchListing[]).filter(x=>(x.title+' '+x.description).toLowerCase().includes(query.toLowerCase()));
  const hrefFor=(id:string)=>{const params=new URLSearchParams();if(id)params.set('category',id);if(query)params.set('q',query);if(fee)params.set('price',fee);return '/batches'+(params.size?'?'+params.toString():'')};
- return <BoltShell active="batches"><div className="ec-v2-catalog-page ec-v2-batch-catalog">
+ const content=<div className="ec-v2-catalog-page ec-v2-batch-catalog">
   <div className="ec-v2-public-breadcrumb"><Link href="/">HOME</Link><span>/</span><span>LEARNING BATCHES</span></div>
   <header className="ec-v2-catalog-intro"><div><span className="ec-v2-eyebrow">FIND YOUR COHORT / EDUCORE</span><h1>Make learning<br/><em>a shared rhythm.</em></h1><p>Choose from institution-published cohorts. Review the timetable, syllabus and fee before you take the next step.</p></div><aside><span>ENROLMENT STANDARD</span><GraduationCap size={28}/><strong>Verified access</strong><small>Only confirmed enrolments unlock the classroom.</small><i>02 / 04</i></aside></header>
   <section className="ec-v2-catalog-tools">
@@ -33,5 +35,6 @@ export default async function Batches({searchParams}:{searchParams:Promise<{cate
     <div className="ec-v2-batch-card-body"><div className="ec-v2-card-meta"><span>INSTITUTION-PUBLISHED</span><span>{b.price_paise===0?'NO BATCH FEE':'FEE LISTED'}</span></div><h3>{b.title}</h3><p>{b.description||'Open the cohort overview for syllabus, dates and admission information.'}</p><div className="ec-v2-batch-dates"><span><CalendarDays size={14}/> Starts {formatDate(b.starts_on)}</span><span><Clock3 size={14}/> Until {formatDate(b.valid_until)}</span></div><div className="ec-v2-batch-card-foot"><strong>{price(b.price_paise)}</strong><Link href={'/batches/'+b.slug}>View batch <ArrowUpRight size={15}/></Link></div></div>
    </article>)}</div>:<div className="ec-v2-empty-large"><BookOpen size={25}/><span>{r.error?'BATCH LIST UNAVAILABLE':query||fee||category?'NO MATCHING BATCHES':'NO PUBLISHED BATCHES'}</span><h2>{r.error?'We could not load the batch catalogue.':query||fee||category?'Adjust the filters and try again.':'New cohorts will appear here.'}</h2><p>{r.error?'Refresh this page in a moment.':query||fee||category?'Clear a filter or choose another programme.':'Institutions publish their cohorts here when enrolment is ready.'}</p><Link href="/batches">View all batches <ArrowRight size={14}/></Link></div>}
   </section>
- </div></BoltShell>;
+ </div>;
+ return session.signedIn?<BoltShell active="batches">{content}</BoltShell>:<PublicCatalogueFrame>{content}</PublicCatalogueFrame>;
 }
