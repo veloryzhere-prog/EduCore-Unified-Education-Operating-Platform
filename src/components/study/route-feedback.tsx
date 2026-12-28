@@ -14,9 +14,13 @@ export function RouteFeedback(){
   if(previousRoute.current!==routeKey){
    previousRoute.current=routeKey;
    const hash=window.location.hash;
-   const anchor=hash?document.getElementById(decodeURIComponent(hash.slice(1))):null;
-   if(anchor)window.requestAnimationFrame(()=>anchor.scrollIntoView({block:'start'}));
-   else{
+   if(hash){
+    const id=decodeURIComponent(hash.slice(1));
+    window.requestAnimationFrame(()=>{
+     const anchor=document.getElementById(id);
+     if(anchor)anchor.scrollIntoView({block:'start'});
+    });
+   }else{
     window.scrollTo(0,0);
     document.querySelectorAll<HTMLElement>('.ec-campusly .main,.ec-campusly .ct').forEach(node=>{node.scrollTop=0});
    }
