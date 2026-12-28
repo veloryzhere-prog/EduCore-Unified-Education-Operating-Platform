@@ -1505,3 +1505,8 @@ body:has(.ec-campusly[data-student-shell="filko"]){background:var(--filko-paper)
  .ec-student-route-skeleton .ec-filko-feature-card{height:205px}
  .ec-student-route-skeleton .ec-student-skeleton-row{grid-template-columns:40px minmax(0,1fr)}
 }
+
+/* Once the real student page shell mounts, remove its streamed fallback from the visual tree. */
+body:has(.ec-campusly[data-student-reference="true"]:not(.ec-student-route-skeleton)) .ec-student-route-skeleton{
+ display:none!important;
+}
