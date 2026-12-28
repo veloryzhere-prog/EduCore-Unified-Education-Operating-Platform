@@ -110,7 +110,7 @@ test('Phase 1: personal notes and published notes are separate, with scope discl
  const config=read('src/components/study/student-navigation.ts');
  const notebook=read('src/components/study/student-notebook.tsx');
  const route=read('src/app/my-notes/page.tsx');
- assert.ok(config.includes("'my-notes':'library'")&&config.includes("notes:'library'"));
+ assert.ok(config.includes("'my-notes':'notes'")&&config.includes("notes:'notes'"));
  assert.ok(notebook.includes('educore:private-notebook:v1')&&notebook.includes('writeLocal'));
  assert.ok(notebook.includes('Saved on this device')&&notebook.includes('Published notes'));
  assert.ok(route.includes('StudentNotebook'));
