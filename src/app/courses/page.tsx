@@ -1,30 +1,26 @@
 import Link from 'next/link';
 import {ArrowRight,ArrowUpRight,BookOpen,GraduationCap,Search,SlidersHorizontal} from 'lucide-react';
-import {BoltShell} from '@/components/bolt/shell';
 import {goals,validGoal,goalName} from '@/lib/consumer/goals';
 import {getListings} from '@/lib/consumer/catalog';
+import {uiSession} from '@/lib/ui-session';
+import {StudyFrame} from '@/components/study/studio';
 export const dynamic='force-dynamic';
 export default async function Courses({searchParams}:{searchParams:Promise<{goal?:string;q?:string;price?:string}>}){
  const p=await searchParams;
+ const [session,catalog]=await Promise.all([uiSession(),getListings(validGoal(p.goal)?p.goal:'other')]);
  const goal=validGoal(p.goal)?p.goal:'other';
  const query=typeof p.q==='string'?p.q.slice(0,100).trim():'';
- const {items,unavailable}=await getListings(goal);
- const filtered=items.filter(x=>(x.title+' '+x.description).toLowerCase().includes(query.toLowerCase()));
+ const filtered=catalog.items.filter(x=>(x.title+' '+x.description).toLowerCase().includes(query.toLowerCase()));
  const goalHref=(id:string)=>'/courses?'+new URLSearchParams({...(id&&id!=='other'?{goal:id}:{}),...(query?{q:query}:{})}).toString();
- return <div className="ec-v2-catalog-page">
-  <div className="ec-v2-public-breadcrumb"><Link href="/">HOME</Link><span>/</span><span>COURSE CATALOGUE</span></div>
-  <header className="ec-v2-catalog-intro"><div><span className="ec-v2-eyebrow">THE COURSE INDEX / EDUCORE</span><h1>Find a course.<br/><em>Find your direction.</em></h1><p>Explore institution-published programmes and learning paths. Compare the focus, understand the admission process and choose what comes next.</p></div><aside><span>CATALOGUE</span><strong>{unavailable?'—':String(filtered.length).padStart(2,'0')}</strong><small>Published programmes in this view</small><i>01 / 04</i></aside></header>
-  <section className="ec-v2-catalog-tools">
-   <form action="/courses" method="get" className="ec-v2-large-search"><Search size={19}/><input name="q" type="search" maxLength={100} placeholder="Search by course, subject or goal" aria-label="Search courses" defaultValue={query}/><input type="hidden" name="goal" value={goal}/><button type="submit">Search <ArrowUpRight size={15}/></button></form>
-   <div className="ec-v2-goal-filters"><span><SlidersHorizontal size={14}/> FILTER BY GOAL</span><nav aria-label="Learning goals">{goals.map(g=><Link key={g.id} href={goalHref(g.id)} aria-current={goal===g.id?'page':undefined}>{g.id==='other'?'All courses':g.name}</Link>)}</nav></div>
+ const content=<div className="ec-campusly-page ec-course-explorer">
+  <header className="ph"><div><div className="crumb">DISCOVER <span aria-hidden="true">/</span> COURSE CATALOGUE</div><h1>Explore courses</h1><p>Find a published programme that fits your learning goal. Course access begins only after institution approval.</p></div><Link className="btn" href="/my-batches"><BookOpen className="i"/> My courses</Link></header>
+  <section className="card ec-course-search-card">
+   <form action="/courses" method="get" className="ec-course-search"><Search className="i"/><input name="q" type="search" maxLength={100} defaultValue={query} placeholder="Search by course, subject or learning goal" aria-label="Search courses"/><input type="hidden" name="goal" value={goal}/><button type="submit" className="btn pri">Search <ArrowRight className="i"/></button></form>
+   <div className="ec-course-filter"><span><SlidersHorizontal className="i"/> Learning goal</span><nav aria-label="Filter courses by goal">{goals.map(item=><Link key={item.id} href={goalHref(item.id)} aria-current={goal===item.id?'page':undefined}>{item.id==='other'?'All courses':item.name}</Link>)}</nav></div>
   </section>
-  <section className="ec-v2-catalog-results">
-   <header className="ec-v2-section-head"><div><span className="ec-v2-eyebrow">AVAILABLE TO EXPLORE / 01</span><h2>{goal==='other'?'All published courses':goalName(goal)}</h2><p role="status">{unavailable?'The catalogue is temporarily unavailable.':filtered.length+' published '+(filtered.length===1?'programme':'programmes')}</p></div>{query&&<Link className="ec-v2-inline-link" href={goalHref(goal)}>Clear search <ArrowRight size={14}/></Link>}</header>
-   {filtered.length?<div className="ec-v2-catalog-grid">{filtered.map((item,index)=><article className={'ec-v2-catalog-card ec-v2-catalog-tone-'+(index%4)} key={item.id}>
-    <div className="ec-v2-catalog-art"><span>EDUCORE / PROGRAMME {String(index+1).padStart(2,'0')}</span><div><small>{goalName(item.goal)}</small><GraduationCap size={34}/></div><strong>{String(index+1).padStart(2,'0')}</strong><i/></div>
-    <div className="ec-v2-catalog-card-body"><div className="ec-v2-card-meta"><span>INSTITUTION-PUBLISHED</span><span>COURSE</span></div><h3>{item.title}</h3><p>{item.description||'Open the programme overview to explore the published details and admission information.'}</p><Link href={'/courses/'+item.id}>Explore programme <ArrowUpRight size={16}/></Link></div>
-   </article>)}</div>:<div className="ec-v2-empty-large"><BookOpen size={25}/><span>{unavailable?'CATALOGUE UNAVAILABLE':query?'NO MATCHING RESULTS':'NOTHING PUBLISHED YET'}</span><h2>{unavailable?'We could not load the course catalogue.':query?'Try a broader search.':'The next course will appear here.'}</h2><p>{unavailable?'Refresh this page in a moment.':query?'Change the search phrase or choose a different learning goal.':'Published programmes appear when an institution makes them available.'}</p>{query&&<Link href={goalHref(goal)}>Clear search <ArrowRight size={14}/></Link>}</div>}
-  </section>
-  <section className="ec-v2-catalog-bottom"><div><span className="ec-v2-eyebrow">PREFER A TIMETABLED COHORT?</span><h2>Explore active batches.</h2><p>See published start dates, validity periods, fee details and enrolment conditions.</p></div><Link href="/batches" className="ec-v2-button">Explore batches <ArrowRight size={16}/></Link></section>
+  <header className="ec-course-results-head"><div><span className="ec-planner-section-kicker">PUBLISHED PROGRAMMES</span><h2>{goal==='other'?'Available courses':goalName(goal)}</h2><p role="status">{catalog.unavailable?'The course catalogue could not be refreshed.':filtered.length+' published '+(filtered.length===1?'programme':'programmes')}</p></div>{query&&<Link className="ec-cp-panel-link" href={goalHref(goal)}>Clear search <ArrowRight className="i"/></Link>}</header>
+  {filtered.length?<section className="ec-course-grid">{filtered.map((item,index)=><article className="card ec-course-card" key={item.id}><div className={'ec-course-art tone-'+(index%4)}><span>{goalName(item.goal)}</span><GraduationCap size={30}/></div><div className="ec-course-card-copy"><span className="ec-planner-section-kicker">INSTITUTION-PUBLISHED</span><h3>{item.title}</h3><p>{item.description||'Open the programme details to review its published information and admission process.'}</p><footer><Link href={'/courses/'+item.id}>View course <ArrowUpRight className="i"/></Link></footer></div></article>)}</section>:<section className="card ec-cp-empty"><BookOpen className="i"/><strong>{catalog.unavailable?'Courses are temporarily unavailable.':query?'No courses match this search.':'No courses have been published yet.'}</strong><p>{catalog.unavailable?'Try again shortly.':query?'Try a broader search or select another learning goal.':'Published programmes will appear here when an institution makes them available.'}</p>{query&&<Link className="btn" href={goalHref(goal)}>Clear filters</Link>}</section>}
+  <section className="card ec-course-batch-link"><div><span className="ec-planner-section-kicker">LOOKING FOR A TIMETABLED COHORT?</span><h2>Explore published batches</h2><p>Review class start dates, validity, fees and available admission details.</p></div><Link className="btn pri" href="/batches">Explore batches <ArrowRight className="i"/></Link></section>
  </div>;
+ return session.signedIn?<StudyFrame email={session.email||undefined} active="courses">{content}</StudyFrame>:content;
 }
