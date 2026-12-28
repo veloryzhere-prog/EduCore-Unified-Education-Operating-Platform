@@ -44,9 +44,10 @@ test('operational workspaces use content-first headers rather than repeated anim
   const instituteShell=read('src/components/academic/institute-frame.tsx');
   const academicShell=read('src/components/academic/workspace-frame.tsx');
   const institutionShell=read('src/components/institution/institution.tsx');
-  assert.ok(student.includes('ed-dashboard-batch-banner'),'student overview leads with the active batch banner');
+  assert.ok(student.includes('ed-dashboard-header')&&student.includes('ed-dashboard-welcome'),'student overview leads with a content-first welcome header');
+  assert.ok(student.includes('ed-dashboard-course-card'),'active batch is presented as the main course focus');
   assert.ok(student.includes('ed-dashboard-offering-grid'),'student overview follows the Batch Offerings layout');
-  assert.ok(student.includes('ed-dashboard-event-list'),'next class is prioritized inside upcoming events');
+  assert.ok(student.includes('ed-dashboard-schedule-list'),'next class is prioritized in the lesson schedule');
   assert.ok(student.includes("import {StudyFrame} from './studio'"));
   assert.ok(!student.includes('DashboardReferenceFrame'));
   for(const source of [student,teacher,admin,parent]) assert.ok(!source.includes('LearningMotionScene'));
