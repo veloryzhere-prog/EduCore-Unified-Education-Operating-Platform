@@ -152,7 +152,7 @@ export async function StudyFrame({
  if(compact)return <div className="studio studio-reference studio-dashboard-reference">
   <div className="studio-dashboard-frame">
    <PersistentRail>
-    <Link href="/home" className="studio-dashboard-rail-brand" aria-label="EduCore dashboard"><span className="studio-dashboard-brand-mark"><GraduationCap size={27}/></span></Link>
+    <Link href="/home" className="studio-dashboard-rail-brand" aria-label="EduCore dashboard"><span className="studio-dashboard-brand-mark" aria-hidden="true">e</span></Link>
     <CompactStudentNav active={active}/>
     <div className="studio-rail-end studio-dashboard-rail-end">
      <Link href="/help" title="Help centre" aria-label="Help centre"><Headphones size={18}/></Link>
