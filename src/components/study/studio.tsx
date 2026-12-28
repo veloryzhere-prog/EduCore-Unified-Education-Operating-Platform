@@ -3,7 +3,7 @@ import {type ReactNode} from 'react';
 import {
  ArrowUpRight,Award,BookOpen,CalendarDays,CheckSquare,ClipboardCheck,FileText,
  GraduationCap,Headphones,LayoutDashboard,LogOut,Menu,MessageCircle,
- Search,Settings,ShieldCheck,Target,UserRound,Users,Wallet,Video
+ Search,Settings,ShieldCheck,Target,UserRound,Users,Wallet,Video,Sparkles
 } from 'lucide-react';
 import {signOut} from '@/app/auth/actions';
 import {access} from '@/lib/access';
@@ -12,64 +12,29 @@ import {requiresMfa} from '@/lib/workspaces.mjs';
 import {NotificationShortcut} from './student-support-ui';
 
 const groups=[
- {id:'main',label:'MY SPACE',links:[
-  {id:'home',href:'/home',label:'Overview',icon:LayoutDashboard},
-  {id:'my-batches',href:'/my-batches',label:'My courses',icon:BookOpen},
-  {id:'courses',href:'/courses',label:'Explore courses',icon:GraduationCap},
-  {id:'classes',href:'/classes',label:'Class schedule',icon:CalendarDays},
-  {id:'calendar',href:'/calendar',label:'Academic calendar',icon:CalendarDays},
- ]},
- {id:'study',label:'LEARNING',links:[
-  {id:'study',href:'/study',label:'Study planner',icon:CheckSquare},
-  {id:'learning',href:'/learning',label:'Course workspace',icon:BookOpen},
-  {id:'lectures',href:'/lectures',label:'Recorded lessons',icon:Video},
-  {id:'live',href:'/live',label:'Live classes',icon:Video},
-  {id:'library',href:'/library',label:'Study library',icon:BookOpen},
-  {id:'my-notes',href:'/my-notes',label:'My notes',icon:FileText},
-  {id:'notes',href:'/notes',label:'Published notes',icon:BookOpen},
- ]},
- {id:'ASSESSMENTS',label:'PRACTICE & PROGRESS',links:[
-  {id:'mock-tests',href:'/mock-tests',label:'Practice tests',icon:Target},
-  {id:'tests',href:'/tests',label:'Test series',icon:ClipboardCheck},
-  {id:'assessments',href:'/assessments',label:'Assignments',icon:FileText},
-  {id:'progress',href:'/progress',label:'My progress',icon:Target},
-  {id:'performance',href:'/performance',label:'Performance',icon:ShieldCheck},
-  {id:'achievements',href:'/achievements',label:'Explore badges',icon:Award},
- ]},
- {id:'COMMUNITY',label:'SUPPORT & COMMUNITY',links:[
-  {id:'doubts',href:'/doubts',label:'Ask a doubt',icon:MessageCircle},
-  {id:'community',href:'/discussions',label:'Discussions',icon:Users},
-  {id:'announcements',href:'/announcements',label:'Announcements',icon:MessageCircle},
-  {id:'assistant',href:'/ai',label:'Study assistant',icon:Target},
- ]},
- {id:'ACCOUNT',label:'ACCOUNT',links:[
-  {id:'notifications',href:'/notifications',label:'Notifications',icon:MessageCircle},
-  {id:'profile',href:'/profile',label:'Profile',icon:UserRound},
-  {id:'settings',href:'/settings',label:'Preferences',icon:Settings},
-  {id:'support',href:'/help',label:'Help centre',icon:Headphones},
+ {id:'main',label:'',links:[
+  {id:'home',href:'/home',label:'Dashboard',icon:LayoutDashboard},
+  {id:'lessons',href:'/library',label:'Lessons',icon:BookOpen},
+  {id:'tasks',href:'/study',label:'My Task',icon:CheckSquare},
+  {id:'certificates',href:'/certificates',label:'Certificate',icon:Award},
+  {id:'calendar',href:'/calendar',label:'Calendar',icon:CalendarDays},
+  {id:'conversation',href:'/doubts',label:'Conversation',icon:MessageCircle},
+  {id:'settings',href:'/settings',label:'Setting',icon:Settings},
  ]}
 ];
 const aliases:Record<string,string>={
- practice:'mock-tests',assistant:'assistant',lectures:'lectures',live:'live',
- security:'profile',resources:'library',classes:'classes',calendar:'calendar',
- books:'library',downloads:'library',pyqs:'mock-tests',dpp:'mock-tests',achievements:'achievements','my-notes':'my-notes',
- whiteboard:'learning','my-batches':'my-batches','test-history':'tests',
- 'saved-questions':'mock-tests','question-bank':'mock-tests','formula-sheets':'library',
- flashcards:'study',revision:'study',mistakes:'progress',community:'community',
- home:'home',study:'study',learning:'learning',courses:'courses',tests:'tests',
- announcements:'announcements',notifications:'notifications',profile:'profile',
- settings:'settings',progress:'progress',performance:'performance',doubts:'doubts',
- assessments:'assessments',support:'support'
+ home:'home',study:'tasks','my-batches':'lessons',courses:'lessons',learning:'lessons',
+ classes:'calendar',calendar:'calendar',lectures:'lessons',live:'lessons',library:'lessons',
+ notes:'lessons','my-notes':'lessons',books:'lessons',downloads:'lessons',resources:'lessons',
+ tests:'lessons','mock-tests':'lessons',practice:'lessons',pyqs:'lessons',dpp:'lessons',
+ assessments:'tasks',achievements:'certificates',certificates:'certificates',
+ progress:'lessons',performance:'lessons',doubts:'conversation',community:'conversation',
+ assistant:'conversation',announcements:'conversation',notifications:'conversation',
+ profile:'settings',settings:'settings',security:'settings',support:'conversation'
 };
 const titles:Record<string,string>={
- calendar:'Academic calendar',
- home:'Overview',study:'Study planner','my-batches':'My courses',courses:'Explore courses',
- learning:'Course workspace',classes:'Class schedule',lectures:'Recorded lessons',
- live:'Live classes',tests:'Test series','mock-tests':'Practice tests','my-notes':'My notes',
- assessments:'Assignments',achievements:'Explore badges',doubts:'Ask a doubt',community:'Discussions',assistant:'Study assistant',
- announcements:'Announcements',library:'Study library',notes:'Published notes',
- progress:'My progress',performance:'Performance',notifications:'Notifications',
- profile:'Profile',settings:'Preferences',support:'Help centre'
+ home:'Dashboard',lessons:'Lessons',tasks:'My Task',certificates:'Certificate',
+ calendar:'Calendar',conversation:'Conversation',settings:'Setting'
 };
 type RoleLink={key:string;href:string;label:string;Icon:typeof GraduationCap};
 const roleMeta:Record<string,{label:string;icon:typeof GraduationCap}>={
@@ -110,12 +75,13 @@ export async function StudyFrame({
  const normalized=aliases[active]||active;
  const title=titles[normalized]||groups.flatMap(group=>group.links).find(link=>link.id===normalized)?.label||'Student workspace';
  const initial=(email||'S').slice(0,1).toUpperCase();
- return <div className="ec-campusly" data-app="campusly">
+ return <div className="ec-campusly ec-student-reference" data-app="campusly" data-student-reference="true">
   <input className="ec-cp-nav-toggle" id="ec-campusly-nav" type="checkbox" aria-label="Toggle navigation"/>
   <div className="app">
    <aside className="sb" aria-label="Main navigation">
-    <Link href="/home" className="brand"><span className="mk">e</span><span><strong>EduCore</strong><small>Student learning space</small></span></Link>
+    <Link href="/home" className="brand"><span className="mk">e</span><span><strong>EduCore</strong><small>Student workspace</small></span></Link>
     <IconNav active={active} roleWorkspaceLinks={roleWorkspaceLinks}/>
+    <Link href="/courses" className="ec-cp-upskill"><span><Sparkles className="i"/></span><strong>Upskill now</strong><ArrowUpRight className="i"/></Link>
     <div className="foot">
      <Link href="/help">Help centre</Link><br/>
      <form action={signOut}><button type="submit" className="ec-cp-signout"><LogOut className="i"/> Sign out</button></form>
