@@ -1,1 +1,11 @@
-import {InstitutionShell,InstitutionContent} from '@/components/institution/institution';import {institutionPages} from '@/lib/institution-content';export const metadata={title:institutionPages['about'].eyebrow};export default function Page(){return <InstitutionShell active="/about"><InstitutionContent page={institutionPages['about']} route="about"/></InstitutionShell>}
+import type {Metadata} from 'next';
+import {AboutExperience} from '@/components/public/about-experience';
+
+export const metadata:Metadata={
+  title:'About EduCore',
+  description:'The story and learning philosophy behind EduCore — a connected space for classes, practice, study resources and support.'
+};
+
+export default function AboutPage(){
+  return <AboutExperience/>;
+}
