@@ -23,3 +23,10 @@ For the server-side PKCE/SSR session flow, customize the Supabase **Invite user*
 ```
 
 Set the Supabase Auth **Site URL** to the same application origin as `APP_ORIGIN`. The callback validates `type=invite`, verifies the one-time token with Supabase Auth, establishes the SSR session, and returns the invited person to Home. The invite's `redirectTo` is `/home?notice=invite-accepted`; that URL must be included in the project's allowed redirect URLs. Configure and test the invite email sender/template in an isolated test account before relying on delivery. If the secret key, origin, allowed redirect or email template is missing, the feature remains safely disabled or the invitation fails without granting access.
+
+
+## Optional Gemini Study Assistant
+
+The `/ai` page keeps EduCore lesson-library search available without an external provider. To enable its optional tutor, first apply `supabase/ai-study-assistant.sql` to the EduCore database and run `supabase/tests/ai-study-assistant-transaction.sql` with an isolated synthetic test session. Then configure the following as **server-only Cloudflare Worker secrets/variables**: `EDUCORE_AI_ENABLED=enabled`, `GEMINI_API_KEY`, and optionally `EDUCORE_AI_MODEL` (defaults to `gemini-3.8-flash`). Never prefix the key with `NEXT_PUBLIC_`.
+
+The app sends a bounded conversation transcript to Google's Gemini Interactions API from a server action, uses the `x-goog-api-key` header, and applies per-account request limits (four per minute and sixty per day) through a database function. EduCore does not store conversation text. The tutor discloses that prompt text is sent to Google; do not enter names, contact details, passwords or private student records. Provider/model access, Google's API terms, billing/quotas and a synthetic request round-trip must be checked by the operator before enabling it. Without the flag, key or quota migration, the site remains in lesson-search-only mode.
