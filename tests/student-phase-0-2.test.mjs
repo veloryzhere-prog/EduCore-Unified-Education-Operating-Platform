@@ -128,6 +128,7 @@ test('Phase 2: published examinations have details, instructions, attempts and r
 
 test('Phase 2: assessment history, badges and exam review avoid fake synced claims',()=>{
  const badges=read('src/components/study/student-badges.tsx');
+ const assistant=read('src/app/ai/page.tsx');
  const badgePage=read('src/app/achievements/page.tsx');
  const tests=read('src/app/tests/page.tsx');
  assert.ok(badgePage.includes('StudentBadges'));
@@ -136,4 +137,11 @@ test('Phase 2: assessment history, badges and exam review avoid fake synced clai
  assert.ok(badges.includes('savedQuestions()'));
  assert.ok(badges.includes('do not yet sync across devices'));
  assert.ok(tests.includes("eq('user_id',user.id)"));
+ assert.ok(assistant.includes('Search the verified EduCore study library'));
+ assert.ok(assistant.includes('not a generative AI conversation'));
+ assert.ok(assistant.includes('StudyFrame'));
+ const cbt=read('src/components/academic/cbt.tsx');
+ assert.ok(cbt.includes('saveResponse'));
+ assert.ok(cbt.includes('submitTest'));
+ assert.ok(read('src/app/campusly-student.css').includes('.ed-cbt-page .ed-cbt-nav'));
 });
