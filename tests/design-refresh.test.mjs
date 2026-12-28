@@ -24,28 +24,24 @@ test('previous EduCore public landing page is restored with its original section
  assert.ok(!home.includes('ec-v2-home-hero'));
 });
 
-test('student dashboard follows the Filko reference while retaining EduCore student data',()=>{
+test('student dashboard keeps its visual reference and shares the canonical sidebar',()=>{
  const home=read('src/components/study/student-home.tsx');
  const shell=read('src/components/study/studio.tsx');
+ const sidebar=read('src/components/study/student-sidebar.tsx');
+ const nav=read('src/components/study/student-sidebar-nav.tsx');
  const css=read('src/app/campusly-student.css');
  const referenceCss=read('src/app/student-reference.css');
- for(const marker of ['ec-filko-dashboard','ec-filko-hero','ec-filko-feature-card','ec-filko-module','ec-filko-scheduled','data-reference-region="welcome"','data-reference-region="lessons-progress"','data-reference-region="schedule-calendar"']){
-  assert.ok(home.includes(marker),'missing Filko dashboard section '+marker);
- }
- assert.ok(home.includes('StudentOverviewView'));
- assert.ok(home.includes('studentHomeData()'));
- assert.ok(shell.includes('ec-campusly'));
- assert.ok(shell.includes('ec-cp-nav-toggle'));
- assert.ok(shell.includes('dashboardVariant'));
- assert.ok(shell.includes('YOUR WORKSPACES'));
+ for(const marker of ['ec-filko-dashboard','ec-filko-hero','ec-filko-feature-card','ec-filko-module','ec-filko-scheduled','data-reference-region="welcome"','data-reference-region="lessons-progress"','data-reference-region="schedule-calendar"'])assert.ok(home.includes(marker),'missing '+marker);
+ assert.ok(home.includes('StudentOverviewView')&&home.includes('studentHomeData()'));
+ assert.ok(shell.includes('ec-campusly')&&shell.includes('ec-cp-nav-toggle')&&shell.includes('dashboardVariant'));
+ assert.ok(shell.includes('<StudentSidebar active={active}/>'));
+ assert.ok(sidebar.includes('ec-filko-sidebar-promo'));
+ assert.ok(nav.includes('from \'motion/react\''));
  assert.ok(css.includes('.ec-campusly .sb'));
  assert.ok(referenceCss.includes('.ec-campusly[data-student-shell="filko"]'));
- assert.ok(referenceCss.includes('.ec-filko-feature-art'));
- assert.ok(referenceCss.includes('.ec-filko-module'));
- assert.ok(referenceCss.includes('@media(max-width:560px)'));
- assert.ok(referenceCss.includes('prefers-reduced-motion'));
- assert.ok(!home.includes('ec-cp-course-table'));
- assert.ok(!home.includes('ec-cp-task-list'));
+ assert.ok(referenceCss.includes('.ec-filko-feature-art')&&referenceCss.includes('.ec-filko-module'));
+ assert.ok(referenceCss.includes('@media(max-width:560px)')&&referenceCss.includes('prefers-reduced-motion'));
+ assert.ok(!home.includes('ec-cp-course-table')&&!home.includes('ec-cp-task-list'));
 });
 
 test('remaining legacy route inventory exists and Campusly remains isolated to student workspace',()=>{
@@ -58,6 +54,5 @@ test('remaining legacy route inventory exists and Campusly remains isolated to s
  assert.ok(css.includes('.ec-campusly'));
  assert.ok(!css.includes('body > *'));
  assert.ok(shell.includes('ec-campusly'));
- assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
- assert.ok(shell.includes('requiresMfa'));
+ assert.ok(shell.includes('<StudentSidebar active={active}/>'));
 });

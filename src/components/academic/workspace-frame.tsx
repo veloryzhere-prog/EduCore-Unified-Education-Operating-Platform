@@ -8,18 +8,18 @@ import {StudyFrame} from '@/components/study/studio';
 const links=[{href:'/classes',label:'Classes',icon:CalendarDays},{href:'/learning',label:'Courses & lessons',icon:BookOpen},{href:'/assessments',label:'Tests & assignments',icon:FileCheck2},{href:'/calendar',label:'Schedule',icon:CalendarDays},{href:'/discussions',label:'Doubts & discussions',icon:MessagesSquare},{href:'/whiteboard',label:'Whiteboards',icon:PenTool}];
 type Batch={id:string;title:string};
 const studentActive:Record<string,string>={
- '/learning':'learning',
- '/classes':'classes',
- '/assessments':'assessments',
- '/calendar':'calendar',
- '/discussions':'doubts',
- '/whiteboard':'whiteboard',
+ '/learning':'courses',
+ '/classes':'schedule',
+ '/assessments':'tests',
+ '/calendar':'schedule',
+ '/discussions':'practice',
+ '/whiteboard':'practice',
 };
 export function WorkspaceFrame({org,batch,batches=[],active,title,description,staff=false,admin=false,home,name,children}:{org:string;batch?:string;batches?:Batch[];active:string;title:string;description:string;staff?:boolean;admin?:boolean;home?:string;name?:string;children:ReactNode}){
  const scope='?org='+encodeURIComponent(org)+(batch?'&batch='+encodeURIComponent(batch):'');
  const selected=batches.find(x=>x.id===batch);
  if(!staff&&!admin){
-  const activeKey=studentActive[active]||'learning';
+  const activeKey=studentActive[active]||'courses';
   return <StudyFrame active={activeKey}>
    <div className="ec-academic-student-context">
     <div><span>MY LEARNING</span><strong>{title}</strong></div>

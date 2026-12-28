@@ -3,19 +3,20 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('student routes use the Campusly portal shell with role-aware navigation',()=>{
+test('student routes use one shared Dashboard sidebar component',()=>{
  const shell=read('src/components/study/studio.tsx');
- assert.ok(shell.includes('ec-campusly'));
- assert.ok(shell.includes('className="app"'));
- assert.ok(shell.includes('className="sb"'));
- assert.ok(shell.includes('className="tb"'));
- assert.ok(shell.includes('className="ct"'));
- assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
- assert.ok(shell.includes('requiresMfa'));
- assert.ok(shell.includes('YOUR WORKSPACES'));
- assert.ok(shell.includes('ec-cp-nav-toggle'));
- assert.ok(shell.includes('ec-cp-mobile-links'));
- assert.ok(shell.includes('action={signOut}'));
+ const sidebar=read('src/components/study/student-sidebar.tsx');
+ const nav=read('src/components/study/student-sidebar-nav.tsx');
+ assert.ok(shell.includes('ec-campusly')&&shell.includes('className="app"'));
+ assert.ok(shell.includes('<StudentSidebar active={active}/>'));
+ assert.ok(shell.includes('className="tb"')&&shell.includes('className="ct"'));
+ assert.ok(sidebar.includes('className="sb"'));
+ assert.ok(sidebar.includes('<StudentSidebarNav active={active}/>'));
+ assert.ok(sidebar.includes('action={signOut}'));
+ assert.ok(!shell.includes('YOUR WORKSPACES'));
+ assert.ok(nav.includes('aria-current={selected?\'page\':undefined}'));
+ assert.ok(nav.includes('from \'motion/react\''));
+ assert.ok(shell.includes('ec-cp-nav-toggle')&&shell.includes('ec-cp-mobile-links'));
 });
 
 test('Campusly portal styling is scoped, branded and accessible',()=>{

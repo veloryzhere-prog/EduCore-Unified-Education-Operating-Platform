@@ -3,23 +3,21 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('Phase 0: student workspace uses the refined, responsive academic design system',()=>{
+test('Phase 0: the Dashboard link list is canonical across all student routes',()=>{
  const shell=read('src/components/study/studio.tsx');
+ const sidebar=read('src/components/study/student-sidebar.tsx');
+ const config=read('src/components/study/student-navigation.ts');
  const css=read('src/app/campusly-student.css');
  const layout=read('src/app/layout.tsx');
  assert.ok(layout.includes("import './campusly-student.css';"));
- assert.ok(css.includes('--accent:#8b672f'));
- assert.ok(css.includes('--f-head:'));
- assert.ok(css.includes('--f-body:'));
- assert.ok(css.includes('Aptos'));
- assert.ok(css.includes('@media(max-width:860px)'));
- assert.ok(css.includes('@media(max-width:640px)'));
+ assert.ok(css.includes('--accent:#8b672f')&&css.includes('--f-head:')&&css.includes('--f-body:'));
+ assert.ok(css.includes('Aptos')&&css.includes('@media(max-width:860px)')&&css.includes('@media(max-width:640px)'));
  assert.ok(css.includes('prefers-reduced-motion'));
- assert.ok(shell.includes('href="/courses"'));
- assert.ok(shell.includes("'my-notes':'library'")&&shell.includes("notes:'library'"));
- assert.ok(shell.includes("achievements:'achievements'"));
- assert.ok(shell.includes("assistant:'practice'"));
- for(const label of ['Dashboard','Lessons','My Task','Certificate','Calendar','Conversation','Setting'])assert.ok(shell.includes("label:'"+label+"'"));
+ assert.ok(sidebar.includes('href="/courses"'));
+ assert.ok(config.includes("'my-notes':'library'")&&config.includes("notes:'library'"));
+ assert.ok(config.includes("achievements:'achievements'")&&config.includes("assistant:'practice'"));
+ for(const label of ['Dashboard','My courses','Digital Library','Practice','Test Series','Schedule','Video Guides','Notifications','Achievements','Profile','Settings'])assert.ok(config.includes("label:'"+label+"'"));
+ assert.ok(shell.includes('<StudentSidebar active={active}/>'));
 });
 
 test('Phase 0: student route loading preserves the dashboard shell without blocking navigation',()=>{
@@ -106,15 +104,12 @@ test('Phase 1: class schedule and academic calendar use real enrolled records an
 });
 
 test('Phase 1: personal notes and published notes are separate, with scope disclosed',()=>{
- const shell=read('src/components/study/studio.tsx');
+ const config=read('src/components/study/student-navigation.ts');
  const notebook=read('src/components/study/student-notebook.tsx');
  const route=read('src/app/my-notes/page.tsx');
- assert.ok(shell.includes("'my-notes':'library'"));
- assert.ok(shell.includes("notes:'library'"));
- assert.ok(notebook.includes('educore:private-notebook:v1'));
- assert.ok(notebook.includes('writeLocal'));
- assert.ok(notebook.includes('Saved on this device'));
- assert.ok(notebook.includes('Published notes'));
+ assert.ok(config.includes("'my-notes':'library'")&&config.includes("notes:'library'"));
+ assert.ok(notebook.includes('educore:private-notebook:v1')&&notebook.includes('writeLocal'));
+ assert.ok(notebook.includes('Saved on this device')&&notebook.includes('Published notes'));
  assert.ok(route.includes('StudentNotebook'));
 });
 

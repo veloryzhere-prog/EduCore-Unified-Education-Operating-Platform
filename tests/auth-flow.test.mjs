@@ -78,28 +78,28 @@ test('mobile/password auth supports configured Turnstile and has no SMS code wor
   assert.ok(modal.includes('TurnstileField')&&hero.includes('name="password"')&&auth.includes('TurnstileField'));
   assert.ok(!modal.includes('6-digit SMS code')&&!hero.includes('one-time-code'));
 });
-test('Campusly student navigation is grouped, role-aware and responsive',()=>{
+test('student pages share one canonical Dashboard sidebar with responsive motion',()=>{
   const shell=read('src/components/study/studio.tsx');
-  const css=read('src/app/campusly-student.css');
-  for(const label of ['Dashboard','Lessons','My Task','Certificate','Calendar','Conversation','Setting'])assert.ok(shell.includes("label:'"+label+"'"));
-  assert.ok(shell.includes("href=\"/courses\""),'course discovery remains available from the Upskill action');
-  assert.ok(shell.includes("lectures:'videos'")&&shell.includes("'mock-tests':'practice'")&&shell.includes("live:'schedule'"),'legacy lesson, test and live-class routes map to their expanded destinations');
-  assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
-  assert.ok(shell.includes('requiresMfa'));
-  assert.ok(shell.includes("org.roles.includes('finance')"));
-  assert.ok(shell.includes('YOUR WORKSPACES'));
-  assert.ok(shell.includes('ec-campusly'));
-  assert.ok(shell.includes('ec-cp-nav-toggle'));
-  assert.ok(shell.includes('ec-cp-mobile-links'));
-  assert.ok(shell.includes('action={signOut}'));
-  assert.ok(shell.includes('aria-current={normalized===id?'));
-  assert.ok(css.includes('.ec-campusly .sb'));
-  assert.ok(css.includes('.ec-campusly .tb'));
-  assert.ok(css.includes('.ec-campusly .ct'));
-  assert.ok(css.includes('@media(max-width:860px)'));
-  assert.ok(css.includes('prefers-reduced-motion'));
-  assert.ok(css.includes(':focus-visible'));
+  const sidebar=read('src/components/study/student-sidebar.tsx');
+  const nav=read('src/components/study/student-sidebar-nav.tsx');
+  const config=read('src/components/study/student-navigation.ts');
+  const css=read('src/app/student-reference.css');
+  const portalCss=read('src/app/campusly-student.css');
+  for(const label of ['Dashboard','My courses','Digital Library','Practice','Test Series','Schedule','Video Guides','Notifications','Achievements','Profile','Settings'])assert.ok(config.includes("label:'"+label+"'"));
+  assert.ok(shell.includes('<StudentSidebar active={active}/>'));
+  assert.ok(sidebar.includes('<StudentSidebarNav active={active}/>'));
+  assert.ok(sidebar.includes('ec-filko-sidebar-promo')&&sidebar.includes('action={signOut}'));
+  assert.ok(!shell.includes('YOUR WORKSPACES')&&!shell.includes('workspaceEntries(organizations,aal)'));
+  assert.ok(config.includes("study:'practice'")&&config.includes("whiteboard:'practice'")&&config.includes("bookmarks:'library'"));
+  assert.ok(config.includes("'video-lectures':'videos'"));
+  assert.ok(nav.includes("from 'motion/react'")&&nav.includes('useReducedMotion'));
+  assert.ok(nav.includes('whileHover')&&nav.includes('whileTap'));
+  assert.ok(nav.includes("aria-current={selected?'page':undefined}"));
+  assert.ok(css.includes('.ec-student-nav-active-bg')&&css.includes('prefers-reduced-motion'));
+  assert.ok(portalCss.includes('.ec-campusly .sb')&&portalCss.includes('.ec-campusly .tb')&&portalCss.includes('.ec-campusly .ct'));
+  assert.ok(portalCss.includes(':focus-visible'));
 });
+
 test('student resources, notifications and profile use only real user-scoped data',()=>{
   const resources=read('src/app/resources/page.tsx');
   const resourceLibrary=read('src/lib/bolt/resources.ts');
@@ -188,7 +188,7 @@ test('recorded lectures, mock tests and live classes contain no demo fallback',(
   const live=read('src/app/live/page.tsx');
   const livePreview=read('src/app/live/preview/page.tsx');
   const home=read('src/components/study/student-home.tsx');
-  const studentShell=read('src/components/study/studio.tsx');
+  const studentShell=read('src/components/study/student-navigation.ts');
   const classes=read('src/app/classes/page.tsx');
   assert.ok(videos.includes('ResourcePage kind="video-lectures"'));
   assert.ok(!videos.includes('EDUCORE_LIVE_STUDENT_DATA'));
@@ -201,7 +201,7 @@ test('recorded lectures, mock tests and live classes contain no demo fallback',(
   assert.ok(live.includes("eq('published',true)"));
   assert.ok(!live.includes('Newton’s laws — sample classroom'));
   assert.ok(livePreview.includes("redirect('/live')"));
-  assert.ok(studentShell.includes("lectures:'videos'"),'recorded lessons remain available through the Video Guides destination');
+  assert.ok(studentShell.includes("lectures:'videos'")&&studentShell.includes("'video-lectures':'videos'"),'recorded lessons remain available through the Video Guides destination');
   assert.ok(studentShell.includes("'mock-tests':'practice'")&&studentShell.includes("live:'schedule'"),'tests and live classes map to their dedicated destinations');
   assert.ok(home.includes('data-reference-region="schedule-calendar"'));
   assert.ok(!home.includes('RecentLecture'));

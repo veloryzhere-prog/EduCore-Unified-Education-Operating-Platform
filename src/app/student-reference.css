@@ -1510,3 +1510,9 @@ body:has(.ec-campusly[data-student-shell="filko"]){background:var(--filko-paper)
 body:has(.ec-campusly[data-student-reference="true"]:not(.ec-student-route-skeleton)) .ec-student-route-skeleton{
  display:none!important;
 }
+
+/* Restrained Motion affordances; the Dashboard sidebar layout is unchanged. */
+.ec-campusly[data-student-shell="filko"] .sb .nav a.ec-student-nav-link{position:relative;isolation:isolate;overflow:hidden}
+.ec-campusly[data-student-shell="filko"] .sb .nav .ec-student-nav-active-bg{position:absolute;z-index:0;left:0;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:#d6a94b;transform-origin:left center;pointer-events:none}
+.ec-campusly[data-student-shell="filko"] .sb .nav .ec-student-nav-link-content{position:relative;z-index:1;display:flex;align-items:center;width:100%;gap:13px}
+@media(prefers-reduced-motion:reduce){.ec-campusly[data-student-shell="filko"] .sb .nav a.ec-student-nav-link,.ec-campusly[data-student-shell="filko"] .sb .nav .ec-student-nav-link-content{transition:none!important;animation:none!important}}
