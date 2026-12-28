@@ -11,7 +11,7 @@ test('P3 Ask and Connect has a dedicated authenticated route and CI-only preview
  assert.ok(hub.includes('data-student-hub="ask"'));
  for(const href of ['/doubts','/community','/ai','/announcements','/notifications','/events','/mentorship','/help'])assert.ok(hub.includes(href),'missing Ask & Connect destination '+href);
  assert.ok(hub.includes('data?.announcements')&&hub.includes('announcementsUnavailable'));
- assert.ok(hub.includes('sample is shown only to signed-out visitors'));
+ assert.ok(hub.includes('local samples are shown only to signed-out visitors'));
  const community=read('src/app/community/[[...thread]]/page.tsx');
  const communityHub=read('src/components/study/student-community-hub.tsx');
  assert.ok(community.includes('if(session.signedIn)')&&community.includes('StudentCommunityHub'));
@@ -107,7 +107,6 @@ test('P3 My Doubts actions preserve author-only filtering through create and rep
  assert.ok(actions.includes("val(f,'mine')==='1'?'&mine=1':''"));
  assert.ok(actions.includes("+batch+mine+'&notice='"));
  assert.ok(page.includes('name="mine" value="1"'));
- assert.ok(page.includes("name=\"mine\" value=\"1\"" )===false);
- assert.ok(page.includes("name=\"mine\" value=\"1\"" )===false);
+ assert.ok(page.includes('name="mine" value="1"'));
  assert.ok(hub.includes("&mine=1&compose=1#new-thread"));
 });
