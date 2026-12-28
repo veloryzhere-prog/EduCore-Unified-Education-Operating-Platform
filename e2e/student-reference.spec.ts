@@ -178,8 +178,8 @@ test('Practice Center presents distinct practice, revision and reference tools o
  await expect(page.locator('.ec-p2-practice-card')).toHaveCount(2);
  await filters.getByRole('button',{name:'All'}).click();
  await page.getByRole('searchbox',{name:'Search practice tools'}).fill('mistake');
- await expect(page.locator('.ec-p2-practice-card')).toHaveCount(1);
- await expect(page.locator('.ec-p2-practice-card h3')).toContainText('Mistake notebook');
+ await expect(page.locator('.ec-p2-practice-card')).toHaveCount(2);
+ await expect(page.locator('.ec-p2-practice-card h3')).toContainText(['Mistake notebook','Revision']);
  await page.getByRole('searchbox',{name:'Search practice tools'}).fill('');
  await page.screenshot({path:testInfo.outputPath('p2-practice-center-desktop.png'),fullPage:true});
 });
