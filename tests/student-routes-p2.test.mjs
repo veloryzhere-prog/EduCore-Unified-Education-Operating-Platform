@@ -13,7 +13,7 @@ test('P2 Practice Center is a dedicated route with explicit sample/local data bo
  assert.ok(hub.includes('practiceHistory()')&&hub.includes('savedQuestions()')&&hub.includes('mistakes()'));
  assert.ok(local.includes('writeLocal(keys.practice')&&local.includes('writeLocal(keys.saved'));
  assert.ok(hub.includes('On this device')&&hub.includes('NOT PAST PAPERS')===false);
- assert.ok(qa.includes("process.env.NODE_ENV==='production'")&&qa.includes('preview'));
+ assert.ok(qa.includes("process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1'")&&qa.includes('preview'));
 });
 
 test('P2 practice sessions check, explain, score, finish and retry missed questions',()=>{
@@ -62,7 +62,7 @@ test('P2 Test History is based on the signed-in account and only displays record
  assert.ok(view.includes('No exam attempts yet'));
  assert.ok(!page.includes("redirect('/tests?status=Attempted')"));
  assert.ok(view.includes('no scores have been estimated')&&view.includes("pageError"));
- assert.ok(read('src/app/qa/test-history/page.tsx').includes("process.env.NODE_ENV==='production'"));
+ assert.ok(read('src/app/qa/test-history/page.tsx').includes("process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1'"));
 });
 
 test('P2 live CBT review marks persist per attempt while answers remain server-saved',()=>{
