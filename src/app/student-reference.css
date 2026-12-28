@@ -1,3 +1,4 @@
+
 /* Locked primary Student Overview reference: LearnTube dashboard hierarchy, rebranded for EduCore. */
 .ec-campusly.ec-student-reference{--sbw:226px;--sb-bg:#fbfaf8;--sb-text:#72746f;--sb-ink:#343833;--sb-line:#eceae5;--sb-hover:#f0efeb;--sb-active:#e8f0ee;--sb-active-text:#406c64;--bg:#f8f8f7;--surface:#fff;--line:#e9e9e6}
 .ec-campusly.ec-student-reference .app{grid-template-columns:var(--sbw) minmax(0,1fr);min-height:100vh}
