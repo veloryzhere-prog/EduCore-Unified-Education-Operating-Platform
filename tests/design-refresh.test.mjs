@@ -29,7 +29,7 @@ test('student dashboard uses the saved reference composition and EduCore student
  const shell=read('src/components/study/studio.tsx');
  const css=read('src/app/campusly-student.css');
  const referenceCss=read('src/app/student-reference.css');
- for(const marker of ['ec-lt-overview','ec-lt-welcome','ec-lt-progress-list','ec-lt-calendar-grid','ec-lt-next-list','ec-lt-subject-chart','ec-lt-badges-panel']){
+ for(const marker of ['ec-lt-overview','data-reference-region="welcome"','data-reference-region="lessons-progress"','data-reference-region="schedule-calendar"','data-reference-region="certificate-preview"','data-reference-region="lessons-chart"','data-reference-region="badges"']){
   assert.ok(home.includes(marker),'missing reference-led dashboard section '+marker);
  }
  assert.ok(home.includes('StudentOverviewView'));
@@ -39,7 +39,8 @@ test('student dashboard uses the saved reference composition and EduCore student
  assert.ok(shell.includes('YOUR WORKSPACES'));
  assert.ok(css.includes('.ec-campusly .sb'));
  assert.ok(referenceCss.includes('.ec-campusly .ec-lt-overview'));
- assert.ok(referenceCss.includes('@media(max-width:760px)'));
+ assert.ok(referenceCss.includes('.ec-lt-line-chart'));
+ assert.ok(referenceCss.includes('@media(max-width:560px)'));
  assert.ok(referenceCss.includes('prefers-reduced-motion'));
  assert.ok(!home.includes('ec-cp-course-table'));
  assert.ok(!home.includes('ec-cp-task-list'));
