@@ -10,6 +10,13 @@ const coverImages:Record<string,string>={
  Biology:'https://images.unsplash.com/photo-1741699428220-65f37f3fbbcb?auto=format&fit=crop&w=900&q=82',
  'Study skills':'https://images.unsplash.com/photo-1756032433560-56547efed550?auto=format&fit=crop&w=900&q=82'
 };
+const resources=[
+ {title:'Notes',description:'Chapter-wise notes and study material',href:'/notes',icon:FileText,meta:'STUDY MATERIAL'},
+ {title:'Daily practice',description:'Practice questions organised by chapter',href:'/dpp',icon:ClipboardList,meta:'DPP'},
+ {title:'Test series',description:'Assess your preparation with tests',href:'/tests',icon:GraduationCap,meta:'ASSESSMENTS'},
+ {title:'Video lectures',description:'Watch recorded lessons and explanations',href:'/video-lectures',icon:Video,meta:'LECTURES'},
+ {title:'Formula sheets',description:'Quick-reference formulas for revision',href:'/formula-sheets',icon:Calculator,meta:'REVISION'},
+];
 export async function StudentLibraryView({searchParams,preview=false}:{searchParams:Promise<{q?:string;subject?:string}>;preview?:boolean}){
  const params=await searchParams;
  const baseHref=preview?'/qa/student-library':'/library';
