@@ -6,11 +6,12 @@ import {uiSession} from '@/lib/ui-session';
 import {serverClient} from '@/lib/supabase/server';
 import {AcademicCalendar} from '@/components/academic/calendar';
 
-type Query={batch?:string};
+type Query={batch?:string;org?:string};
 export async function StudentAcademicCalendar({query}:{query:Query}){
  const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
  const batches=data?.batches||[];
- const batch=batches.find(item=>item.id===query.batch)||batches[0];
+ const scopedBatches=batches.filter(item=>!query.org||item.org_id===query.org);
+ const batch=scopedBatches.find(item=>item.id===query.batch)||scopedBatches[0];
  let exams:{id:string;title:string;opens_at:string;closes_at:string}[]=[];
  let assignments:{id:string;title:string;due_at:string}[]=[];
  let classes:{id:string;title:string;starts_at:string;ends_at:string}[]=[];
@@ -27,15 +28,15 @@ export async function StudentAcademicCalendar({query}:{query:Query}){
   assignments=(a.data||[]) as typeof assignments;
   classes=(c.data||[]) as typeof classes;
  }
- const scope=batch?'?batch='+encodeURIComponent(batch.id):'';
- const events=[
+ const scope=batch?'?org='+encodeURIComponent(batch.org_id)+'&batch='+encodeURIComponent(batch.id):'';
+ const events:{id:string;title:string;start:string;end?:string;url:string;kind:'class'|'exam'|'assignment'}[]=[
   ...classes.map(item=>({id:'class-'+item.id,title:'Class · '+item.title,start:item.starts_at,end:item.ends_at,url:'/classes'+scope,kind:'class'})),
   ...exams.map(item=>({id:'exam-'+item.id,title:'Exam · '+item.title,start:item.opens_at,end:item.closes_at,url:'/tests'+scope,kind:'exam'})),
   ...assignments.map(item=>({id:'assignment-'+item.id,title:'Due · '+item.title,start:item.due_at,url:'/assessments'+scope,kind:'assignment'}))
  ].sort((a,b)=>a.start.localeCompare(b.start));
  return <StudyFrame email={session.email||undefined} active="calendar"><div className="ec-campusly-page ec-student-calendar">
   <header className="ph"><div><div className="crumb">MY LEARNING <span aria-hidden="true">/</span> ACADEMIC CALENDAR</div><h1>Academic calendar</h1><p>Move between months, weeks and days. Select an event to open its learning area.</p></div><div className="row"><Link href="/classes" className="btn"><CalendarDays className="i"/> Class schedule</Link><Link href="/study" className="btn"><ArrowRight className="i"/> Study planner</Link></div></header>
-  {batches.length>1&&<form action="/calendar" method="get" className="ec-cp-batch-select"><label htmlFor="student-calendar-batch">Course</label><select id="student-calendar-batch" name="batch" defaultValue={batch?.id||''}>{batches.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><button className="btn">Show calendar</button></form>}
+  {scopedBatches.length>1&&<form action="/calendar" method="get" className="ec-cp-batch-select"><label htmlFor="student-calendar-batch">Course</label><select id="student-calendar-batch" name="batch" defaultValue={batch?.id||''}>{scopedBatches.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><button className="btn">Show calendar</button></form>}
   {data?.unavailable&&<p role="status" className="ec-cp-warning">Some learner records could not be refreshed.</p>}
   {failed&&<p role="alert" className="ec-cp-warning">One or more calendar feeds could not be loaded. Available published records are still shown.</p>}
   <section className="g g3">
