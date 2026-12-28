@@ -106,6 +106,7 @@ test('P3 My Doubts actions preserve author-only filtering through create and rep
  assert.ok(page.includes("mine:mine?'1':undefined")&&page.includes('Questions you started in this course'));
  assert.ok(actions.includes("val(f,'mine')==='1'?'&mine=1':''"));
  assert.ok(actions.includes("+batch+mine+'&notice='"));
+ assert.ok(page.includes('name="mine" value="1"'));
  assert.ok(page.includes("name=\"mine\" value=\"1\"" )===false);
  assert.ok(page.includes("name=\"mine\" value=\"1\"" )===false);
  assert.ok(hub.includes("&mine=1&compose=1#new-thread"));
