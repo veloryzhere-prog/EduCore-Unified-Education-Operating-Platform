@@ -91,7 +91,7 @@ test('P2 practice and revision destinations select their exact item inside the P
  assert.ok(navigation.includes("'formula-sheets':'formulas'"));
  assert.ok(navigation.includes("'saved-questions':'savedQuestions'"));
  assert.ok(navigation.includes("mistakes:'mistakes'")&&navigation.includes("revision:'revision'"));
- assert.ok(navigation.includes("dpp:'dpp'")&&navigation.includes("pyqs:'previousYear'"));
+ assert.ok(navigation.includes("'dpp':'dpp'")&&navigation.includes("pyqs:'previousYear'"));
 });
 test('P2 revision tools preserve local learned state and distinguish official NCERT links',()=>{
  const library=read('src/components/study/academic-library.tsx');
