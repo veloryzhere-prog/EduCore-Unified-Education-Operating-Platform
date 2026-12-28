@@ -3,7 +3,7 @@ import {AboutExperience} from '@/components/public/about-experience';
 
 export const metadata:Metadata={
   title:'About EduCore',
-  description:'The story and learning philosophy behind EduCore — a connected space for classes, practice, study resources and support.'
+  description:'Discover how EduCore brings classes, practice, study resources and doubt support into one connected learning experience.'
 };
 
 export default function AboutPage(){
