@@ -797,3 +797,10 @@
  .ed-dashboard-v2 .ed-dashboard-stat{min-height:78px}
  .ed-library-v2 .ed-library-book-grid{grid-template-columns:1fr}
 }
+
+.ed-dashboard-v2 .ed-dashboard-batch-switch{height:40px;display:flex;align-items:center;gap:7px;padding:0 7px 0 10px;border:1px solid #E6E4DA;border-radius:10px;background:#FFFEFA}
+.ed-dashboard-v2 .ed-dashboard-batch-switch label{color:#96958A;font-size:7px;font-weight:850;letter-spacing:.12em}
+.ed-dashboard-v2 .ed-dashboard-batch-switch select{max-width:132px;min-width:72px;border:0;outline:0;background:transparent;color:#45463D;font:inherit;font-size:9px}
+.ed-dashboard-v2 .ed-dashboard-batch-switch button{min-height:26px;padding:0 8px;border:0;border-radius:7px;background:#F5EBCB;color:#70571F;font-size:8px;font-weight:750}
+@media(max-width:760px){.ed-dashboard-v2 .ed-dashboard-batch-switch{height:38px}.ed-dashboard-v2 .ed-dashboard-batch-switch select{max-width:110px}}
+@media(max-width:560px){.ed-dashboard-v2 .ed-dashboard-header-actions{flex-wrap:wrap}.ed-dashboard-v2 .ed-dashboard-batch-switch{order:2}.ed-dashboard-v2 .ed-dashboard-search{order:1;width:calc(100% - 58px);flex:auto}.ed-dashboard-v2 .ed-dashboard-profile{order:1}}
