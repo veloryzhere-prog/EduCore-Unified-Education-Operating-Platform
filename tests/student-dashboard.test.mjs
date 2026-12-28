@@ -11,7 +11,7 @@ test('Student home recreates the approved Filko dashboard layout using existing 
  const config=read('src/components/study/student-navigation.ts');
  const css=read('src/app/student-reference.css');
  for(const label of ['Scheduled','YOUR LEARNING PATH','View Progress','ec-filko-feature-card','layout="timeline"'])assert.ok(home.includes(label));
- for(const label of ['Dashboard','My courses','Digital Library','Practice','Test Series','Schedule','Video Guides','Notifications','Achievements','Profile','Settings'])assert.ok(config.includes("label:'"+label+"'"));
+ for(const label of ['Dashboard','My courses','Digital library','Practice center','Test series','Classes & schedule','Study space','Notifications','Achievements','Profile','Preferences'])assert.ok(config.includes("label:'"+label+"'"));
  assert.ok(shell.includes('dashboardVariant'));
  assert.ok(shell.includes('data-home-dashboard={dashboardVariant||undefined}'));
  assert.ok(shell.includes('<StudentSidebar active={active}/>'));
