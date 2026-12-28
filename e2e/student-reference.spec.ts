@@ -97,7 +97,10 @@ test('My Courses uses its own enrolment workspace rather than a copied dashboard
 test('My Courses cards fit mobile and the bottom dock does not cover the workspace',async({page},testInfo)=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto('/qa/student-courses');
- await expect(page.locator('.ec-filko-course-card')).toHaveCount(2);
+ const cards=page.locator('.ec-filko-course-card');
+ await expect(cards).toHaveCount(2);
+ await expect(cards.first()).toBeVisible();
+ await expect(page.getByRole('heading',{name:'My courses'})).toBeVisible();
  const metrics=await page.evaluate(()=>{
   const content=document.querySelector('.main .ct') as HTMLElement|null;
   const dock=document.querySelector('.ec-cp-mobile-links')?.getBoundingClientRect();
