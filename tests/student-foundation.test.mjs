@@ -7,12 +7,12 @@ test('student routes use the Campusly portal shell with role-aware navigation',(
  const shell=read('src/components/study/studio.tsx');
  assert.ok(shell.includes('ec-campusly'));
  assert.ok(shell.includes('className="app"'));
- assert.ok(shell.includes('className="sb ec-cp-workspace-sidebar"'));
+ assert.ok(shell.includes('className="sb"'));
  assert.ok(shell.includes('className="tb"'));
  assert.ok(shell.includes('className="ct"'));
  assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
  assert.ok(shell.includes('requiresMfa'));
- assert.ok(shell.includes('Your workspaces'));
+ assert.ok(shell.includes('YOUR WORKSPACES'));
  assert.ok(shell.includes('ec-cp-nav-toggle'));
  assert.ok(shell.includes('ec-cp-mobile-links'));
  assert.ok(shell.includes('action={signOut}'));

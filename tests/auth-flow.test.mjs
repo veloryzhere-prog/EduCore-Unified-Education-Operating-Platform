@@ -81,18 +81,18 @@ test('mobile/password auth supports configured Turnstile and has no SMS code wor
 test('Campusly student navigation is grouped, role-aware and responsive',()=>{
   const shell=read('src/components/study/studio.tsx');
   const css=read('src/app/campusly-student.css');
-  for(const label of ['Home','Projects','People','Analytics','Settings','Starred','Design','Development','Product','Marketing'])assert.ok(shell.includes("label:'"+label+"'"));
-  assert.ok(shell.includes("href:'/courses'"),'course discovery remains available from the Product space');
-  assert.ok(shell.includes("lectures:'marketing'")&&shell.includes("'mock-tests':'development'")&&shell.includes("live:'marketing'"),'legacy learning routes resolve to their current workspace groups');
+  for(const label of ['Dashboard','Lessons','My Task','Certificate','Calendar','Conversation','Setting'])assert.ok(shell.includes("label:'"+label+"'"));
+  assert.ok(shell.includes("href=\"/courses\""),'course discovery remains available from the Upskill action');
+  assert.ok(shell.includes("lectures:'lessons'")&&shell.includes("'mock-tests':'lessons'")&&shell.includes("live:'lessons'"),'secondary study routes remain mapped into the seven-item reference navigation');
   assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
   assert.ok(shell.includes('requiresMfa'));
   assert.ok(shell.includes("org.roles.includes('finance')"));
-  assert.ok(shell.includes('Your workspaces'));
+  assert.ok(shell.includes('YOUR WORKSPACES'));
   assert.ok(shell.includes('ec-campusly'));
   assert.ok(shell.includes('ec-cp-nav-toggle'));
   assert.ok(shell.includes('ec-cp-mobile-links'));
   assert.ok(shell.includes('action={signOut}'));
-  assert.ok(shell.includes('aria-current={normalized===item.id?'));
+  assert.ok(shell.includes('aria-current={normalized===id?'));
   assert.ok(css.includes('.ec-campusly .sb'));
   assert.ok(css.includes('.ec-campusly .tb'));
   assert.ok(css.includes('.ec-campusly .ct'));
@@ -201,8 +201,8 @@ test('recorded lectures, mock tests and live classes contain no demo fallback',(
   assert.ok(live.includes("eq('published',true)"));
   assert.ok(!live.includes('Newton’s laws — sample classroom'));
   assert.ok(livePreview.includes("redirect('/live')"));
-  assert.ok(studentShell.includes("lectures:'marketing'")&&studentShell.includes("'video-lectures':'marketing'"),'recorded lessons remain represented by the Marketing workspace');
-  assert.ok(studentShell.includes("'mock-tests':'development'")&&studentShell.includes("live:'marketing'"),'mock tests and live classes resolve to their current workspace groups');
+  assert.ok(studentShell.includes("lectures:'lessons'"),'recorded lessons remain available through the Lessons destination');
+  assert.ok(studentShell.includes("'mock-tests':'lessons'")&&studentShell.includes("live:'lessons'"),'tests and live classes remain routed outside the primary seven-item sidebar');
   assert.ok(home.includes('data-reference-region="schedule-calendar"'));
   assert.ok(!home.includes('RecentLecture'));
   assert.ok(!classes.includes('EDUCORE_LIVE_STUDENT_DATA'));
