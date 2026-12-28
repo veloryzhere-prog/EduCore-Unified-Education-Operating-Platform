@@ -3,25 +3,23 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('student overview uses Campusly structure, not the retired oversized hero composition',()=>{
+test('student overview uses the saved reference hierarchy and student shell',()=>{
  const home=read('src/components/study/student-home.tsx');
  const shell=read('src/components/study/studio.tsx');
- for(const marker of ['ec-cp-dashboard','className="ph"','className="g g4"','ec-cp-agenda','ec-cp-mini-cal','ec-cp-course-table','ec-cp-task-list','ec-cp-announcements','ec-cp-action-grid']){
-  assert.ok(home.includes(marker),'missing Campusly dashboard structure: '+marker);
+ const css=read('src/app/campusly-student.css');
+ for(const marker of ['ec-lt-overview','ec-lt-welcome','ec-lt-progress-list','ec-lt-calendar-grid','ec-lt-next-list','ec-lt-subject-chart','ec-lt-badges-panel']){
+  assert.ok(home.includes(marker),'missing reference-aligned dashboard structure: '+marker);
  }
- assert.ok(home.includes('Upcoming classes'));
- assert.ok(home.includes('Your courses'));
- assert.ok(home.includes('Study tasks'));
- assert.ok(home.includes('Announcements'));
+ for(const label of ['Learning progress','My courses','Upcoming classes','Announcements','Lessons learned','Explore badges'])assert.ok(home.includes(label));
+ assert.ok(home.includes('StudentOverviewView'));
  assert.ok(home.includes('studentHomeData()'));
  assert.ok(home.includes('query.batch'));
  assert.ok(home.includes('query.month'));
- assert.ok(home.includes('scopedLink(\'/learning\''));
- assert.ok(home.includes('scopedLink(\'/classes\''));
+ assert.ok(home.includes("scopedLink('/learning'"));
+ assert.ok(home.includes("scopedLink('/classes'"));
  assert.ok(shell.includes('ec-campusly'));
  assert.ok(!home.includes('ec-v2-hero'));
  assert.ok(!home.includes('ec-v2-dashboard-grid'));
- assert.ok(!home.includes('Good morning, Ana'));
 });
 
 test('student overview shows only authenticated enrolment, schedule, tasks and announcement records',()=>{
