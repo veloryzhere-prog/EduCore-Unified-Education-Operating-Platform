@@ -1,4 +1,96 @@
-import Link from 'next/link';import {academicContext} from '@/lib/academic/context';import {WorkspaceFrame,MetricStrip} from '@/components/academic/workspace-frame';import {ActionButton} from '@/components/academic/action-button';import {classAction} from './actions';
+import Link from 'next/link';
+import {ArrowRight,ArrowUpRight,CalendarDays,Clock3,ExternalLink,Plus,Video,Users} from 'lucide-react';
+import {academicContext} from '@/lib/academic/context';
+import {ActionButton} from '@/components/academic/action-button';
+import {classAction} from './actions';
+import {StudyFrame} from '@/components/study/studio';
 export const dynamic='force-dynamic';
-export default async function Classes({searchParams}:{searchParams:Promise<{org?:string;batch?:string;notice?:string}>}){const q=await searchParams;const {supabase:s,org,admin,manage,batches,batch,home,name}=await academicContext(q);const r=batch?await s.from('ec_class_sessions').select('*').eq('org_id',org.id).eq('batch_id',batch.id).order('starts_at').limit(200):null;if(r?.error)throw Error('Classes unavailable');const rows=r?.data||[],now=Date.now();const instructors=manage&&batch?await s.rpc('ec_available_faculty',{o:org.id,b:batch.id}):null;const faculty=(instructors?.data||[]) as {user_id:string;display_name:string}[];return <WorkspaceFrame name={name} org={org.id} batch={batch?.id} batches={batches} active="/classes" title="Classroom schedule" description="Upcoming classes and authorized meeting links." staff={manage} admin={admin} home={home}>{q.notice&&<p role="status" className="notice">{q.notice==='saved'?'Class saved.':'Unable to save class. Check instructor assignment, permissions or schedule conflicts.'}</p>}<MetricStrip items={[{label:'Upcoming classes',value:rows.filter(x=>Date.parse(x.starts_at)>now).length},{label:'Published classes',value:rows.filter(x=>x.published).length}]}/>{!batch&&<p>No authorized batch yet.</p>}{batch&&manage&&<section className="panel"><h2>Schedule a class</h2><form className="fields" action={classAction}><input type="hidden" name="org" value={org.id}/><input type="hidden" name="batch" value={batch.id}/><input type="hidden" name="op" value="create"/><label>Instructor<select name="faculty" required><option value="">Select assigned instructor</option>{faculty.map(t=><option key={t.user_id} value={t.user_id}>{t.display_name}</option>)}</select></label><label>Class title<input name="title" required maxLength={180}/></label><label>Start (UTC)<input type="datetime-local" name="starts" required/></label><label>End (UTC)<input type="datetime-local" name="ends" required/></label><label>Optional Google Meet, Zoom or Teams meeting link<input type="url" name="url" maxLength={1000}/></label><ActionButton pending="Scheduling…">Save draft class</ActionButton>{!faculty.length&&<p role="status">Assign an active teacher to this batch before scheduling.</p>}</form></section>}{rows.map(x=><section key={x.id} className="panel"><div className="studio-section-head"><h2>{x.title}</h2><span className="workflow-status">{!x.published?'Draft':Date.parse(x.ends_at)<=now?'Ended':Date.parse(x.starts_at)<=now?'In session':'Upcoming'}</span></div><p>{new Date(x.starts_at).toISOString().replace('T',' ').slice(0,16)} UTC – {new Date(x.ends_at).toISOString().replace('T',' ').slice(0,16)} UTC</p>{x.published&&x.meeting_url&&Date.parse(x.ends_at)>now&&<a className="button" href={x.meeting_url} target="_blank" rel="noopener noreferrer">Open meeting ↗</a>}{manage&&batch&&<details><summary>Reschedule class</summary><form action={classAction} className="fields"><input type="hidden" name="org" value={org.id}/><input type="hidden" name="batch" value={batch.id}/><input type="hidden" name="id" value={x.id}/><input type="hidden" name="op" value="reschedule"/><label>Start (UTC)<input type="datetime-local" name="starts" defaultValue={new Date(x.starts_at).toISOString().slice(0,16)} required/></label><label>End (UTC)<input type="datetime-local" name="ends" defaultValue={new Date(x.ends_at).toISOString().slice(0,16)} required/></label><ActionButton>Save new time</ActionButton></form></details>}{manage&&batch&&<form action={classAction}><input type="hidden" name="org" value={org.id}/><input type="hidden" name="batch" value={batch.id}/><input type="hidden" name="id" value={x.id}/><input type="hidden" name="op" value="assign"/><label>Instructor<select name="faculty" required defaultValue={x.faculty_id||""}><option value="">Select instructor</option>{faculty.map(t=><option key={t.user_id} value={t.user_id}>{t.display_name}</option>)}</select></label><ActionButton className="button secondary">Update instructor</ActionButton></form>}{manage&&batch&&<form action={classAction}><input type="hidden" name="org" value={org.id}/><input type="hidden" name="batch" value={batch.id}/><input type="hidden" name="id" value={x.id}/><input type="hidden" name="op" value="publish"/><input type="hidden" name="published" value={String(!x.published)}/><ActionButton className="button secondary">{x.published?'Unpublish class':'Publish class'}</ActionButton></form>}</section>)}{!rows.length&&<section className="panel"><h2>No scheduled classes</h2><p>Published meetings appear here once your teacher schedules them.</p></section>}<p className="muted">Meetings use the teacher’s external meeting service. Native video streaming, attendance verification and recording are not enabled.</p></WorkspaceFrame>}
 
+function dateLabel(value:string){
+ const d=new Date(value);
+ return Number.isNaN(d.getTime())?'Date not available':new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(d);
+}
+function timeLabel(value:string){
+ const d=new Date(value);
+ return Number.isNaN(d.getTime())?'':new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'}).format(d);
+}
+function classStatus(item:{published:boolean;starts_at:string;ends_at:string},now:number){
+ if(!item.published)return 'Draft';
+ if(Date.parse(item.ends_at)<=now)return 'Ended';
+ if(Date.parse(item.starts_at)<=now)return 'In session';
+ return 'Upcoming';
+}
+export default async function Classes({searchParams}:{searchParams:Promise<{org?:string;batch?:string;notice?:string}>}){
+ const q=await searchParams;
+ const {supabase:s,org,admin,manage,batches,batch}=await academicContext(q);
+ let sessions=s.from('ec_class_sessions').select('*').eq('org_id',org.id).order('starts_at').limit(200);
+ if(batch)sessions=sessions.eq('batch_id',batch.id);
+ if(!manage)sessions=sessions.eq('published',true);
+ const r=batch?await sessions:null;
+ if(r?.error)throw Error('Classes unavailable');
+ const rows=(r?.data||[]).slice().sort((a,b)=>a.starts_at.localeCompare(b.starts_at));
+ const now=Date.now();
+ const upcoming=rows.filter(item=>item.published&&Date.parse(item.ends_at)>now);
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const todayCount=upcoming.filter(item=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(item.starts_at))===today).length;
+ const instructors=manage&&batch?await s.rpc('ec_available_faculty',{o:org.id,b:batch.id}):null;
+ const faculty=(instructors?.data||[]) as {user_id:string;display_name:string}[];
+ return <StudyFrame active="classes">
+  <div className="ec-campusly-page">
+   <header className="ph">
+    <div><div className="crumb">LEARN <span aria-hidden="true">/</span> TIMETABLE</div><h1>Class schedule</h1><p>{batch?.title||'Your published classes, meeting details and schedule.'}</p></div>
+    <div className="row">
+     {batches.length>1&&<form action="/classes" method="get" className="ec-cp-batch-select"><input type="hidden" name="org" value={org.id}/><label htmlFor="class-batch">Batch</label><select id="class-batch" name="batch" defaultValue={batch?.id||''}>{batches.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><button className="btn" type="submit">Open</button></form>}
+     {manage&&batch&&<a className="btn pri" href="#schedule-class"><Plus className="i"/> Schedule class</a>}
+    </div>
+   </header>
+   {q.notice&&<div className="card ec-cp-warning" role="status">{q.notice==='saved'?'Class saved.':'Unable to save class. Check instructor assignment, permissions or schedule conflicts.'}</div>}
+   {batch&&<section className="g g3">
+    <article className="card kpi"><span className="l"><CalendarDays className="i"/> Upcoming classes</span><span className="v">{upcoming.length}</span><span className="d ec-cp-stat-note">Published sessions that have not ended</span></article>
+    <article className="card kpi"><span className="l"><Clock3 className="i"/> Today</span><span className="v">{todayCount}</span><span className="d ec-cp-stat-note">Classes on today's schedule</span></article>
+    <article className="card kpi"><span className="l"><Video className="i"/> Available meetings</span><span className="v">{upcoming.filter(item=>!!item.meeting_url).length}</span><span className="d ec-cp-stat-note">External meeting links published</span></article>
+   </section>}
+   {!batch?<section className="card ec-cp-empty"><strong>No authorized batch is selected.</strong><p>Choose a course or batch to see its class schedule.</p><Link className="btn" href="/my-batches">View my courses <ArrowRight className="i"/></Link></section>:manage&&<section className="card" id="schedule-class">
+    <h2>Schedule a class <small>{batch.title}</small></h2>
+    <form className="form ec-cp-class-form" action={classAction}>
+     <input type="hidden" name="org" value={org.id}/><input type="hidden" name="batch" value={batch.id}/><input type="hidden" name="op" value="create"/>
+     <div className="field"><label htmlFor="class-faculty">Instructor</label><select id="class-faculty" name="faculty" required><option value="">Select assigned instructor</option>{faculty.map(t=><option key={t.user_id} value={t.user_id}>{t.display_name}</option>)}</select></div>
+     <div className="field"><label htmlFor="class-title">Class title</label><input id="class-title" name="title" required maxLength={180} placeholder="e.g. Algebra — quadratic equations"/></div>
+     <div className="field"><label htmlFor="class-start">Start time (UTC)</label><input id="class-start" type="datetime-local" name="starts" required/></div>
+     <div className="field"><label htmlFor="class-end">End time (UTC)</label><input id="class-end" type="datetime-local" name="ends" required/></div>
+     <div className="field full"><label htmlFor="class-url">Optional Google Meet, Zoom or Teams link</label><input id="class-url" type="url" name="url" maxLength={1000} placeholder="https://"/></div>
+     <div className="field full"><ActionButton className="btn pri" pending="Scheduling…">Save draft class <ArrowRight className="i"/></ActionButton>{!faculty.length&&<small className="hint">Assign an active teacher to this batch before scheduling.</small>}</div>
+    </form>
+   </section>}
+   {batch&&<section className="card">
+    <h2>Published timetable <small>{rows.length} sessions</small></h2>
+    {rows.length?<div className="ec-cp-class-list">{rows.map(item=>{
+     const status=classStatus(item,now);
+     return <article className="ec-cp-class-row" key={item.id}>
+      <div className="ec-cp-class-date"><strong>{new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit'}).format(new Date(item.starts_at))}</strong><span>{new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',month:'short'}).format(new Date(item.starts_at)).toUpperCase()}</span></div>
+      <div className="ec-cp-class-detail"><div className="ec-cp-class-title"><strong>{item.title}</strong><span className={'pill '+(status==='Upcoming'?'p-info':status==='In session'?'p-good':'p-mute')}>{status}</span></div><p><Clock3 className="i"/> {dateLabel(item.starts_at)} · {timeLabel(item.starts_at)} – {timeLabel(item.ends_at)} IST</p></div>
+      <div className="ec-cp-class-actions">
+       {item.published&&item.meeting_url&&Date.parse(item.ends_at)>now&&<a className="btn pri" href={item.meeting_url} target="_blank" rel="noopener noreferrer"><ExternalLink className="i"/> Join</a>}
+       {manage&&<details className="ec-cp-class-manage"><summary>Manage</summary>
+        <div className="ec-cp-manage-pop">
+         <form action={classAction} className="form">
+          <input type="hidden" name="org" value={org.id}/><input type="hidden" name="batch" value={batch.id}/><input type="hidden" name="id" value={item.id}/><input type="hidden" name="op" value="reschedule"/>
+          <div className="field"><label>Start (UTC)</label><input type="datetime-local" name="starts" defaultValue={new Date(item.starts_at).toISOString().slice(0,16)} required/></div>
+          <div className="field"><label>End (UTC)</label><input type="datetime-local" name="ends" defaultValue={new Date(item.ends_at).toISOString().slice(0,16)} required/></div>
+          <div className="field full"><ActionButton>Save new time</ActionButton></div>
+         </form>
+         <form action={classAction} className="ec-cp-assign-form">
+          <input type="hidden" name="org" value={org.id}/><input type="hidden" name="batch" value={batch.id}/><input type="hidden" name="id" value={item.id}/><input type="hidden" name="op" value="assign"/>
+          <label>Instructor<select name="faculty" required defaultValue={item.faculty_id||''}><option value="">Select instructor</option>{faculty.map(t=><option key={t.user_id} value={t.user_id}>{t.display_name}</option>)}</select></label><ActionButton className="btn">Update instructor</ActionButton>
+         </form>
+         <form action={classAction}><input type="hidden" name="org" value={org.id}/><input type="hidden" name="batch" value={batch.id}/><input type="hidden" name="id" value={item.id}/><input type="hidden" name="op" value="publish"/><input type="hidden" name="published" value={String(!item.published)}/><ActionButton className="btn">{item.published?'Unpublish class':'Publish class'}</ActionButton></form>
+        </div>
+       </details>}
+      </div>
+     </article>;
+    })}</div>:<div className="ec-cp-empty"><strong>No scheduled classes</strong><p>Published meetings appear here once your teacher schedules them.</p></div>}
+   </section>}
+   <p className="muted ec-cp-legal-note"><Users className="i"/> Meetings use the teacher's external meeting service. Native video streaming, attendance verification and recording are not enabled.</p>
+  </div>
+ </StudyFrame>;
+}
