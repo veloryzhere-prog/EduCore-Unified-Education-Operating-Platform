@@ -1035,3 +1035,5 @@
 .ed-dashboard-reference-metric{min-height:130px}
 @media(max-width:1180px){.studio-dashboard-reference .studio-content{padding:40px 28px 32px!important}}
 @media(max-width:760px){.studio-dashboard-reference .studio-content{padding:24px 18px calc(88px + env(safe-area-inset-bottom))!important}}
+
+.studio-dashboard-reference .studio-dashboard-brand-mark{position:relative}
