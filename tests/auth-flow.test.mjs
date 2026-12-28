@@ -78,20 +78,26 @@ test('mobile/password auth supports configured Turnstile and has no SMS code wor
   assert.ok(modal.includes('TurnstileField')&&hero.includes('name="password"')&&auth.includes('TurnstileField'));
   assert.ok(!modal.includes('6-digit SMS code')&&!hero.includes('one-time-code'));
 });
-test('student navigation is grouped, mobile-friendly and role-aware',()=>{
+test('Campusly student navigation is grouped, role-aware and responsive',()=>{
   const shell=read('src/components/study/studio.tsx');
-  const css=read('src/app/educore-v2.css');
-  assert.ok(['START','LEARN','PRACTICE','ASK & CONNECT','MORE'].every(label=>shell.includes("label:'"+label+"'")));
+  const css=read('src/app/campusly-student.css');
+  for(const label of ['MAIN','STUDY','ASSESSMENTS','COMMUNITY','ACCOUNT'])assert.ok(shell.includes("label:'"+label+"'"));
   assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
+  assert.ok(shell.includes('requiresMfa'));
   assert.ok(shell.includes("org.roles.includes('finance')"));
   assert.ok(shell.includes('YOUR WORKSPACES'));
-  assert.ok(shell.includes('ec-v2-mobile-nav')&&shell.includes('ec-v2-sidebar'));
-  assert.ok(shell.includes('aria-label="Primary student navigation"')&&shell.includes('aria-label={ariaLabel}'));
+  assert.ok(shell.includes('ec-campusly'));
+  assert.ok(shell.includes('ec-cp-nav-toggle'));
+  assert.ok(shell.includes('ec-cp-mobile-links'));
   assert.ok(shell.includes('action={signOut}'));
-  assert.ok(css.includes('.ec-v2-mobile-nav')&&css.includes('.ec-v2-sidebar'));
-  assert.ok(css.includes('@media(max-width:760px)'));
+  assert.ok(shell.includes('aria-current={normalized===id?'));
+  assert.ok(css.includes('.ec-campusly .sb'));
+  assert.ok(css.includes('.ec-campusly .tb'));
+  assert.ok(css.includes('.ec-campusly .ct'));
+  assert.ok(css.includes('@media(max-width:860px)'));
+  assert.ok(css.includes('prefers-reduced-motion'));
+  assert.ok(css.includes(':focus-visible'));
 });
-
 test('student resources, notifications and profile use only real user-scoped data',()=>{
   const resources=read('src/app/resources/page.tsx');
   const resourceLibrary=read('src/lib/bolt/resources.ts');
