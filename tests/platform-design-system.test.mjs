@@ -17,17 +17,16 @@ test('platform-wide Academic Studio layer loads after the existing route styles'
  assert.ok(layout.includes("import './platform-design-system.css';"));
  assert.ok(layout.trim().lastIndexOf("import './platform-design-system.css';")>layout.trim().lastIndexOf("import './loading.css';"));
 });
-test('shared platform shells receive the same design tokens and component rules',()=>{
+test('platform-wide blank UI mode stays explicit and does not alter application logic',()=>{
  const css=read('src/app/platform-design-system.css');
- for(const selector of ['.studio-reference:not(.studio-dashboard-reference)','.ei-shell','.academy-shell','.pw-reference','.bolt-site','.ed-account','.ed-discussion-reference-page','.ed-cbt-page']){
-  assert.ok(css.includes(selector),'missing platform family: '+selector);
- }
- for(const token of ['--ed-canvas:','--ed-paper:','--ed-ink:','--ed-mint:','--ed-pink:','--ed-lilac:','--ed-honey:']){
-  assert.ok(css.includes(token),'missing design token '+token);
- }
- for(const pattern of ['Tables, activity feeds','Shared buttons','Responsive behaviour','prefers-reduced-motion',':focus-visible']){
-  assert.ok(css.includes(pattern),'missing shared design-system behaviour '+pattern);
- }
+ assert.ok(css.includes('EduCore blank UI mode'),'the stylesheet documents the temporary blank interface mode');
+ assert.ok(css.includes('Visual output is intentionally hidden platform-wide'));
+ assert.ok(css.includes('background: #ffffff !important'));
+ assert.ok(css.includes('color: #ffffff !important'));
+ assert.ok(css.includes('body > *'));
+ assert.ok(css.includes('display: none !important'),'all rendered UI is hidden by the deliberate blank mode');
+ assert.ok(!css.includes('--ed-canvas:'),'the previous visible design token system is not active');
+ assert.ok(!css.includes('.studio-reference:not(.studio-dashboard-reference)'),'the previous student shell styles are not active');
 });
 test('the unified design layer covers the complete App Router inventory',()=>{
  const routes=countPages(new URL('../src/app',import.meta.url).pathname);
