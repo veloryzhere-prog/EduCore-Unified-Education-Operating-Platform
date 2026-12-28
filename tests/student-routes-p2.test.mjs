@@ -7,6 +7,8 @@ test('P2 Practice Center is a dedicated route with explicit sample/local data bo
  const route=read('src/app/practice/page.tsx');
  const hub=read('src/components/study/student-practice-hub.tsx');
  const local=read('src/lib/academic-local.ts');
+ const shell=read('src/components/study/studio.tsx');
+ assert.ok(shell.includes("process.env.EDUCORE_PLAYWRIGHT_PREVIEW==='1'")&&shell.includes('const workspace=allowPreview?'));
  const qa=read('src/app/qa/practice/page.tsx');
  assert.ok(route.includes('StudentPracticeHub')&&route.includes('active="practice"'));
  for(const href of ['/question-bank','/dpp','/pyqs','/flashcards','/mistakes','/saved-questions','/formula-sheets','/revision','/ncert','/tests'])assert.ok(hub.includes(href),'missing P2 destination '+href);
