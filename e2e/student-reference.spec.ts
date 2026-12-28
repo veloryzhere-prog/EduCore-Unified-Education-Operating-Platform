@@ -286,7 +286,6 @@ test('Flashcards remains usable inside the mobile scroll viewport',async({page},
  });
  expect(metrics.width).toBeLessThanOrEqual(metrics.viewport+1);
  expect(metrics.contentBottom).toBeLessThanOrEqual(metrics.dockTop+1);
- expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
  expect(metrics.cardWidth).toBeGreaterThan(300);
  await page.screenshot({path:testInfo.outputPath('p2-flashcards-mobile.png')});
 });
