@@ -187,3 +187,51 @@ html[data-ec-reduced=true] .studio-reference *,html[data-ec-reduced=true] .studi
 .ec-ai-tutor-privacy svg{flex:none;margin-top:1px}
 @media(max-width:600px){.ec-ai-tutor{padding:14px}.ec-ai-tutor-heading{flex-wrap:wrap}.ec-ai-tutor-clear{margin-left:auto}.ec-ai-tutor-message{max-width:96%}}
 @media(prefers-reduced-motion:reduce){.ec-ai-tutor-thinking svg{animation:none}}
+
+/* My Notes — focused, responsive private notebook workspace. */
+.ec-campusly .ec-student-notebook{display:grid;gap:17px;max-width:1420px;margin-inline:auto}
+.ec-campusly .ec-notebook-disclosure{display:flex;align-items:flex-start;gap:11px;flex-wrap:wrap;padding:13px 15px;border:1px solid #dfe8e0;border-radius:9px;background:#f7faf6;color:#405b48}
+.ec-campusly .ec-notebook-disclosure>svg{flex:none;margin-top:2px}
+.ec-campusly .ec-notebook-disclosure>p{flex:1;min-width:240px;margin:0;color:#405348;font-size:12px;line-height:1.6}
+.ec-campusly .ec-notebook-disclosure a{color:#2f6548;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.ec-campusly .ec-notebook-layout{display:grid;grid-template-columns:minmax(250px,315px) minmax(0,1fr);gap:15px;align-items:stretch;min-width:0}
+.ec-campusly .ec-notebook-sidebar,.ec-campusly .ec-notebook-editor{min-width:0;border:1px solid #e2e8e2;border-radius:11px;background:#fff;box-shadow:0 2px 10px #273d2f08}
+.ec-campusly .ec-notebook-sidebar{display:flex;flex-direction:column;gap:12px;padding:14px;min-height:570px}
+.ec-campusly .ec-notebook-search{display:flex;align-items:center;gap:9px;padding:0 10px;min-height:42px;border:1px solid #e1e8e1;border-radius:8px;background:#fafcf9;color:#718075}
+.ec-campusly .ec-notebook-search input{width:100%;min-width:0;min-height:40px;border:0;outline:0;background:transparent;color:#334239;font-size:12px}
+.ec-campusly .ec-notebook-search input::placeholder{color:#65746a;opacity:1}
+.ec-campusly .ec-notebook-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 1px 2px}
+.ec-campusly .ec-notebook-list-head span{color:#506455;font-size:10px;font-weight:800;letter-spacing:.1em}
+.ec-campusly .ec-notebook-list-head small{color:#647368;font-size:10px}
+.ec-campusly .ec-notebook-item{display:grid;gap:5px;width:100%;min-width:0;padding:11px 10px;text-align:left;border:1px solid transparent;border-radius:8px;background:#fff;color:#39473e;cursor:pointer}
+.ec-campusly .ec-notebook-item:hover{border-color:#dbe7dd;background:#f8fbf8}
+.ec-campusly .ec-notebook-item.active{border-color:#c8ddce;background:#edf5ee}
+.ec-campusly .ec-notebook-item strong{overflow:hidden;color:#35453a;font-size:12px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+.ec-campusly .ec-notebook-item span{color:#4f6656;font-size:10px;font-weight:650}
+.ec-campusly .ec-notebook-item small{overflow:hidden;color:#58685d;font-size:10px;line-height:1.45;text-overflow:ellipsis;white-space:nowrap}
+.ec-campusly .ec-notebook-empty{padding:24px 10px;border:1px dashed #dce6dd;border-radius:8px;color:#58685d;font-size:12px;line-height:1.5;text-align:center}
+.ec-campusly .ec-notebook-new{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;margin-top:auto;padding:8px 10px;border:1px solid #d5e3d7;border-radius:8px;background:#f5f9f5;color:#3d6549;font-size:11px;font-weight:750}
+.ec-campusly .ec-notebook-new:hover{background:#edf5ee;border-color:#bcd3c1}
+.ec-campusly .ec-notebook-editor{display:flex;flex-direction:column;gap:12px;min-height:570px;padding:20px}
+.ec-campusly .ec-notebook-editor>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #edf0ec}
+.ec-campusly .ec-notebook-editor>header>div{display:grid;gap:6px;min-width:0}
+.ec-campusly .ec-notebook-editor .ec-planner-section-kicker{color:#4b6854;font-size:9px;font-weight:850;letter-spacing:.1em}
+.ec-campusly .ec-notebook-save{color:#436c4c;font-size:10px;font-weight:700}
+.ec-campusly .ec-notebook-delete{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:7px 10px;border:1px solid #e6dedb;border-radius:7px;background:#fff;color:#855048;font-size:11px;font-weight:700}
+.ec-campusly .ec-notebook-delete:hover{background:#fbf5f3;border-color:#d9c5bf}
+.ec-campusly .ec-notebook-title{width:100%;min-height:48px;padding:4px 2px;border:0;border-bottom:1px solid #e8eee8;border-radius:0;background:transparent;color:#2f4035;font-size:clamp(20px,2.2vw,28px);font-weight:750;letter-spacing:-.03em;outline:0}
+.ec-campusly .ec-notebook-title:focus{border-color:#70977a}
+.ec-campusly .ec-notebook-meta{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.ec-campusly .ec-notebook-meta label{display:flex;align-items:center;gap:9px;color:#47594b;font-size:11px;font-weight:700}
+.ec-campusly .ec-notebook-meta select{min-height:34px;padding:5px 28px 5px 9px;border:1px solid #dfe7df;border-radius:7px;background:#fafcf9;color:#38483c;font-size:11px}
+.ec-campusly .ec-notebook-meta small{color:#5d6c60;font-size:10px}
+.ec-campusly .ec-notebook-body{width:100%;flex:1;min-height:290px;resize:vertical;padding:15px 14px;border:1px solid #e4ebe4;border-radius:8px;background:#fcfdfb;color:#36443a;font-size:13px;line-height:1.8;outline:0}
+.ec-campusly .ec-notebook-body:focus{border-color:#81a489;box-shadow:0 0 0 2px #e5f0e7}
+.ec-campusly .ec-notebook-body::placeholder{color:#6a786d;opacity:1}
+.ec-campusly .ec-notebook-editor>footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#5a695d;font-size:10px}
+.ec-campusly .ec-notebook-welcome{display:grid;place-items:center;align-content:center;gap:10px;flex:1;min-height:400px;text-align:center}
+.ec-campusly .ec-notebook-welcome>span{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:#edf5ee;color:#3d6948}
+.ec-campusly .ec-notebook-welcome h2{margin:0;color:#35463a;font-size:20px;font-weight:750}
+.ec-campusly .ec-notebook-welcome p{max-width:340px;margin:0;color:#5b6b5f;font-size:12px;line-height:1.6}
+@media(max-width:900px){.ec-campusly .ec-notebook-layout{grid-template-columns:1fr}.ec-campusly .ec-notebook-sidebar{min-height:0}.ec-campusly .ec-notebook-editor{min-height:500px}}
+@media(max-width:560px){.ec-campusly .ec-notebook-sidebar,.ec-campusly .ec-notebook-editor{padding:12px}.ec-campusly .ec-notebook-editor{min-height:460px}.ec-campusly .ec-notebook-body{min-height:250px}.ec-campusly .ec-notebook-disclosure>p{min-width:0}}
