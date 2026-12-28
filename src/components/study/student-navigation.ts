@@ -3,7 +3,7 @@ import type {LucideIcon} from 'lucide-react';
 
 const items={
  home:{id:'home',href:'/home',label:'Dashboard',icon:BookOpen},
- learning:{id:'learning',href:'/learning',label:'Learning overview',icon:GraduationCap},
+ learning:{id:'learning',href:'/learn',label:'Learning overview',icon:GraduationCap},
  courses:{id:'courses',href:'/my-batches',label:'My courses',icon:BookOpenCheck},
  catalogue:{id:'catalogue',href:'/courses',label:'Explore courses',icon:LibraryBig},
  study:{id:'study',href:'/study',label:'Study space',icon:NotebookPen},
@@ -62,7 +62,7 @@ export type StudentNavigationGroupId=typeof studentNavigationGroups[number]['id'
 
 const aliases:Record<string,StudentNavigationId>={
  home:'home',dashboard:'home',student:'home',
- learning:'learning','my-batches':'courses',courses:'catalogue',batches:'catalogue',study:'study',whiteboard:'study',lecture:'study',lectures:'videos','video-lectures':'videos',
+ learn:'learning',learning:'learning','my-batches':'courses',courses:'catalogue',batches:'catalogue',study:'study',whiteboard:'study',lecture:'study',lectures:'videos','video-lectures':'videos',
  classes:'classes',schedule:'classes',live:'classes',calendar:'calendar',
  library:'library',resources:'library',notes:'library','my-notes':'notes',books:'books',downloads:'downloads',bookmarks:'bookmarks',
  practice:'practice','question-bank':'questionBank','dpp':'dpp',pyqs:'previousYear',py:'previousYear','mock-tests':'tests',tests:'tests',assessments:'assignments','test-history':'testHistory','test-pass':'tests',

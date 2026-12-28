@@ -5,6 +5,7 @@ import {
 import {lessons as studyLessons} from '@/lib/study/lessons.mjs';
 import {studentHomeData,type StudentData} from '@/lib/student-home-data';
 import {scopedLink} from '@/lib/os-registry.mjs';
+import {indiaDate,activityMetrics,selectedCourse,scopedUpcomingClasses,priorityTasks,dueLabel,validDate} from '@/lib/study/planning.mjs';
 import {StudyCard,StudyFrame} from './studio';
 import {Surface,ActionLink} from './design';
 import {Button} from '@/components/ui/button';
@@ -15,40 +16,13 @@ import {Progress} from '@/components/ui/progress';
 import {Select,SelectContent,SelectItem,SelectTrigger,SelectValue} from '@/components/ui/select';
 import {Tooltip,TooltipContent,TooltipProvider,TooltipTrigger} from '@/components/ui/tooltip';
 
-type OverviewQuery={batch?:string;month?:string};
-type DashboardStats={lessonsThisWeek:number;streakDays:number};
+type OverviewQuery={batch?:string;org?:string;month?:string};
+type DashboardStats={lessonsThisWeek:number;streakDays:number;available?:boolean};
 
-function indiaDate(value:string){
- const d=new Date(value);
- return Number.isNaN(d.getTime())?'':new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
-}
 function classTime(start:string,end:string){
  const format=(value:string)=>new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'}).format(new Date(value));
- return format(start)+(end?' – '+format(end):'');
+ return format(start)+(end?' – '+format(end):'')+' IST';
 }
-function activityMetrics(activity:StudentData['completedActivity']):DashboardStats{
- const todayKey=indiaDate(new Date().toISOString());
- const [year,month,day]=todayKey.split('-').map(Number);
- const todayUtc=new Date(Date.UTC(year,month-1,day));
- const mondayOffset=(todayUtc.getUTCDay()+6)%7;
- const weekStart=new Date(Date.UTC(year,month-1,day-mondayOffset)).toISOString().slice(0,10);
- const completedDays=new Set(activity.map(item=>indiaDate(item.completedAt)).filter(Boolean));
- const lessonsThisWeek=activity.filter(item=>{
-  const key=indiaDate(item.completedAt);
-  return key>=weekStart&&key<=todayKey;
- }).length;
- let cursor=new Date(Date.UTC(year,month-1,day));
- if(!completedDays.has(cursor.toISOString().slice(0,10)))cursor.setUTCDate(cursor.getUTCDate()-1);
- let streakDays=0;
- for(let i=0;i<366;i++){
-  const key=cursor.toISOString().slice(0,10);
-  if(!completedDays.has(key))break;
-  streakDays++;
-  cursor.setUTCDate(cursor.getUTCDate()-1);
- }
- return {lessonsThisWeek,streakDays};
-}
-
 
 function FeaturedLessonArt({variant}:{variant:number}){
  if(variant===0)return <svg viewBox="0 0 220 150" aria-hidden="true" focusable="false">
@@ -76,8 +50,12 @@ function FeaturedLessonArt({variant}:{variant:number}){
 
 export function StudentOverviewView({data,query,stats}:{data:StudentData|null;query:OverviewQuery;stats:DashboardStats}){
  const batches=data?.batches||[];
- const batch=batches.find(item=>item.id===query.batch)||batches[0];
- const classes=(data?.classes||[]).filter(item=>!batch||item.batch_id===batch.id).slice().sort((a,b)=>a.starts_at.localeCompare(b.starts_at));
+ const {batch,invalidScope}=selectedCourse(batches,query);
+ const classes=scopedUpcomingClasses(data?.classes||[],batch);
+ const progressReady=!!data&&(data.sources?.progress??!data.unavailable);
+ const coursesReady=!!data&&(data.sources?.courses??!data.unavailable);
+ const tasksReady=!!data&&(data.sources?.tasks??!data.unavailable);
+ const classesReady=!!data&&(data.sources?.classes??!data.unavailable);
  const completedIds=new Set(data?.completed||[]);
  const featuredLessons=studyLessons.slice(0,3);
  const moduleLessons=studyLessons.slice(0,5);
@@ -97,22 +75,24 @@ export function StudentOverviewView({data,query,stats}:{data:StudentData|null;qu
  const scheduleHref=batch?scopedLink('/classes',batch.org_id,batch.id):'/classes';
  const lessonIcons=[Folder,BriefcaseBusiness,Mic,MessageSquareText,FileText];
  const completedThisWeek=stats.lessonsThisWeek;
- const welcomeHeading=completedThisWeek>0
-  ?<>You've completed <span>{completedThisWeek} {completedThisWeek===1?'lesson':'lessons'}</span> this week</>
+ const tasks=priorityTasks(data?.tasks||[],todayKey).slice(0,3);
+ const welcomeHeading=progressReady&&completedThisWeek>0
+  ?<>You've completed <span>{completedThisWeek} {completedThisWeek===1?'self-study lesson':'self-study lessons'}</span> this week</>
   :<>Your next learning milestone <span>starts here</span></>;
 
  return <div className="ec-filko-dashboard" data-ec-overview="learner">
-  {data?.unavailable&&<Alert variant="warning" className="card ec-filko-warning">Some student records could not be refreshed. Only records that loaded successfully are shown.</Alert>}
+  {(!data||data.unavailable)&&<Alert variant="warning" className="card ec-filko-warning">Some student records could not be refreshed. Only records that loaded successfully are shown.</Alert>}
 
   <section className="ec-filko-hero" aria-label="Weekly learning summary" data-reference-region="dashboard-heading">
    <div className="ec-filko-hero-copy" data-reference-region="welcome">
     <p className="ec-filko-salutation">Hi{firstName?', '+firstName:''}!</p>
     <h1>{welcomeHeading}</h1>
+    <p className="ec-p3-overview-context">Self-study progress · institutional coursework is tracked separately.</p>
     <Button asChild className="ec-filko-primary-button">
      <Link href="/progress">View Progress <ArrowUpRight size={16}/></Link>
     </Button>
    </div>
-   <div className="ec-filko-feature-cards" aria-label="Featured lessons">
+   <div className="ec-filko-feature-cards" aria-label="Featured independent study lessons">
     {featuredLessons.map((lesson,index)=><Link href={'/study/'+lesson.id} className={'ec-filko-feature-card feature-'+(index+1)} key={lesson.id}>
      <span className="ec-filko-feature-number">{String(index+1).padStart(2,'0')}</span>
      <strong>{lesson.title}</strong>
@@ -121,28 +101,25 @@ export function StudentOverviewView({data,query,stats}:{data:StudentData|null;qu
    </div>
   </section>
 
+  <section className="ec-p3-overview-focus" aria-label="Learning focus">
+   <div className="ec-p3-overview-course"><h2>Institution learning</h2>{invalidScope&&<p role="status">The requested course is not available. Choose an active course instead.</p>}{batch?<><h3>{batch.title}</h3><p>Open the actual curriculum and institution-assigned activities.</p><Link className="ec-p3-action" href={scopedLink('/learning',batch.org_id,batch.id)}>Continue course <ArrowRight size={16}/></Link></>:<><p>{coursesReady?'No active course selected. Independent study is always available.':'Enrolment records could not be confirmed.'}</p><Link className="ec-p3-action" href="/my-batches">My courses <ArrowRight size={16}/></Link></>}</div>
+   <div className="ec-p3-overview-tasks"><h2>Priority tasks</h2>{tasksReady?(tasks.length?<ul>{tasks.map(task=><li key={task.id}><Link href={'/study'+(validDate(task.due_on)?'?month='+task.due_on!.slice(0,7)+'&date='+task.due_on:'')+'#planner-tasks'}>{task.title}<small>{dueLabel(task,todayKey)}</small></Link></li>)}</ul>:<p>No open tasks yet. Add a personal study task to your planner.</p>):<p>Task records are temporarily unavailable.</p>}<Link className="ec-p3-text-link" href="/study">Open planner <ArrowRight size={15}/></Link></div>
+  </section>
   <div className="ec-filko-content-grid" data-reference-region="primary-dashboard-grid">
-   <main className="ec-filko-module-column">
+   <div className="ec-filko-module-column">
     <Surface className="ec-filko-module" data-reference-region="lessons-progress">
      <header className="ec-filko-module-heading">
       <div className="ec-filko-module-title">
        <span>YOUR LEARNING PATH</span>
-       <h2>{batch?.title||'Your lessons'}</h2>
+       <h2>Independent study lessons</h2><p className="ec-p3-self-study-note">General EduCore lessons, not your institution curriculum.</p>
       </div>
       <div className="ec-filko-progress-summary">
-       <TooltipProvider><Tooltip><TooltipTrigger asChild><span className="ec-filko-progress-tooltip" tabIndex={0} aria-label={moduleDone+' of '+moduleLessons.length+' featured lessons completed'}><Progress value={modulePercent} className="ec-filko-progress-track"/></span></TooltipTrigger><TooltipContent side="top">{moduleDone} of {moduleLessons.length} featured lessons completed</TooltipContent></Tooltip></TooltipProvider>
-       <strong>{modulePercent}%</strong>
+       {progressReady?<><TooltipProvider><Tooltip><TooltipTrigger asChild><span className="ec-filko-progress-tooltip" tabIndex={0} aria-label={moduleDone+' of '+moduleLessons.length+' featured lessons completed'}><Progress value={modulePercent} className="ec-filko-progress-track"/></span></TooltipTrigger><TooltipContent side="top">{moduleDone} of {moduleLessons.length} featured lessons completed</TooltipContent></Tooltip></TooltipProvider>
+       <strong>{modulePercent}%</strong></>:<strong aria-label="Self-study progress unavailable">—</strong>}
       </div>
      </header>
 
-     {batches.length>1&&<form action="/home" method="get" className="ec-filko-batch-switch">
-      <label htmlFor="ec-filko-batch">Course</label>
-      <Select name="batch" defaultValue={batch?.id||''}>
-       <SelectTrigger id="ec-filko-batch" aria-label="Choose your course"><SelectValue placeholder="Choose a course"/></SelectTrigger>
-       <SelectContent>{batches.map(item=><SelectItem key={item.org_id+':'+item.id} value={item.id}>{item.title}</SelectItem>)}</SelectContent>
-      </Select>
-      <button type="submit">Switch</button>
-     </form>}
+
 
      <div className="ec-filko-lesson-list">
       {moduleLessons.map((lesson,index)=>{
@@ -154,14 +131,22 @@ export function StudentOverviewView({data,query,stats}:{data:StudentData|null;qu
      </div>
      <ActionLink href="/library" variant="outline" className="ec-filko-module-footer">Open lesson library <ArrowRight size={15}/></ActionLink>
     </Surface>
-   </main>
+   </div>
 
    <aside className="ec-filko-schedule-column">
     <section className="ec-filko-scheduled" data-reference-region="schedule-calendar">
      <header className="ec-filko-scheduled-heading">
-      <h2>Scheduled</h2>
+      <h2>Scheduled</h2>{batch&&<p className="ec-p3-self-study-note">{batch.title} · IST</p>}
       <ActionLink href={scheduleHref} variant="outline" className="ec-filko-see-all">See all</ActionLink>
      </header>
+     {batches.length>1&&<form action="/home" method="get" className="ec-filko-batch-switch">
+      <label htmlFor="ec-filko-batch">Schedule course</label>
+      <Select name="batch" defaultValue={batch?.id||''}>
+       <SelectTrigger id="ec-filko-batch" aria-label="Choose a course schedule"><SelectValue placeholder="Choose a course"/></SelectTrigger>
+       <SelectContent>{batches.map(item=><SelectItem key={item.org_id+':'+item.id} value={item.id}>{item.title}</SelectItem>)}</SelectContent>
+      </Select>
+      <button type="submit">Switch</button>
+     </form>}
      {classGroups.length?classGroups.map(group=><section className="ec-filko-day-group" key={group.key}>
       <h3>{group.label}</h3>
       {group.rows.map(item=>{
@@ -179,13 +164,13 @@ export function StudentOverviewView({data,query,stats}:{data:StudentData|null;qu
       })}
      </section>):<div className="ec-filko-empty-schedule">
       <CalendarDays size={22}/>
-      <strong>No classes scheduled yet</strong>
-      <p>Published sessions from your enrolled courses will appear here.</p>
+      <strong>{classesReady?'No classes scheduled yet':'Class schedule unavailable'}</strong>
+      <p>{classesReady?'Upcoming published sessions from the selected course will appear here.':'Try again shortly. No class has been removed.'}</p>
      </div>}
     </section>
 
     <section className="ec-filko-schedule-footer">
-     <div><span className="ec-filko-schedule-footer-icon"><Award size={18}/></span><span><strong>Keep your progress growing</strong><small>{completedIds.size} completed lessons recorded</small></span></div>
+     <div><span className="ec-filko-schedule-footer-icon"><Award size={18}/></span><span><strong>Keep your progress growing</strong><small>{progressReady?completedIds.size+' self-study lessons recorded':'Self-study progress unavailable'}</small></span></div>
      <ActionLink href="/achievements" variant="outline">Achievements <ArrowUpRight size={14}/></ActionLink>
     </section>
    </aside>
@@ -193,9 +178,9 @@ export function StudentOverviewView({data,query,stats}:{data:StudentData|null;qu
  </div>;
 }
 
-export async function StudentHome({active='home',query={}}:{active:'home'|'study';query?:{demo?:string;notice?:string;study?:string;batch?:string;month?:string}}){
+export async function StudentHome({active='home',query={}}:{active:'home'|'study';query?:{demo?:string;notice?:string;study?:string;batch?:string;org?:string;month?:string}}){
  const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
- const stats=activityMetrics(data?.completedActivity||[]);
+ const stats={...activityMetrics(data?.completedActivity||[]),available:!!data&&(data.sources?.progress??!data.unavailable)};
  return <StudyFrame active={active} email={session.email||session.phone||undefined} compact dashboardVariant="filko" dashboardStats={stats}>
   <StudentOverviewView data={data} query={query} stats={stats}/>
  </StudyFrame>;

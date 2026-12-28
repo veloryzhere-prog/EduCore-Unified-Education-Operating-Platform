@@ -456,7 +456,7 @@ test('My Notes supports local autosave, search, edit and delete with private syn
 });
 
 
-test('AI tutor preview remains server-gated and exposes an accessible question composer',async({page})=>{
+test('AI tutor preview remains server-gated and exposes an accessible question composer',async({page},testInfo)=>{
  await page.setViewportSize({width:1280,height:900});
  await page.goto('/qa/ai-tutor');
  const tutor=page.locator('[data-ai-tutor="true"]');
@@ -470,4 +470,46 @@ test('AI tutor preview remains server-gated and exposes an accessible question c
  await page.setViewportSize({width:390,height:844});
  await page.goto('/qa/ai-tutor');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});
+
+test('Learn destination works with and without active institution enrolment',async({page},testInfo)=>{
+ await page.goto('/qa/learn');
+ const hub=page.locator('[data-student-hub="learn"]');
+ await expect(hub).toBeVisible();
+ await expect(hub.getByRole('heading',{name:'Your learning space.'})).toBeVisible();
+ await expect(hub.getByRole('link',{name:'Continue course'})).toHaveAttribute('href',/org=qa-institute.*batch=qa-batch/);
+ await expect(hub.getByRole('link',{name:/Review practice notes/})).toContainText('Overdue');
+ await expect(hub.getByRole('heading',{name:'Independent study tools'})).toBeVisible();
+ await page.screenshot({path:testInfo.outputPath('part03-learn-desktop.png'),fullPage:true});
+ await page.goto('/qa/learn?state=empty');
+ await expect(hub.getByRole('heading',{name:'No active courses yet'})).toBeVisible();
+ await expect(hub.getByRole('link',{name:'Continue course'})).toHaveCount(0);
+ await expect(hub.getByRole('link',{name:/Study Planner/})).toBeVisible();
+ await page.goto('/qa/learn?state=unavailable');
+ await expect(hub.getByRole('heading',{name:'Enrolment records unavailable'})).toBeVisible();
+ await expect(hub).toContainText('Task records could not be loaded.');
+});
+test('mobile learner drawer supports keyboard opening, Escape, and active Learn dock',async({page},testInfo)=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/learn?state=empty');
+ const drawer=page.getByRole('button',{name:'Open navigation'});
+ await expect(drawer).toBeVisible();
+ await expect(page.locator('.ec-cp-mobile-links').getByRole('link',{name:'Learn'})).toHaveAttribute('aria-current','page');
+ await drawer.focus();await drawer.press('Enter');
+ await expect(page.getByRole('button',{name:'Close navigation'})).toHaveAttribute('aria-expanded','true');
+ await expect(page.locator('#ec-student-sidebar-panel a').first()).toBeFocused();
+ await page.keyboard.press('Escape');
+ await expect(drawer).toHaveAttribute('aria-expanded','false');
+ await expect(drawer).toBeFocused();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ await page.screenshot({path:testInfo.outputPath('part03-learn-mobile.png')});
+});
+test('independent study lessons and institution course are distinct dashboard regions',async({page})=>{
+ await page.goto('/qa/student-overview');
+ await expect(page.getByRole('heading',{name:'Independent study lessons'})).toBeVisible();
+ const focus=page.getByRole('region',{name:'Learning focus'});
+ await expect(focus.getByRole('heading',{name:'Institution learning'})).toBeVisible();
+ await expect(focus.getByRole('link',{name:'Continue course'})).toHaveAttribute('href',/org=qa-institute.*batch=qa-jee-2027/);
+ await expect(focus.getByRole('heading',{name:'Priority tasks'})).toBeVisible();
+ await expect(page.getByRole('main')).toHaveCount(1);
 });

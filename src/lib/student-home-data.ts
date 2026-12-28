@@ -22,11 +22,12 @@ export type StudentData={
  announcementsUnavailable:boolean;
  roleLinks:{href:string;label:string}[];
  unavailable:boolean;
+ sources?:{courses:boolean;classes:boolean;tasks:boolean;progress:boolean};
 };
 
 const empty=():StudentData=>({
  displayName:'',batches:[],classes:[],tasks:[],completed:[],completedActivity:[],goal:'other',
- announcements:[],announcementsUnavailable:false,roleLinks:[],unavailable:false
+ announcements:[],announcementsUnavailable:false,roleLinks:[],unavailable:false,sources:{courses:false,classes:false,tasks:false,progress:false}
 });
 
 export const studentHomeData=cache(async function():Promise<StudentData|null>{
@@ -49,8 +50,9 @@ export const studentHomeData=cache(async function():Promise<StudentData|null>{
   ]);
   view.unavailable=[mr,rr,ar,er,pr,tr,lr].some(x=>!!x.error);
   if(!pr.error)view.goal=pr.data?.goal||'other';
-  if(!tr.error)view.tasks=tr.data||[];
+  if(!tr.error){view.tasks=tr.data||[];view.sources!.tasks=true;}
   if(!lr.error){
+    view.sources!.progress=true;
     view.completed=(lr.data||[]).map(x=>x.lesson);
     view.completedActivity=(lr.data||[]).map(x=>({lesson:x.lesson,completedAt:x.completed_at}));
    }
@@ -90,15 +92,16 @@ export const studentHomeData=cache(async function():Promise<StudentData|null>{
 
   if(er.error)return view;
   const enrollments=(er.data||[]).filter(e=>permitted.some(o=>o.id===e.org_id));
-  if(!enrollments.length)return view;
+  if(!enrollments.length){view.sources!.courses=true;view.sources!.classes=true;return view;}
 
   const br=await s.from('ec_batches')
    .select('id,org_id,title')
    .in('id',[...new Set(enrollments.map(e=>e.batch_id))])
    .eq('status','active');
   if(br.error){view.unavailable=true;return view}
+  view.sources!.courses=true;
   view.batches=(br.data||[]).filter(b=>enrollments.some(e=>e.org_id===b.org_id&&e.batch_id===b.id));
-  if(!view.batches.length)return view;
+  if(!view.batches.length){view.sources!.classes=true;return view;}
 
   const cr=await s.from('ec_class_sessions')
    .select('id,org_id,batch_id,title,starts_at,ends_at,meeting_url')
@@ -108,6 +111,7 @@ export const studentHomeData=cache(async function():Promise<StudentData|null>{
    .order('starts_at')
    .limit(100);
   if(cr.error){view.unavailable=true;return view}
+  view.sources!.classes=true;
   view.classes=(cr.data||[]).filter(c=>view.batches.some(b=>b.org_id===c.org_id&&b.id===c.batch_id));
   return view;
  }catch{return {...view,unavailable:true}}

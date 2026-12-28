@@ -4,7 +4,7 @@ import {usePathname} from 'next/navigation';
 import {Skeleton} from '@/components/ui/skeleton';
 
 const studentRoutePrefixes=[
- '/home','/my-batches','/library','/practice','/tests','/classes','/video-lectures',
+ '/home','/learn','/my-batches','/library','/practice','/tests','/classes','/video-lectures',
  '/notifications','/achievements','/profile','/settings','/study','/progress',
  '/certificates','/calendar','/doubts','/account/security','/my-notes','/courses',
  '/learning','/announcements','/test-history','/batches','/qa/student-overview'
@@ -12,7 +12,7 @@ const studentRoutePrefixes=[
 
 function routeTemplate(pathname:string){
  if(pathname==='/home'||pathname==='/qa/student-overview')return 'overview';
- if(['/my-batches','/courses','/learning'].some(route=>pathname===route||pathname.startsWith(route+'/')))return 'courses';
+ if(['/learn','/my-batches','/courses','/learning'].some(route=>pathname===route||pathname.startsWith(route+'/')))return 'courses';
  if(['/library','/books','/notes','/my-notes'].some(route=>pathname===route||pathname.startsWith(route+'/')))return 'library';
  if(['/tests','/test-history','/practice','/dpp'].some(route=>pathname===route||pathname.startsWith(route+'/')))return 'assessment';
  if(['/classes','/calendar','/study'].some(route=>pathname===route||pathname.startsWith(route+'/')))return 'schedule';

@@ -27,7 +27,7 @@ export function EnrolledBatches({data}:{data:StudentData}){
   <section className="ec-filko-course-section">
    <header className="ec-filko-course-section-head"><div><span className="ec-filko-courses-kicker">YOUR ENROLMENTS</span><h2>Continue learning</h2><p>Choose a course to open its lessons, timetable or academic calendar.</p></div><span className="ec-filko-course-section-count">{String(batches.length).padStart(2,'0')} COURSES</span></header>
    {batches.length?<div className="ec-filko-course-grid">{batches.map((batch,index)=>{
-    const nextClass=data.classes.filter(item=>item.batch_id===batch.id).slice().sort((a,b)=>a.starts_at.localeCompare(b.starts_at))[0];
+    const nextClass=data.classes.filter(item=>item.org_id===batch.org_id&&item.batch_id===batch.id).slice().sort((a,b)=>a.starts_at.localeCompare(b.starts_at))[0];
     const courseHref=scopedLink('/learning',batch.org_id,batch.id);
     const scheduleHref=scopedLink('/classes',batch.org_id,batch.id);
     const calendarHref=scopedLink('/calendar',batch.org_id,batch.id);
@@ -42,7 +42,7 @@ export function EnrolledBatches({data}:{data:StudentData}){
       <h3>{batch.title}</h3>
       <div className="ec-filko-course-next">
        <span className="ec-filko-course-next-icon"><CalendarDays size={16}/></span>
-       <span><small>NEXT CLASS</small><strong>{nextClass?nextClass.title:'No upcoming class scheduled'}</strong><em>{nextClass?classMoment(nextClass.starts_at):'Check your timetable for published sessions.'}</em></span>
+       <span><small>NEXT CLASS</small><strong>{nextClass?nextClass.title:(data.sources?.classes===false?'Schedule unavailable':'No upcoming class scheduled')}</strong><em>{nextClass?classMoment(nextClass.starts_at):(data.sources?.classes===false?'Try again shortly.':'Check your timetable for published sessions.')}</em></span>
       </div>
       <div className="ec-filko-course-actions">
        <Link className="ec-filko-course-primary" href={courseHref}>Continue learning <ArrowRight size={15}/></Link>

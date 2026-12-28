@@ -9,7 +9,7 @@ export const protectedRoots=Object.freeze([
  '/mentorship','/announcements','/notifications','/achievements','/settings','/store','/cart',
  '/wishlist','/orders','/subscriptions','/test-pass','/performance','/dpp','/resources',
  '/certificates','/account','/teacher','/parent','/admin','/finance','/institution-workspaces','/workspaces',
- '/learning','/classes','/assessments','/discussions','/whiteboard','/calendar','/commerce','/security','/checkout','/search'
+ '/learn','/learning','/classes','/assessments','/discussions','/whiteboard','/calendar','/commerce','/security','/checkout','/search'
 ]);
 const catalogRoots=['/courses','/batches'];
 /** @param {string} pathname */
