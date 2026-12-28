@@ -21,7 +21,7 @@ export async function StudentPlanner({query}:{query:Query}){
  const overdue=open.filter(item=>item.due_on&&dueDate(item.due_on)<now);
  const dueSoon=open.filter(item=>item.due_on&&dueDate(item.due_on)>=now);
  const noDate=open.filter(item=>!item.due_on);
- const classes=(data?.classes||[]).filter(item=>!batch||item.batch_id===batch.id).slice(0,7);
+ const classes=(data?.classes||[]).filter(item=>!batch||item.batch_id===batch.id);
  const selectedMonth=/^\d{4}-\d{2}$/.test(query.month||'')?query.month!:new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit'}).format(new Date());
  const [calendarYear,calendarMonth]=selectedMonth.split('-').map(Number);
  const monthLabel=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',month:'long',year:'numeric'}).format(new Date(Date.UTC(calendarYear,calendarMonth-1,15,12)));
@@ -80,7 +80,7 @@ export async function StudentPlanner({query}:{query:Query}){
     </section>
    <section className="card ec-planner-upcoming"><header><div><span className="ec-planner-section-kicker">YOUR TIMETABLE</span><h2>Upcoming classes</h2></div><CalendarDays size={19}/></header>
      {batches.length>1&&<form action="/study" method="get" className="ec-planner-batch"><label htmlFor="planner-batch">Course</label><input type="hidden" name="org" value={batch?.org_id||""}/><select name="batch" id="planner-batch" defaultValue={batch?.id||''}>{scopedBatches.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><button className="btn">Show</button></form>}
-     {classes.length?classes.map(item=><article className="ec-planner-class" key={item.id}><div className="ec-planner-class-date"><strong>{day(item.starts_at)}</strong><span>{clock(item.starts_at)}</span></div><div><strong>{item.title}</strong><small>{batches.find(x=>x.id===item.batch_id)?.title||'Your course'}</small></div></article>):<div className="ec-cp-empty"><strong>No upcoming classes listed.</strong><p>Published sessions for your enrolled course will appear here.</p></div>}
+     {classes.length?classes.slice(0,7).map(item=><article className="ec-planner-class" key={item.id}><div className="ec-planner-class-date"><strong>{day(item.starts_at)}</strong><span>{clock(item.starts_at)}</span></div><div><strong>{item.title}</strong><small>{batches.find(x=>x.id===item.batch_id)?.title||'Your course'}</small></div></article>):<div className="ec-cp-empty"><strong>No upcoming classes listed.</strong><p>Published sessions for your enrolled course will appear here.</p></div>}
      <Link href={batch?'/classes?org='+encodeURIComponent(batch.org_id)+'&batch='+encodeURIComponent(batch.id):'/classes'} className="ec-cp-panel-link">Open class schedule <ArrowRight className="i"/></Link>
     </section>
     <section className="card ec-planner-guidance"><span className="ec-planner-section-kicker">A GENTLE REMINDER</span><h2>Plan for progress, not perfection.</h2><p>Choose one priority, give it a realistic due date, and adjust your plan as your timetable changes.</p><Link href="/progress">Review your progress <ArrowRight className="i"/></Link></section>
