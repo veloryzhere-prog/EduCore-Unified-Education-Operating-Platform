@@ -18,7 +18,8 @@ export function StudentAiTutor(){
   try{
    const result=await askStudyAssistant(next.map(({role,content})=>({role,content})));
    if(result.ok&&result.answer){
-    setMessages(current=>[...current,{id:crypto.randomUUID(),role:'assistant',content:result.answer||''}].slice(-10));
+    const reply:Turn={id:crypto.randomUUID(),role:'assistant',content:result.answer};
+    setMessages(current=>[...current,reply].slice(-10));
    }else setNotice(result.message||'The Study Assistant could not complete that request.');
   }catch{
    setNotice('The Study Assistant could not be reached. Your lesson library is still available.');
