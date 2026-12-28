@@ -155,3 +155,35 @@ html[data-ec-reduced=true] .studio-reference *,html[data-ec-reduced=true] .studi
 .ec-notebook-sync-status svg{flex:none}
 .ec-notebook-save{display:inline-flex;align-items:center;gap:5px}
 @media(max-width:620px){.ec-notebook-sync-status{width:100%;margin-left:28px}}
+
+/* Optional Gemini study tutor — compact, accessible conversation surface. */
+.ec-ai-tutor{display:grid;gap:15px;padding:20px;border:1px solid #e1e8e2;border-radius:12px;background:#fff}
+.ec-ai-tutor-heading{display:flex;align-items:center;gap:13px;min-width:0}
+.ec-ai-tutor-heading>div{flex:1;min-width:0}
+.ec-ai-tutor-mark{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:11px;background:#edf4ef;color:#3d6b57}
+.ec-ai-tutor-heading h2{margin:3px 0;color:#344139;font-size:18px;font-weight:700}
+.ec-ai-tutor-heading p{margin:0;color:#56645b;font-size:12px;line-height:1.5}
+.ec-ai-tutor-clear{display:inline-flex;align-items:center;gap:6px;flex:none;padding:8px 10px;border:1px solid #dfe7e0;border-radius:7px;color:#405b4b;font-size:11px;font-weight:700}
+.ec-ai-tutor-clear:disabled{opacity:.55}
+.ec-ai-tutor-thread{display:grid;gap:11px;max-height:520px;min-height:190px;overflow:auto;padding:13px;border:1px solid #e9eee9;border-radius:9px;background:#fafcf9}
+.ec-ai-tutor-empty{display:grid;place-items:center;align-content:center;gap:8px;min-height:160px;text-align:center;color:#456b56}
+.ec-ai-tutor-empty strong{color:#35463a;font-size:14px}
+.ec-ai-tutor-empty p{margin:0;color:#57665c;font-size:12px}
+.ec-ai-tutor-message{max-width:min(88%,760px);padding:11px 13px;border-radius:10px;background:#fff;border:1px solid #e3eae3}
+.ec-ai-tutor-message.user{justify-self:end;background:#eaf2ec;border-color:#d3e3d7}
+.ec-ai-tutor-message>span{display:block;margin-bottom:5px;color:#496653;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ec-ai-tutor-message p{margin:0;color:#344139;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.ec-ai-tutor-thinking{display:flex;align-items:center;gap:8px;color:#4d6556;font-size:12px}
+.ec-ai-tutor-thinking svg{animation:ec-ai-spin 1.1s linear infinite}
+@keyframes ec-ai-spin{to{transform:rotate(360deg)}}
+.ec-ai-tutor-notice{margin:0;padding:10px 12px;border:1px solid #e7d8b8;border-radius:7px;background:#fcf8ee;color:#654e2c;font-size:12px;line-height:1.5}
+.ec-ai-tutor-compose{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:8px;align-items:end}
+.ec-ai-tutor-compose textarea{width:100%;min-height:58px;max-height:150px;resize:vertical;padding:11px 12px;border:1px solid #dce5dd;border-radius:8px;color:#344139;font-size:13px;line-height:1.5}
+.ec-ai-tutor-compose textarea:focus{outline:2px solid #719782;outline-offset:1px}
+.ec-ai-tutor-compose button{width:42px;height:42px;display:grid;place-items:center;border-radius:8px;background:#355f50;color:#fff}
+.ec-ai-tutor-compose button:disabled{background:#aab9ae;cursor:not-allowed}
+.ec-ai-tutor-compose small{grid-column:1/-1;color:#58665d;font-size:10px;text-align:right}
+.ec-ai-tutor-privacy{display:flex;align-items:flex-start;gap:7px;margin:0;color:#56645b;font-size:11px;line-height:1.55}
+.ec-ai-tutor-privacy svg{flex:none;margin-top:1px}
+@media(max-width:600px){.ec-ai-tutor{padding:14px}.ec-ai-tutor-heading{flex-wrap:wrap}.ec-ai-tutor-clear{margin-left:auto}.ec-ai-tutor-message{max-width:96%}}
+@media(prefers-reduced-motion:reduce){.ec-ai-tutor-thinking svg{animation:none}}
