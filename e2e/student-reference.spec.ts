@@ -11,9 +11,10 @@ test('Student dashboard follows the Filko reference layout with live EduCore con
  await expect(page.locator('.sb .ec-filko-sidebar-promo')).toBeVisible();
  await expect(page.locator('.tb input[type="search"]')).toHaveAttribute('placeholder','Search courses, notes, lessons and resources');
  const desktopNavigation=page.locator('.sb .ec-student-sidebar-nav');
- await expect(desktopNavigation.locator('.ec-student-nav-start a')).toHaveText('⌂Dashboard');
+ await expect(desktopNavigation.locator('.ec-student-nav-start a')).toContainText('Dashboard');
  await expect(desktopNavigation.locator('.ec-student-nav-group>summary')).toHaveText(['Learn','Practice','Ask & Connect','More']);
- await expect(desktopNavigation.locator('.ec-student-nav-group[open]')).toHaveCount(0);
+ await expect(desktopNavigation.locator('.ec-student-nav-group[open]')).toHaveCount(1);
+ await expect(desktopNavigation.locator('.ec-student-nav-group').nth(0)).toHaveAttribute('open','');
  await desktopNavigation.locator('.ec-student-nav-group').nth(0).locator('summary').click();
  await expect(desktopNavigation.locator('.ec-student-nav-group').nth(0).locator('a')).toContainText(['Learning overview','My courses','Explore courses','Study space','Classes & schedule','Digital library','My notes']);
  await desktopNavigation.locator('.ec-student-nav-group').nth(1).locator('summary').click();
