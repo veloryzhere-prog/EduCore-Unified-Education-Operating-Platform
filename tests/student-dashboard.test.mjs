@@ -1,69 +1,60 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('student dashboard uses the shared student shell and a batch-first learning hierarchy',()=>{
+test('student dashboard is a new V2 learning overview with a rebuilt shared shell',()=>{
  const home=read('src/components/study/student-home.tsx');
- const homeRoute=read('src/app/home/page.tsx');
- const studyRoute=read('src/app/study/page.tsx');
- for(const element of ['ed-dashboard-reference-header','Welcome back','Your activities today','ed-dashboard-reference-activity-grid','Learning progress','ed-dashboard-reference-metrics','Lesson schedule','ed-dashboard-reference-calendar-grid','Study plan','Announcements','Continue exploring']){
-  assert.ok(home.includes(element),'missing student dashboard content: '+element);
+ const route=read('src/app/home/page.tsx');
+ const study=read('src/app/study/page.tsx');
+ const shell=read('src/components/study/studio.tsx');
+ for(const element of ['ec-v2-dashboard','ec-v2-page-head','ec-v2-hero','ec-v2-metrics','ec-v2-course-stack','ec-v2-shortcut-grid','ec-v2-task-list','ec-v2-calendar-grid','ec-v2-agenda-item','ec-v2-announcements']){
+  assert.ok(home.includes(element),'missing V2 student dashboard element: '+element);
  }
  assert.ok(home.includes('<StudyFrame active={active}'));
  assert.ok(home.includes('query.batch'));
  assert.ok(home.includes('query.month'));
- assert.ok(home.includes('compact>'),'dashboard uses the compact icon-rail shell');
- assert.ok(!home.includes('ed-dashboard-feature-next'));
- assert.ok(!home.includes('ed-dash-activity-chart'));
- assert.ok(home.includes('ed-dashboard-reference-resource'),'reference resource rows are rendered');
- assert.ok(home.includes('monthHref'));
  assert.ok(home.includes('name="batch"'));
- assert.ok(homeRoute.includes('batch?:string'));
- assert.ok(homeRoute.includes('month?:string'));
- assert.ok(studyRoute.includes('batch?:string'));
- assert.ok(studyRoute.includes('month?:string'));
- assert.ok(!home.includes('DashboardReferenceFrame'));
- assert.ok(!home.includes('STUDENT OVERVIEW'));
- assert.ok(!home.includes('ec-overview'));
+ assert.ok(home.includes('monthHref'));
+ assert.ok(route.includes('batch?:string'));
+ assert.ok(route.includes('month?:string'));
+ assert.ok(study.includes('batch?:string'));
+ assert.ok(study.includes('month?:string'));
+ assert.ok(shell.includes('ec-v2-sidebar'));
+ assert.ok(shell.includes('ec-v2-mobile-nav'));
+ assert.ok(shell.includes('href="/discussions"'));
  assert.ok(!home.includes('Demo Student'));
+ assert.ok(!home.includes('demoBatches'));
 });
 
-test('dashboard cards are based on signed-in learner records rather than invented sample metrics',()=>{
+test('dashboard metrics and agenda use actual signed-in learner and institution records',()=>{
  const data=read('src/lib/student-home-data.ts');
  const home=read('src/components/study/student-home.tsx');
- assert.ok(data.includes("s.from('ec_enrollments')"));
- assert.ok(data.includes("s.from('ec_class_sessions')"));
- assert.ok(data.includes("s.from('ec_announcements')"));
- assert.ok(data.includes("s.from('ec_study_tasks')"));
+ for(const relation of ["s.from('ec_enrollments')","s.from('ec_class_sessions')","s.from('ec_announcements')","s.from('ec_study_tasks')","s.from('ec_free_study_progress')"]){
+  assert.ok(data.includes(relation),'missing data source '+relation);
+ }
  assert.ok(data.includes(".eq('published',true)"));
  assert.ok(data.includes(".eq('user_id',user.id)"));
- assert.ok(home.includes('data?.announcements'));
- assert.ok(home.includes('data?.tasks'));
- assert.ok(home.includes('data?.batches'));
- assert.ok(home.includes('data?.classes'));
+ for(const record of ['data?.announcements','data?.tasks','data?.batches','data?.classes','data?.completed']){
+  assert.ok(home.includes(record),'missing actual student data binding '+record);
+ }
+ assert.ok(home.includes('completedLessons'));
+ assert.ok(home.includes('eventDate'));
+ assert.ok(home.includes("timeZone:'Asia/Kolkata'"));
 });
 
-test('student application uses one warm design layer and responsive layouts',()=>{
+test('new V2 shared styles cover dashboard, library, assessment, discussion and mobile layouts',()=>{
  const layout=read('src/app/layout.tsx');
- const css=read('src/app/reference-recreation.css');
- assert.ok(layout.indexOf("reference-recreation.css")>layout.indexOf("student-dashboard.css"));
- for(const selector of ['.studio.studio-reference','.studio-dashboard-reference','.ed-dashboard-reference-header','.ed-dashboard-reference-activity','.ed-dashboard-reference-metrics','.ed-dashboard-reference-calendar-grid','.ed-dashboard-reference-resource','.ed-library-v2','.ed-cbt-page','.ed-discussion-workspace']){
-  assert.ok(css.includes(selector),'missing student experience selector: '+selector);
+ const css=read('src/app/educore-v2.css');
+ const discussion=read('src/app/discussions/page.tsx');
+ const shell=read('src/components/study/studio.tsx');
+ assert.ok(layout.includes("import './educore-v2.css';"));
+ for(const selector of ['.ec-v2-dashboard-grid','.ec-v2-hero','.ec-v2-calendar-grid','.ec-v2-content .ed-library-page','.ec-v2-content .ed-cbt-page','.ec-v2-content .ed-discussion-workspace','.ec-v2-assessment-grid','.ec-v2-mobile-nav']){
+  assert.ok(css.includes(selector),'missing V2 selector: '+selector);
  }
- assert.ok(css.includes('grid-template-columns:repeat(4,minmax(0,1fr))'));
- assert.ok(css.includes('#FBF1CF')&&css.includes('#E7BE55')&&css.includes('#24231F'));
- assert.ok(css.includes('@media(max-width:1180px)')&&css.includes('@media(max-width:760px)')&&css.includes('@media(max-width:560px)'));
- const workspace=css.slice(css.indexOf('/* Student dashboard —'),css.indexOf('/*',css.indexOf('/* Student dashboard —')+8));
- assert.ok(!workspace.includes('linear-gradient'));
- assert.ok(css.includes('@media(max-width:760px)'));
+ assert.ok(css.includes('@media(max-width:860px)'));
  assert.ok(css.includes('prefers-reduced-motion'));
- const discussions=read('src/app/discussions/page.tsx');
- const studentShell=read('src/components/study/studio.tsx');
- assert.ok(discussions.includes('<StudyFrame active="community"'));
- assert.ok(discussions.includes('id="discussions-content"'));
- assert.ok(!discussions.includes('<main id="main" className="ed-discussion-reference-page">'));
- assert.ok(studentShell.includes("{id:'community',href:'/discussions',label:'Discussions'"));
- assert.ok(studentShell.includes('<Link href="/discussions" aria-current={groups.find(group=>group.id===\'connect\')!.'),'mobile Ask destination opens discussions');
+ assert.ok(discussion.includes('<StudyFrame active="community"'));
+ assert.ok(discussion.includes('id="discussions-content"'));
+ assert.ok(shell.includes("href='/discussions'")||shell.includes('href="/discussions"'));
 });
