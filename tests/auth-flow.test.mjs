@@ -92,9 +92,9 @@ test('student pages share one canonical Dashboard sidebar with responsive motion
   assert.ok(!shell.includes('YOUR WORKSPACES')&&!shell.includes('workspaceEntries(organizations,aal)'));
   assert.ok(config.includes("study:'practice'")&&config.includes("whiteboard:'practice'")&&config.includes("bookmarks:'library'"));
   assert.ok(config.includes("'video-lectures':'videos'"));
-  assert.ok(nav.includes("from 'motion/react'")&&nav.includes('useReducedMotion'));
-  assert.ok(nav.includes('whileHover')&&nav.includes('whileTap'));
+  assert.ok(nav.includes('ec-student-nav-link-content')&&!nav.includes('initial=')&&!nav.includes('animate='));
   assert.ok(nav.includes("aria-current={selected?'page':undefined}"));
+  assert.ok(css.includes('.ec-student-nav-link:active')&&css.includes('prefers-reduced-motion'));
   assert.ok(css.includes('.ec-student-nav-active-bg')&&css.includes('prefers-reduced-motion'));
   assert.ok(portalCss.includes('.ec-campusly .sb')&&portalCss.includes('.ec-campusly .tb')&&portalCss.includes('.ec-campusly .ct'));
   assert.ok(portalCss.includes(':focus-visible'));
