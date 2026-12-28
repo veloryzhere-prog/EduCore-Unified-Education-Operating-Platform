@@ -31,6 +31,6 @@ test('P1 Digital Library supports real search/filter behaviour and labels previe
  assert.ok(view.includes('coverImages[book.subject]'));
  assert.ok(view.includes('export async function StudentLibraryView')&&view.includes('baseHref=preview?'));
  const qa=read('src/app/qa/student-library/page.tsx');
- assert.ok(qa.includes("process.env.NODE_ENV==='production'")&&qa.includes('searchParams={searchParams}'));
+ assert.ok(qa.includes("process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1'")&&qa.includes('searchParams={searchParams}'));
  assert.ok(css.includes('.ec-pw-library-source-note'));
 });
