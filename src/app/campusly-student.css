@@ -1063,3 +1063,45 @@ details{border-bottom:1px solid var(--line);padding:12px 0}.ec-campusly summary{
 @media(prefers-reduced-motion:reduce){
  .ec-campusly .ec-planner-task,.ec-campusly .ec-course-card,.ec-campusly .ec-badge-overview-progress>div i,.ec-campusly .ec-badge-progress .bar i{transition:none!important}
 }
+
+/* Personal notebook (browser-local until a private cloud-notes table is provisioned). */
+.ec-campusly .ec-notebook-disclosure{display:flex;align-items:flex-start;gap:10px;padding:13px 15px;border:1px solid #e8ddc7;border-radius:12px;background:#f5f0e4;color:#71664f}
+.ec-campusly .ec-notebook-disclosure svg{flex:none;margin-top:2px;color:#8a6b36}
+.ec-campusly .ec-notebook-disclosure p{margin:0;font-size:12.5px;line-height:1.65}
+.ec-campusly .ec-notebook-disclosure a{color:#705329;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.ec-campusly .ec-notebook-layout{display:grid;grid-template-columns:minmax(245px,320px) minmax(0,1fr);gap:16px;align-items:stretch;min-height:640px}
+.ec-campusly .ec-notebook-sidebar{display:flex;flex-direction:column;gap:12px;padding:14px;min-width:0}
+.ec-campusly .ec-notebook-search{display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--muted)}
+.ec-campusly .ec-notebook-search input{width:100%;min-width:0;min-height:40px;border:0;outline:none;background:transparent;color:var(--ink);font:inherit}
+.ec-campusly .ec-notebook-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 4px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.06em}
+.ec-campusly .ec-notebook-list-head small{font-size:11px;font-weight:500;letter-spacing:0}
+.ec-campusly .ec-notebook-item{display:grid;gap:4px;width:100%;padding:12px;text-align:left;border:1px solid transparent;border-radius:10px;background:transparent;cursor:pointer}
+.ec-campusly .ec-notebook-item:hover{background:var(--surface-2)}
+.ec-campusly .ec-notebook-item.active{border-color:#e4d5b8;background:#f6f0e3}
+.ec-campusly .ec-notebook-item strong{overflow:hidden;color:var(--ink);font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.ec-campusly .ec-notebook-item span{color:var(--muted);font-size:11px}
+.ec-campusly .ec-notebook-item small{display:-webkit-box;overflow:hidden;color:var(--muted);font-size:11.5px;line-height:1.45;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.ec-campusly .ec-notebook-empty{padding:22px 8px;color:var(--muted);font-size:13px;text-align:center}
+.ec-campusly .ec-notebook-new{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;min-height:42px;border:1px dashed #cdbb99;border-radius:10px;background:#faf6ed;color:#75582e;font-size:13px;font-weight:650;cursor:pointer}
+.ec-campusly .ec-notebook-new:hover{background:#f4ebda}
+.ec-campusly .ec-notebook-editor{display:flex;flex-direction:column;min-width:0;min-height:640px;padding:22px}
+.ec-campusly .ec-notebook-editor>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.ec-campusly .ec-notebook-editor>header>div{display:grid;gap:3px}
+.ec-campusly .ec-notebook-save{font-size:11px;color:var(--muted)}
+.ec-campusly .ec-notebook-delete{display:flex;align-items:center;gap:7px;min-height:36px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:#8b604e;font-size:12px;font-weight:650;cursor:pointer}
+.ec-campusly .ec-notebook-delete:hover{background:#fbf0e9;border-color:#e6c7b7}
+.ec-campusly .ec-notebook-title{width:100%;min-height:54px;margin:14px 0 5px;border:0;outline:none;background:transparent;color:var(--ink);font:650 26px/1.25 var(--f-head);letter-spacing:-.025em}
+.ec-campusly .ec-notebook-title:focus-visible{outline:0;border-bottom:2px solid #c2a16a}
+.ec-campusly .ec-notebook-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ec-campusly .ec-notebook-meta label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.ec-campusly .ec-notebook-meta select{min-height:34px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+.ec-campusly .ec-notebook-meta small{color:var(--muted);font-size:11px}
+.ec-campusly .ec-notebook-body{flex:1;width:100%;min-height:390px;padding:18px 2px;border:0;outline:0;resize:vertical;background:transparent;color:var(--ink);font:15px/1.8 var(--f-body)}
+.ec-campusly .ec-notebook-body::placeholder{color:#a49c8c}
+.ec-campusly .ec-notebook-body:focus-visible{outline:0}
+.ec-campusly .ec-notebook-editor>footer{display:flex;justify-content:space-between;gap:10px;padding-top:11px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.ec-campusly .ec-notebook-welcome{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:11px;text-align:center}
+.ec-campusly .ec-notebook-welcome>span{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#f4efe2;color:#8a6b36}
+.ec-campusly .ec-notebook-welcome h2{margin:0;color:var(--ink);font-size:22px}
+.ec-campusly .ec-notebook-welcome p{max-width:390px;margin:0 0 8px;color:var(--muted);font-size:13px;line-height:1.65}
+@media(max-width:760px){.ec-campusly .ec-notebook-layout{grid-template-columns:1fr;min-height:0}.ec-campusly .ec-notebook-sidebar{max-height:320px;overflow:auto}.ec-campusly .ec-notebook-editor{min-height:520px}.ec-campusly .ec-notebook-body{min-height:330px}}
