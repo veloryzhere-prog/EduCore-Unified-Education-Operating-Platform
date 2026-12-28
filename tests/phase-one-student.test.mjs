@@ -33,10 +33,13 @@ test('Student home is rebuilt with the approved Filko dashboard hierarchy',()=>{
 
 test('Student home continues to use authenticated records and preserves batch context',()=>{
  const home=read('src/components/study/student-home.tsx');
+ const route=read('src/app/home/page.tsx');
  const data=read('src/lib/student-home-data.ts');
- for(const marker of ['studentHomeData()','query.batch','data-reference-region="schedule-calendar"',"scopedLink('/classes'",'href="/progress"']){
+ for(const marker of ['studentHomeData()','data-reference-region="schedule-calendar"',"scopedLink('/classes'",'href="/progress"']){
   assert.ok(home.includes(marker),'missing dashboard record or context '+marker);
  }
+ assert.ok(route.includes('query={await searchParams}'),'home route forwards the requested batch and organization context');
+ assert.ok(home.includes('selectedCourse(batches,query)'),'dashboard resolves only a permitted course from the request context');
  for(const relation of ["s.from('ec_enrollments')","s.from('ec_class_sessions')","s.from('ec_study_tasks')","s.from('ec_free_study_progress')","s.from('ec_announcements')",".eq('published',true)",".eq('user_id',user.id)"]){
   assert.ok(data.includes(relation),'missing authorized learner relation '+relation);
  }
