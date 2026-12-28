@@ -7,6 +7,7 @@ const items={
  courses:{id:'courses',href:'/my-batches',label:'My courses',icon:BookOpenCheck},
  catalogue:{id:'catalogue',href:'/courses',label:'Explore courses',icon:LibraryBig},
  study:{id:'study',href:'/study',label:'Study space',icon:NotebookPen},
+ videos:{id:'videos',href:'/video-lectures',label:'Video Guides',icon:Video},
  classes:{id:'classes',href:'/classes',label:'Classes & schedule',icon:CalendarDays},
  library:{id:'library',href:'/library',label:'Digital library',icon:BookOpen},
  notes:{id:'notes',href:'/my-notes',label:'My notes',icon:FileText},
@@ -52,7 +53,7 @@ const items={
 export const studentNavigationItems=Object.values(items);
 export type StudentNavigationId=keyof typeof items;
 export const studentNavigationGroups=[
- {id:'learn',label:'Learn',items:[items.learning,items.courses,items.catalogue,items.study,items.classes,items.library,items.notes]},
+ {id:'learn',label:'Learn',items:[items.learning,items.courses,items.catalogue,items.study,items.videos,items.classes,items.library,items.notes]},
  {id:'practice',label:'Practice',items:[items.practice,items.questionBank,items.dpp,items.previousYear,items.tests,items.assignments,items.testHistory,items.flashcards,items.mistakes,items.savedQuestions,items.formulas,items.ncert,items.revision]},
  {id:'ask',label:'Ask & Connect',items:[items.ask,items.doubts,items.community,items.assistant,items.announcements,items.events,items.mentorship,items.help,items.records]},
  {id:'more',label:'More',items:[items.more,items.progress,items.performance,items.achievements,items.certificates,items.calendar,items.notifications,items.profile,items.preferences,items.security,items.downloads,items.books,items.store,items.orders,items.bookmarks]}
@@ -61,7 +62,7 @@ export type StudentNavigationGroupId=typeof studentNavigationGroups[number]['id'
 
 const aliases:Record<string,StudentNavigationId>={
  home:'home',dashboard:'home',student:'home',
- learning:'learning','my-batches':'courses',courses:'catalogue',study:'study',lecture:'study',lectures:'study','video-lectures':'study',
+ learning:'learning','my-batches':'courses',courses:'catalogue',study:'study',whiteboard:'study',lecture:'study',lectures:'videos','video-lectures':'videos',
  classes:'classes',schedule:'classes',live:'classes',calendar:'calendar',
  library:'library',resources:'library',notes:'notes','my-notes':'notes',books:'books',downloads:'downloads',bookmarks:'bookmarks',
  practice:'practice','question-bank':'questionBank','dpp':'dpp',pyqs:'previousYear',py:'previousYear','mock-tests':'tests',tests:'tests',assessments:'assignments','test-history':'testHistory','test-pass':'tests',
