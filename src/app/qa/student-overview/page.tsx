@@ -13,7 +13,7 @@ function inDays(days:number,hour:number){
 }
 
 export default function StudentOverviewPreview(){
- if(process.env.NODE_ENV==='production')notFound();
+ if(process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1')notFound();
  const data:StudentData={
   displayName:'Aarav Mehta',
   batches:[
