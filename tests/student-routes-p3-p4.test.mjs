@@ -11,7 +11,12 @@ test('P3 Ask and Connect has a dedicated authenticated route and CI-only preview
  assert.ok(hub.includes('data-student-hub="ask"'));
  for(const href of ['/doubts','/community','/ai','/announcements','/notifications','/events','/mentorship','/help'])assert.ok(hub.includes(href),'missing Ask & Connect destination '+href);
  assert.ok(hub.includes('data?.announcements')&&hub.includes('announcementsUnavailable'));
- assert.ok(hub.includes('not sent to teachers or other learners'));
+ assert.ok(hub.includes('sample is shown only to signed-out visitors'));
+ const community=read('src/app/community/[[...thread]]/page.tsx');
+ const communityHub=read('src/components/study/student-community-hub.tsx');
+ assert.ok(community.includes('if(session.signedIn)')&&community.includes('StudentCommunityHub'));
+ assert.ok(communityHub.includes('data?.unavailable')&&communityHub.includes('No active course discussion boards'));
+ assert.ok(communityHub.includes("href={'/discussions?org='+encodeURIComponent(batch.org_id)+'&batch='+encodeURIComponent(batch.id)}"));
  assert.ok(qa.includes("process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1'")&&qa.includes('StudyFrame preview'));
 });
 
