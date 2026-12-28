@@ -3,7 +3,8 @@ import {test,expect} from '@playwright/test';
 test('Student dashboard follows the Filko reference layout with live EduCore content on desktop',async({page},testInfo)=>{
  await page.setViewportSize({width:1440,height:1000});
  await page.goto('/qa/student-overview');
- const shell=page.locator('[data-student-reference="true"]');
+ const shell=page.locator('.ec-campusly[data-student-reference="true"]:not(.ec-student-route-skeleton)');
+ await expect(page.locator('.ec-student-route-skeleton')).toBeHidden();
  await expect(shell).toBeVisible();
  await expect(shell).toHaveAttribute('data-home-dashboard','filko');
  await expect(shell).toHaveAttribute('data-student-shell','filko');
