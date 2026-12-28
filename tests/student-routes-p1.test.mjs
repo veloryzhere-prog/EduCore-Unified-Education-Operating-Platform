@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+
+test('P1 My Courses is an enrolment workspace built only from account-scoped records',()=>{
+ const route=read('src/app/my-batches/page.tsx');
+ const component=read('src/components/study/account-learning.tsx');
+ const css=read('src/app/student-page-refinements.css');
+ assert.ok(route.includes('studentHomeData()')&&route.includes('data?.batches.length'));
+ assert.ok(route.includes('<EnrolledBatches data={data}/>'));
+ assert.ok(component.includes('ec-filko-course-grid')&&component.includes('data.classes.filter'));
+ assert.ok(component.includes("scopedLink('/learning'")&&component.includes("scopedLink('/classes'")&&component.includes("scopedLink('/calendar'"));
+ assert.ok(component.includes('No upcoming class scheduled'));
+ assert.ok(!component.includes('ec-cp-course-table')&&!component.includes('completion percentage')&&!component.includes('fake'));
+ assert.ok(css.includes('.ec-filko-course-grid{display:grid;grid-template-columns:repeat(2'));
+ assert.ok(css.includes('@media(max-width:850px)')&&css.includes('prefers-reduced-motion'));
+});
+
+test('P1 Digital Library supports real search/filter behaviour and labels preview content honestly',()=>{
+ const page=read('src/app/library/page.tsx');
+ const css=read('src/app/student-page-refinements.css');
+ assert.ok(page.includes('books.filter')&&page.includes('lessons.filter'));
+ assert.ok(page.includes('name="q"')&&page.includes('subject='));
+ assert.ok(page.includes('Sample collection'));
+ assert.ok(page.includes('not publisher-issued eBooks, licensed past papers or institution-uploaded material'));
+ assert.ok(page.includes('EDUCORE SAMPLE MODULE'));
+ assert.ok(page.includes('coverImages[book.subject]'));
+ assert.ok(css.includes('.ec-pw-library-source-note'));
+});
