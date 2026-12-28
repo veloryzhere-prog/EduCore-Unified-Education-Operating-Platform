@@ -9,7 +9,7 @@ const destinations=[
  {title:'Certificates',description:'See certificate availability and clearly labelled sample milestone records.',href:'/certificates',source:'Not an accredited credential',Icon:FileBadge},
  {title:'Academic calendar',description:'Open your published classes, tests, tasks and date-based study schedule.',href:'/calendar',source:'Published academic records',Icon:CalendarDays},
  {title:'Digital library',description:'Browse study modules, books and institution resources.',href:'/library',source:'Published and sample resources',Icon:BookOpen},
- {title:'My notes',description:'Create and search private notes saved in this browser.',href:'/my-notes',source:'This device only',Icon:FileText},
+ {title:'My notes',description:'Create, search and organize your own private study notes.',href:'/my-notes',source:'Private notebook · local backup',Icon:FileText},
  {title:'Saved questions',description:'Return to questions you have bookmarked for revision.',href:'/saved-questions',source:'This device only',Icon:BookMarked},
  {title:'Downloads',description:'Open available sample chapter notes and resources.',href:'/downloads',source:'Sample resources',Icon:Download},
  {title:'My profile',description:'Review your verified account information and learning preferences.',href:'/profile',source:'Account linked',Icon:UserRound},
