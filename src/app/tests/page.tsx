@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {Clock,ClipboardList,CalendarDays,ArrowRight,ArrowUpRight,ChartNoAxesCombined,PlayCircle} from 'lucide-react';
+import {Clock,ClipboardList,CalendarDays,ArrowRight,ArrowUpRight,BarChart3,PlayCircle} from 'lucide-react';
 import {access} from '@/lib/access';
 import {StudyFrame} from '@/components/study/studio';
 import {ActionButton} from '@/components/academic/action-button';
