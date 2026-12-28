@@ -38,5 +38,21 @@ jobs:
       - name: Run unit tests and TypeScript checks
         run: npm run verify
 
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run student Overview Playwright audit
+        run: npm run test:browser -- e2e/student-reference.spec.ts
+        env:
+          EDUCORE_PLAYWRIGHT_PREVIEW: '1'
+
+      - name: Upload Playwright screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: educore-student-overview-playwright
+          path: test-results/
+          if-no-files-found: warn
+
       - name: Build Next.js application
         run: npm run build
