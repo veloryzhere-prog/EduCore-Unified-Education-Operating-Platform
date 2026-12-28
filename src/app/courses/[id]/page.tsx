@@ -18,7 +18,7 @@ export default async function Course({params,searchParams}:{params:Promise<{id:s
  if(!r.data)notFound();
  const c=r.data;
  const {data:{user}}=await s.auth.getUser();
- return <BoltShell><div className="min-h-screen bg-[#f8f8fa] text-[#24242a]"><div className="mx-auto max-w-[1200px] px-4 py-7 sm:px-8">
+ return <BoltShell><div className="p1-public-page p1-detail-page p1-course-detail"><div className="mx-auto max-w-[1200px] px-4 py-7 sm:px-8">
  <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap gap-2 text-xs text-[#666674]"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/courses">Courses</Link><span aria-hidden="true">/</span><span aria-current="page">{c.title}</span></nav>
  <Link href="/courses" className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-[#5142c7]"><ArrowLeft size={16}/> All courses</Link>
  <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
