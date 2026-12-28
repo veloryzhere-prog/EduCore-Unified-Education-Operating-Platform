@@ -27,7 +27,7 @@ test('Student home is rebuilt with the saved student dashboard reference hierarc
 test('Student home continues to use authenticated records and preserves batch context',()=>{
  const home=read('src/components/study/student-home.tsx');
  const data=read('src/lib/student-home-data.ts');
- for(const marker of ['studentHomeData()','query.batch','query.month','data-reference-region="schedule-calendar"','href="/calendar"','href="/progress"']){
+ for(const marker of ['studentHomeData()','query.batch','query.month','data-reference-region="schedule-calendar"',"scopedLink('/calendar'",'href="/progress"']){
   assert.ok(home.includes(marker),'missing dashboard record or context '+marker);
  }
  for(const relation of ["s.from('ec_enrollments')","s.from('ec_class_sessions')","s.from('ec_study_tasks')","s.from('ec_free_study_progress')","s.from('ec_announcements')",".eq('published',true)",".eq('user_id',user.id)"]){
