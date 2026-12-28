@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useState} from 'react';import Link from 'next/link';import {BookOpen,FileText,Bookmark,ClipboardList,Layers,Search,ChevronRight,CheckCircle2,Download,ArrowRight,ArrowUpRight} from 'lucide-react';
+import {useEffect,useState} from 'react';import Link from 'next/link';import {BookOpen,FileText,Bookmark,ClipboardList,Layers,Search,ChevronRight,CheckCircle2,Download,ArrowRight,ArrowUpRight,GraduationCap,Sparkles} from 'lucide-react';
 import {lessons} from '@/lib/study/lessons.mjs';import {books,questions,subjects,formulaSheets,flashcards,getQuestion,isCorrect,type Question} from '@/lib/academic-demo';import {savedQuestions,toggleSaved,recordPractice,mistakes,markRead,readIds,keys} from '@/lib/academic-local';import {readLocal,writeLocal} from '@/lib/student-local';import {PageHeading,Surface,ActionLink,EmptyState} from './design';
 const bookCoverImages:Record<string,string>={Physics:'https://images.unsplash.com/photo-1741699428220-65f37f3fbbcb?auto=format&fit=crop&w=1000&q=82',Chemistry:'https://images.unsplash.com/photo-1778735940467-1335c201966d?auto=format&fit=crop&w=1000&q=82',Mathematics:'https://images.unsplash.com/photo-1756032433560-56547efed550?auto=format&fit=crop&w=1000&q=82',Biology:'https://images.unsplash.com/photo-1741699428220-65f37f3fbbcb?auto=format&fit=crop&w=1000&q=82','Study skills':'https://images.unsplash.com/photo-1756032433560-56547efed550?auto=format&fit=crop&w=1000&q=82'};
 const tools=[['Digital books','/books','Subject-wise reading'],['Notes','/notes','Chapter notes and downloads'],['PYQ-style practice','/py','Original exam-style questions'],['Daily practice','/dpp','Chapter practice sets'],['Question bank','/question-bank','Filter by topic and difficulty'],['Formula sheets','/formula-sheets','Quick reference'],['Flashcards','/flashcards','Active recall'],['NCERT resources','/ncert','Official textbook links'],['Revision','/revision','Review weak topics'],['Saved questions','/saved-questions','Your bookmarks'],['Mistake notebook','/mistakes','Retry incorrect questions'],['Custom practice','/practice','Build a practice session']] as const;
@@ -9,25 +9,47 @@ export function AcademicHub({initialQuery=''}:{initialQuery?:string}={}){
  const [subject,S]=useState('All');
  const [showChapters,C]=useState(false);
  const filtered=books.filter(book=>(subject==='All'||book.subject===subject)&&(!query||(book.title+' '+book.subject).toLowerCase().includes(query.toLowerCase())));
- return <div className="ed-library-page">
-  <header className="ed-library-heading"><div><h1>Digital library</h1><p>Explore your study books and subject collections.</p></div><span>{books.length} collections</span></header>
-  <label className="ed-library-search"><Search size={18}/><input type="search" value={query} onChange={e=>Q(e.target.value)} placeholder="Search by book or subject" aria-label="Search by book or subject"/><kbd>⌕</kbd></label>
+ const featuredBook=filtered[0]||books[0];
+ return <div className="ed-library-page ed-library-v2">
+  <header className="ed-library-topline">
+   <div><span className="ed-library-kicker">YOUR KNOWLEDGE SPACE</span><h1>Digital library</h1><p>A considered collection of books, notes and resources for every stage of learning.</p></div>
+   <span className="ed-library-collection-count"><BookOpen size={15}/>{books.length} collections</span>
+  </header>
+  <section className="ed-library-hero">
+   <div className="ed-library-hero-copy">
+    <span className="ed-library-hero-label"><Sparkles size={14}/> LEARN AT YOUR OWN PACE</span>
+    <h2>Make room for<br/><em>new ideas.</em></h2>
+    <p>Find a subject, open a chapter and keep the useful things close.</p>
+    <label className="ed-library-search"><Search size={18}/><input type="search" value={query} onChange={e=>Q(e.target.value)} placeholder="Search books, subjects or topics" aria-label="Search books, subjects or topics"/><kbd>↵</kbd></label>
+    <div className="ed-library-hero-subjects" aria-label="Popular subjects">{subjects.slice(0,4).map(item=><button type="button" key={item} className={subject===item?'active':''} onClick={()=>S(subject===item?'All':item)}>{item}</button>)}</div>
+   </div>
+   {featuredBook?<Link href={'/books/'+featuredBook.id} className="ed-library-featured-book">
+    <span className="ed-library-featured-badge">FEATURED COLLECTION</span>
+    <span className="ed-library-featured-cover" style={{backgroundColor:featuredBook.color,backgroundImage:'linear-gradient(180deg,rgba(19,31,28,.02),rgba(19,31,28,.72)),url('+(bookCoverImages[featuredBook.subject]||bookCoverImages.Physics)+')'}}><small>EDUCORE STUDY MODULE</small><strong>{featuredBook.title}</strong><em>{featuredBook.subject}</em></span>
+    <span className="ed-library-featured-foot"><span><strong>{featuredBook.title}</strong><small>{featuredBook.lessons.length} chapters to explore</small></span><span className="ed-library-featured-arrow"><ArrowUpRight size={18}/></span></span>
+   </Link>:<div className="ed-library-featured-book ed-library-featured-empty"><GraduationCap size={36}/><strong>Your next idea starts here.</strong><span>Explore subject collections below.</span></div>}
+   <span className="ed-library-hero-orbit" aria-hidden="true"/>
+  </section>
+
+  <div className="ed-library-toolbar">
+   <div><span className="ed-library-kicker">BROWSE BY SUBJECT</span><h2>Explore your collection</h2></div>
+   <label>Chapter preview <select value={showChapters?'chapters':'cover'} onChange={e=>C(e.target.value==='chapters')}><option value="cover">Cover only</option><option value="chapters">Show chapters</option></select></label>
+  </div>
   <div className="ed-library-layout">
    <aside className="ed-library-filters">
-    <section><div className="ed-library-filter-title"><strong>Teacher Resources</strong><ChevronRight size={14}/></div><label className="ed-library-check"><input type="checkbox" checked readOnly/> Digital books</label><label className="ed-library-check"><input type="checkbox" checked={showChapters} onChange={e=>C(e.target.checked)}/> Show chapter previews</label></section>
-    <section><div className="ed-library-filter-title"><strong>Titles</strong><ChevronRight size={14}/></div><button className={subject==='All'?'active':''} onClick={()=>S('All')} type="button">All titles</button>{subjects.map(item=><button type="button" key={item} className={subject===item?'active':''} onClick={()=>S(item)}>{item}</button>)}</section>
-    <section><div className="ed-library-filter-title"><strong>Areas of learning</strong><ChevronRight size={14}/></div>{subjects.map(item=><label className="ed-library-check" key={item}><input type="checkbox" checked={subject===item} onChange={()=>S(subject===item?'All':item)}/>{item}</label>)}</section>
-    <div className="ed-library-filter-note">These are EduCore’s original sample study modules, not publisher-issued eBooks or licensed past papers.</div>
+    <section><div className="ed-library-filter-title"><strong>Collection</strong><ChevronRight size={14}/></div><button type="button" className={subject==='All'?'active':''} onClick={()=>S('All')}>All titles <span>{books.length}</span></button>{subjects.map(item=><button type="button" key={item} className={subject===item?'active':''} onClick={()=>S(item)}>{item}<span>{books.filter(book=>book.subject===item).length}</span></button>)}</section>
+    <section><div className="ed-library-filter-title"><strong>Learning format</strong><ChevronRight size={14}/></div><label className="ed-library-check"><input type="checkbox" checked readOnly/> Digital books</label><label className="ed-library-check"><input type="checkbox" checked={showChapters} onChange={e=>C(e.target.checked)}/> Chapter previews</label></section>
+    <div className="ed-library-filter-note"><Sparkles size={14}/> EduCore original sample study modules. Publisher-issued eBooks and licensed past papers are not represented here.</div>
    </aside>
    <main className="ed-library-results">
-    <div className="ed-library-results-head"><div><small>YOUR COLLECTION</small><h2>{subject==='All'?'All titles':subject}</h2><p>{filtered.length} matching {filtered.length===1?'collection':'collections'}</p></div><label>Preview <select value={showChapters?'chapters':'cover'} onChange={e=>C(e.target.value==='chapters')}><option value="cover">Cover only</option><option value="chapters">Chapter previews</option></select></label></div>
+    <div className="ed-library-results-head"><div><small>{subject==='All'?'ALL SUBJECTS':subject.toUpperCase()}</small><h2>{subject==='All'?'Your reading shelf':subject+' collection'}</h2><p>{filtered.length} {filtered.length===1?'collection':'collections'} available</p></div><span className="ed-library-result-count">{String(filtered.length).padStart(2,'0')} RESULTS</span></div>
     <div className="ed-library-book-grid">{filtered.map((book,i)=><article className="ed-library-book-card" key={book.id}>
      <Link href={'/books/'+book.id} className="ed-library-cover-link" aria-label={'Read '+book.title}><span className="ed-library-cover" style={{backgroundColor:book.color,backgroundImage:'linear-gradient(180deg,rgba(13,29,42,.04),rgba(13,29,42,.63)),url('+(bookCoverImages[book.subject]||bookCoverImages.Physics)+')'}}><small>EDUCORE STUDY MODULE</small><strong>{book.title}</strong><em>{book.subject}</em></span></Link>
      <div className="ed-library-book-info"><div><h3>{book.title}</h3><p>{book.subject} · {book.lessons.length} {book.lessons.length===1?'chapter':'chapters'}</p></div><span className="ed-library-book-count">{String(i+1).padStart(2,'0')}</span></div>
      {showChapters&&<div className="ed-library-chapters">{book.lessons.slice(0,3).map(id=>{const chapter=lessons.find(item=>item.id===id);return chapter?<span key={id}>{chapter.title}</span>:null})}</div>}
-     <div className="ed-library-book-actions"><Link href={'/books/'+book.id}>Read <ArrowRight size={14}/></Link><Link href={'/books/'+book.id}>Contents <ChevronRight size={14}/></Link></div>
+     <div className="ed-library-book-actions"><Link href={'/books/'+book.id}>Open book <ArrowRight size={14}/></Link><Link href={'/books/'+book.id}>Contents <ChevronRight size={14}/></Link></div>
     </article>)}</div>
-    {!filtered.length&&<div className="ed-library-empty"><BookOpen size={28}/><strong>No matching books</strong><p>Try a different title or subject.</p><button type="button" onClick={()=>{Q('');S('All');C(false)}}>Clear filters</button></div>}
+    {!filtered.length&&<div className="ed-library-empty"><BookOpen size={28}/><strong>No matching books</strong><p>Try another title or subject.</p><button type="button" onClick={()=>{Q('');S('All');C(false)}}>Clear filters</button></div>}
    </main>
   </div>
  </div>;
