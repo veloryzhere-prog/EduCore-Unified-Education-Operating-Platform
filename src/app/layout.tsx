@@ -22,18 +22,7 @@ import './student-dashboard.css';
 import './reference-recreation.css';
 import './loading.css';
 import './platform-design-system.css';
+import './phase-one.css';
 import {MotionPreference} from '@/components/study/motion-preference';
-
-export const metadata:Metadata={
-  title:{default:'EduCore — Learn with direction',template:'%s | EduCore'},
-  description:'A connected learning space for classes, practice and study resources.'
-};
-
-export default function RootLayout({children}:{children:React.ReactNode}){
-  return <html lang="en"><body>
-    <a className="skip" href="#main">Skip to content</a>
-    <MotionPreference/>
-    <Suspense fallback={null}><RouteFeedback/></Suspense>
-    {children}
-  </body></html>;
-}
+export const metadata:Metadata={title:{default:'EduCore — Learn with direction',template:'%s | EduCore'},description:'A connected learning space for classes, practice and study resources.'};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><a className="skip" href="#main">Skip to content</a><MotionPreference/><Suspense fallback={null}><RouteFeedback/></Suspense>{children}</body></html>}
