@@ -189,7 +189,7 @@ function StudentDashboard({data,query,signedIn,active}:{
 
    <aside className="ed-dashboard-side-column">
     <section className="ed-dashboard-calendar" aria-labelledby="ed-dashboard-calendar-title">
-     <header><div><span className="ed-dashboard-eyebrow">PLAN AHEAD</span><h2 id="ed-dashboard-calendar-title">Lesson schedule</h2></div><Link href={calendarHref} aria-label="Open full calendar"><ArrowUpRight size={16}/></Link></header>
+     <header><div><span className="ed-dashboard-eyebrow">PLAN AHEAD</span><h2 id="ed-dashboard-calendar-title">Lesson schedule</h2></div><Link href={monthHref(selectedMonth)} aria-label="Open full calendar"><ArrowUpRight size={16}/></Link></header>
      <div className="ed-dashboard-calendar-top"><strong>{monthLabel}</strong><div><Link href={monthHref(previousMonth)} aria-label="Previous month"><ChevronLeft size={17}/></Link><Link href={monthHref(nextMonth)} aria-label="Next month"><ChevronRight size={17}/></Link></div></div>
      <div className="ed-dashboard-calendar-grid" aria-label={monthLabel}>
       {['MON','TUE','WED','THU','FRI','SAT','SUN'].map(day=><span className="weekday" key={day}>{day}</span>)}
