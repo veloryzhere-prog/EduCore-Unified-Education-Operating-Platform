@@ -10,8 +10,8 @@ function validNote(value:unknown):value is NoteInput{
   &&typeof note.title==='string'&&note.title.length<=120
   &&typeof note.subject==='string'&&subjects.has(note.subject)
   &&typeof note.body==='string'&&note.body.length<=30000
-  &&typeof note.createdAt==='number'&&Number.isFinite(note.createdAt)&&note.createdAt>0
-  &&typeof note.updatedAt==='number'&&Number.isFinite(note.updatedAt)&&note.updatedAt>0;
+  &&typeof note.createdAt==='number'&&Number.isFinite(note.createdAt)&&note.createdAt>=946684800000&&note.createdAt<=Date.now()+86400000
+  &&typeof note.updatedAt==='number'&&Number.isFinite(note.updatedAt)&&note.updatedAt>=946684800000&&note.updatedAt<=Date.now()+86400000;
 }
 export async function syncPersonalNotes(input:unknown):Promise<{ok:boolean}>{
  if(!Array.isArray(input)||input.length>200||!input.every(validNote))return {ok:false};
