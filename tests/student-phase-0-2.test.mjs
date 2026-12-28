@@ -1,0 +1,138 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+
+test('Phase 0: student workspace uses the refined, responsive academic design system',()=>{
+ const shell=read('src/components/study/studio.tsx');
+ const css=read('src/app/campusly-student.css');
+ const layout=read('src/app/layout.tsx');
+ assert.ok(layout.includes("import './campusly-student.css';"));
+ assert.ok(css.includes('--accent:#8b672f'));
+ assert.ok(css.includes('--f-head:'));
+ assert.ok(css.includes('--f-body:'));
+ assert.ok(css.includes('Aptos'));
+ assert.ok(css.includes('@media(max-width:860px)'));
+ assert.ok(css.includes('@media(max-width:640px)'));
+ assert.ok(css.includes('prefers-reduced-motion'));
+ assert.ok(shell.includes("href:'/courses'"));
+ assert.ok(shell.includes("href:'/my-notes'"));
+ assert.ok(shell.includes("href:'/achievements'"));
+ assert.ok(shell.includes("href:'/ai'"));
+});
+
+test('Phase 0: route loading is a translucent overlay on the current route',()=>{
+ const loading=read('src/app/loading.tsx');
+ const route=read('src/components/study/route-feedback.tsx');
+ const css=read('src/app/loading.css');
+ assert.ok(loading.includes('return null'));
+ assert.ok(route.includes('<div className="ec-route-loading">'));
+ assert.ok(route.includes('<LoadingPill'));
+ assert.ok(css.includes('position:fixed;inset:0'));
+ assert.ok(css.includes('background:rgba(35,34,30,.12)'));
+ assert.ok(css.includes('backdrop-filter:blur(3px)'));
+});
+
+test('Phase 1: Overview, Planner, My Courses and course discovery are distinct pages',()=>{
+ const home=read('src/app/home/page.tsx');
+ const study=read('src/app/study/page.tsx');
+ const planner=read('src/components/study/student-planner.tsx');
+ const action=read('src/app/study/actions.ts');
+ const enrolled=read('src/components/study/account-learning.tsx');
+ const catalogue=read('src/app/courses/page.tsx');
+ const detail=read('src/app/courses/[id]/page.tsx');
+ assert.ok(home.includes('StudentHome'));
+ assert.ok(study.includes('StudentPlanner'));
+ assert.ok(!study.includes('StudentHome'));
+ assert.ok(planner.includes('ec_study_tasks'));
+ assert.ok(planner.includes('op" value="add"'));
+ assert.ok(planner.includes('op" value="toggle"'));
+ assert.ok(planner.includes('op" value="delete"'));
+ assert.ok(action.includes('insert({user_id:user.id,title,due_on:due||null})'));
+ assert.ok(action.includes("f.get('returnTo')==='/study'"));
+ assert.ok(enrolled.includes('data.batches.map'));
+ assert.ok(enrolled.includes("scopedLink('/learning'"));
+ assert.ok(catalogue.includes('getListings'));
+ assert.ok(catalogue.includes('<StudyFrame'));
+ assert.ok(detail.includes("eq('published',true)"));
+});
+
+test('Phase 1: class schedule and academic calendar use real enrolled records and IST',()=>{
+ const classes=read('src/app/classes/page.tsx');
+ const schedule=read('src/components/study/student-class-schedule.tsx');
+ const page=read('src/app/calendar/page.tsx');
+ const calendar=read('src/components/study/student-academic-calendar.tsx');
+ const widget=read('src/components/academic/calendar.tsx');
+ assert.ok(classes.includes('studentHomeData()'));
+ assert.ok(classes.includes('StudentClassSchedule'));
+ assert.ok(schedule.includes('data.classes'));
+ assert.ok(schedule.includes("timeZone:'Asia/Kolkata'"));
+ assert.ok(page.includes('StudentAcademicCalendar'));
+ assert.ok(!page.includes("EDUCORE_LIVE_STUDENT_DATA!=='1'"));
+ assert.ok(calendar.includes("s.from('ec_exams')"));
+ assert.ok(calendar.includes("s.from('ec_assignments')"));
+ assert.ok(calendar.includes("s.from('ec_class_sessions')"));
+ assert.ok(widget.includes('dayGridMonth'));
+ assert.ok(widget.includes('timeGridWeek'));
+ assert.ok(widget.includes('timeGridDay'));
+ assert.ok(widget.includes('listWeek'));
+ assert.ok(widget.includes('dateClick'));
+ assert.ok(widget.includes("timeZone=\"Asia/Kolkata\""));
+});
+
+test('Phase 1: personal notes and published notes are separate, with scope disclosed',()=>{
+ const shell=read('src/components/study/studio.tsx');
+ const notebook=read('src/components/study/student-notebook.tsx');
+ const route=read('src/app/my-notes/page.tsx');
+ assert.ok(shell.includes("href:'/my-notes'"));
+ assert.ok(shell.includes("href:'/notes'"));
+ assert.ok(notebook.includes('educore:private-notebook:v1'));
+ assert.ok(notebook.includes('writeLocal'));
+ assert.ok(notebook.includes('saved on this device'));
+ assert.ok(notebook.includes('Published notes'));
+ assert.ok(route.includes('StudentNotebook'));
+});
+
+test('Phase 1: editable profile saves authenticated metadata and user-scoped learning goal',()=>{
+ const profile=read('src/app/profile/page.tsx');
+ const editor=read('src/app/profile/edit/page.tsx');
+ const action=read('src/app/profile/edit/actions.ts');
+ assert.ok(profile.includes("redirect('/auth')"));
+ assert.ok(editor.includes("redirect('/auth')"));
+ assert.ok(editor.includes('updateStudentProfile'));
+ assert.ok(action.includes("supabase.auth.updateUser({data:{full_name:name}})"));
+ assert.ok(action.includes(".eq('user_id',user.id)"));
+ assert.ok(action.includes("validGoal(goal)"));
+});
+
+test('Phase 2: published examinations have details, instructions, attempts and result review',()=>{
+ const listing=read('src/app/tests/page.tsx');
+ const detail=read('src/app/tests/[testId]/page.tsx');
+ const instructions=read('src/app/tests/[testId]/instructions/page.tsx');
+ const attempt=read('src/app/tests/[testId]/attempt/page.tsx');
+ const actions=read('src/app/tests/actions.ts');
+ const result=read('src/app/tests/[testId]/result/page.tsx');
+ const history=read('src/app/test-history/page.tsx');
+ assert.ok(listing.includes("s.from('ec_exams')"));
+ assert.ok(listing.includes('Details & instructions'));
+ assert.ok(detail.includes("eq('published',true)"));
+ assert.ok(instructions.includes('duration_minutes'));
+ assert.ok(attempt.includes('ec_exam_attempts'));
+ assert.ok(actions.includes("rpc('ec_start_exam'"));
+ assert.ok(actions.includes("rpc('ec_answer_exam'"));
+ assert.ok(actions.includes("rpc('ec_submit_exam'"));
+ assert.ok(result.includes("rpc('ec_exam_result'"));
+ assert.ok(history.includes("redirect('/tests?status=Attempted')"));
+});
+
+test('Phase 2: assessment history, badges and exam review avoid fake synced claims',()=>{
+ const badges=read('src/components/study/student-badges.tsx');
+ const badgePage=read('src/app/achievements/page.tsx');
+ const tests=read('src/app/tests/page.tsx');
+ assert.ok(badgePage.includes('StudentBadges'));
+ assert.ok(badges.includes('history()'));
+ assert.ok(badges.includes('practiceHistory()'));
+ assert.ok(badges.includes('savedQuestions()'));
+ assert.ok(badges.includes('do not yet sync across devices'));
+ assert.ok(tests.includes("eq('user_id',user.id)"));
+});
