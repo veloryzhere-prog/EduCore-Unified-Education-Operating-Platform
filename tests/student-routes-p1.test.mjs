@@ -10,6 +10,7 @@ test('P1 My Courses is an enrolment workspace built only from account-scoped rec
  assert.ok(route.includes('studentHomeData()')&&route.includes('data?.batches.length'));
  assert.ok(route.includes('<EnrolledBatches data={data}/>'));
  assert.ok(component.includes('ec-filko-course-grid')&&component.includes('data.classes.filter'));
+ assert.ok(component.includes('export function EnrolledCoursesEmpty')&&component.includes('Course records are unavailable'));
  assert.ok(component.includes("scopedLink('/learning'")&&component.includes("scopedLink('/classes'")&&component.includes("scopedLink('/calendar'"));
  assert.ok(component.includes('No upcoming class scheduled'));
  assert.ok(!component.includes('ec-cp-course-table')&&!component.includes('completion percentage')&&!component.includes('fake'));
