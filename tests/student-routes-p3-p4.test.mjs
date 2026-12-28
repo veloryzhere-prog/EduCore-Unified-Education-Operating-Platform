@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+
+test('P3 Ask and Connect has a dedicated authenticated route and CI-only preview',()=>{
+ const page=read('src/app/ask/page.tsx');
+ const hub=read('src/components/study/student-ask-hub.tsx');
+ const qa=read('src/app/qa/ask/page.tsx');
+ assert.ok(page.includes('StudyFrame')&&page.includes('active="ask"')&&page.includes('studentHomeData()'));
+ assert.ok(hub.includes('data-student-hub="ask"'));
+ for(const href of ['/doubts','/community','/ai','/announcements','/notifications','/events','/mentorship','/help'])assert.ok(hub.includes(href),'missing Ask & Connect destination '+href);
+ assert.ok(hub.includes('data.announcements')&&hub.includes('announcementsUnavailable'));
+ assert.ok(hub.includes('not sent to teachers or other learners'));
+ assert.ok(qa.includes("process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1'")&&qa.includes('StudyFrame preview'));
+});
+
+test('P3 institution updates stay scoped to active authorized memberships',()=>{
+ const data=read('src/lib/student-home-data.ts');
+ const announcements=read('src/app/announcements/page.tsx');
+ const notify=read('src/app/notifications/page.tsx');
+ assert.ok(data.includes("from('ec_memberships')")&&data.includes(".eq('active',true)"));
+ assert.ok(data.includes("roles.includes('student')"));
+ assert.ok(data.includes('.in(\'org_id\',permittedOrgIds)')&&data.includes(".eq('published',true)"));
+ assert.ok(announcements.includes('studentHomeData()')&&announcements.includes('data?.announcements'));
+ assert.ok(notify.includes("from('ec_announcements')")&&notify.includes(".eq('published',true)"));
+ assert.ok(notify.includes("from('ec_enrollments')")&&notify.includes(".eq('user_id',user.id)"));
+});
+
+test('P3 labels local community and source-search tools honestly and retains scoped staff support',()=>{
+ const engagement=read('src/components/study/engagement.tsx');
+ const support=read('src/app/account/records/page.tsx');
+ const actions=read('src/app/account/records/actions.ts');
+ const ai=read('src/app/ai/page.tsx');
+ assert.ok(engagement.includes('Posts are not sent to teachers or other students'));
+ assert.ok(engagement.includes('Sample discussion'));
+ assert.ok(ai.includes('This is library search, not a generative AI conversation'));
+ assert.ok(support.includes("rpc('ec_open_ticket'")===false ? actions.includes("rpc('ec_open_ticket'")) : true);
+ assert.ok(actions.includes("rpc('ec_open_ticket'")&&actions.includes("rpc('ec_resolve_ticket'"));
+ assert.ok(actions.includes("aal==='aal2'")&&actions.includes("op==='resolve'&&support"));
+});
+
+test('P4 More is a dedicated destination hub with account-derived metrics and CI-only preview',()=>{
+ const page=read('src/app/more/page.tsx');
+ const hub=read('src/components/study/student-more-hub.tsx');
+ const qa=read('src/app/qa/more/page.tsx');
+ assert.ok(page.includes('StudyFrame')&&page.includes('active="more"')&&page.includes('studentHomeData()'));
+ assert.ok(hub.includes('data-student-hub="more"')&&hub.includes('data.batches.length'));
+ assert.ok(hub.includes('data.completed.length')&&hub.includes('data.tasks.filter(task=>!task.done).length'));
+ for(const href of ['/progress','/performance','/achievements','/certificates','/calendar','/library','/my-notes','/saved-questions','/downloads','/profile','/settings','/account/security','/orders','/courses','/test-history'])assert.ok(hub.includes(href),'missing More destination '+href);
+ assert.ok(hub.includes('data?.roleLinks')&&hub.includes('Switch to an assigned workspace'));
+ assert.ok(qa.includes("process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1'")&&qa.includes('StudyFrame preview'));
+});
+
+test('P4 distinguishes account records from browser-local progress, notes and preview certificates',()=>{
+ const performance=read('src/components/study/performance.tsx');
+ const badges=read('src/components/study/student-badges.tsx');
+ const notebook=read('src/components/study/student-notebook.tsx');
+ const certificates=read('src/components/study/student-support-ui.tsx');
+ const profile=read('src/app/profile/page.tsx');
+ assert.ok(performance.includes('Your actual demo learning activity on this device'));
+ assert.ok(badges.includes('stored locally on this device')&&badges.includes('not official certificates'));
+ assert.ok(notebook.includes('saved in this browser on this device'));
+ assert.ok(certificates.includes('not official qualifications'));
+ assert.ok(profile.includes("from('ec_learner_preferences')")&&profile.includes("s.auth.getUser()"));
+});
+
+test('P3 and P4 route destinations are organised into the five student workspaces',()=>{
+ const nav=read('src/components/study/student-navigation.ts');
+ const sidebar=read('src/components/study/student-sidebar-nav.tsx');
+ const shell=read('src/components/study/studio.tsx');
+ for(const group of ['Learn','Practice','Ask & Connect','More'])assert.ok(nav.includes("label:'"+group+"'"));
+ for(const item of ["items.ask","items.doubts","items.community","items.assistant","items.announcements","items.events","items.mentorship","items.help","items.records","items.more","items.progress","items.performance","items.achievements","items.certificates","items.profile","items.preferences","items.security"])assert.ok(nav.includes(item));
+ assert.ok(nav.includes("replace(/^\\\\/+|\\\\/+$/g,'')")===false);
+ assert.ok(nav.includes("replace(/^\\/+|\\/+$/g,'')"));
+ assert.ok(sidebar.includes('studentNavigationGroups.map')&&sidebar.includes('aria-current={selected?\'page\':undefined}'));
+ assert.ok(shell.includes('<Link href="/ask">Ask</Link><Link href="/more">More</Link>'));
+});
