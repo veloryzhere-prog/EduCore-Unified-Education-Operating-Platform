@@ -57,6 +57,18 @@ export function EnrolledBatches({data}:{data:StudentData}){
   </section>
  </div>;
 }
+export function EnrolledCoursesEmpty({unavailable=false}:{unavailable?:boolean}){
+ return <div className="ec-campusly-page ec-filko-courses">
+  <header className="ec-filko-courses-head"><div><span className="ec-filko-courses-kicker">LEARN / MY COURSES</span><h1>My courses</h1><p>Your institution-confirmed courses, class schedule and learning spaces.</p></div><Link className="ec-filko-explore-courses" href="/courses"><GraduationCap size={17}/> Explore courses <ArrowUpRight size={15}/></Link></header>
+  {unavailable&&<p className="ec-filko-course-warning" role="status">Your course records could not be refreshed. Try again shortly; no enrolment changes have been made.</p>}
+  <section className="ec-filko-courses-empty">
+   <span><GraduationCap size={29}/></span><small>YOUR LEARNING SPACE</small>
+   <h2>{unavailable?'Course records are unavailable':'No active courses yet'}</h2>
+   <p>{unavailable?'Your active enrolments could not be confirmed at this time. Your course list will return when records are available.':'When your institution confirms an enrolment, the course and its published learning schedule will appear here.'}</p>
+   {!unavailable&&<Link className="ec-filko-explore-courses" href="/courses">Explore published courses <ArrowRight size={15}/></Link>}
+  </section>
+ </div>;
+}
 export function AccountLearning({data,notice,study}:{data:StudentData;notice?:string;study?:string}){
  const done=new Set(data.completed);
  return <div className="ec-campusly-page ec-cp-account-learning">
