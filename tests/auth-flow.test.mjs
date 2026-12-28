@@ -80,7 +80,7 @@ test('mobile/password auth supports configured Turnstile and has no SMS code wor
 });
 test('student navigation is grouped, mobile-friendly and role-aware',()=>{
   const shell=read('src/components/study/studio.tsx');
-  const css=read('src/app/student-os.css');
+  const css=read('src/app/educore-v2.css');
   assert.ok(['START','LEARN','PRACTICE','ASK & CONNECT','MORE'].every(label=>shell.includes("label:'"+label+"'")));
   assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
   assert.ok(shell.includes("org.roles.includes('finance')"));
