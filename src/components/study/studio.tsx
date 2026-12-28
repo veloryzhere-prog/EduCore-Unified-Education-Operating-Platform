@@ -34,8 +34,8 @@ const aliases:Record<string,string>={
  profile:'settings',security:'settings',settings:'settings',
  bookmarks:'starred',achievements:'starred',certificates:'starred',
  library:'design',learning:'design',courses:'product',notes:'design','my-notes':'design',
- practice:'development',study:'development',assessments:'development',
- classes:'product',calendar:'product','video-lectures':'marketing',live:'marketing',announcements:'marketing',
+ practice:'development',study:'development',assessments:'development','mock-tests':'development',ai:'development',
+ classes:'product',calendar:'product','video-lectures':'marketing',lectures:'marketing',live:'marketing',announcements:'marketing',
  notifications:'notifications',support:'help'
 };
 const titles:Record<string,string>={

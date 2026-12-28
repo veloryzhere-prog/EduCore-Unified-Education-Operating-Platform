@@ -37,7 +37,7 @@ test('student dashboard follows the Filko reference while retaining EduCore stud
  assert.ok(shell.includes('ec-campusly'));
  assert.ok(shell.includes('ec-cp-nav-toggle'));
  assert.ok(shell.includes('dashboardVariant'));
- assert.ok(shell.includes('YOUR WORKSPACES'));
+ assert.ok(shell.includes('Your workspaces'));
  assert.ok(css.includes('.ec-campusly .sb'));
  assert.ok(referenceCss.includes('.ec-campusly[data-home-dashboard="filko"]'));
  assert.ok(referenceCss.includes('.ec-filko-feature-art'));
