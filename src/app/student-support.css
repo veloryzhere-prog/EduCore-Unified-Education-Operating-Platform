@@ -135,3 +135,8 @@ html[data-ec-reduced=true] .studio-reference *,html[data-ec-reduced=true] .studi
 .ec-student-hub-metrics>p{color:#6b5937}
 .ec-student-hub-role-links a{color:#3f6657}
 .ec-student-community-card small{color:#466a55}
+
+/* Ensure the primary student CTA retains white text over the AA-safe sage surface
+   even when the global link colour rules are loaded later. */
+.ec-campusly.ec-student-reference .ec-student-hub-heading a.ec-student-hub-primary{background:#355f50!important;border-color:#355f50!important;color:#fff!important}
+.ec-campusly.ec-student-reference .ec-student-hub-heading a.ec-student-hub-primary:hover{background:#294d40!important;border-color:#294d40!important;color:#fff!important}
