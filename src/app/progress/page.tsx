@@ -5,6 +5,10 @@ import {studentHomeData} from '@/lib/student-home-data';
 import {uiSession} from '@/lib/ui-session';
 import {lessons} from '@/lib/study/lessons.mjs';
 import {scopedLink} from '@/lib/os-registry.mjs';
+import {Card} from '@/components/ui/card';
+import {Badge} from '@/components/ui/badge';
+import {Empty,EmptyDescription,EmptyHeader,EmptyTitle} from '@/components/ui/empty';
+import {Progress} from '@/components/ui/progress';
 
 export const dynamic='force-dynamic';
 function monthKey(value:string){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit'}).format(new Date(value))}
@@ -16,14 +20,14 @@ function MonthlyLearningChart({activity}:{activity:{lesson:string;completedAt:st
   return {key,label:new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',month:'short'}).format(d),count:activity.filter(item=>monthKey(item.completedAt)===key).length};
  });
  const max=Math.max(1,...months.map(item=>item.count));
- return <section className="card ec-progress-reference-chart">
+ return <Card asChild className="card ec-progress-reference-chart"><section>
   <header><div><span>LEARNING ACTIVITY</span><h2>Lessons completed</h2><p>Your saved lesson completions over the last 12 months.</p></div><span className="ec-progress-chart-filter">Monthly</span></header>
   <div className="ec-progress-chart-legend"><i/> Completed lessons</div>
   <div className="ec-progress-bars" role="img" aria-label="Monthly completed lessons for the last twelve months">
    {months.map(item=><div className="ec-progress-bar-column" key={item.key}><div className="ec-progress-bar-track"><i style={{height:(item.count?Math.max(5,item.count/max*100):0)+'%'}}/><span>{item.count||''}</span></div><small>{item.label}</small></div>)}
   </div>
   {!activity.length&&<p className="ec-progress-chart-empty">Complete a lesson to start building your learning history.</p>}
- </section>;
+ </section></Card>;
 }
 export default async function ProgressPage(){
  const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
@@ -39,19 +43,19 @@ export default async function ProgressPage(){
  const totalTasks=data?.tasks.length||0;
  const completion=lessons.length?Math.round(completed.size/lessons.length*100):0;
  return <StudyFrame email={session.email||undefined} active="progress"><div className="ec-campusly-page ec-progress-reference">
-  <header className="ec-progress-reference-heading"><div><div className="crumb">MY LEARNING <span aria-hidden="true">/</span> PROGRESS</div><h1>My Progress</h1><p>Keep learning and review the activity saved to your account.</p></div><div className="ec-progress-total"><strong>{completed.size}</strong><span>Lessons completed</span></div></header>
+  <header className="ec-progress-reference-heading"><div><div className="crumb">MY LEARNING <span aria-hidden="true">/</span> PROGRESS</div><h1>My Progress</h1><p>Keep learning and review the activity saved to your account.</p></div><Badge variant="success" className="ec-progress-total"><strong>{completed.size}</strong><span>Lessons completed</span></Badge></header>
   {data?.unavailable&&<div className="card ec-cp-warning" role="status">Some learning records could not be refreshed. Only records that loaded successfully are shown.</div>}
   <div className="ec-progress-reference-grid">
    <main className="ec-progress-reference-main">
     <MonthlyLearningChart activity={completedActivity}/>
-    <section className="card ec-progress-course-spaces">
+    <Card asChild className="card ec-progress-course-spaces"><section>
      <header><div><span>YOUR COURSE SPACES</span><h2>Active courses</h2></div><Link href="/my-batches">View all <ArrowUpRight size={14}/></Link></header>
-     {batches.length?batches.slice(0,4).map(item=><article key={item.org_id+':'+item.id}><span><GraduationCap size={18}/></span><div><strong>{item.title}</strong><small>Institution-confirmed enrolment</small></div><Link href={scopedLink('/learning',item.org_id,item.id)} aria-label={'Open '+item.title}><ArrowUpRight size={16}/></Link></article>):<div className="ec-cp-empty"><strong>No active course spaces.</strong><p>Your institution-confirmed courses will appear here once your enrolment is active.</p></div>}
-    </section>
+     {batches.length?batches.slice(0,4).map(item=><article key={item.org_id+':'+item.id}><span><GraduationCap size={18}/></span><div><strong>{item.title}</strong><small>Institution-confirmed enrolment</small></div><Link href={scopedLink('/learning',item.org_id,item.id)} aria-label={'Open '+item.title}><ArrowUpRight size={16}/></Link></article>):<Empty className="ec-cp-empty"><EmptyHeader><EmptyTitle>No active course spaces.</EmptyTitle><EmptyDescription>Your institution-confirmed courses will appear here once your enrolment is active.</EmptyDescription></EmptyHeader></Empty>}
+    </section></Card>
    </main>
    <aside className="ec-progress-reference-side">
-    <section className="card ec-progress-subject-card"><header><span>LESSON PROGRESS</span><h2>Continue learning</h2><p>{completion}% of the available self-study lessons completed.</p></header><div className="ec-progress-subject-list">{courseRows.map(item=><article key={item.subject}><div><strong>{item.subject}</strong><small>{item.done}/{item.total}</small></div><div className="ec-progress-subject-track"><i style={{width:item.percent+'%'}}/></div><b>{item.percent}%</b></article>)}</div><Link href="/library" className="ec-progress-inline-link">Browse lessons <ArrowRight size={14}/></Link></section>
-    <section className="card ec-progress-task-card"><span className="ec-progress-mini-icon"><Target size={18}/></span><span className="ec-progress-card-eyebrow">PERSONAL STUDY PLAN</span><h2>{doneTasks} of {totalTasks} tasks complete</h2><div className="ec-progress-subject-track"><i style={{width:(totalTasks?Math.round(doneTasks/totalTasks*100):0)+'%'}}/></div><p>Task status is based on your saved planner items.</p><Link href="/study" className="ec-progress-inline-link">Open planner <ArrowRight size={14}/></Link></section>
+    <section className="card ec-progress-subject-card"><header><span>LESSON PROGRESS</span><h2>Continue learning</h2><p>{completion}% of the available self-study lessons completed.</p></header><div className="ec-progress-subject-list">{courseRows.map(item=><article key={item.subject}><div><strong>{item.subject}</strong><small>{item.done}/{item.total}</small></div><Progress value={item.percent} className="ec-progress-subject-track"/><b>{item.percent}%</b></article>)}</div><Link href="/library" className="ec-progress-inline-link">Browse lessons <ArrowRight size={14}/></Link></section>
+    <section className="card ec-progress-task-card"><span className="ec-progress-mini-icon"><Target size={18}/></span><span className="ec-progress-card-eyebrow">PERSONAL STUDY PLAN</span><h2>{doneTasks} of {totalTasks} tasks complete</h2><Progress value={totalTasks?Math.round(doneTasks/totalTasks*100):0} className="ec-progress-subject-track"/><p>Task status is based on your saved planner items.</p><Link href="/study" className="ec-progress-inline-link">Open planner <ArrowRight size={14}/></Link></section>
    </aside>
   </div>
   <div className="ec-progress-bottom-grid">

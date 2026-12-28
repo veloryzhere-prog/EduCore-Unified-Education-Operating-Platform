@@ -1,0 +1,21 @@
+'use client';
+import * as React from 'react';
+import {DropdownMenu as Primitive} from 'radix-ui';
+import {Check,ChevronRight,Circle} from 'lucide-react';
+import {cn} from '@/lib/utils';
+function DropdownMenu(props:React.ComponentProps<typeof Primitive.Root>){return <Primitive.Root data-slot="dropdown-menu" {...props}/>;}
+function DropdownMenuTrigger(props:React.ComponentProps<typeof Primitive.Trigger>){return <Primitive.Trigger data-slot="dropdown-menu-trigger" {...props}/>;}
+function DropdownMenuGroup(props:React.ComponentProps<typeof Primitive.Group>){return <Primitive.Group data-slot="dropdown-menu-group" {...props}/>;}
+function DropdownMenuPortal(props:React.ComponentProps<typeof Primitive.Portal>){return <Primitive.Portal data-slot="dropdown-menu-portal" {...props}/>;}
+function DropdownMenuSub(props:React.ComponentProps<typeof Primitive.Sub>){return <Primitive.Sub data-slot="dropdown-menu-sub" {...props}/>;}
+function DropdownMenuRadioGroup(props:React.ComponentProps<typeof Primitive.RadioGroup>){return <Primitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props}/>;}
+function DropdownMenuContent({className,sideOffset=5,...props}:React.ComponentProps<typeof Primitive.Content>){return <Primitive.Portal><Primitive.Content data-slot="dropdown-menu-content" sideOffset={sideOffset} className={cn('cn-dropdown-content',className)} {...props}/></Primitive.Portal>;}
+function DropdownMenuItem({className,inset,asChild=false,...props}:React.ComponentProps<typeof Primitive.Item>&{inset?:boolean;asChild?:boolean}){return <Primitive.Item data-slot="dropdown-menu-item" asChild={asChild} data-inset={inset||undefined} className={cn('cn-dropdown-item',className)} {...props}/>;}
+function DropdownMenuCheckboxItem({className,children,checked,...props}:React.ComponentProps<typeof Primitive.CheckboxItem>){return <Primitive.CheckboxItem data-slot="dropdown-menu-checkbox-item" checked={checked} className={cn('cn-dropdown-item cn-dropdown-check-item',className)} {...props}><span className="cn-dropdown-indicator">{checked&&<Check size={14}/>}</span>{children}</Primitive.CheckboxItem>;}
+function DropdownMenuRadioItem({className,children,...props}:React.ComponentProps<typeof Primitive.RadioItem>){return <Primitive.RadioItem data-slot="dropdown-menu-radio-item" className={cn('cn-dropdown-item cn-dropdown-check-item',className)} {...props}><span className="cn-dropdown-indicator"><Circle size={8} fill="currentColor"/></span>{children}</Primitive.RadioItem>;}
+function DropdownMenuLabel({className,inset,...props}:React.ComponentProps<typeof Primitive.Label>&{inset?:boolean}){return <Primitive.Label data-slot="dropdown-menu-label" data-inset={inset||undefined} className={cn('cn-dropdown-label',className)} {...props}/>;}
+function DropdownMenuSeparator({className,...props}:React.ComponentProps<typeof Primitive.Separator>){return <Primitive.Separator data-slot="dropdown-menu-separator" className={cn('cn-dropdown-separator',className)} {...props}/>;}
+function DropdownMenuShortcut({className,...props}:React.ComponentProps<'span'>){return <span data-slot="dropdown-menu-shortcut" className={cn('cn-dropdown-shortcut',className)} {...props}/>;}
+function DropdownMenuSubTrigger({className,children,...props}:React.ComponentProps<typeof Primitive.SubTrigger>){return <Primitive.SubTrigger data-slot="dropdown-menu-sub-trigger" className={cn('cn-dropdown-item',className)} {...props}>{children}<ChevronRight size={14}/></Primitive.SubTrigger>;}
+function DropdownMenuSubContent({className,...props}:React.ComponentProps<typeof Primitive.SubContent>){return <Primitive.Portal><Primitive.SubContent data-slot="dropdown-menu-sub-content" className={cn('cn-dropdown-content',className)} {...props}/></Primitive.Portal>;}
+export {DropdownMenu,DropdownMenuTrigger,DropdownMenuContent,DropdownMenuItem,DropdownMenuCheckboxItem,DropdownMenuRadioItem,DropdownMenuRadioGroup,DropdownMenuLabel,DropdownMenuSeparator,DropdownMenuShortcut,DropdownMenuGroup,DropdownMenuPortal,DropdownMenuSub,DropdownMenuSubTrigger,DropdownMenuSubContent};

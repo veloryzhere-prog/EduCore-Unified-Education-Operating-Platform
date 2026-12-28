@@ -7,6 +7,9 @@ import {StudyCard} from './studio';
 import {studyAction} from '@/app/study/actions';
 import {saveGoal} from '@/app/workspaces/actions';
 import {goals} from '@/lib/consumer/goals';
+import {Alert} from '@/components/ui/alert';
+import {Badge} from '@/components/ui/badge';
+import {Empty,EmptyDescription,EmptyHeader,EmptyMedia,EmptyTitle} from '@/components/ui/empty';
 const tools=[['Lessons','/learning',BookOpen],['Classes','/classes',Video],['Tests','/assessments',ClipboardList],['Doubts','/discussions',MessageCircle],['Whiteboards','/whiteboard',PenTool],['Schedule','/calendar',CalendarDays]] as const;
 function classMoment(value:string){
  const date=new Date(value);
@@ -20,7 +23,7 @@ export function EnrolledBatches({data}:{data:StudentData}){
    <div><span className="ec-filko-courses-kicker">LEARN / MY COURSES</span><h1>My courses</h1><p>Your institution-confirmed courses, class schedule and learning spaces.</p></div>
    <div className="ec-filko-courses-head-actions"><span className="ec-filko-course-count"><strong>{batches.length}</strong><small>{batches.length===1?'active course':'active courses'}</small></span><Link className="ec-filko-explore-courses" href="/courses"><GraduationCap size={17}/> Explore courses <ArrowUpRight size={15}/></Link></div>
   </header>
-  {data.unavailable&&<p className="ec-filko-course-warning" role="status">Some learning records could not be refreshed. The enrolments shown below are the records currently available to your account.</p>}
+  {data.unavailable&&<Alert variant="warning" className="ec-filko-course-warning">Some learning records could not be refreshed. The enrolments shown below are the records currently available to your account.</Alert>}
   <section className="ec-filko-course-section">
    <header className="ec-filko-course-section-head"><div><span className="ec-filko-courses-kicker">YOUR ENROLMENTS</span><h2>Continue learning</h2><p>Choose a course to open its lessons, timetable or academic calendar.</p></div><span className="ec-filko-course-section-count">{String(batches.length).padStart(2,'0')} COURSES</span></header>
    {batches.length?<div className="ec-filko-course-grid">{batches.map((batch,index)=>{
@@ -35,7 +38,7 @@ export function EnrolledBatches({data}:{data:StudentData}){
       <GraduationCap size={31} aria-hidden="true"/>
      </div>
      <div className="ec-filko-course-card-body">
-      <div className="ec-filko-course-title-row"><span className="ec-filko-course-status"><i/> ACTIVE</span><span className="ec-filko-course-reference">COURSE {String(index+1).padStart(2,'0')}</span></div>
+      <div className="ec-filko-course-title-row"><Badge variant="success" className="ec-filko-course-status"><i/> ACTIVE</Badge><span className="ec-filko-course-reference">COURSE {String(index+1).padStart(2,'0')}</span></div>
       <h3>{batch.title}</h3>
       <div className="ec-filko-course-next">
        <span className="ec-filko-course-next-icon"><CalendarDays size={16}/></span>
@@ -48,25 +51,15 @@ export function EnrolledBatches({data}:{data:StudentData}){
       </div>
      </div>
     </article>;
-   })}</div>:<section className="ec-filko-courses-empty">
-    <span><GraduationCap size={29}/></span><small>YOUR LEARNING SPACE</small>
-    <h2>No active courses yet</h2>
-    <p>When your institution confirms an enrolment, the course and its published learning schedule will appear here.</p>
-    <Link className="ec-filko-explore-courses" href="/courses">Explore published courses <ArrowRight size={15}/></Link>
-   </section>}
+   })}</div>:<Empty className="ec-filko-courses-empty"><EmptyMedia variant="icon"><GraduationCap size={29}/></EmptyMedia><EmptyHeader><EmptyTitle>No active courses yet</EmptyTitle><EmptyDescription>When your institution confirms an enrolment, the course and its published learning schedule will appear here.</EmptyDescription></EmptyHeader><Link className="ec-filko-explore-courses" href="/courses">Explore published courses <ArrowRight size={15}/></Link></Empty>}
   </section>
  </div>;
 }
 export function EnrolledCoursesEmpty({unavailable=false}:{unavailable?:boolean}){
  return <div className="ec-campusly-page ec-filko-courses">
   <header className="ec-filko-courses-head"><div><span className="ec-filko-courses-kicker">LEARN / MY COURSES</span><h1>My courses</h1><p>Your institution-confirmed courses, class schedule and learning spaces.</p></div><Link className="ec-filko-explore-courses" href="/courses"><GraduationCap size={17}/> Explore courses <ArrowUpRight size={15}/></Link></header>
-  {unavailable&&<p className="ec-filko-course-warning" role="status">Your course records could not be refreshed. Try again shortly; no enrolment changes have been made.</p>}
-  <section className="ec-filko-courses-empty">
-   <span><GraduationCap size={29}/></span><small>YOUR LEARNING SPACE</small>
-   <h2>{unavailable?'Course records are unavailable':'No active courses yet'}</h2>
-   <p>{unavailable?'Your active enrolments could not be confirmed at this time. Your course list will return when records are available.':'When your institution confirms an enrolment, the course and its published learning schedule will appear here.'}</p>
-   {!unavailable&&<Link className="ec-filko-explore-courses" href="/courses">Explore published courses <ArrowRight size={15}/></Link>}
-  </section>
+  {unavailable&&<Alert variant="warning" className="ec-filko-course-warning">Your course records could not be refreshed. Try again shortly; no enrolment changes have been made.</Alert>}
+  <Empty className="ec-filko-courses-empty"><EmptyMedia variant="icon"><GraduationCap size={29}/></EmptyMedia><EmptyHeader><EmptyTitle>{unavailable?'Course records are unavailable':'No active courses yet'}</EmptyTitle><EmptyDescription>{unavailable?'Your active enrolments could not be confirmed at this time. Your course list will return when records are available.':'When your institution confirms an enrolment, the course and its published learning schedule will appear here.'}</EmptyDescription></EmptyHeader>{!unavailable&&<Link className="ec-filko-explore-courses" href="/courses">Explore published courses <ArrowRight size={15}/></Link>}</Empty>
  </div>;
 }
 export function AccountLearning({data,notice,study}:{data:StudentData;notice?:string;study?:string}){

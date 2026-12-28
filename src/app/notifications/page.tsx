@@ -5,6 +5,13 @@ import {access} from '@/lib/access';
 import {PushControl} from './push-control';
 import {pushConfig} from '@/lib/notifications/push-config';
 import {saveNotificationPreference} from './actions';
+import {Alert} from '@/components/ui/alert';
+import {Badge} from '@/components/ui/badge';
+import {Card} from '@/components/ui/card';
+import {Empty,EmptyDescription,EmptyHeader,EmptyTitle} from '@/components/ui/empty';
+import {Button} from '@/components/ui/button';
+import {Popover,PopoverContent,PopoverTrigger} from '@/components/ui/popover';
+import {Switch} from '@/components/ui/switch';
 export const dynamic='force-dynamic';
 type ClassNotice={id:string;org_id:string;batch_id:string;title:string;starts_at:string};
 type Announcement={id:string;title:string;body:string;created_at:string};
@@ -23,24 +30,24 @@ export default async function Page({searchParams}:{searchParams:Promise<{notice?
  const classRows=(classes.data||[]) as ClassNotice[],newsRows=(news.data||[]) as Announcement[];
  return <StudyFrame email={user.email} active="notifications"><div className="ec-filko-page ec-filko-notifications">
   <header className="ec-filko-page-heading"><div><span className="ec-planner-section-kicker">STAY IN THE LOOP</span><h1>Notifications</h1><p>Your upcoming classes, institution updates and reminder preferences.</p></div><span className="ec-filko-settings-icon"><Bell size={24}/></span></header>
-  {q.notice&&<p className="ec-planner-notice" role="status">{q.notice==='saved'?'Your notification preferences have been saved.':'Your preferences could not be saved. Please try again.'}</p>}
+  {q.notice&&<Alert variant={q.notice==='saved'?'success':'warning'} className="ec-planner-notice">{q.notice==='saved'?'Your notification preferences have been saved.':'Your preferences could not be saved. Please try again.'}</Alert>}
   <section className="ec-filko-notice-summary">
-   <div><span><CalendarDays size={17}/></span><strong>{classRows.length}</strong><small>Upcoming classes</small></div>
-   <div><span><Inbox size={17}/></span><strong>{newsRows.length}</strong><small>Institution updates</small></div>
-   <div><span><Mail size={17}/></span><strong>{pref.data?.email_class_reminders?'On':'Off'}</strong><small>Email reminders</small></div>
+   <div><span><CalendarDays size={17}/></span><Badge variant="info">{classRows.length}</Badge><small>Upcoming classes</small></div>
+   <div><span><Inbox size={17}/></span><Badge variant="secondary">{newsRows.length}</Badge><small>Institution updates</small></div>
+   <div><span><Mail size={17}/></span><Badge variant={pref.data?.email_class_reminders?'success':'secondary'}>{pref.data?.email_class_reminders?'On':'Off'}</Badge><small>Email reminders</small></div>
   </section>
   <div className="ec-filko-notice-grid">
-   <section className="ec-filko-notice-panel"><header><div><span className="ec-planner-section-kicker">NEXT 7 DAYS</span><h2>Upcoming classes</h2><p>Published sessions from your active batches.</p></div><CalendarDays size={19}/></header>
+   <Card asChild className="ec-filko-notice-panel"><section><header><div><span className="ec-planner-section-kicker">NEXT 7 DAYS</span><h2>Upcoming classes</h2><p>Published sessions from your active batches.</p></div><CalendarDays size={19}/></header>
     {enrollments.error?<p className="ec-filko-notice-empty">Your active enrolments could not be loaded.</p>:classes.error?<p className="ec-filko-notice-empty">Upcoming classes are temporarily unavailable.</p>:classRows.length?classRows.map(c=><article className="ec-filko-notice-class" key={c.id}><span className="ec-filko-notice-date"><strong>{new Date(c.starts_at).getDate()}</strong><small>{dateLabel(c.starts_at).split(' ')[0]}</small></span><div><strong>{c.title}</strong><small>{dateLabel(c.starts_at)} · {timeLabel(c.starts_at)} IST</small></div><span className="ec-filko-notice-dot"/></article>):<p className="ec-filko-notice-empty">No upcoming classes in your active enrolments.</p>}
     {!enrollments.error&&!classes.error&&classRows[0]&&<Link className="ec-filko-notice-link" href={'/calendar?org='+encodeURIComponent(classRows[0].org_id)+'&batch='+encodeURIComponent(classRows[0].batch_id)}>Open academic calendar <ArrowRight size={14}/></Link>}
-   </section>
-   <section className="ec-filko-notice-panel"><header><div><span className="ec-planner-section-kicker">FROM YOUR INSTITUTION</span><h2>Announcements</h2><p>Latest updates published for your institutions.</p></div><Radio size={19}/></header>
-    {news.error?<p className="ec-filko-notice-empty">Announcements are temporarily unavailable.</p>:newsRows.length?newsRows.map(item=><article className="ec-filko-announcement" key={item.id}><small>{dateLabel(item.created_at)}</small><h3>{item.title}</h3><p>{item.body}</p></article>):<p className="ec-filko-notice-empty">No announcements have been published for your institutions.</p>}
-   </section>
+   </section></Card>
+   <Card asChild className="ec-filko-notice-panel"><section><header><div><span className="ec-planner-section-kicker">FROM YOUR INSTITUTION</span><h2>Announcements</h2><p>Latest updates published for your institutions.</p></div><Radio size={19}/></header>
+    {news.error?<Empty className="ec-filko-notice-empty"><EmptyHeader><EmptyTitle>Announcements are temporarily unavailable.</EmptyTitle><EmptyDescription>Institution updates will return when the service is available.</EmptyDescription></EmptyHeader></Empty>:newsRows.length?newsRows.map(item=><article className="ec-filko-announcement" key={item.id}><Badge variant="secondary">{dateLabel(item.created_at)}</Badge><h3>{item.title}</h3><p>{item.body}</p></article>):<p className="ec-filko-notice-empty">No announcements have been published for your institutions.</p>}
+   </section></Card>
   </div>
-  <section className="ec-filko-notice-panel ec-filko-notice-preferences"><header><div><span className="ec-planner-section-kicker">YOUR PREFERENCES</span><h2>How should we reach you?</h2><p>Choose optional email reminders and browser notifications.</p></div><Smartphone size={19}/></header>
-   {pref.error?<p role="status">Preferences are temporarily unavailable.</p>:<form action={saveNotificationPreference}><label className="ec-filko-setting-toggle"><span><strong>Email class reminders</strong><small>Upcoming published class sessions, when institutional email delivery is enabled.</small></span><input type="checkbox" name="email" value="yes" defaultChecked={!!pref.data?.email_class_reminders}/></label><button className="btn pri" type="submit">Save preferences <ArrowRight size={14}/></button></form>}
+  <Card asChild className="ec-filko-notice-panel ec-filko-notice-preferences"><section><header><div><span className="ec-planner-section-kicker">YOUR PREFERENCES</span><h2>How should we reach you?</h2><p>Choose optional email reminders and browser notifications.</p></div><Popover><PopoverTrigger asChild><Button variant="ghost" size="icon" aria-label="About notification preferences"><Smartphone size={18}/></Button></PopoverTrigger><PopoverContent align="end"><strong>Notification delivery</strong><p>Email reminders depend on your institution's delivery configuration. Browser alerts are controlled separately on this device.</p></PopoverContent></Popover></header>
+   {pref.error?<p role="status">Preferences are temporarily unavailable.</p>:<form action={saveNotificationPreference}><label className="ec-filko-setting-toggle"><span><strong>Email class reminders</strong><small>Upcoming published class sessions, when institutional email delivery is enabled.</small></span><Switch name="email" value="yes" defaultChecked={!!pref.data?.email_class_reminders} aria-label="Email class reminders"/></label><button className="btn pri" type="submit">Save preferences <ArrowRight size={14}/></button></form>}
    {push?<div className="ec-filko-push-control"><strong>Browser notifications</strong><p>Enable browser alerts on this device when supported.</p><PushControl publicKey={push.publicKey}/></div>:<p className="ec-filko-notice-empty">Browser notifications are not configured for your institution yet.</p>}
-  </section>
+  </section></Card>
  </div></StudyFrame>;
 }

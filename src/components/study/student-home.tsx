@@ -9,6 +9,11 @@ import {StudyCard,StudyFrame} from './studio';
 import {Surface,ActionLink} from './design';
 import {Button} from '@/components/ui/button';
 import {uiSession} from '@/lib/ui-session';
+import {Alert} from '@/components/ui/alert';
+import {Badge} from '@/components/ui/badge';
+import {Progress} from '@/components/ui/progress';
+import {Select,SelectContent,SelectItem,SelectTrigger,SelectValue} from '@/components/ui/select';
+import {Tooltip,TooltipContent,TooltipProvider,TooltipTrigger} from '@/components/ui/tooltip';
 
 type OverviewQuery={batch?:string;month?:string};
 type DashboardStats={lessonsThisWeek:number;streakDays:number};
@@ -97,7 +102,7 @@ export function StudentOverviewView({data,query,stats}:{data:StudentData|null;qu
   :<>Your next learning milestone <span>starts here</span></>;
 
  return <div className="ec-filko-dashboard" data-ec-overview="learner">
-  {data?.unavailable&&<div className="card ec-filko-warning" role="status">Some student records could not be refreshed. Only records that loaded successfully are shown.</div>}
+  {data?.unavailable&&<Alert variant="warning" className="card ec-filko-warning">Some student records could not be refreshed. Only records that loaded successfully are shown.</Alert>}
 
   <section className="ec-filko-hero" aria-label="Weekly learning summary" data-reference-region="dashboard-heading">
    <div className="ec-filko-hero-copy" data-reference-region="welcome">
@@ -125,16 +130,17 @@ export function StudentOverviewView({data,query,stats}:{data:StudentData|null;qu
        <h2>{batch?.title||'Your lessons'}</h2>
       </div>
       <div className="ec-filko-progress-summary">
-       <div className="ec-filko-progress-track" role="progressbar" aria-label="Learning module progress" aria-valuenow={modulePercent} aria-valuemin={0} aria-valuemax={100}><span style={{width:modulePercent+'%'}}/></div>
+       <TooltipProvider><Tooltip><TooltipTrigger asChild><span className="ec-filko-progress-tooltip" tabIndex={0} aria-label={moduleDone+' of '+moduleLessons.length+' featured lessons completed'}><Progress value={modulePercent} className="ec-filko-progress-track"/></span></TooltipTrigger><TooltipContent side="top">{moduleDone} of {moduleLessons.length} featured lessons completed</TooltipContent></Tooltip></TooltipProvider>
        <strong>{modulePercent}%</strong>
       </div>
      </header>
 
      {batches.length>1&&<form action="/home" method="get" className="ec-filko-batch-switch">
       <label htmlFor="ec-filko-batch">Course</label>
-      <select id="ec-filko-batch" name="batch" defaultValue={batch?.id||''}>
-       {batches.map(item=><option key={item.org_id+':'+item.id} value={item.id}>{item.title}</option>)}
-      </select>
+      <Select name="batch" defaultValue={batch?.id||''}>
+       <SelectTrigger id="ec-filko-batch" aria-label="Choose your course"><SelectValue placeholder="Choose a course"/></SelectTrigger>
+       <SelectContent>{batches.map(item=><SelectItem key={item.org_id+':'+item.id} value={item.id}>{item.title}</SelectItem>)}</SelectContent>
+      </Select>
       <button type="submit">Switch</button>
      </form>}
 
@@ -168,7 +174,7 @@ export function StudentOverviewView({data,query,stats}:{data:StudentData|null;qu
          <strong>{item.title}</strong>
          <span>{timeLabel}</span>
         </div>
-        <span className="ec-filko-event-type"><i/>Class</span>
+        <Badge variant={running?'success':'secondary'} className="ec-filko-event-type"><i/>{running?'Live now':'Class'}</Badge>
        </article>;
       })}
      </section>):<div className="ec-filko-empty-schedule">

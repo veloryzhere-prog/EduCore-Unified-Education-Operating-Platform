@@ -1,6 +1,7 @@
 'use client';
 
 import {usePathname} from 'next/navigation';
+import {Skeleton} from '@/components/ui/skeleton';
 
 const studentRoutePrefixes=[
  '/home','/my-batches','/library','/practice','/tests','/classes','/video-lectures',
@@ -21,9 +22,9 @@ function routeTemplate(pathname:string){
 function PageSkeleton({template}:{template:string}){
  return <section className={'ec-student-route-skeleton-content is-'+template}>
   <header className="ec-student-skeleton-page-head">
-   <span className="ec-student-skeleton-bar" style={{width:116,height:10}}/>
-   <span className="ec-student-skeleton-bar" style={{width:'min(320px,72%)',height:31}}/>
-   <span className="ec-student-skeleton-bar" style={{width:'min(420px,86%)',height:12}}/>
+   <Skeleton className="ec-student-skeleton-bar" style={{width:116,height:10}}/>
+   <Skeleton className="ec-student-skeleton-bar" style={{width:'min(320px,72%)',height:31}}/>
+   <Skeleton className="ec-student-skeleton-bar" style={{width:'min(420px,86%)',height:12}}/>
   </header>
   {template==='courses'&&<>
    <div className="ec-student-skeleton-courses">{[1,2].map(item=><div className="ec-student-skeleton-course" key={item}><span className="ec-student-skeleton-bar cover"/><span className="ec-student-skeleton-bar line"/><span className="ec-student-skeleton-bar line short"/><span className="ec-student-skeleton-bar action"/></div>)}</div>
@@ -69,12 +70,12 @@ export function StudentRouteLoading(){
      <main className="ct" id="main">
       {template==='overview'?<>
        <section className="ec-filko-hero">
-        <div className="ec-filko-hero-copy"><span className="ec-student-skeleton-bar" style={{width:100,height:14}}/><span className="ec-student-skeleton-bar" style={{width:'90%',height:32}}/><span className="ec-student-skeleton-bar" style={{width:'72%',height:32}}/><span className="ec-student-skeleton-button"/></div>
-        <div className="ec-filko-feature-cards">{[1,2,3].map(item=><div className={'ec-filko-feature-card feature-'+item} key={item}><span className="ec-student-skeleton-bar" style={{width:25,height:12}}/><span className="ec-student-skeleton-bar" style={{width:'78%',height:18,marginTop:24}}/><span className="ec-student-skeleton-art"/></div>)}</div>
+        <div className="ec-filko-hero-copy"><Skeleton className="ec-student-skeleton-bar" style={{width:100,height:14}}/><Skeleton className="ec-student-skeleton-bar" style={{width:'90%',height:32}}/><Skeleton className="ec-student-skeleton-bar" style={{width:'72%',height:32}}/><span className="ec-student-skeleton-button"/></div>
+        <div className="ec-filko-feature-cards">{[1,2,3].map(item=><div className={'ec-filko-feature-card feature-'+item} key={item}><Skeleton className="ec-student-skeleton-bar" style={{width:25,height:12}}/><Skeleton className="ec-student-skeleton-bar" style={{width:'78%',height:18,marginTop:24}}/><span className="ec-student-skeleton-art"/></div>)}</div>
        </section>
        <div className="ec-filko-content-grid">
-        <section className="ec-filko-module-column"><div className="ec-filko-module ec-surface"><header className="ec-filko-module-heading"><span className="ec-student-skeleton-bar" style={{width:190,height:25}}/><span className="ec-student-skeleton-bar" style={{width:130,height:12}}/></header><div className="ec-filko-lesson-list">{[1,2,3,4].map(item=><div className="ec-student-skeleton-row" key={item}><i/><span><b/><small/></span></div>)}</div></div></section>
-        <aside className="ec-filko-schedule-column"><div className="ec-filko-scheduled"><span className="ec-student-skeleton-bar" style={{width:120,height:24}}/><span className="ec-student-skeleton-bar" style={{width:'85%',height:70}}/><span className="ec-student-skeleton-bar" style={{width:'85%',height:70}}/></div></aside>
+        <section className="ec-filko-module-column"><div className="ec-filko-module ec-surface"><header className="ec-filko-module-heading"><Skeleton className="ec-student-skeleton-bar" style={{width:190,height:25}}/><Skeleton className="ec-student-skeleton-bar" style={{width:130,height:12}}/></header><div className="ec-filko-lesson-list">{[1,2,3,4].map(item=><div className="ec-student-skeleton-row" key={item}><i/><span><b/><small/></span></div>)}</div></div></section>
+        <aside className="ec-filko-schedule-column"><div className="ec-filko-scheduled"><Skeleton className="ec-student-skeleton-bar" style={{width:120,height:24}}/><Skeleton className="ec-student-skeleton-bar" style={{width:'85%',height:70}}/><Skeleton className="ec-student-skeleton-bar" style={{width:'85%',height:70}}/></div></aside>
        </div>
       </>:<PageSkeleton template={template}/>}
      </main>
