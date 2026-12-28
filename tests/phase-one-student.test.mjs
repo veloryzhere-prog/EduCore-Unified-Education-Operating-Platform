@@ -7,7 +7,7 @@ test('Student home is rebuilt with the Campusly portal composition',()=>{
  const home=read('src/components/study/student-home.tsx');
  const shell=read('src/components/study/studio.tsx');
  const css=read('src/app/campusly-student.css');
- for(const marker of ['ec-campusly-page','ec-cp-agenda','ec-cp-mini-cal','ec-cp-course-table','ec-cp-task-list','ec-cp-announcements']){
+ for(const marker of ['ec-cp-dashboard','ec-cp-agenda','ec-cp-mini-cal','ec-cp-course-table','ec-cp-task-list','ec-cp-announcements']){
   assert.ok(home.includes(marker),'missing student dashboard section '+marker);
  }
  assert.ok(shell.includes('ec-campusly'));
