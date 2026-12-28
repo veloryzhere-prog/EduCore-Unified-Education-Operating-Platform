@@ -264,7 +264,7 @@ test('Flashcards uses accessible active recall and saves learned state locally',
  await expect(page.locator('.ec-p2-flashcard-workspace')).toBeVisible();
  await expect(page.locator('.ec-p2-revision-tools[data-p2-ready="true"]')).toBeVisible();
  const practiceNav=page.locator('.sb .nav a[aria-current="page"]');
- await expect(practiceNav).toContainText('Practice');
+ await expect(practiceNav).toContainText('Flashcards');
  const card=page.locator('.ec-p2-flashcard');
  await expect(card).toHaveAttribute('aria-expanded','false');
  await page.getByRole('button',{name:'Reveal answer'}).click();
