@@ -74,3 +74,40 @@ test('Student dashboard stacks the Filko modules and schedule cleanly on mobile'
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
  await page.screenshot({path:testInfo.outputPath('filko-student-dashboard-mobile.png')});
 });
+
+
+test('My Courses uses its own enrolment workspace rather than a copied dashboard',async({page},testInfo)=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/qa/student-courses');
+ const shell=page.locator('.ec-campusly[data-student-reference="true"]:not(.ec-student-route-skeleton)');
+ await expect(shell).toBeVisible();
+ await expect(page.getByRole('heading',{name:'My courses'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Continue learning'})).toBeVisible();
+ const cards=page.locator('.ec-filko-course-card');
+ await expect(cards).toHaveCount(2);
+ await expect(cards.nth(0).getByRole('heading',{name:'JEE Target 2027'})).toBeVisible();
+ await expect(cards.nth(0)).toContainText('Physics · Laws of Motion');
+ await expect(cards.nth(0).locator('.ec-filko-course-primary')).toHaveAttribute('href',/org=qa-institute.*batch=qa-jee-2027/);
+ await expect(cards.nth(1)).toContainText('Foundation Mathematics');
+ const desktop=await page.locator('.ec-filko-course-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns);
+ expect(desktop.split(' ').length).toBe(2);
+ await page.screenshot({path:testInfo.outputPath('filko-student-courses-desktop.png'),fullPage:true});
+});
+
+test('My Courses cards fit mobile and the bottom dock does not cover the workspace',async({page},testInfo)=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/student-courses');
+ await expect(page.locator('.ec-filko-course-card')).toHaveCount(2);
+ const metrics=await page.evaluate(()=>{
+  const content=document.querySelector('.main .ct') as HTMLElement|null;
+  const dock=document.querySelector('.ec-cp-mobile-links')?.getBoundingClientRect();
+  const contentRect=content?.getBoundingClientRect();
+  const cards=[...document.querySelectorAll('.ec-filko-course-card')].map(el=>el.getBoundingClientRect());
+  return {contentBottom:contentRect?.bottom||0,dockTop:dock?.top||0,scrollHeight:content?.scrollHeight||0,clientHeight:content?.clientHeight||0,cardWidth:cards[0]?.width||0,cardCount:cards.length};
+ });
+ expect(metrics.contentBottom).toBeLessThanOrEqual(metrics.dockTop+1);
+ expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
+ expect(metrics.cardCount).toBe(2);
+ expect(metrics.cardWidth).toBeGreaterThan(300);
+ await page.screenshot({path:testInfo.outputPath('filko-student-courses-mobile.png')});
+});
