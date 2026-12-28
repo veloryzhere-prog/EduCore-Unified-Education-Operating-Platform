@@ -55,9 +55,9 @@ export type StudentNavigationGroupId=typeof studentNavigationGroups[number]['id'
 
 const aliases:Record<string,StudentNavigationId>={
  home:'home',dashboard:'home',student:'home',
- learning:'learning','my-batches':'courses',courses:'catalogue',study:'study',lecture:'study','video-lectures':'study',
+ learning:'learning','my-batches':'courses',courses:'catalogue',study:'study',lecture:'study',lectures:'study','video-lectures':'study',whiteboard:'study',
  classes:'classes',schedule:'classes',live:'classes',calendar:'calendar',
- library:'library',resources:'library',notes:'notes','my-notes':'notes',books:'books',downloads:'downloads',bookmarks:'bookmarks',
+ library:'library',resources:'library',notes:'library','my-notes':'notes',books:'books',downloads:'downloads',bookmarks:'bookmarks',
  practice:'practice','question-bank':'questionBank','mock-tests':'tests',tests:'tests',assessments:'assignments','test-history':'testHistory','test-pass':'tests',
  dpp:'practice',py:'practice',pyqs:'practice',flashcards:'flashcards',revision:'revision',mistakes:'practice','saved-questions':'practice','formula-sheets':'practice',ncert:'practice',
  ask:'ask',doubts:'doubts',discussions:'community',community:'community',ai:'assistant',assistant:'assistant',announcements:'announcements',events:'events',mentorship:'mentorship',support:'help',help:'help',
