@@ -13,6 +13,7 @@ test('personal notebook sync is authenticated, account-scoped and falls back saf
  assert.ok(loader.startsWith("import 'server-only'")&&loader.includes("from('ec_personal_notes')")&&loader.includes(".eq('user_id',user.id)"));
  assert.ok(actions.includes('await supabase.auth.getUser()')&&actions.includes("from('ec_personal_notes').upsert"));
  assert.ok(actions.includes("from('ec_personal_notes').delete()")&&actions.includes(".eq('user_id',user.id)"));
+ assert.ok(actions.includes('return {ok:!error};'),'deleting a not-yet-synced local note is idempotent');
  assert.ok(actions.includes('input.length>200')&&actions.includes('note.body.length<=30000'));
  assert.ok(sql.includes('enable row level security')&&sql.includes('revoke all on public.ec_personal_notes from public,anon,authenticated'));
  assert.ok(sql.includes('using(user_id=(select auth.uid()))')&&sql.includes('with check(user_id=(select auth.uid()))'));
