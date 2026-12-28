@@ -146,7 +146,9 @@ test('Phase 2: published examinations have details, instructions, attempts and r
  assert.ok(actions.includes("rpc('ec_answer_exam'"));
  assert.ok(actions.includes("rpc('ec_submit_exam'"));
  assert.ok(result.includes("rpc('ec_exam_result'"));
- assert.ok(history.includes("redirect('/tests?status=Attempted')"));
+ assert.ok(history.includes("from('ec_exam_attempts')")&&history.includes(".eq('user_id',user.id)"));
+ const historyView=read('src/components/study/student-test-history.tsx');
+ assert.ok(historyView.includes('Review result')&&historyView.includes('No exam attempts yet'));
 });
 
 test('Phase 2: assessment history, badges and exam review avoid fake synced claims',()=>{
