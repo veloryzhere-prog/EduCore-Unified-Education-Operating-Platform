@@ -298,6 +298,6 @@ test('Formula Sheets filters the original subject reference collection',async({p
  await expect(page.getByText('Original EduCore formula summaries',{exact:false})).toBeVisible();
  await page.getByRole('button',{name:'Physics'}).click();
  await expect(page.locator('.ec-p2-formula-sheet')).toHaveCount(3);
- await expect(page.locator('.ec-p2-formula-sheet').first()).toContainText('Physics / QUICK REFERENCE');
+ await expect(page.locator('.ec-p2-formula-sheet').first()).toContainText('PHYSICS / QUICK REFERENCE');
  await page.screenshot({path:testInfo.outputPath('p2-formula-sheets-desktop.png'),fullPage:true});
 });
