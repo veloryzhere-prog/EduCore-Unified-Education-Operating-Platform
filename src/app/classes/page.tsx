@@ -22,7 +22,7 @@ function classStatus(item:{published:boolean;starts_at:string;ends_at:string},no
 }
 export default async function Classes({searchParams}:{searchParams:Promise<{org?:string;batch?:string;notice?:string}>}){
  const q=await searchParams;
- const {supabase:s,org,admin,manage,batches,batch}=await academicContext(q);
+ const {supabase:s,org,manage,batches,batch}=await academicContext(q);
  let sessions=s.from('ec_class_sessions').select('*').eq('org_id',org.id).order('starts_at').limit(200);
  if(batch)sessions=sessions.eq('batch_id',batch.id);
  if(!manage)sessions=sessions.eq('published',true);
