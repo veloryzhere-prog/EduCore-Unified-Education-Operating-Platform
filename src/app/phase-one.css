@@ -377,3 +377,51 @@
 .p1-tertiary,.p1-secondary,.p1-primary{box-sizing:border-box}
 @media(max-width:920px){.p1-detail-grid{grid-template-columns:1fr}.p1-detail-aside{position:static;max-width:none}.p1-course-apply{order:-1}}
 @media(max-width:600px){.p1-detail-panel{padding:18px}.p1-batch-facts{grid-template-columns:1fr;gap:13px}.p1-batch-facts>div{grid-template-columns:1fr}.p1-detail-tabs{gap:17px}.p1-programme-hero,.p1-batch-hero{padding:22px}.p1-detail-aside{padding:19px}}
+
+/* Student course workspace — the course outline is the primary content, not another dashboard grid. */
+.p1-learning-workspace{display:grid;gap:19px;max-width:1320px;margin:0 auto}
+.p1-learning-workspace .academy-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.p1-learning-workspace .academy-metrics>div{position:relative;min-height:108px;padding:17px 18px;border:1px solid #E3E4D9;border-radius:12px;background:#FFFEFA}
+.p1-learning-workspace .academy-metrics>div:nth-child(1){border-top:3px solid #8BAE91}
+.p1-learning-workspace .academy-metrics>div:nth-child(2){border-top:3px solid #E0BF65}
+.p1-learning-workspace .academy-metrics>div:nth-child(3){border-top:3px solid #AAA2C5}
+.p1-learning-workspace .academy-metrics span{color:#798379;font-size:10px;font-weight:720}
+.p1-learning-workspace .academy-metrics strong{display:block;margin-top:9px;color:#2B392E;font-size:29px;font-weight:790;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.p1-learning-workspace .academy-metrics small{display:block;margin-top:7px;color:#8A9288;font-size:9px}
+.p1-learning-workspace>.notice{margin:0;padding:12px 14px;border:1px solid #E7DEBE;border-radius:9px;background:#FBF6E8;color:#786331;font-size:11px}
+.p1-learning-workspace>.panel{margin:0;padding:19px 21px;border:1px solid #E3E4D9;border-radius:13px;background:#FFFEFA}
+.p1-learning-workspace>.panel>h2{margin:0 0 10px;color:#2D3B30;font-size:17px;font-weight:770;letter-spacing:-.03em}
+.p1-learning-workspace .course-list{display:grid}
+.p1-learning-workspace .course-list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #ECEDE5}
+.p1-learning-workspace .course-list a{color:#315B45;font-size:11px;font-weight:760}
+.p1-learning-workspace .course-list a:hover{text-decoration:underline}
+.p1-learning-workspace .course-list span{padding:5px 8px;border-radius:999px;background:#EAF0E7;color:#5B745A;font-size:8px;font-weight:780}
+.p1-selected-course-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:23px 24px;border:1px solid #DBE4D8;border-radius:14px;background:#E9F0E6}
+.p1-selected-course-heading>div>span{color:#758675;font-size:9px;font-weight:850;letter-spacing:.14em}
+.p1-selected-course-heading h2{margin:8px 0 5px;color:#283A2D;font-size:clamp(23px,2.6vw,32px);font-weight:790;line-height:1.1;letter-spacing:-.045em}
+.p1-selected-course-heading p{margin:0;color:#6F7D70;font-size:10px;line-height:1.6}
+.p1-selected-course-heading>a{display:inline-flex;align-items:center;gap:7px;flex:none;color:#315B45;font-size:10px;font-weight:760}
+.p1-learning-actions{display:flex;flex-wrap:wrap;gap:8px}
+.p1-learning-actions a{display:inline-flex;align-items:center;min-height:37px;padding:8px 11px;border:1px solid #E0E4D9;border-radius:8px;background:#FFFEFA;color:#4A634E;font-size:10px;font-weight:700;text-decoration:none}
+.p1-learning-actions a:hover{border-color:#B8CBB9;background:#F0F4EE}
+.p1-learning-workspace .academy-chapter{overflow:hidden;border:1px solid #E1E3D8;border-radius:12px;background:#FFFEFA}
+.p1-learning-workspace .academy-chapter>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:15px 18px;list-style:none;cursor:pointer}
+.p1-learning-workspace .academy-chapter>summary::-webkit-details-marker{display:none}
+.p1-learning-workspace .academy-chapter>summary strong{color:#2D3B30;font-size:13px;font-weight:760}
+.p1-learning-workspace .academy-chapter>summary small{display:block;margin-top:4px;color:#889187;font-size:9px}
+.p1-learning-workspace .academy-chapter[open]>summary{border-bottom:1px solid #ECEDE5;background:#FBFAF4}
+.p1-learning-workspace .academy-chapter>summary svg{color:#7F8A7F;transition:transform .16s ease}
+.p1-learning-workspace .academy-chapter[open]>summary svg{transform:rotate(180deg)}
+.p1-learning-workspace .academy-chapter-content{display:grid;gap:12px;padding:16px}
+.p1-learning-workspace .academy-chapter-content>.panel{margin:0;padding:17px;border:1px solid #E9E9E0;border-radius:10px;background:#FBFBF6}
+.p1-learning-workspace .academy-chapter-content .panel h4{margin:0 0 6px;color:#304035;font-size:13px;font-weight:760}
+.p1-learning-workspace .academy-chapter-content .panel .small{color:#818B81;font-size:9px}
+.p1-learning-workspace .academy-chapter-content .panel p{color:#68776B;font-size:11px;line-height:1.75}
+.p1-learning-workspace .academy-chapter-content .fields{display:grid;gap:10px;padding:15px;border:1px solid #E5E7DC;border-radius:10px;background:#FAFAF5}
+.p1-learning-workspace .academy-chapter-content .fields label{display:grid;gap:6px;color:#536253;font-size:10px;font-weight:700}
+.p1-learning-workspace .academy-chapter-content .fields :is(input,select,textarea){min-height:39px;padding:9px 10px;border:1px solid #DCE2D9;border-radius:7px;background:white;color:#344237;font-size:11px}
+.p1-learning-workspace .academy-chapter-content .fields textarea{min-height:110px}
+.p1-learning-workspace .academy-chapter-content .button{min-height:37px;padding:8px 11px;border-radius:8px;background:#315B45;color:#fff;font-size:10px}
+.p1-learning-workspace .academy-chapter-content .button.secondary{border:1px solid #DBE4D9;background:#FFFEFA;color:#315B45}
+@media(max-width:760px){.p1-learning-workspace .academy-metrics{grid-template-columns:1fr 1fr}.p1-selected-course-heading{align-items:flex-start;flex-direction:column}.p1-learning-actions{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.p1-learning-workspace .academy-metrics{grid-template-columns:1fr}.p1-learning-workspace .course-list>div{grid-template-columns:1fr}.p1-learning-actions{grid-template-columns:1fr}}
