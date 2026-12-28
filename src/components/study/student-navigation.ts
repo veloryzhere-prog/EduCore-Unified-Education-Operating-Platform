@@ -18,7 +18,7 @@ export type StudentNavigationId=typeof studentNavigationItems[number]['id'];
 const aliases:Record<string,StudentNavigationId>={
  home:'home',dashboard:'home',student:'home',
  'my-batches':'courses',courses:'courses',learning:'courses',
- library:'library',resources:'library',notes:'library','my-notes':'library',books:'library',downloads:'library',bookmarks:'library',pyqs:'library',flashcards:'library','formula-sheets':'library',ncert:'library',
+ library:'library',resources:'library',notes:'library','my-notes':'library',books:'library',downloads:'library',bookmarks:'library',pyqs:'library',flashcards:'practice','formula-sheets':'practice',ncert:'library',
  practice:'practice',study:'practice','mock-tests':'practice',dpp:'practice',mistakes:'practice',revision:'practice','saved-questions':'practice','question-bank':'practice',whiteboard:'practice',doubts:'practice',discussions:'practice',community:'practice',assistant:'practice',ai:'practice',
  tests:'tests',assessments:'tests','test-history':'tests','test-pass':'tests',
  classes:'schedule',calendar:'schedule',live:'schedule',
