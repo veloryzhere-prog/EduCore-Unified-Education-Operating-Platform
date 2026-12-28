@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 test('Student dashboard follows the Filko reference layout with live EduCore content on desktop',async({page},testInfo)=>{
  await page.setViewportSize({width:1440,height:1000});
@@ -404,4 +405,24 @@ test('My Doubts offers direct create and personal question links in each course'
  await expect(card.locator('a').nth(0)).toHaveAttribute('href',/mine=1$/);
  await expect(card.locator('a').nth(1)).toHaveAttribute('href',/mine=1&compose=1#new-thread$/);
  await page.screenshot({path:testInfo.outputPath('p3-my-doubts-actions.png'),fullPage:true});
+});
+
+
+test('P3 and P4 student workspaces pass serious WCAG accessibility checks on desktop and mobile',async({page})=>{
+ const routes=[
+  ['/qa/ask','Ask, share and stay connected.'],
+  ['/qa/community','Learn together, course by course.'],
+  ['/qa/doubts','Questions, followed through.'],
+  ['/qa/more','Your learning, progress and account.']
+ ] as const;
+ for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
+  await page.setViewportSize(viewport);
+  for(const [route,heading] of routes){
+   await page.goto(route);
+   await expect(page.getByRole('heading',{name:heading})).toBeVisible();
+   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+   const serious=result.violations.filter(item=>item.impact==='critical'||item.impact==='serious');
+   expect(serious,route+' at '+viewport.width+'px: '+JSON.stringify(serious.map(item=>({id:item.id,description:item.description,nodes:item.nodes.map(node=>node.target)})))).toEqual([]);
+  }
+ }
 });
