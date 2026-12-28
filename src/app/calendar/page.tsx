@@ -3,13 +3,13 @@ import {ArrowRight,CalendarDays,ClipboardCheck,FileText} from 'lucide-react';
 import Link from 'next/link';
 import {academicContext} from '@/lib/academic/context';
 import {AcademicCalendar} from '@/components/academic/calendar';
-import {StudyFrame} from '@/components/study/studio';
+import {WorkspaceFrame} from '@/components/academic/workspace-frame';
 export const dynamic='force-dynamic';
 export default async function CalendarPage({searchParams}:{searchParams:Promise<{org?:string;batch?:string}>}){
  const q=await searchParams;
  if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1'&&!q.org&&!q.batch)redirect('/events');
- const {supabase,org,batches,batch}=await academicContext(q);
- if(!batch)return <StudyFrame active="calendar"><div className="ec-campusly-page"><header className="ph"><div><div className="crumb">STUDY <span aria-hidden="true">/</span> CALENDAR</div><h1>Academic calendar</h1><p>Choose an authorised course to see its published classes, examinations and deadlines.</p></div></header><section className="card ec-cp-empty"><strong>No authorised course selected.</strong><p>Your academic calendar is connected to your active course enrolments.</p><Link className="btn pri" href="/my-batches">View my courses <ArrowRight className="i"/></Link></section></div></StudyFrame>;
+ const {supabase,org,admin,manage,batches,batch,home,name}=await academicContext(q);
+ if(!batch)return <WorkspaceFrame name={name} org={org.id} batches={batches} active="/calendar" title="Academic calendar" description="Choose an authorised course to view its published timetable." home={home} staff={manage} admin={admin}><div className="ec-campusly-page"><header className="ph"><div><div className="crumb">STUDY <span aria-hidden="true">/</span> CALENDAR</div><h1>Academic calendar</h1><p>Choose an authorised course to see its published classes, examinations and deadlines.</p></div></header><section className="card ec-cp-empty"><strong>No authorised course selected.</strong><p>Your academic calendar is connected to your active course enrolments.</p><Link className="btn pri" href="/my-batches">View my courses <ArrowRight className="i"/></Link></section></div></WorkspaceFrame>;
  const [exams,assignments,classes]=await Promise.all([
   supabase.from('ec_exams').select('id,title,opens_at,closes_at').eq('org_id',org.id).eq('batch_id',batch.id).eq('published',true).limit(200),
   supabase.from('ec_assignments').select('id,title,due_at').eq('org_id',org.id).eq('batch_id',batch.id).eq('published',true).limit(200),
@@ -21,7 +21,7 @@ export default async function CalendarPage({searchParams}:{searchParams:Promise<
   ...(exams.data||[]).map(item=>({id:'exam-'+item.id,title:'Exam · '+item.title,start:item.opens_at,end:item.closes_at})),
   ...(assignments.data||[]).map(item=>({id:'assignment-'+item.id,title:'Due · '+item.title,start:item.due_at}))
  ].sort((a,b)=>a.start.localeCompare(b.start));
- return <StudyFrame active="calendar"><div className="ec-campusly-page">
+ return <WorkspaceFrame name={name} org={org.id} batch={batch.id} batches={batches} active="/calendar" title="Academic calendar" description="Published classes, examination dates and assignment deadlines." staff={manage} admin={admin} home={home}><div className="ec-campusly-page">
   <header className="ph"><div><div className="crumb">STUDY <span aria-hidden="true">/</span> CALENDAR</div><h1>Academic calendar</h1><p>{batch.title} · Published classes, exams and assignment deadlines.</p></div>
    <form action="/calendar" method="get" className="ec-cp-batch-select"><input type="hidden" name="org" value={org.id}/><label htmlFor="calendar-batch">Course</label><select id="calendar-batch" name="batch" defaultValue={batch.id}>{batches.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><button type="submit" className="btn">Switch</button></form>
   </header>
@@ -31,5 +31,5 @@ export default async function CalendarPage({searchParams}:{searchParams:Promise<
    <article className="card kpi"><span className="l"><FileText className="i"/> Assignment deadlines</span><span className="v">{assignments.data?.length||0}</span><span className="d ec-cp-stat-note">Published coursework</span></article>
   </section>
   <AcademicCalendar events={events}/>
- </div></StudyFrame>;
+ </div></WorkspaceFrame>;
 }
