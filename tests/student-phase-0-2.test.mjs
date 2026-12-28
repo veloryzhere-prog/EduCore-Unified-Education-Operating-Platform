@@ -90,7 +90,7 @@ test('Phase 1: class schedule and academic calendar use real enrolled records an
  assert.ok(widget.includes('listWeek'));
  assert.ok(widget.includes('dateClick'));
  assert.ok(page.includes('month?:string'));
- assert.ok(page.includes('initialDate={/^\\d{4}-\\d{2}$/.test(q.month||\'\')?q.month+\'-01\':undefined}'));
+ assert.ok(page.includes('initialDate={/^\d{4}-\d{2}$/.test(q.month||\'\')?q.month+\'-01\':undefined}'));
  assert.ok(widget.includes("timeZone=\"Asia/Kolkata\""));
 });
 
