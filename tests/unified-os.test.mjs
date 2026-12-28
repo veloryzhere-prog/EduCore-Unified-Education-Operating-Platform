@@ -38,9 +38,12 @@ test('academic pages share server authorization; legacy aliases and auth continu
  for(const route of ['learning','classes','assessments','discussions','calendar','whiteboard']){
   const p=readFileSync('src/app/'+route+'/page.tsx','utf8');assert.match(p,/await academicContext\(q\)/);assert.match(p,/WorkspaceFrame/);
  }
- for(const route of ['home','study']){
-  const p=readFileSync('src/app/'+route+'/page.tsx','utf8');assert.match(p,/StudentHome/);assert.doesNotMatch(p,/redirect\(/);
- }
+ const home=readFileSync('src/app/home/page.tsx','utf8');
+ const study=readFileSync('src/app/study/page.tsx','utf8');
+ assert.match(home,/StudentHome/);
+ assert.match(study,/StudentPlanner/);
+ assert.doesNotMatch(home,/redirect\(/);
+ assert.doesNotMatch(study,/redirect\(/);
  for(const route of ['student','workspaces','institution-workspaces']){
   const p=readFileSync('src/app/'+route+'/page.tsx','utf8');assert.match(p,/redirect\('\/home'/);
  }
