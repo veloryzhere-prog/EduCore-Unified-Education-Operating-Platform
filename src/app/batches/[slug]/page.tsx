@@ -25,7 +25,7 @@ export default async function Batch({params,searchParams}:{params:Promise<{slug:
   const enrolled=user?await s.from('ec_enrollments').select('batch_id').eq('user_id',user.id).eq('org_id',b.org_id).eq('batch_id',b.batch_id).eq('status','active').lte('starts_at',now).or('ends_at.is.null,ends_at.gt.'+now).maybeSingle():null;
   const category=categories.find(c=>c.id===b.category)?.label||'EduCore';
   return <BoltShell>
-    <div className="min-h-screen bg-[#f8f8fa] text-[#24242a]">
+    <div className="p1-public-page p1-detail-page p1-batch-detail">
       <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-8">
         <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-[#666674]"><Link href="/" className="hover:underline">Home</Link><span aria-hidden="true">/</span><Link href="/batches" className="hover:underline">Batches</Link><span aria-hidden="true">/</span><span aria-current="page">{b.title}</span></nav>
         <Link href="/batches" className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-[#5142c7]"><ArrowLeft size={16}/> All batches</Link>
