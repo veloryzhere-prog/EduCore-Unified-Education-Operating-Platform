@@ -12,24 +12,35 @@ function countPages(dir){
  }
  return total;
 }
-test('EduCore V2 is the active design layer loaded after legacy route CSS',()=>{
+test('Campusly student portal CSS is loaded after the previous shared UI layers',()=>{
  const layout=read('src/app/layout.tsx');
- assert.ok(layout.includes("import './educore-v2.css';"));
- assert.ok(layout.trim().lastIndexOf("import './educore-v2.css';")>layout.trim().lastIndexOf("import './loading.css';"));
- assert.ok(!layout.includes("import './phase-one.css';"));
- assert.ok(!layout.includes("import './platform-design-system.css';"));
+ assert.ok(layout.includes("import './campusly-student.css';"));
+ assert.ok(layout.indexOf("campusly-student.css")>layout.indexOf("educore-v2.css"));
+ assert.ok(layout.indexOf("campusly-student.css")>layout.indexOf("reference-recreation.css"));
+ assert.ok(layout.includes("import './landing-page.css';"));
 });
-test('EduCore V2 defines a complete semantic visual language and accessibility behaviours',()=>{
- const css=read('src/app/educore-v2.css');
- for(const token of ['--ev-canvas:','--ev-paper:','--ev-ink:','--ev-ember:','--ev-violet:','--ev-sage:','--ev-radius:','--ev-ease:'])assert.ok(css.includes(token),'missing token '+token);
- for(const surface of ['.ec-v2-shell','.ec-v2-sidebar','.ec-v2-topbar','.ec-v2-dashboard-grid','.ec-v2-catalog-grid','.ec-v2-detail-layout','.ec-v2-reader-paper'])assert.ok(css.includes(surface),'missing V2 surface '+surface);
+test('Campusly design tokens, layout and interactive components are scoped to the student portal',()=>{
+ const css=read('src/app/campusly-student.css');
+ for(const token of ['--accent:#3f7258','--bg:#f5f3ed','--surface:#fffefa','--ink:#242c26','--c1:#3f7258'])assert.ok(css.includes(token),'missing token '+token);
+ for(const selector of ['.ec-campusly .app','.ec-campusly .sb','.ec-campusly .tb','.ec-campusly .ct','.ec-campusly .card','.ec-campusly .kpi','.ec-campusly .ec-cp-agenda','.ec-campusly .ec-cp-mini-cal','.ec-campusly .ec-v2-assessment-grid','.ec-campusly .ec-v2-profile-page','.ec-campusly .ed-library-page']){
+  assert.ok(css.includes(selector),'missing Campusly surface '+selector);
+ }
  assert.ok(css.includes(':focus-visible'));
  assert.ok(css.includes('prefers-reduced-motion'));
+ assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,'CSS blocks balance');
+ assert.ok(!css.includes('body > *'),'student portal styles stay scoped');
 });
-test('The V2 UI covers the current App Router inventory without a global hide rule',()=>{
+test('The platform route inventory remains intact and no global blank-screen rule is active',()=>{
  const routes=countPages(new URL('../src/app',import.meta.url).pathname);
- assert.ok(routes>=150,'expected the existing platform route inventory, found '+routes);
- const css=read('src/app/educore-v2.css');
- assert.ok(!css.includes('body > *'));
+ assert.ok(routes>=150,'expected the existing route inventory, found '+routes);
+ const css=read('src/app/campusly-student.css');
  assert.ok(!css.includes('display:none!important'));
+ assert.ok(!css.includes('body > *'));
+});
+test('the adapted Campusly source includes its MIT licence notice',()=>{
+ const license=read('licenses/Campusly-MIT.txt');
+ const docs=read('docs/DESIGN-SOURCES.md');
+ assert.ok(license.includes('MIT License'));
+ assert.ok(docs.includes('Campusly'));
+ assert.ok(docs.includes('mmrahmanbappi'));
 });
