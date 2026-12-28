@@ -8,7 +8,7 @@ test('P2 Practice Center is a dedicated route with explicit sample/local data bo
  const hub=read('src/components/study/student-practice-hub.tsx');
  const local=read('src/lib/academic-local.ts');
  const qa=read('src/app/qa/practice/page.tsx');
- assert.ok(route.includes('StudentPracticeHub')&&route.includes("active='practice'"));
+ assert.ok(route.includes('StudentPracticeHub')&&route.includes('active="practice"'));
  for(const href of ['/question-bank','/dpp','/pyqs','/flashcards','/mistakes','/saved-questions','/formula-sheets','/revision','/ncert','/tests'])assert.ok(hub.includes(href),'missing P2 destination '+href);
  assert.ok(hub.includes('practiceHistory()')&&hub.includes('savedQuestions()')&&hub.includes('mistakes()'));
  assert.ok(local.includes('writeLocal(keys.practice')&&local.includes('writeLocal(keys.saved'));
@@ -64,7 +64,7 @@ test('P2 Test History is based on the signed-in account and only displays record
 test('P2 live CBT review marks persist per attempt while answers remain server-saved',()=>{
  const cbt=read('src/components/academic/cbt.tsx');
  const actions=read('src/app/tests/actions.ts');
- assert.ok(cbt.includes("educore:exam-ui:v1:"+"attempt"));
+ assert.ok(cbt.includes("educore:exam-ui:v1:")&&cbt.includes('+attempt'));
  assert.ok(cbt.includes('readLocal<')&&cbt.includes('writeLocal(reviewStateKey'));
  assert.ok(cbt.includes('validIds.has(id)'));
  assert.ok(cbt.includes('This choice is not saved yet'));
