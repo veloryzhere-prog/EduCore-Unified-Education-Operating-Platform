@@ -20,24 +20,29 @@ as $$
 declare
  v_user uuid:=auth.uid();
  v_now timestamptz:=clock_timestamp();
- v_requests integer;
+ v_day timestamptz:=date_trunc('day',v_now);
+ v_minute timestamptz:=date_trunc('minute',v_now);
+ v_daily integer;
+ v_minutely integer;
 begin
  if v_user is null then return false; end if;
- delete from public.ec_ai_study_usage where window_start<v_now-interval '2 days';
+ -- Serialize one account's quota decision so parallel requests cannot pass together.
+ perform pg_advisory_xact_lock(hashtextextended(v_user::text,0));
+ delete from public.ec_ai_study_usage
+  where user_id=v_user and window_start<v_now-interval '2 days';
+ select requests into v_daily from public.ec_ai_study_usage
+  where user_id=v_user and bucket='day' and window_start=v_day;
+ select requests into v_minutely from public.ec_ai_study_usage
+  where user_id=v_user and bucket='minute' and window_start=v_minute;
+ if coalesce(v_daily,0)>=60 or coalesce(v_minutely,0)>=4 then return false; end if;
  insert into public.ec_ai_study_usage(user_id,bucket,window_start,requests)
- values(v_user,'day',date_trunc('day',v_now),1)
+ values(v_user,'day',v_day,1)
  on conflict(user_id,bucket,window_start) do update
- set requests=public.ec_ai_study_usage.requests+1
- where public.ec_ai_study_usage.requests<60
- returning requests into v_requests;
- if v_requests is null then return false; end if;
+ set requests=public.ec_ai_study_usage.requests+1;
  insert into public.ec_ai_study_usage(user_id,bucket,window_start,requests)
- values(v_user,'minute',date_trunc('minute',v_now),1)
+ values(v_user,'minute',v_minute,1)
  on conflict(user_id,bucket,window_start) do update
- set requests=public.ec_ai_study_usage.requests+1
- where public.ec_ai_study_usage.requests<4
- returning requests into v_requests;
- if v_requests is null then return false; end if;
+ set requests=public.ec_ai_study_usage.requests+1;
  return true;
 end;
 $$;
