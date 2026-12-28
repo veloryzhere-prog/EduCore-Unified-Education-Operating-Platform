@@ -111,3 +111,48 @@ test('My Courses cards fit mobile and the bottom dock does not cover the workspa
  expect(metrics.cardWidth).toBeGreaterThan(300);
  await page.screenshot({path:testInfo.outputPath('filko-student-courses-mobile.png')});
 });
+
+
+test('Digital Library renders the photographed bookshelf and honest sample-content boundary',async({page},testInfo)=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/qa/student-library');
+ const shell=page.locator('.ec-campusly[data-student-reference="true"]:not(.ec-student-route-skeleton)');
+ await expect(shell).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Digital Library'})).toBeVisible();
+ await expect(page.getByText('These are EduCore original study modules and sample lessons for preview.',{exact:false})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'What would you like to study?'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Explore your books'})).toBeVisible();
+ const books=page.locator('.ec-pw-library-book');
+ await expect(books).toHaveCount(5);
+ const cover=books.first().locator('.ec-pw-library-book-cover');
+ await expect(cover).toContainText('EDUCORE SAMPLE MODULE');
+ const coverStyle=await cover.evaluate(el=>(el as HTMLElement).style.backgroundImage);
+ expect(coverStyle).toContain('images.unsplash.com');
+ await page.screenshot({path:testInfo.outputPath('filko-student-library-desktop.png'),fullPage:true});
+ const search=page.getByRole('searchbox',{name:'Search library resources'});
+ await search.fill('Physics');
+ await page.getByRole('button',{name:'Search'}).click();
+ await expect(page).toHaveURL(/q=Physics/);
+ await expect(page.locator('.ec-pw-library-book')).toHaveCount(1);
+ await expect(page.locator('.ec-pw-library-book-info')).toContainText('Physics');
+ await expect(page.getByText('Sample collection')).toBeVisible();
+});
+
+test('Digital Library filters and book cards fit the mobile student workspace',async({page},testInfo)=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/student-library');
+ await expect(page.getByRole('heading',{name:'Digital Library'})).toBeVisible();
+ await expect(page.locator('.ec-pw-library-book')).toHaveCount(5);
+ const metrics=await page.evaluate(()=>{
+  const content=document.querySelector('.main .ct') as HTMLElement|null;
+  const dock=document.querySelector('.ec-cp-mobile-links')?.getBoundingClientRect();
+  const contentRect=content?.getBoundingClientRect();
+  const firstBook=document.querySelector('.ec-pw-library-book')?.getBoundingClientRect();
+  return {scrollWidth:document.documentElement.scrollWidth,viewport:window.innerWidth,contentBottom:contentRect?.bottom||0,dockTop:dock?.top||0,scrollHeight:content?.scrollHeight||0,clientHeight:content?.clientHeight||0,bookWidth:firstBook?.width||0};
+ });
+ expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.viewport+1);
+ expect(metrics.contentBottom).toBeLessThanOrEqual(metrics.dockTop+1);
+ expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
+ expect(metrics.bookWidth).toBeGreaterThan(130);
+ await page.screenshot({path:testInfo.outputPath('filko-student-library-mobile.png')});
+});
