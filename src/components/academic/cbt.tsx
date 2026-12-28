@@ -5,6 +5,7 @@ import {Bookmark,Bell} from 'lucide-react';
 import {MathText} from './lesson-content';
 import {saveResponse,submitTest} from '@/app/tests/actions';
 import {ActionButton} from './action-button';
+import {readLocal,writeLocal} from '@/lib/student-local';
 export type CbtQuestion={id:string;prompt:string;options:string[];points:number};
 type PaletteFilter='all'|'review'|'unanswered';
 export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negative}:{exam:string;attempt:string;title:string;questions:CbtQuestion[];initialAnswers:Record<string,number>;deadline:string;negative:number}){
@@ -13,6 +14,8 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
  const [choice,setChoice]=useState<number|null>(initialAnswers[questions[0]?.id]??null);
  const [review,setReview]=useState<string[]>([]);
  const [visited,setVisited]=useState<string[]>(questions[0]?[questions[0].id]:[]);
+ const [reviewStateReady,setReviewStateReady]=useState(false);
+ const reviewStateKey='educore:exam-ui:v1:'+attempt;
  const [seconds,setSeconds]=useState<number|null>(null);
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
@@ -21,10 +24,22 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
  const locked=useRef(false);
  const q=questions[index];
  useEffect(()=>{
+  const stored=readLocal<{review?:string[];visited?:string[]}>(reviewStateKey,{});
+  const validIds=new Set(questions.map(item=>item.id));
+  setReview(Array.isArray(stored.review)?stored.review.filter(id=>validIds.has(id)):[]);
+  setVisited(Array.isArray(stored.visited)?stored.visited.filter(id=>validIds.has(id)):(questions[0]?[questions[0].id]:[]));
+  setReviewStateReady(true);
+ },[reviewStateKey,questions]);
+ useEffect(()=>{
+  if(reviewStateReady)writeLocal(reviewStateKey,{review,visited});
+ },[reviewStateKey,review,visited,reviewStateReady]);
+ useEffect(()=>{
   const tick=()=>setSeconds(Math.max(0,Math.ceil((Date.parse(deadline)-Date.now())/1000)));
   tick();const timer=window.setInterval(tick,1000);return()=>window.clearInterval(timer);
  },[deadline]);
  const expired=seconds===0;
+ const urgent=seconds!==null&&seconds>0&&seconds<=300;
+ const unsaved=!!q&&choice!==(answers[q.id]??null);
  function go(i:number,current=answers){
   const next=questions[i];if(!next)return;
   setIndex(i);setChoice(current[next.id]??null);setVisited(v=>v.includes(next.id)?v:[...v,next.id]);setError('');
@@ -78,6 +93,7 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
     <div className="ed-cbt-options">{q.options.map((option,i)=><label key={i} className={choice===i?'chosen':''}><span>{String.fromCharCode(65+i)}</span><span><MathText text={option}/></span><input type="radio" name="response" checked={choice===i} disabled={busy||expired} onChange={()=>setChoice(i)}/></label>)}</div>
     {error&&<p role="alert" className="ed-cbt-error">{error}</p>}
     {expired&&<p role="status" className="ed-cbt-error">Time is up. Saved answers will be graded. Submit to finish your attempt.</p>}
+    {unsaved&&!expired&&<p role="status" className="ed-cbt-unsaved">This choice is not saved yet. Save answer before leaving this question.</p>}
     <div className="ed-cbt-bottom-nav">
      <button type="button" disabled={busy||index===0} onClick={()=>go(0)}>First</button>
      <button type="button" disabled={busy||index===0} onClick={()=>go(index-1)}>Back</button>
@@ -90,15 +106,15 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
      <button type="button" disabled={busy||expired} onClick={()=>void save(false,true)}>Clear response</button>
      <button type="button" disabled={busy||expired} onClick={()=>{setReview(old=>old.includes(q.id)?old:[...old,q.id]);if(index<questions.length-1)go(index+1)}}>Save for revision</button>
     </div>
-    <small className="ed-cbt-small-note">Only saved responses count towards your result. Unsaved choices are not submitted.</small>
+    <small className="ed-cbt-small-note">Only saved responses count towards your result. Unsaved choices are not submitted. Marks for review and visited states are saved in this browser on this device.</small>
    </section>
    <aside className="ed-cbt-side">
-    <section className="ed-cbt-timer-card"><div className="ed-cbt-clock" role="timer" aria-label={'Time remaining '+timerText}><strong>{timerText}</strong></div><p>Timer Remaining</p></section>
+    <section className={'ed-cbt-timer-card'+(urgent?' urgent':'')+(expired?' expired':'')}><div className="ed-cbt-clock" role="timer" aria-label={'Time remaining '+timerText}><strong>{timerText}</strong></div><p>{expired?'Time expired':urgent?'Less than five minutes':'Time remaining'}</p></section>
     <section className="ed-cbt-tools-card">
      <button type="button" className={paletteFilter==='review'?'active':''} onClick={()=>firstMatching('review')}>View Bookmarked ({review.length})</button>
      <button type="button" className={paletteFilter==='unanswered'?'active':''} onClick={()=>firstMatching('unanswered')}>View Unanswered ({questions.length-answered})</button>
      <button type="button" className={paletteFilter==='all'?'active':''} onClick={()=>firstMatching('all')}>All Questions</button>
-     <div className="ed-cbt-palette">{visible.map(({item,i})=><button type="button" key={item.id} aria-current={index===i?'step':undefined} aria-label={'Question '+(i+1)} className={review.includes(item.id)?'review':Object.hasOwn(answers,item.id)?'answered':visited.includes(item.id)?'visited':''} onClick={()=>go(i)}>{i+1}</button>)}</div>
+     <div className="ed-cbt-palette">{visible.map(({item,i})=><button type="button" key={item.id} aria-current={index===i?'step':undefined} aria-label={'Question '+(i+1)} className={review.includes(item.id)?'review':item.id===q.id&&unsaved?'unsaved':Object.hasOwn(answers,item.id)?'answered':visited.includes(item.id)?'visited':''} onClick={()=>go(i)}>{i+1}</button>)}</div>
      <div className="ed-cbt-legend"><span>Green · Answered</span><span>Purple · Bookmarked</span><span>Amber · Visited</span><span>White · Not visited</span></div>
      {confirm?<form action={submitTest} className="ed-cbt-confirm"><p>Submit {answered} saved responses? Any unsaved choices will not be counted.</p><input type="hidden" name="exam" value={exam}/><input type="hidden" name="attempt" value={attempt}/><ActionButton className="ed-cbt-submit" pending="Submitting…">Confirm submission</ActionButton><button type="button" onClick={()=>setConfirm(false)}>Continue test</button></form>:<button type="button" onClick={()=>setConfirm(true)}>Submit test</button>}
     </section>
