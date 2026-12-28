@@ -58,6 +58,9 @@ test('Phase 1: Overview, Planner, My Courses and course discovery are distinct p
  assert.ok(calendarWidget.includes('initialDate={initialDate}'));
  assert.ok(action.includes('insert({user_id:user.id,title,due_on:due||null})'));
  assert.ok(action.includes("f.get('returnTo')==='/study'"));
+ assert.ok(action.includes("requestedReturn"));
+ assert.ok(action.includes("returnTo.includes('?')"));
+ assert.ok(planner.includes("fallbackDate"));
  assert.ok(enrolled.includes('data.batches.map'));
  assert.ok(enrolled.includes("scopedLink('/learning'"));
  assert.ok(catalogue.includes('getListings'));
