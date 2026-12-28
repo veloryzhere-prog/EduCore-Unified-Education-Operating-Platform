@@ -22,16 +22,22 @@ test('Phase 0: student workspace uses the refined, responsive academic design sy
  for(const label of ['Dashboard','Lessons','My Task','Certificate','Calendar','Conversation','Setting'])assert.ok(shell.includes("label:'"+label+"'"));
 });
 
-test('Phase 0: route loading is a translucent overlay on the current route',()=>{
+test('Phase 0: student route loading preserves the dashboard shell without blocking navigation',()=>{
  const loading=read('src/app/loading.tsx');
+ const fallback=read('src/components/study/route-loading.tsx');
  const route=read('src/components/study/route-feedback.tsx');
  const css=read('src/app/loading.css');
- assert.ok(loading.includes('return null'));
- assert.ok(route.includes('<div className="ec-route-loading">'));
- assert.ok(route.includes('<LoadingPill'));
- assert.ok(css.includes('position:fixed;inset:0'));
- assert.ok(css.includes('background:rgba(35,34,30,.12)'));
- assert.ok(css.includes('backdrop-filter:blur(3px)'));
+ assert.ok(loading.includes('StudentRouteLoading'));
+ assert.ok(fallback.includes('studentRoutePrefixes'));
+ assert.ok(fallback.includes('ec-student-route-skeleton'));
+ assert.ok(fallback.includes('data-student-shell="filko"'));
+ assert.ok(route.includes('<div className="ec-route-progress"'));
+ assert.ok(route.includes('window.scrollTo(0,0)'));
+ assert.ok(route.includes('scrollIntoView'));
+ assert.ok(!route.includes('ec-route-loading'));
+ assert.ok(css.includes('.ec-route-progress{'));
+ assert.ok(css.includes('pointer-events:none'));
+ assert.ok(!css.includes('backdrop-filter:blur(3px)'));
 });
 
 test('Phase 1: Overview, Planner, My Courses and course discovery are distinct pages',()=>{
