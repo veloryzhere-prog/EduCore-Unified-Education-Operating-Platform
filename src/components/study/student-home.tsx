@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
  ArrowRight,ArrowUpRight,BookOpen,CalendarDays,CheckCircle2,ChevronLeft,ChevronRight,
- ClipboardCheck,Clock3,GraduationCap,MessageCircle,Search,Video
+ ClipboardCheck,Clock3,GraduationCap,MessageCircle,Video
 } from 'lucide-react';
 import {lessons as studyLessons} from '@/lib/study/lessons.mjs';
 import {studentHomeData,type StudentData} from '@/lib/student-home-data';
@@ -27,7 +27,7 @@ function greeting(now=new Date()){
  const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hourCycle:'h23'}).format(now));
  return hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
 }
-function Dashboard({data,query,signedIn}:{data:StudentData|null;query:{batch?:string;month?:string};signedIn:boolean}){
+function Dashboard({data,query}:{data:StudentData|null;query:{batch?:string;month?:string}}){
  const batches=data?.batches||[];
  const batch=batches.find(item=>item.id===query.batch)||batches[0];
  const classes=(data?.classes||[]).filter(item=>!batch||item.batch_id===batch.id).slice().sort((a,b)=>a.starts_at.localeCompare(b.starts_at));
@@ -160,6 +160,6 @@ function Dashboard({data,query,signedIn}:{data:StudentData|null;query:{batch?:st
 export async function StudentHome({active='home',query={}}:{active:'home'|'study';query?:{demo?:string;notice?:string;study?:string;batch?:string;month?:string}}){
  const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
  return <StudyFrame active={active} email={session.email||session.phone||undefined} compact>
-  <Dashboard data={data} query={query} signedIn={!!session.signedIn}/>
+  <Dashboard data={data} query={query}/>
  </StudyFrame>;
 }
