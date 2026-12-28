@@ -1,0 +1,51 @@
+/* Route-specific student page workspaces. Shared shell styles live in student-reference.css. */
+.ec-campusly .ec-filko-courses{width:100%;max-width:1500px;margin:0 auto;padding:31px clamp(16px,3vw,44px) 46px;display:grid;gap:29px;color:#302e27}
+.ec-campusly .ec-filko-courses-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px}
+.ec-campusly .ec-filko-courses-kicker{display:block;color:#997637;font-size:9px;font-weight:800;letter-spacing:.14em}
+.ec-campusly .ec-filko-courses-head h1{margin:5px 0 7px;color:#302e27;font-size:clamp(29px,3.2vw,39px);font-weight:570;letter-spacing:-.06em;line-height:1.08}
+.ec-campusly .ec-filko-courses-head p,.ec-campusly .ec-filko-course-section-head p{margin:0;color:#827b6b;font-size:12px;line-height:1.6}
+.ec-campusly .ec-filko-courses-head-actions{display:flex;align-items:center;gap:12px;flex:none}
+.ec-campusly .ec-filko-course-count{display:grid;gap:1px;padding:8px 13px;border-left:1px solid #e8dfca}
+.ec-campusly .ec-filko-course-count strong{color:#38352d;font-size:19px;font-weight:640;line-height:1}
+.ec-campusly .ec-filko-course-count small{color:#8a816f;font-size:9px}
+.ec-campusly .ec-filko-explore-courses{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 14px;border:1px solid #d9c69f;background:#fffdf7;color:#6e5427;font-size:11px;font-weight:680;transition:background .18s,border-color .18s,transform .18s}
+.ec-campusly .ec-filko-explore-courses:hover{transform:translateY(-2px);border-color:#c19a4c;background:#f7edda}
+.ec-campusly .ec-filko-course-warning{margin:0;padding:11px 14px;border:1px solid #eadbb8;background:#fff9e9;color:#7a6338;font-size:11px}
+.ec-campusly .ec-filko-course-section{display:grid;gap:17px}
+.ec-campusly .ec-filko-course-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:13px;border-bottom:1px solid #e9e2d3}
+.ec-campusly .ec-filko-course-section-head h2{margin:5px 0 4px;color:#302e27;font-size:22px;font-weight:570;letter-spacing:-.045em}
+.ec-campusly .ec-filko-course-section-count{padding:6px 8px;background:#f1ecd9;color:#8c713d;font-size:8px;font-weight:800;letter-spacing:.12em}
+.ec-campusly .ec-filko-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ec-campusly .ec-filko-course-card{min-width:0;overflow:hidden;border:1px solid #e8e0cd;background:#fffef9;transition:transform .2s,border-color .2s,box-shadow .2s}
+.ec-campusly .ec-filko-course-card:hover{transform:translateY(-3px);border-color:#d9c69f;box-shadow:0 12px 28px rgba(76,59,26,.07)}
+.ec-campusly .ec-filko-course-cover{position:relative;min-height:132px;display:flex;align-items:flex-end;justify-content:space-between;gap:15px;padding:19px 21px;background:#eee8d7;color:#715c38}
+.ec-campusly .ec-filko-course-card.tone-1 .ec-filko-course-cover{background:#f6e2ad;color:#785b24}
+.ec-campusly .ec-filko-course-card.tone-2 .ec-filko-course-cover{background:#e7e2ef;color:#66537e}
+.ec-campusly .ec-filko-course-card.tone-3 .ec-filko-course-cover{background:#e3e9dc;color:#566d51}
+.ec-campusly .ec-filko-course-index{position:absolute;top:13px;left:18px;color:currentColor;font-size:12px;font-weight:800}
+.ec-campusly .ec-filko-course-cover-label{font-size:8px;font-weight:800;letter-spacing:.15em}
+.ec-campusly .ec-filko-course-cover>svg{width:37px;height:37px;stroke-width:1.35}
+.ec-campusly .ec-filko-course-card-body{display:grid;gap:12px;padding:17px 19px 16px}
+.ec-campusly .ec-filko-course-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ec-campusly .ec-filko-course-status{display:inline-flex;align-items:center;gap:6px;color:#607c55;font-size:8px;font-weight:800;letter-spacing:.1em}
+.ec-campusly .ec-filko-course-status i{width:6px;height:6px;border-radius:50%;background:#729568}
+.ec-campusly .ec-filko-course-reference{color:#9a927f;font-size:8px;font-weight:700;letter-spacing:.1em}
+.ec-campusly .ec-filko-course-card h3{min-height:44px;margin:0;color:#343127;font-size:18px;font-weight:610;letter-spacing:-.04em;line-height:1.25;overflow-wrap:anywhere}
+.ec-campusly .ec-filko-course-next{display:grid;grid-template-columns:35px minmax(0,1fr);align-items:center;gap:10px;padding:12px;background:#faf7ef}
+.ec-campusly .ec-filko-course-next-icon{width:34px;height:34px;display:grid;place-items:center;background:#f0e7d2;color:#96733a}
+.ec-campusly .ec-filko-course-next>span:last-child{display:grid;gap:3px;min-width:0}
+.ec-campusly .ec-filko-course-next small{color:#9b8356;font-size:8px;font-weight:800;letter-spacing:.1em}
+.ec-campusly .ec-filko-course-next strong{overflow:hidden;color:#514b3c;font-size:11px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
+.ec-campusly .ec-filko-course-next em{color:#8c8575;font-size:9px;font-style:normal}
+.ec-campusly .ec-filko-course-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;padding-top:2px}
+.ec-campusly .ec-filko-course-actions a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;color:#78633f;font-size:10px;font-weight:680}
+.ec-campusly .ec-filko-course-actions .ec-filko-course-primary{min-height:36px;padding:0 12px;background:#292821;color:#fffdf4}
+.ec-campusly .ec-filko-course-actions .ec-filko-course-primary:hover{background:#484235}
+.ec-campusly .ec-filko-courses-empty{display:grid;justify-items:center;gap:9px;padding:42px 20px;border:1px dashed #d9cfba;background:#fffdf7;text-align:center}
+.ec-campusly .ec-filko-courses-empty>span{width:52px;height:52px;display:grid;place-items:center;background:#f3ead4;color:#8c713d}
+.ec-campusly .ec-filko-courses-empty>small{color:#9a7a3e;font-size:8px;font-weight:800;letter-spacing:.14em}
+.ec-campusly .ec-filko-courses-empty h2{margin:0;color:#373329;font-size:21px;font-weight:600;letter-spacing:-.04em}
+.ec-campusly .ec-filko-courses-empty p{max-width:410px;margin:0 0 5px;color:#847b69;font-size:11px;line-height:1.6}
+@media(max-width:850px){.ec-campusly .ec-filko-course-grid{grid-template-columns:1fr}.ec-campusly .ec-filko-course-cover{min-height:112px}}
+@media(max-width:560px){.ec-campusly .ec-filko-courses{padding:22px 14px 30px;gap:23px}.ec-campusly .ec-filko-courses-head{align-items:flex-start;flex-direction:column}.ec-campusly .ec-filko-courses-head-actions{width:100%;justify-content:space-between}.ec-campusly .ec-filko-course-section-head{align-items:flex-start}.ec-campusly .ec-filko-course-card-body{padding:14px}.ec-campusly .ec-filko-course-card h3{min-height:0}}
+@media(prefers-reduced-motion:reduce){.ec-campusly .ec-filko-course-card,.ec-campusly .ec-filko-explore-courses{transition:none}}
