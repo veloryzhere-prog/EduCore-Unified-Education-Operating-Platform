@@ -6,9 +6,9 @@ test('Student dashboard follows the Filko reference layout with live EduCore con
  const shell=page.locator('[data-student-reference="true"]');
  await expect(shell).toBeVisible();
  await expect(shell).toHaveAttribute('data-home-dashboard','filko');
- await expect(page.locator('.tb input[type="search"]')).toHaveAttribute('placeholder','Search for a course, lesson, etc.');
+ await expect(page.locator('.tb input[type="search"]')).toHaveAttribute('placeholder','Search courses, notes, lessons and resources');
  await expect(page.locator('.sb .nav a')).toHaveText([
-  'Dashboard','Practice','Schedule','Video guides','Notifications','Achievements','Settings'
+  'Dashboard','My courses','Digital Library','Practice','Test Series','Schedule','Video Guides','Notifications','Achievements','Profile','Settings'
  ]);
  await expect(page.locator('[data-reference-region="welcome"]')).toBeVisible();
  await expect(page.getByRole('link',{name:/View Progress/})).toBeVisible();
