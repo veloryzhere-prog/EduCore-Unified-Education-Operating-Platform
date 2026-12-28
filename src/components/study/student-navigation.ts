@@ -66,7 +66,7 @@ const aliases:Record<string,StudentNavigationId>={
  profile:'profile',edit:'profile',settings:'preferences',preferences:'preferences',security:'security',orders:'orders',store:'store',wishlist:'store'
 };
 export function resolveStudentNavigation(active:string):StudentNavigationId|null{
- const clean=active.trim().toLowerCase().split(/[?#]/,1)[0].replace(/^\\/+|\\/+$/g,'');
+ const clean=active.trim().toLowerCase().split(/[?#]/,1)[0].replace(/^\/+|\/+$/g,'');
  const segment=clean.split('/',1)[0]||'home';
  if(clean.startsWith('account/security'))return 'security';
  if(clean.startsWith('account/records'))return 'records';
