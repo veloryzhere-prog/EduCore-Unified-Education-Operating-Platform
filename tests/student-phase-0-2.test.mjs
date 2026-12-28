@@ -114,7 +114,7 @@ test('Phase 2: published examinations have details, instructions, attempts and r
  const actions=read('src/app/tests/actions.ts');
  const result=read('src/app/tests/[testId]/result/page.tsx');
  const history=read('src/app/test-history/page.tsx');
- assert.ok(listing.includes("s.from('ec_exams')"));
+ assert.ok(listing.includes("supabase.from('ec_exams')"));
  assert.ok(listing.includes('Details & instructions'));
  assert.ok(detail.includes("eq('published',true)"));
  assert.ok(instructions.includes('duration_minutes'));
