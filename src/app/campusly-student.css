@@ -1207,3 +1207,170 @@ details{border-bottom:1px solid var(--line);padding:12px 0}.ec-campusly summary{
 .ed-cbt-page :is(button,a,input):focus-visible{outline:3px solid #bd9b5b!important;outline-offset:3px!important}
 @media(max-width:760px){.ec-campusly .ec-assistant-lesson-grid{grid-template-columns:1fr}.ec-campusly .ec-assistant-search{grid-template-columns:18px minmax(0,1fr)}.ec-campusly .ec-assistant-search button{grid-column:1/-1;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.ed-cbt-page *{transition:none!important}}
+
+
+/* Workspace sidebar — reference-matched structure and proportions. */
+.ec-campusly.ec-student-reference{--sbw:286px;background:#fff}
+.ec-campusly.ec-student-reference .app{
+ display:grid;grid-template-columns:286px minmax(0,1fr);gap:16px;min-height:100svh;
+ padding:16px;background:#fff;
+}
+.ec-campusly.ec-student-reference .sb.ec-cp-workspace-sidebar{
+ position:sticky;top:16px;align-self:start;width:auto;height:calc(100svh - 32px);min-height:0;
+ overflow-x:hidden;overflow-y:auto;padding:15px 13px 12px;gap:12px;
+ border:1px solid #edf0f2;border-radius:25px;background:rgba(255,255,255,.9);
+ box-shadow:0 15px 38px rgba(30,47,65,.055),inset 0 1px 0 rgba(255,255,255,.96);
+ backdrop-filter:blur(18px);scrollbar-width:thin;scrollbar-color:#e4e9ef transparent;
+}
+.ec-campusly.ec-student-reference .ec-cp-workspace-switch{
+ display:grid;grid-template-columns:44px minmax(0,1fr) 22px;align-items:center;gap:12px;
+ min-height:56px;padding:4px 7px;color:#414b57;text-decoration:none;
+}
+.ec-campusly.ec-student-reference .ec-cp-workspace-icon{
+ display:grid;place-items:center;width:44px;height:44px;border:1px solid #dce9fb;border-radius:12px;
+ background:linear-gradient(145deg,#eaf3ff,#dceaff);color:#5b8bd0;
+}
+.ec-campusly.ec-student-reference .ec-cp-workspace-name{font-size:16px;font-weight:650;letter-spacing:-.02em}
+.ec-campusly.ec-student-reference .ec-cp-workspace-chevron{color:#747f8b}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-search{
+ display:flex;align-items:center;gap:11px;min-height:46px;padding:0 13px;margin:0 3px 3px;
+ border:1px solid #eef1f4;border-radius:11px;background:#f7f8fa;color:#828d99;
+ box-shadow:inset 0 1px 3px rgba(33,47,62,.025);
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-search input{
+ width:100%;min-width:0;min-height:42px;padding:0;border:0;outline:0;background:transparent;
+ color:#4c5661;font-size:13px;box-shadow:none;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-search input::placeholder{color:#a1a9b2;opacity:1}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-nav{display:grid;gap:0;min-width:0}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-section{
+ display:grid;gap:3px;padding:14px 0;border-top:1px solid #edf0f2;min-width:0;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-section.ec-cp-sidebar-primary{padding-top:7px;padding-bottom:13px;border-top:0}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-section-label{
+ padding:0 10px 6px;color:#a0a8b0;font-size:10px;font-weight:750;
+ letter-spacing:.17em;text-transform:uppercase;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-section-title{
+ display:flex;align-items:center;justify-content:space-between;padding:0 9px 6px 10px;
+ color:#9ba4ad;font-size:10px;font-weight:750;letter-spacing:.17em;text-transform:uppercase;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-section-title svg{color:#89939e}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-link{
+ display:flex;align-items:center;gap:12px;min-height:43px;padding:7px 10px;
+ border-radius:9px;color:#525d69;font-size:13px;font-weight:560;text-decoration:none;
+ transition:background-color .14s ease,color .14s ease;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-link:hover{background:#f5f7f9;color:#34485b}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-link[aria-current=page]{
+ background:#e8f1ff;color:#3d526c;font-weight:680;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-icon{
+ display:grid;place-items:center;flex:none;width:26px;height:26px;color:#8994a0;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-home .ec-cp-sidebar-icon{color:#5c8fcf}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-starred .ec-cp-sidebar-icon{color:#efb943}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-design .ec-cp-sidebar-icon{
+ width:28px;height:26px;border-radius:7px;background:#eee8ff;color:#9a7ee1;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-development .ec-cp-sidebar-icon{
+ width:28px;height:26px;border-radius:7px;background:#e5f7ed;color:#68c991;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-product .ec-cp-sidebar-icon{
+ width:28px;height:26px;border-radius:7px;background:#e5f2ff;color:#61a0dc;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-marketing .ec-cp-sidebar-icon{
+ width:28px;height:26px;border-radius:7px;background:#ffeaed;color:#e68e9a;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-add{
+ display:flex;align-items:center;gap:12px;min-height:42px;padding:6px 10px;border:0;
+ border-radius:9px;background:transparent;color:#adb4bc;font:inherit;font-size:13px;text-align:left;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-add:disabled{opacity:1;cursor:default}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-add-icon{
+ display:grid;place-items:center;width:28px;height:28px;border:1px dashed #d6dce2;
+ border-radius:50%;color:#b5bdc5;font-size:18px;line-height:1;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-role-label{padding-top:10px}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-role-link{min-height:38px;font-size:11px}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-utilities{
+ display:grid;gap:2px;padding:12px 0 8px;border-top:1px solid #edf0f2;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-utilities .ec-notification-link,
+.ec-campusly.ec-student-reference .ec-cp-sidebar-utility-link{
+ position:relative;display:flex;align-items:center;gap:12px;min-height:42px;padding:7px 10px;
+ border-radius:9px;background:transparent;color:#525d69;text-decoration:none;font-size:13px;font-weight:560;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-utilities .ec-notification-link::after{content:"Notifications"}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-utilities .ec-notification-link svg,
+.ec-campusly.ec-student-reference .ec-cp-sidebar-utility-link svg{width:20px;height:20px;color:#9a7cda}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-utilities .ec-notification-link:hover,
+.ec-campusly.ec-student-reference .ec-cp-sidebar-utility-link:hover{background:#f5f7f9;color:#34485b}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-utilities .ec-notification-link span{
+ position:absolute;top:3px;left:24px;min-width:15px;height:15px;padding:0 3px;
+ border:2px solid #fff;border-radius:999px;background:#db7180;color:#fff;font-size:9px;line-height:11px;text-align:center;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile{
+ position:relative;margin-top:auto;padding-top:12px;border-top:1px solid #edf0f2;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile>summary{
+ display:grid;grid-template-columns:46px minmax(0,1fr) 20px;align-items:center;gap:10px;
+ min-height:58px;padding:5px 7px;border-radius:10px;list-style:none;cursor:pointer;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile>summary::-webkit-details-marker{display:none}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile>summary:hover{background:#f7f8fa}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-avatar{
+ display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+ background:radial-gradient(circle at 28% 30%,#c4e1ff 0,#d8d8ff 42%,#e8c8f4 75%,#f3d6e9 100%);
+ box-shadow:inset 0 1px 2px rgba(255,255,255,.8);color:#5f6c92;font-size:13px;font-weight:700;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile-copy{display:grid;gap:2px;min-width:0}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile-copy strong{
+ overflow:hidden;color:#46515d;font-size:13px;font-weight:680;text-overflow:ellipsis;white-space:nowrap;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile-copy small{
+ overflow:hidden;color:#9aa2aa;font-size:11px;text-overflow:ellipsis;white-space:nowrap;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile-chevron{color:#7d8995;transition:transform .14s ease}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile[open] .ec-cp-sidebar-profile-chevron{transform:rotate(180deg)}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile-menu{
+ position:absolute;z-index:40;right:0;bottom:calc(100% + 8px);left:0;display:grid;gap:2px;
+ padding:7px;border:1px solid #e9edf1;border-radius:12px;background:#fff;
+ box-shadow:0 12px 30px rgba(28,42,62,.12);
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile-menu a,
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile-menu button{
+ display:flex;align-items:center;gap:9px;min-height:38px;padding:8px 10px;border:0;border-radius:7px;
+ background:transparent;color:#56616d;font-size:12px;text-align:left;text-decoration:none;
+}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile-menu a:hover,
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile-menu button:hover{background:#f4f6f8}
+.ec-campusly.ec-student-reference .ec-cp-sidebar-profile-menu button{width:100%;cursor:pointer}
+.ec-campusly.ec-student-reference .ec-cp-top-title{display:grid;gap:1px;color:#66717c;font-size:10px}
+.ec-campusly.ec-student-reference .ec-cp-top-title strong{color:#3f4b56;font-size:13px;font-weight:680}
+.ec-campusly.ec-student-reference .tb .search{display:none}
+.ec-campusly.ec-student-reference .ec-cp-mobile-links{display:none}
+.ec-campusly.ec-student-reference .main{min-width:0;background:#fff}
+.ec-campusly.ec-student-reference .tb{min-height:57px;padding:8px 24px;background:#fff;border-bottom:1px solid #eff1f3}
+@media(max-width:860px){
+ .ec-campusly.ec-student-reference .app{grid-template-columns:1fr;gap:0;padding:0}
+ .ec-campusly.ec-student-reference .sb.ec-cp-workspace-sidebar{
+  position:fixed;top:0;left:0;bottom:0;z-index:25;width:min(88vw,320px);height:100dvh;
+  min-height:0;margin:0;border-radius:0 24px 24px 0;transform:translateX(-105%);
+  transition:transform .2s ease;
+ }
+ .ec-campusly.ec-student-reference:has(.ec-cp-nav-toggle:checked) .sb.ec-cp-workspace-sidebar{transform:translateX(0)}
+ .ec-campusly.ec-student-reference .burger{display:grid}
+ .ec-campusly.ec-student-reference .ec-cp-overlay{display:none}
+ .ec-campusly.ec-student-reference:has(.ec-cp-nav-toggle:checked) .ec-cp-overlay{
+  display:block;position:fixed;inset:0;z-index:20;background:rgba(30,43,58,.24);
+ }
+ .ec-campusly.ec-student-reference .tb{padding:9px 16px}
+ .ec-campusly.ec-student-reference .ct{padding:18px 16px 38px}
+ .ec-campusly.ec-student-reference .ec-cp-mobile-links{display:flex}
+}
+@media(max-width:560px){
+ .ec-campusly.ec-student-reference .sb.ec-cp-workspace-sidebar{width:min(90vw,310px)}
+ .ec-campusly.ec-student-reference .tb{padding:8px 12px}
+ .ec-campusly.ec-student-reference .ct{padding:16px 12px 34px}
+}
