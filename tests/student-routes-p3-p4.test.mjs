@@ -81,3 +81,18 @@ test('P3 and P4 route destinations are organised into the five student workspace
  assert.ok(sidebar.includes('studentNavigationGroups.map')&&sidebar.includes('aria-current={selected?\'page\':undefined}'));
  assert.ok(shell.includes('<Link href="/ask">Ask</Link><Link href="/more">More</Link>'));
 });
+
+
+test('P3 My Doubts uses institution-scoped discussion data for signed-in students',()=>{
+ const route=read('src/app/doubts/[[...thread]]/page.tsx');
+ const hub=read('src/components/study/student-doubts-hub.tsx');
+ const discussions=read('src/app/discussions/page.tsx');
+ const action=read('src/app/discussions/actions.ts');
+ assert.ok(route.includes('if(session.signedIn)')&&route.includes('StudentDoubtsHub'));
+ assert.ok(hub.includes('/discussions?org=')&&hub.includes('&mine=1'));
+ assert.ok(discussions.includes("mine=q.mine==='1'")&&discussions.includes('thread.author_id===user.id'));
+ assert.ok(discussions.includes('My doubts')&&discussions.includes('Questions you started in this course'));
+ assert.ok(action.includes("from('ec_discussions').insert")&&action.includes("from('ec_discussion_replies').insert"));
+ assert.ok(action.includes('ec_discussions')&&action.includes("op==='lock'"));
+ assert.ok(hub.includes('No active course')&&hub.includes('do not post personal or sensitive details'));
+});
