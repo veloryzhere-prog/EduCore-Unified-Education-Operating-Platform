@@ -81,7 +81,9 @@ test('mobile/password auth supports configured Turnstile and has no SMS code wor
 test('Campusly student navigation is grouped, role-aware and responsive',()=>{
   const shell=read('src/components/study/studio.tsx');
   const css=read('src/app/campusly-student.css');
-  for(const label of ['MY SPACE','LEARNING','PRACTICE & PROGRESS','SUPPORT & COMMUNITY','ACCOUNT'])assert.ok(shell.includes("label:'"+label+"'"));
+  for(const label of ['Dashboard','Lessons','My Task','Certificate','Calendar','Conversation','Setting'])assert.ok(shell.includes("label:'"+label+"'"));
+  assert.ok(shell.includes("href=\"/courses\""),'course discovery remains available from the Upskill action');
+  assert.ok(shell.includes("lectures:'lessons'")&&shell.includes("mock-tests:'lessons'")&&shell.includes("live:'lessons'"),'secondary study routes remain mapped into the seven-item reference navigation');
   assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
   assert.ok(shell.includes('requiresMfa'));
   assert.ok(shell.includes("org.roles.includes('finance')"));
@@ -199,8 +201,9 @@ test('recorded lectures, mock tests and live classes contain no demo fallback',(
   assert.ok(live.includes("eq('published',true)"));
   assert.ok(!live.includes('Newton’s laws — sample classroom'));
   assert.ok(livePreview.includes("redirect('/live')"));
-  assert.ok(studentShell.includes("href:'/lectures'"),'recorded lessons remain in shared student navigation');
-  assert.ok(home.includes("scopedLink('/classes'"));
+  assert.ok(studentShell.includes("lectures:'lessons'"),'recorded lessons remain available through the Lessons destination');
+  assert.ok(studentShell.includes("mock-tests:'lessons'")&&studentShell.includes("live:'lessons'"),'tests and live classes remain routed outside the primary seven-item sidebar');
+  assert.ok(home.includes('data-reference-region="schedule-calendar"'));
   assert.ok(!home.includes('RecentLecture'));
   assert.ok(!classes.includes('EDUCORE_LIVE_STUDENT_DATA'));
 });
