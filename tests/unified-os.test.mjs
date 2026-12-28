@@ -44,9 +44,14 @@ test('academic pages share server authorization; legacy aliases and auth continu
  assert.match(study,/StudentPlanner/);
  assert.doesNotMatch(home,/redirect\(/);
  assert.doesNotMatch(study,/redirect\(/);
- for(const route of ['student','workspaces','institution-workspaces']){
-  const p=readFileSync('src/app/'+route+'/page.tsx','utf8');assert.match(p,/redirect\('\/home'/);
- }
+ const legacyStudent=readFileSync('src/app/student/page.tsx','utf8');
+ assert.match(legacyStudent,/redirect\('\/home/,'legacy student route preserves its home destination');
+ const workspaces=readFileSync('src/app/workspaces/page.tsx','utf8');
+ assert.match(workspaces,/workspaceEntries\(organizations,aal\)/,'workspaces is a real role-aware selector');
+ assert.match(workspaces,/redirect\('\/home\?'/,'legacy planner query is preserved');
+ assert.doesNotMatch(workspaces,/if\(!organizations\.length\).*redirect/,'workspace selector does not discard assigned-role users');
+ const institution=readFileSync('src/app/institution-workspaces/page.tsx','utf8');
+ assert.match(institution,/redirect\('\/workspaces'/,'legacy institution workspace path forwards to selector');
  const continuation=readFileSync('src/app/auth/continue/page.tsx','utf8');
  assert.match(continuation,/safeNextPath\(q\.next\)/,'continuation sanitizes the requested internal destination');
  assert.match(continuation,/await supabase\.auth\.getUser\(\)/,'continuation validates the Supabase session on the server');
