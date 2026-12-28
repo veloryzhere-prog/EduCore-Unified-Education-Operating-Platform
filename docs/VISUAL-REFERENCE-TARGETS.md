@@ -43,6 +43,24 @@ EduCore implementation: \`/home\` via \`src/components/study/student-home.tsx\`.
 5. Keep keyboard focus, reduced-motion support, small-screen layouts and semantic landmarks.
 6. A source commit is not a browser audit or deployment. Playwright artifacts and a live Worker check must be reported separately from source-level tests.
 
-## Current delivery note
+## Implementation state — 28 December 2026
 
-The Overview structure has been refactored toward the LearnTube hierarchy using EduCore data and original artwork/CSS. A Playwright preview route and browser smoke test are the next verification gate. The other route references remain mapped here and should be implemented as their own page-specific work, not described as completed solely because they are documented.
+The reference map is now applied as route-specific EduCore styling and composition, not as pasted third-party assets:
+
+- **Overview (/home)** — LearnTube hierarchy: personalized banner, course progress rows, calendar rail, upcoming timetable, study snapshot, activity visual and badges entry. Real student records only.
+- **Study Planner (/study) and Academic Calendar (/calendar)** — AI Study Studio-inspired month view, next/previous month controls, class/deadline markers, task creation and hand-off to FullCalendar at the selected month. Month/week/day/agenda remain available in the full calendar.
+- **Class Schedule (/classes)** — Aakash-inspired seven-day strip, per-day counts, selectable date and a next-class card; original published session list and live meeting links remain intact.
+- **Course workspace (/learning)** — Codelingo-inspired information hierarchy translated into a course identity banner, curriculum chapters, lesson content and secondary course tools.
+- **Tests/CBT** — EduBridge-inspired exam-status cards and warm status accents; the existing published exam, timed attempt, question navigation and result RPC flow remain the source of truth.
+- **Progress and badges (/progress, /achievements)** — LearnAI-inspired progress hierarchy and milestone cards; no fictitious XP, certificates or institution-issued achievements are created.
+- **Profile and academic summary** — Ronas-inspired compact academic facts and status hierarchy, using current account-scoped information.
+
+### Verification
+
+The repository now has a non-production-only preview at /qa/student-overview and a desktop/mobile Playwright audit in e2e/student-reference.spec.ts. The preview uses synthetic fixture data and returns 404 in production. The workflow captures screenshots in the educore-student-overview-playwright artifact. A failed Playwright run is treated as a defect to fix, not as a visual pass.
+
+Source changes, CI, browser screenshots, authenticated user-data QA, and Cloudflare production deployment are separate checks. Do not claim authenticated production visual QA or deployment based only on a successful source build.
+
+### Fidelity and limitations
+
+These are third-party reference works. EduCore reproduces the broad page hierarchy, user flow, spacing and interaction patterns with original EduCore design tokens and artwork. It does not copy third-party logos, illustrations, text, proprietary assets or pixel-identical styling. This is deliberate: the target is a closely aligned EduCore student experience, not a counterfeit of another product.
