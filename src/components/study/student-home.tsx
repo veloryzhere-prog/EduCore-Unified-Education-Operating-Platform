@@ -190,7 +190,7 @@ export function StudentOverviewView({data,query}:{data:StudentData|null;query:Ov
      <div className="ec-lt-calendar-grid" aria-label={monthLabel(selectedMonth)}>{['S','M','T','W','T','F','S'].map((day,index)=><span className="weekday" key={day+index}>{day}</span>)}{calendarSlots.map((day,index)=>day===null?<span className="blank" key={'blank-'+index}/>:<span key={day} className={'date'+(day===todayDay?' today':'')+(classDaySet.has(day)?' has-class':'')}>{day}</span>)}</div>
      <div className="ec-lt-calendar-legend"><span><i className="today-dot"/>Today</span><span><i className="class-dot"/>Class scheduled</span></div>
      <div className="ec-lt-upcoming-list">
-      <div className="ec-lt-upcoming-title">Coming up</div>
+      <h3 className="ec-lt-upcoming-title">Upcoming classes</h3>
       {upcomingClasses.map(item=><article className="ec-lt-class-row" key={item.id}><span className="ec-lt-class-date"><strong>{new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit'}).format(new Date(item.starts_at))}</strong><small>{new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',month:'short'}).format(new Date(item.starts_at))}</small></span><div><strong>{item.title}</strong><small><Clock3 size={12}/>{classDate(item.starts_at)} · {classTime(item.starts_at,item.ends_at)}</small></div></article>)}
       {!upcomingClasses.length&&<p className="ec-lt-empty-inline">No upcoming classes are scheduled right now.</p>}
      </div>
