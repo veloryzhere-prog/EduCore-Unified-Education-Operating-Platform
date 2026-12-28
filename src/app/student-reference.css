@@ -1063,3 +1063,17 @@ body:has(.ec-campusly[data-home-dashboard="filko"]){background:var(--filko-paper
 @media(prefers-reduced-motion:reduce){
  .ec-campusly[data-home-dashboard="filko"] *,.ec-campusly[data-home-dashboard="filko"] *:before,.ec-campusly[data-home-dashboard="filko"] *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Student account and catalogue refinements */
+.ec-campusly .ec-filko-avatar-upload{display:flex;align-items:center;gap:14px;padding:4px 0 16px;border-bottom:1px solid #eee8d8}
+.ec-campusly .ec-filko-edit-avatar{width:72px;height:72px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#eee7d7}
+.ec-campusly .ec-filko-edit-avatar img{width:100%;height:100%;object-fit:cover}
+.ec-campusly .ec-filko-upload-button{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #ded5c1;background:#fffaf0;color:#705b3d;font-size:10px;cursor:pointer}
+.ec-campusly .ec-filko-upload-button input{width:1px;height:1px;position:absolute;overflow:hidden;clip:rect(0,0,0,0)}
+.ec-campusly .ec-filko-top-avatar{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.ec-campusly .ec-filko-page{max-width:1500px;margin:auto;padding:28px clamp(16px,3vw,44px) 55px;color:#26251f}
+.ec-campusly .ec-filko-page .card{border:1px solid #e9e3d2;border-radius:0;background:#fffef9;box-shadow:none}
+.ec-campusly .ec-filko-library-hero{background:#eee9d7;padding:28px}
+.ec-campusly .ec-filko-batch-card{border:1px solid #e9e2d3;background:#fffef9;transition:transform .2s ease}
+.ec-campusly .ec-filko-batch-card:hover{transform:translateY(-3px)}
+@media(max-width:650px){.ec-campusly .ec-filko-page{padding:18px 13px 75px}.ec-campusly .ec-filko-batch-grid{grid-template-columns:1fr}}
