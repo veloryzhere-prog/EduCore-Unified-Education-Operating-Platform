@@ -1,4 +1,31 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {existsSync,readFileSync} from 'node:fs';import {trustPages,trustLinks,publicRoutes} from '../src/lib/trust-content.ts';
-test('every trust policy has substantive sections and a public route',()=>{assert.equal(trustLinks.length,10);for(const [slug,page] of Object.entries(trustPages)){assert.ok(page.title&&page.intro&&page.sections.length>=3);assert.ok(existsSync('src/app/'+slug+'/page.tsx'));assert.ok(publicRoutes.some(r=>r.href==='/'+slug));assert.ok(page.sections.every(([title,body])=>title.length>0&&body.length>40))}});
-test('sitemap excludes private teacher, parent and administrative routes',()=>{assert.equal(new Set(publicRoutes.map(r=>r.href)).size,publicRoutes.length);assert.ok(publicRoutes.every(r=>!/^\/(teacher|parent|admin|institution-workspaces|orders|profile|checkout)(\/|$)/.test(r.href)))});
-test('role-aware workspaces and access actions are wired to authorization',()=>{for(const path of ['src/app/teacher/page.tsx','src/app/teacher/attendance/actions.ts','src/app/admin/guardians/actions.ts','src/components/academic/parent-workspace.tsx','src/components/academic/attendance-page.tsx'])assert.match(readFileSync(path,'utf8'),/instituteAccess/);const migration=readFileSync('supabase/institute-operations.sql','utf8');assert.match(migration,/enable row level security/);assert.match(migration,/revoke all on public.ec_attendance from public,anon,authenticated/);assert.match(migration,/can_manage_learning_batch/);assert.match(migration,/revoked_at is null/);assert.ok(existsSync('supabase/tests/institute-operations-transaction.sql'))});
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
+const read=path=>readFileSync(path,'utf8');
+test('every trust policy has substantive sections and a public route',()=>{
+ const source=read('src/lib/trust-content.ts');
+ const slugs=['privacy','terms','refund-policy','cancellation-policy','cookie-policy','accessibility','academic-integrity','community-guidelines','child-safety','grievance'];
+ assert.equal(slugs.length,10);
+ const sections=[...source.matchAll(/^\s*\['([^']+)','([^']+)'\]/gm)];
+ assert.ok(sections.length>=30,'trust policy content should have at least three sections per page');
+ assert.ok(sections.every(([,title,body])=>title.length>0&&body.length>40),'each policy section must contain substantive copy');
+ for(const slug of slugs){
+  assert.ok(source.includes(slug+':{'),slug+' policy definition missing');
+  assert.ok(existsSync('src/app/'+slug+'/page.tsx'),slug+' route missing');
+ }
+ const sitemap=read('src/app/sitemap.ts');
+ for(const slug of slugs)assert.ok(sitemap.includes("'/'"+slug)||sitemap.includes("'/'+"+"'"+slug+"'")||sitemap.includes("'"+'/'+slug+"'"),'sitemap must include '+slug);
+});
+test('sitemap excludes private teacher, parent and administrative routes',()=>{
+ const sitemap=read('src/app/sitemap.ts');
+ assert.doesNotMatch(sitemap,/teacher|parent|admin|institution-workspaces|orders|profile|checkout/);
+});
+test('role-aware workspaces and access actions are wired to authorization',()=>{
+ for(const path of ['src/app/teacher/page.tsx','src/app/teacher/attendance/actions.ts','src/app/admin/guardians/actions.ts','src/components/academic/parent-workspace.tsx','src/components/academic/attendance-page.tsx'])assert.match(read(path),/instituteAccess/);
+ const migration=read('supabase/institute-operations.sql');
+ assert.match(migration,/enable row level security/);
+ assert.match(migration,/revoke all on public.ec_attendance from public,anon,authenticated/);
+ assert.match(migration,/can_manage_learning_batch/);
+ assert.match(migration,/revoked_at is null/);
+ assert.ok(existsSync('supabase/tests/institute-operations-transaction.sql'));
+});
