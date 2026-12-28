@@ -39,8 +39,8 @@ export default function StudentOverviewPreview(){
   roleLinks:[],
   unavailable:false
  };
- return <StudyFrame preview email="student.preview@educore.invalid" active="home">
-  <div className="ec-lt-qa-label">AUTOMATED VISUAL PREVIEW · SYNTHETIC STUDENT DATA ONLY</div>
-  <StudentOverviewView data={data} query={{}}/>
+ const stats={lessonsThisWeek:3,streakDays:3};
+ return <StudyFrame preview email="student.preview@educore.invalid" active="home" dashboardVariant="filko" dashboardStats={stats}>
+  <StudentOverviewView data={data} query={{}} stats={stats}/>
  </StudyFrame>;
 }

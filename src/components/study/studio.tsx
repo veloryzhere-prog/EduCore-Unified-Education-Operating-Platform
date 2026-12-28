@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import {type ReactNode} from 'react';
 import {
- ArrowUpRight,Award,BookOpen,CalendarDays,CheckSquare,ClipboardCheck,FileText,
- GraduationCap,Headphones,LayoutDashboard,LogOut,Menu,MessageCircle,
- Search,Settings,ShieldCheck,Target,UserRound,Users,Wallet,Video,Sparkles
+ ArrowUpRight,Award,Bell,BookOpen,CalendarDays,CheckCircle2,CheckSquare,Clock3,ClipboardCheck,FileText,
+ Flame,GraduationCap,Headphones,LayoutDashboard,LogOut,Menu,MessageCircle,
+ Search,Settings,ShieldCheck,Target,UserRound,Users,Wallet,Video,Sparkles,Zap
 } from 'lucide-react';
+import type {LucideIcon} from 'lucide-react';
+import {Button} from '@/components/ui/button';
 import {signOut} from '@/app/auth/actions';
 import {access} from '@/lib/access';
 import {workspaceEntries} from '@/lib/os-registry.mjs';
@@ -22,6 +24,15 @@ const groups=[
   {id:'settings',href:'/settings',label:'Setting',icon:Settings},
  ]}
 ];
+const dashboardLinks=[
+ {id:'home',href:'/home',label:'Dashboard',icon:LayoutDashboard},
+ {id:'practice',href:'/practice',label:'Practice',icon:MessageCircle},
+ {id:'schedule',href:'/classes',label:'Schedule',icon:CalendarDays},
+ {id:'videos',href:'/video-lectures',label:'Video guides',icon:Video},
+ {id:'notifications',href:'/notifications',label:'Notifications',icon:Bell},
+ {id:'achievements',href:'/achievements',label:'Achievements',icon:Award},
+ {id:'settings',href:'/settings',label:'Settings',icon:Settings}
+];
 const aliases:Record<string,string>={
  home:'home',study:'tasks','my-batches':'lessons',courses:'lessons',learning:'lessons',
  classes:'calendar',calendar:'calendar',lectures:'lessons',live:'lessons',library:'lessons',
@@ -37,29 +48,31 @@ const titles:Record<string,string>={
  calendar:'Calendar',conversation:'Conversation',settings:'Setting'
 };
 type RoleLink={key:string;href:string;label:string;Icon:typeof GraduationCap};
+type DashboardStats={lessonsThisWeek:number;streakDays:number};
 const roleMeta:Record<string,{label:string;icon:typeof GraduationCap}>={
  teacher:{label:'Teaching workspace',icon:Users},
  parent:{label:'Parent portal',icon:UserRound},
  admin:{label:'Institute administration',icon:ShieldCheck},
  commerce:{label:'Finance workspace',icon:Wallet}
 };
-function IconNav({active,roleWorkspaceLinks}:{active:string;roleWorkspaceLinks:RoleLink[]}){
+function IconNav({active,roleWorkspaceLinks,dashboardVariant=false}:{active:string;roleWorkspaceLinks:RoleLink[];dashboardVariant?:boolean}){
  const normalized=aliases[active]||active;
+ const links=dashboardVariant?dashboardLinks:groups.flatMap(group=>group.links);
  return <nav className="nav" aria-label="Student navigation">
-  {groups.map(group=>{
-   const links=group.links;
-   return <section key={group.id}>
-    <div className="lbl">{group.label}</div>
-    {links.map(({id,href,label,icon:Icon})=><Link key={id} href={href} aria-current={normalized===id?'page':undefined}><Icon className="i"/><span>{label}</span></Link>)}
-   </section>;
-  })}
-  {roleWorkspaceLinks.length>0&&<section><div className="lbl">YOUR WORKSPACES</div>{roleWorkspaceLinks.map(({key,href,label,Icon})=><Link href={href} key={key}><Icon className="i"/><span>{label}</span></Link>)}</section>}
+  <section>
+   {links.map(({id,href,label,icon:Icon})=><Link key={id} href={href} aria-current={normalized===id?'page':undefined}><Icon className="i"/><span>{label}</span></Link>)}
+  </section>
+  {!dashboardVariant&&roleWorkspaceLinks.length>0&&<section><div className="lbl">YOUR WORKSPACES</div>{roleWorkspaceLinks.map(({key,href,label,Icon})=><Link href={href} key={key}><Icon className="i"/><span>{label}</span></Link>)}</section>}
  </nav>;
 }
 export async function StudyFrame({
  children,email,active='home',compact:_compact=false,preview=false,
- fullNavigation:_fullNavigation=false,roleLinks:_roleLinks=[]
-}:{children:ReactNode;email?:string;active?:string;compact?:boolean;preview?:boolean;fullNavigation?:boolean;roleLinks?:{href:string;label:string}[]}){
+ fullNavigation:_fullNavigation=false,roleLinks:_roleLinks=[],dashboardVariant,
+ dashboardStats
+}:{
+ children:ReactNode;email?:string;active?:string;compact?:boolean;preview?:boolean;fullNavigation?:boolean;
+ roleLinks?:{href:string;label:string}[];dashboardVariant?:'filko';dashboardStats?:DashboardStats
+}){
  const workspace=preview&&process.env.NODE_ENV!=='production'?{organizations:[],aal:undefined}:await access();
  const {organizations,aal}=workspace;
  const workspaceLinks=workspaceEntries(organizations,aal);
@@ -75,13 +88,17 @@ export async function StudyFrame({
  const normalized=aliases[active]||active;
  const title=titles[normalized]||groups.flatMap(group=>group.links).find(link=>link.id===normalized)?.label||'Student workspace';
  const initial=(email||'S').slice(0,1).toUpperCase();
- return <div className="ec-campusly ec-student-reference" data-app="campusly" data-student-reference="true">
+ return <div className="ec-campusly ec-student-reference" data-app="campusly" data-student-reference="true" data-home-dashboard={dashboardVariant||undefined}>
   <input className="ec-cp-nav-toggle" id="ec-campusly-nav" type="checkbox" aria-label="Toggle navigation"/>
   <div className="app">
    <aside className="sb" aria-label="Main navigation">
     <Link href="/home" className="brand"><span className="mk">e</span><span><strong>EduCore</strong><small>Student workspace</small></span></Link>
-    <IconNav active={active} roleWorkspaceLinks={roleWorkspaceLinks}/>
-    <Link href="/courses" className="ec-cp-upskill"><span><Sparkles className="i"/></span><strong>Upskill now</strong><ArrowUpRight className="i"/></Link>
+    <IconNav active={active} roleWorkspaceLinks={roleWorkspaceLinks} dashboardVariant={!!dashboardVariant}/>
+    {dashboardVariant?<section className="ec-filko-sidebar-promo">
+     <span className="ec-filko-promo-mark"><Zap size={25}/></span>
+     <h2>Your next level starts here</h2>
+     <Button asChild className="ec-filko-promo-button"><Link href="/courses">Explore courses <ArrowUpRight size={15}/></Link></Button>
+    </section>:<Link href="/courses" className="ec-cp-upskill"><span><Sparkles className="i"/></span><strong>Upskill now</strong><ArrowUpRight className="i"/></Link>}
     <div className="foot">
      <Link href="/help">Help centre</Link><br/>
      <form action={signOut}><button type="submit" className="ec-cp-signout"><LogOut className="i"/> Sign out</button></form>
@@ -92,9 +109,13 @@ export async function StudyFrame({
     <header className="tb">
      <label className="ib burger" htmlFor="ec-campusly-nav" aria-label="Open navigation"><Menu className="i"/></label>
      <form action="/courses" method="get" className="search">
-      <Search className="i"/><span className="sr">Search courses</span><input name="q" type="search" placeholder="Search courses, lessons and resources"/>
+      <Search className="i"/><span className="sr">Search courses</span><input name="q" type="search" placeholder={dashboardVariant?'Search for a course, lesson, etc.':'Search courses, lessons and resources'}/>
      </form>
      <span className="sp"/>
+     {dashboardVariant&&<div className="ec-filko-top-stats" aria-label="Learning activity">
+      <span><Flame size={16}/><strong>{dashboardStats?.lessonsThisWeek??0}</strong><small>this week</small></span>
+      <span><Clock3 size={16}/><strong>{dashboardStats?.streakDays??0}</strong><small>days</small></span>
+     </div>}
      <NotificationShortcut/>
      <Link className="av" href="/profile" aria-label="Open profile">{initial}</Link>
      <div className="ec-cp-top-meta"><span className="email">{email||'Student account'}</span><span className="ec-cp-stat-note">{title}</span></div>
@@ -107,7 +128,17 @@ export async function StudyFrame({
   </nav>
  </div>;
 }
-export function StudyCard({id,subject,title,minutes,completed=false}:{id:string;subject:string;title:string;minutes:number;completed?:boolean}){
+export function StudyCard({
+ id,subject,title,minutes,completed=false,description,icon:Icon=BookOpen,layout='default'
+}:{
+ id:string;subject:string;title:string;minutes:number;completed?:boolean;
+ description?:string;icon?:LucideIcon;layout?:'default'|'timeline'
+}){
+ if(layout==='timeline')return <Link href={'/study/'+id} className="card ec-cp-lesson ec-cp-lesson-timeline">
+  <span className={'ec-cp-timeline-icon'+(completed?' completed':'')}><Icon className="i"/>{completed&&<CheckCircle2 className="ec-cp-timeline-check"/>}</span>
+  <span className="ec-cp-timeline-title"><strong>{title}</strong><small>{subject} · {minutes} min lesson</small></span>
+  <span className="ec-cp-timeline-description">{description||'Open this lesson and continue your learning.'}</span>
+ </Link>;
  return <Link href={'/study/'+id} className="card ec-cp-lesson">
   <div className="ec-cp-course"><span className="ec-cp-course-mark"><BookOpen className="i"/></span><span className="ec-cp-course-copy"><strong>{title}</strong><small>{subject} · {minutes} min lesson</small></span><ArrowUpRight className="i"/></div>
   <small className="ec-cp-stat-note">{completed?'Completed · revisit lesson':'Read lesson and try the practice question'}</small>
