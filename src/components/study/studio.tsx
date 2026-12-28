@@ -17,6 +17,7 @@ const groups=[
   {id:'my-batches',href:'/my-batches',label:'My courses',icon:BookOpen},
   {id:'courses',href:'/batches',label:'Explore courses',icon:GraduationCap},
   {id:'classes',href:'/classes',label:'Class schedule',icon:CalendarDays},
+  {id:'calendar',href:'/calendar',label:'Academic calendar',icon:CalendarDays},
  ]},
  {id:'study',label:'STUDY',links:[
   {id:'study',href:'/study',label:'Study planner',icon:CheckSquare},
@@ -58,6 +59,7 @@ const aliases:Record<string,string>={
  assessments:'assessments',support:'support'
 };
 const titles:Record<string,string>={
+ calendar:'Academic calendar',
  home:'Overview',study:'Study planner','my-batches':'My courses',courses:'Explore courses',
  learning:'Course workspace',classes:'Class schedule',lectures:'Recorded lessons',
  live:'Live classes',tests:'Test series','mock-tests':'Practice tests',
