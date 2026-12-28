@@ -149,21 +149,24 @@ export async function StudyFrame({
  const normalized=aliases[active]||active;
  const title=titles[normalized]||groups.flatMap(group=>group.links).find(link=>link.id===normalized)?.label||'Your learning space';
  const inMore=groups.find(group=>group.id==='more')!.links.some(link=>link.id===normalized);
- if(compact)return <div className="studio studio-reference studio-dashboard-reference">
+ if(compact)return <div className="studio studio-reference studio-dashboard-reference phase-one-shell">
   <div className="studio-dashboard-frame">
    <PersistentRail>
-    <Link href="/home" className="studio-dashboard-rail-brand" aria-label="EduCore dashboard"><span className="studio-dashboard-brand-mark" aria-hidden="true">e</span></Link>
-    <CompactStudentNav active={active}/>
-    <div className="studio-rail-end studio-dashboard-rail-end">
-     <Link href="/help" title="Help centre" aria-label="Help centre"><Headphones size={18}/></Link>
-     <form action={signOut}><button title="Sign out" aria-label="Sign out"><LogOut size={18}/></button></form>
+    <div className="p1-rail-brand">
+     <Link href="/home" aria-label="EduCore home"><span className="p1-brand-mark">e</span><span><strong>EduCore</strong><small>STUDENT SPACE</small></span></Link>
+    </div>
+    <div className="p1-rail-context"><span>YOUR WORKSPACE</span><strong>My learning</strong><small>Everything in one place</small></div>
+    <NavGroups active={active} roleWorkspaceLinks={roleWorkspaceLinks}/>
+    <div className="studio-rail-end p1-rail-end">
+     <Link href="/help"><Headphones size={17}/> Help centre</Link>
+     <form action={signOut}><button><LogOut size={17}/> Sign out</button></form>
     </div>
    </PersistentRail>
    <div className="studio-main"><main id="main" className="studio-content">{children}</main></div>
   </div>
   <nav className="studio-dashboard-mobile-nav" aria-label="Student shortcuts">
    <Link href="/home" aria-current={active==='home'||active==='study'?'page':undefined}><LayoutGrid size={19}/><span>Home</span></Link>
-   <Link href="/library"><BookOpen size={19}/><span>Library</span></Link>
+   <Link href="/my-batches"><BookOpen size={19}/><span>Courses</span></Link>
    <Link href="/calendar"><CalendarDays size={19}/><span>Calendar</span></Link>
    <Link href="/settings"><Settings size={19}/><span>Settings</span></Link>
   </nav>
