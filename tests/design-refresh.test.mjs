@@ -24,22 +24,24 @@ test('previous EduCore public landing page is restored with its original section
  assert.ok(!home.includes('ec-v2-home-hero'));
 });
 
-test('student dashboard uses the saved reference composition and EduCore student data',()=>{
+test('student dashboard follows the Filko reference while retaining EduCore student data',()=>{
  const home=read('src/components/study/student-home.tsx');
  const shell=read('src/components/study/studio.tsx');
  const css=read('src/app/campusly-student.css');
  const referenceCss=read('src/app/student-reference.css');
- for(const marker of ['ec-lt-overview','data-reference-region="welcome"','data-reference-region="lessons-progress"','data-reference-region="schedule-calendar"','data-reference-region="certificate-preview"','data-reference-region="lessons-chart"','data-reference-region="badges"']){
-  assert.ok(home.includes(marker),'missing reference-led dashboard section '+marker);
+ for(const marker of ['ec-filko-dashboard','ec-filko-hero','ec-filko-feature-card','ec-filko-module','ec-filko-scheduled','data-reference-region="welcome"','data-reference-region="lessons-progress"','data-reference-region="schedule-calendar"']){
+  assert.ok(home.includes(marker),'missing Filko dashboard section '+marker);
  }
  assert.ok(home.includes('StudentOverviewView'));
  assert.ok(home.includes('studentHomeData()'));
  assert.ok(shell.includes('ec-campusly'));
  assert.ok(shell.includes('ec-cp-nav-toggle'));
+ assert.ok(shell.includes('dashboardVariant'));
  assert.ok(shell.includes('YOUR WORKSPACES'));
  assert.ok(css.includes('.ec-campusly .sb'));
- assert.ok(referenceCss.includes('.ec-campusly .ec-lt-overview'));
- assert.ok(referenceCss.includes('.ec-lt-line-chart'));
+ assert.ok(referenceCss.includes('.ec-campusly[data-home-dashboard="filko"]'));
+ assert.ok(referenceCss.includes('.ec-filko-feature-art'));
+ assert.ok(referenceCss.includes('.ec-filko-module'));
  assert.ok(referenceCss.includes('@media(max-width:560px)'));
  assert.ok(referenceCss.includes('prefers-reduced-motion'));
  assert.ok(!home.includes('ec-cp-course-table'));

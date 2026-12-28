@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('Student home is rebuilt with the saved student dashboard reference hierarchy',()=>{
+test('Student home is rebuilt with the approved Filko dashboard hierarchy',()=>{
  const home=read('src/components/study/student-home.tsx');
  const shell=read('src/components/study/studio.tsx');
  const css=read('src/app/campusly-student.css');
- for(const marker of ['ec-lt-overview','data-reference-region="welcome"','data-reference-region="lessons-progress"','data-reference-region="schedule-calendar"','data-reference-region="certificate-preview"','data-reference-region="lessons-chart"','data-reference-region="badges"']){
-  assert.ok(home.includes(marker),'missing reference dashboard section '+marker);
+ for(const marker of ['ec-filko-dashboard','ec-filko-hero','ec-filko-feature-card','ec-filko-module','ec-filko-scheduled','data-reference-region="welcome"','data-reference-region="lessons-progress"','data-reference-region="schedule-calendar"']){
+  assert.ok(home.includes(marker),'missing Filko dashboard section '+marker);
  }
  assert.ok(home.includes('StudentOverviewView'));
  assert.ok(home.includes('studentHomeData()'));
@@ -19,15 +19,16 @@ test('Student home is rebuilt with the saved student dashboard reference hierarc
  assert.ok(css.includes('.ec-campusly .sb'));
  assert.ok(css.includes('.ec-campusly .ct'));
  const referenceCss=read('src/app/student-reference.css');
- assert.ok(referenceCss.includes('.ec-campusly .ec-lt-overview'));
- assert.ok(referenceCss.includes('.ec-lt-line-chart'));
- assert.ok(css.includes('prefers-reduced-motion'));
+ assert.ok(referenceCss.includes('.ec-campusly[data-home-dashboard="filko"]'));
+ assert.ok(referenceCss.includes('.ec-filko-feature-art'));
+ assert.ok(referenceCss.includes('.ec-filko-module'));
+ assert.ok(referenceCss.includes('prefers-reduced-motion'));
 });
 
 test('Student home continues to use authenticated records and preserves batch context',()=>{
  const home=read('src/components/study/student-home.tsx');
  const data=read('src/lib/student-home-data.ts');
- for(const marker of ['studentHomeData()','query.batch','query.month','data-reference-region="schedule-calendar"',"scopedLink('/calendar'",'href="/progress"']){
+ for(const marker of ['studentHomeData()','query.batch','data-reference-region="schedule-calendar"',"scopedLink('/classes'",'href="/progress"']){
   assert.ok(home.includes(marker),'missing dashboard record or context '+marker);
  }
  for(const relation of ["s.from('ec_enrollments')","s.from('ec_class_sessions')","s.from('ec_study_tasks')","s.from('ec_free_study_progress')","s.from('ec_announcements')",".eq('published',true)",".eq('user_id',user.id)"]){
