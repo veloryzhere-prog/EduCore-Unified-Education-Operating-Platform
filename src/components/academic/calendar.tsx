@@ -1,4 +1,22 @@
 'use client';
-import FullCalendar from '@fullcalendar/react';import dayGridPlugin from '@fullcalendar/daygrid';import timeGridPlugin from '@fullcalendar/timegrid';import listPlugin from '@fullcalendar/list';import {format} from 'date-fns';
-type Event={id:string;title:string;start:string;end?:string};
-export function AcademicCalendar({events}:{events:Event[]}){return <section className="panel ec-calendar"><h2>Academic deadlines</h2><p className="muted">Exams and assignments in this batch. Calendar times follow your device timezone.</p><FullCalendar plugins={[dayGridPlugin,timeGridPlugin,listPlugin]} initialView="dayGridMonth" headerToolbar={{left:'prev,next today',center:'title',right:'dayGridMonth,timeGridWeek,listWeek'}} events={events} height="auto" eventClick={info=>{info.jsEvent.preventDefault()}}/><div className="course-list">{events.slice(0,50).map(e=><div key={e.id}><span>{e.title}</span><span>{format(new Date(e.start),'dd MMM yyyy, HH:mm')}</span></div>)}</div></section>}
+import {useState} from 'react';
+import {useRouter} from 'next/navigation';
+import FullCalendar from '@fullcalendar/react';
+import dayGridPlugin from '@fullcalendar/daygrid';
+import timeGridPlugin from '@fullcalendar/timegrid';
+import listPlugin from '@fullcalendar/list';
+import interactionPlugin from '@fullcalendar/interaction';
+import {format} from 'date-fns';
+type Event={id:string;title:string;start:string;end?:string;url?:string;kind?:'class'|'exam'|'assignment'};
+export function AcademicCalendar({events}:{events:Event[]}){
+ const router=useRouter();
+ const [selected,setSelected]=useState('');
+ const selectedDate=selected?new Date(selected+'T12:00:00+05:30'):null;
+ const selectedEvents=selected?events.filter(event=>event.start.slice(0,10)===selected):[];
+ return <section className="panel ec-calendar ec-cp-calendar-shell">
+  <header className="ec-calendar-heading"><div><h2>Academic calendar</h2><p className="muted">Times are displayed in India Standard Time (IST). Choose a month, week, day or agenda view.</p></div><span className="ec-calendar-count">{events.length} published items</span></header>
+  <FullCalendar plugins={[dayGridPlugin,timeGridPlugin,listPlugin,interactionPlugin]} initialView="dayGridMonth" headerToolbar={{left:'prev,next today',center:'title',right:'dayGridMonth,timeGridWeek,timeGridDay,listWeek'}} buttonText={{today:'Today',month:'Month',week:'Week',day:'Day',list:'Agenda'}} timeZone="Asia/Kolkata" firstDay={1} nowIndicator selectable dayMaxEvents={3} height="auto" events={events.map(event=>({...event,display:'block',classNames:event.kind?['ec-calendar-'+event.kind]:[]}))} eventTimeFormat={{hour:'numeric',minute:'2-digit',meridiem:'short'}} dateClick={info=>setSelected(info.dateStr.slice(0,10))} eventClick={info=>{info.jsEvent.preventDefault();if(info.event.url)router.push(info.event.url);else setSelected(info.event.startStr.slice(0,10))}}/>
+  <div className="ec-calendar-footer"><div><strong>{selectedDate?'Selected date · '+format(selectedDate,'EEE, dd MMM yyyy'):'Select a date to inspect the schedule'}</strong><span>{selectedEvents.length?selectedEvents.length+' scheduled item'+(selectedEvents.length===1?'':'s'):'No event selected for this date.'}</span></div>{selectedEvents.length>0&&<ul>{selectedEvents.slice(0,8).map(event=><li key={event.id}><span>{event.title}</span><time>{format(new Date(event.start),'h:mm a')}</time>{event.url&&<button type="button" onClick={()=>router.push(event.url!)}>Open</button>}</li>)}</ul>}</div>
+  <div className="course-list"><h3>Upcoming published items</h3>{events.filter(e=>Date.parse(e.start)>=Date.now()).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,20).map(e=><div key={e.id}><span>{e.title}</span><span>{format(new Date(e.start),'dd MMM yyyy, HH:mm')} IST</span>{e.url&&<button type="button" onClick={()=>router.push(e.url!)}>Open</button>}</div>)}</div>
+ </section>;
+}
