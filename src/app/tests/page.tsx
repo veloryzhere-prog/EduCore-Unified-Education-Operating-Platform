@@ -1,26 +1,30 @@
 import Link from 'next/link';
-import {Clock,ClipboardList,CalendarDays,ArrowRight} from 'lucide-react';
+import {Clock,ClipboardList,CalendarDays,ArrowRight,ArrowUpRight} from 'lucide-react';
 import {access} from '@/lib/access';
 import {StudyFrame} from '@/components/study/studio';
 import {ActionButton} from '@/components/academic/action-button';
 import {startTest} from './actions';
 export const dynamic='force-dynamic';
 const groups=['Available now','In progress','Upcoming','Attempted','Closed'] as const;
-const primary='flex w-full items-center justify-center gap-2 rounded-md bg-[#5142c7] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#4033aa]';
-function when(v:string){const d=new Date(v);return Number.isNaN(d.getTime())?v:new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(d)+' IST'}
+function when(value:string){const date=new Date(value);return Number.isNaN(date.getTime())?value:new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(date)+' IST'}
 export default async function Tests({searchParams}:{searchParams:Promise<{notice?:string;status?:string}>}){
- const p=await searchParams,{supabase:s,user}=await access(),now=Date.now();
- const [er,ar]=await Promise.all([s.from('ec_exams').select('id,title,duration_minutes,opens_at,closes_at,negative_marks').eq('published',true).order('opens_at').limit(200),s.from('ec_exam_attempts').select('exam_id,submitted_at,deadline,score,max_score').eq('user_id',user.id).limit(200)]);
- if(er.error||ar.error)throw Error('Test records unavailable');
- const exams=er.data||[],attempts=ar.data||[];
- const group=(e:typeof exams[number])=>{const a=attempts.find(x=>x.exam_id===e.id);return a?.submitted_at?'Attempted':a?'In progress':Date.parse(e.opens_at)>now?'Upcoming':Date.parse(e.closes_at)<=now?'Closed':'Available now'};
- const selected=groups.find(g=>g===p.status)||'All tests';
- const shown=selected==='All tests'?exams:exams.filter(e=>group(e)===selected);
- return <StudyFrame email={user.email} active="tests"><div className="py-6">
- <header className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><h1 style={{fontSize:24,margin:0}}>Test series</h1><p className="mt-2 text-sm">Track and attempt examinations from your enrolled batches.</p></div><Link href="/mock-tests" className="rounded-md border border-[#5142c7] bg-white px-4 py-2.5 text-sm font-semibold text-[#5142c7]">Practice tests</Link></header>
- {p.notice&&<p role="status" className="mb-4 rounded-md border border-[#f1d6ba] bg-[#fff6e8] p-3 text-sm">This examination could not be started. Check eligibility and timing.</p>}
- <nav aria-label="Test status" className="mb-5 flex flex-wrap gap-1 border-b border-[#dedee5] bg-white px-2">{['All tests',...groups].map(g=><Link key={g} href={g==='All tests'?'/tests':'/tests?status='+encodeURIComponent(g)} aria-current={g===selected?'page':undefined} className={'border-b-2 px-4 py-3 text-sm '+(g===selected?'border-[#5948c9] font-semibold text-[#5142c7]':'border-transparent text-[#555562]')}>{g} <span className="ml-1 text-xs">({g==='All tests'?exams.length:exams.filter(e=>group(e)===g).length})</span></Link>)}</nav>
- <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{shown.map(e=>{const a=attempts.find(x=>x.exam_id===e.id),status=group(e);return <article key={e.id} className="flex min-w-0 flex-col rounded-lg border border-[#e4e4e4] bg-white p-4"><div className="mb-4 flex items-center justify-between gap-2"><span className="grid size-10 place-items-center rounded-md bg-[#eeebff] text-[#5142c7]"><ClipboardList size={22}/></span><span className="rounded bg-[#f1eefb] px-2 py-1 text-xs font-medium text-[#5142a5]">{status}</span></div><h2 style={{fontSize:17}}>{e.title}</h2><div className="my-4 space-y-2 text-xs"><p className="flex items-center gap-2"><Clock size={15}/> {e.duration_minutes} minutes · Wrong answer −{e.negative_marks}</p><p className="flex items-center gap-2"><CalendarDays size={15}/> Opens {when(e.opens_at)}</p><p className="flex items-center gap-2"><CalendarDays size={15}/> Closes {when(e.closes_at)}</p></div><div className="mt-auto border-t border-[#eee] pt-3">{a?.submitted_at?<Link className={primary} href={'/tests/'+e.id+'/result'}>View result <ArrowRight size={15}/></Link>:a?<Link className={primary} href={'/tests/'+e.id+'/attempt'}>Resume test <ArrowRight size={15}/></Link>:status==='Available now'?<form action={startTest}><input type="hidden" name="exam" value={e.id}/><ActionButton className={primary} pending="Opening test…">Start test</ActionButton></form>:<p className="py-2 text-center text-sm">{status==='Upcoming'?'Not open yet':'Test closed'}</p>}</div></article>})}</div>
- {!shown.length&&<section className="rounded-lg border border-[#e4e4e4] bg-white p-10 text-center"><ClipboardList size={36} className="mx-auto mb-4 text-[#5142c7]"/><h2>No tests in this category</h2><p className="mt-2 text-sm">You can also practise with free concept questions.</p><Link href="/mock-tests" className="mt-4 inline-flex rounded-md bg-[#5142c7] px-4 py-2.5 text-sm font-semibold text-white">Try free practice</Link></section>}
- </div></StudyFrame>
+ const params=await searchParams,{supabase,user}=await access(),now=Date.now();
+ const [examResult,attemptResult]=await Promise.all([
+  supabase.from('ec_exams').select('id,title,duration_minutes,opens_at,closes_at,negative_marks').eq('published',true).order('opens_at').limit(200),
+  supabase.from('ec_exam_attempts').select('exam_id,submitted_at,deadline,score,max_score').eq('user_id',user.id).limit(200)
+ ]);
+ if(examResult.error||attemptResult.error)throw Error('Test records unavailable');
+ const exams=examResult.data||[],attempts=attemptResult.data||[];
+ const group=(exam:typeof exams[number])=>{const attempt=attempts.find(row=>row.exam_id===exam.id);return attempt?.submitted_at?'Attempted':attempt?'In progress':Date.parse(exam.opens_at)>now?'Upcoming':Date.parse(exam.closes_at)<=now?'Closed':'Available now'};
+ const selected=groups.find(item=>item===params.status)||'All tests';
+ const shown=selected==='All tests'?exams:exams.filter(item=>group(item)===selected);
+ return <StudyFrame email={user.email} active="tests"><div className="ec-v2-assessment-page">
+  <header className="ec-v2-section-head"><div><span className="ec-v2-eyebrow">ASSESSMENT / YOUR EXAM HISTORY</span><h1>Test series</h1><p>Attempt published examinations and return to unfinished work.</p></div><Link href="/mock-tests" className="ec-v2-inline-link">Free practice <ArrowUpRight size={15}/></Link></header>
+  {params.notice&&<p role="status" className="ec-v2-data-warning">This examination could not be started. Check eligibility and timing.</p>}
+  <nav className="ec-v2-assessment-filters" aria-label="Test status">{['All tests',...groups].map(item=><Link key={item} href={item==='All tests'?'/tests':'/tests?status='+encodeURIComponent(item)} aria-current={item===selected?'page':undefined}>{item}<span>{item==='All tests'?exams.length:exams.filter(exam=>group(exam)===item).length}</span></Link>)}</nav>
+  {shown.length?<div className="ec-v2-assessment-grid">{shown.map(exam=>{
+   const attempt=attempts.find(row=>row.exam_id===exam.id),status=group(exam);
+   return <article className="ec-v2-assessment-card" key={exam.id}><header><span><ClipboardList size={20}/></span><small>{status.toUpperCase()}</small></header><span className="ec-v2-eyebrow">PUBLISHED EXAMINATION</span><h2>{exam.title}</h2><div className="ec-v2-assessment-facts"><span><Clock size={14}/>{exam.duration_minutes} minutes · Wrong answer −{exam.negative_marks}</span><span><CalendarDays size={14}/>Opens {when(exam.opens_at)}</span><span><CalendarDays size={14}/>Closes {when(exam.closes_at)}</span></div><footer>{attempt?.submitted_at?<Link className="ec-v2-button ec-v2-button-dark" href={'/tests/'+exam.id+'/result'}>View result <ArrowRight size={15}/></Link>:attempt?<Link className="ec-v2-button ec-v2-button-dark" href={'/tests/'+exam.id+'/attempt'}>Resume test <ArrowRight size={15}/></Link>:status==='Available now'?<form action={startTest}><input type="hidden" name="exam" value={exam.id}/><ActionButton className="ec-v2-button ec-v2-button-dark" pending="Opening test…">Start test <ArrowRight size={15}/></ActionButton></form>:<p>{status==='Upcoming'?'Not open yet':'Test closed'}</p>}</footer></article>;
+  })}</div>:<div className="ec-v2-empty-large"><ClipboardList size={27}/><span>NO TESTS IN THIS CATEGORY</span><h2>Nothing to show here yet.</h2><p>Choose another status or try the free practice area.</p><Link href="/mock-tests">Try free practice <ArrowRight size={14}/></Link></div>}
+ </div></StudyFrame>;
 }
