@@ -37,7 +37,7 @@ The repository's earlier delivery register explicitly described P0–P2. It did 
 - Makes source and service provenance visible on the hub so local tools are not confused with institution services.
 
 ### Capability boundaries
-- Doubts and community posts currently remain browser-local. They are not sent to teachers, other learners or a shared community feed.
+- Signed-in learners with active institution enrolments now use the native batch-scoped discussion board for Community and My Doubts. My Doubts filters to threads authored by the signed-in learner. Replies, posting and teacher/admin locking use the existing authenticated service and RLS. Signed-out visitors retain the local sample preview; signed-in accounts with no active course receive an enrolment-required state.
 - Study Assistant is EduCore lesson-library search, not an LLM chat service.
 - Event registration and mentorship planning are sample/local preview workflows, not real event bookings or mentor appointments.
 - Institution announcements are published, account-scoped records; they are distinct from local preview notices.
