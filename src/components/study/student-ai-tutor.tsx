@@ -15,11 +15,14 @@ export function StudentAiTutor(){
   const turn:Turn={id:crypto.randomUUID(),role:'user',content:question};
   const next=[...messages,turn].slice(-10);
   setMessages(next);setDraft('');setNotice('');setBusy(true);
-  const result=await askStudyAssistant(next.map(({role,content})=>({role,content})));
-  if(result.ok&&result.answer){
-   setMessages(current=>[...current,{id:crypto.randomUUID(),role:'assistant',content:result.answer||''}].slice(-10));
-  }else setNotice(result.message||'The Study Assistant could not complete that request.');
-  setBusy(false);
+  try{
+   const result=await askStudyAssistant(next.map(({role,content})=>({role,content})));
+   if(result.ok&&result.answer){
+    setMessages(current=>[...current,{id:crypto.randomUUID(),role:'assistant',content:result.answer||''}].slice(-10));
+   }else setNotice(result.message||'The Study Assistant could not complete that request.');
+  }catch{
+   setNotice('The Study Assistant could not be reached. Your lesson library is still available.');
+  }finally{setBusy(false)}
  }
  return <section className="ec-ai-tutor card" data-ai-tutor="true">
   <header className="ec-ai-tutor-heading">
