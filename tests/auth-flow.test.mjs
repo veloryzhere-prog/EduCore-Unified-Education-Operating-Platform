@@ -85,10 +85,10 @@ test('student navigation is grouped, mobile-friendly and role-aware',()=>{
   assert.ok(shell.includes('workspaceEntries(organizations,aal)'));
   assert.ok(shell.includes("org.roles.includes('finance')"));
   assert.ok(shell.includes('YOUR WORKSPACES'));
-  assert.ok(shell.includes('studio-mobile-bottom')&&shell.includes('studio-mobile-more-panel'));
+  assert.ok(shell.includes('ec-v2-mobile-nav')&&shell.includes('ec-v2-sidebar'));
   assert.ok(shell.includes('aria-label="Primary student navigation"')&&shell.includes('aria-label={ariaLabel}'));
   assert.ok(shell.includes('action={signOut}'));
-  assert.ok(css.includes('.studio-mobile-bottom')&&css.includes('.studio-mobile-more-panel'));
+  assert.ok(css.includes('.ec-v2-mobile-nav')&&css.includes('.ec-v2-sidebar'));
   assert.ok(css.includes('@media(max-width:760px)'));
 });
 
@@ -186,8 +186,8 @@ test('recorded lectures, mock tests and live classes contain no demo fallback',(
   assert.ok(!videos.includes('EDUCORE_LIVE_STUDENT_DATA'));
   assert.ok(lectures.includes("redirect('/video-lectures')"));
   assert.ok(!proxy.includes("if(['/mock-tests','/practice','/dpp']"));
-  assert.ok(mock.includes("s.from('ec_exams')"));
-  assert.ok(mock.includes("s.from('ec_exam_attempts')"));
+  assert.ok(mock.includes("supabase.from('ec_exams')"));
+  assert.ok(mock.includes("supabase.from('ec_exam_attempts')"));
   assert.ok(!mock.includes('DemoPage')&&!mock.includes('ExamCatalogue')&&!mock.includes('lessons.map'));
   assert.ok(live.includes("s.from('ec_class_sessions')"));
   assert.ok(live.includes("eq('published',true)"));
@@ -216,6 +216,6 @@ test('published practice tests cannot be started before their scheduled opening 
   const mock=read('src/app/mock-tests/page.tsx');
   assert.ok(mock.includes("Date.parse(exam.opens_at)>now"));
   assert.ok(mock.includes("upcoming?'Upcoming':'Available'"));
-  assert.ok(mock.includes('upcoming?<p className='));
+  assert.ok(mock.includes('upcoming?<p>'));
   assert.ok(mock.includes('Opens {when(exam.opens_at)}'));
 });
