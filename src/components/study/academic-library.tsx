@@ -73,6 +73,7 @@ export function QuestionPractice({items,title}:{items:Question[];title:string}){
  const answered=Object.keys(responses).length;
  const correct=Object.values(responses).filter(item=>item.correct).length;
  const incorrect=answered-correct;
+ const unanswered=sessionItems.length-answered;
  const accuracy=answered?Math.round(correct/answered*100):0;
  const progress=sessionItems.length?Math.round(answered/sessionItems.length*100):0;
  const missed=sessionItems.filter(item=>responses[item.id]&&!responses[item.id].correct);
@@ -119,10 +120,11 @@ export function QuestionPractice({items,title}:{items:Question[];title:string}){
   <div className="ec-p2-session-complete-mark"><CheckCircle2 size={28}/></div>
   <span className="ec-p2-session-kicker">PRACTICE SESSION COMPLETE</span>
   <h2 id="ec-p2-session-complete-title">Good work. Keep the momentum.</h2>
-  <p>You completed {answered} of {sessionItems.length} questions in this session.</p>
+  <p>You checked {answered} of {sessionItems.length} questions in this session.</p>
   <div className="ec-p2-session-result-grid">
    <article><small>CORRECT</small><strong>{correct}</strong></article>
-   <article><small>NEEDS REVIEW</small><strong>{incorrect}</strong></article>
+   <article><small>INCORRECT</small><strong>{incorrect}</strong></article>
+   <article><small>UNANSWERED</small><strong>{unanswered}</strong></article>
    <article><small>ACCURACY</small><strong>{accuracy}%</strong></article>
   </div>
   <div className="ec-p2-session-complete-actions">
@@ -153,7 +155,7 @@ export function QuestionPractice({items,title}:{items:Question[];title:string}){
   <footer className="ec-p2-session-footer">
    <button type="button" className="ec-p2-session-nav" disabled={index===0} onClick={()=>go(index-1)}>Previous</button>
    <div><strong>{answered}</strong><span>/{sessionItems.length} checked</span></div>
-   <button type="button" className="ec-p2-session-nav" disabled={index===sessionItems.length-1} onClick={()=>go(index+1)}>Skip for now <ArrowRight size={14}/></button>
+   {index===sessionItems.length-1?<button type="button" className="ec-p2-session-nav is-finish" onClick={()=>setFinished(true)}>Finish session <CheckCircle2 size={14}/></button>:<button type="button" className="ec-p2-session-nav" onClick={()=>go(index+1)}>Skip for now <ArrowRight size={14}/></button>}
   </footer>
   <small className="ec-p2-local-disclaimer">Original EduCore sample content · Practice history and saved questions remain on this device.</small>
  </section>;
