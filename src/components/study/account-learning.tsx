@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowRight,BookOpen,CalendarDays,GraduationCap,Video,ClipboardList,MessageCircle,PenTool} from 'lucide-react';
+import {ArrowRight,BookOpen,CalendarDays,GraduationCap,Video,ClipboardList,MessageCircle,PenTool,ArrowUpRight} from 'lucide-react';
 import {scopedLink} from '@/lib/os-registry.mjs';
 import type {StudentData} from '@/lib/student-home-data';
 import {lessons} from '@/lib/study/lessons.mjs';
@@ -7,10 +7,15 @@ import {StudyCard} from './studio';
 import {studyAction} from '@/app/study/actions';
 import {saveGoal} from '@/app/workspaces/actions';
 import {goals} from '@/lib/consumer/goals';
-
 const tools=[['Lessons','/learning',BookOpen],['Classes','/classes',Video],['Tests','/assessments',ClipboardList],['Doubts','/discussions',MessageCircle],['Whiteboards','/whiteboard',PenTool],['Schedule','/calendar',CalendarDays]] as const;
 export function EnrolledBatches({data}:{data:StudentData}){
- return <section className="ec-student-section" aria-label="Institution enrollments"><div className="ec-section-heading"><h2>My enrolled batches</h2><Link href="/my-batches">My batches <ArrowRight size={15}/></Link></div>{data.batches.length?<div className="ec-batch-grid">{data.batches.map(b=><article key={b.org_id+':'+b.id} className="ec-batch-card"><div className="ec-batch-art" style={{background:'#21545c'}}><div><small>ACTIVE ENROLLMENT</small><h3>{b.title}</h3></div><GraduationCap size={42}/></div><div className="ec-batch-copy"><Link className="ec-action" href={scopedLink('/learning',b.org_id,b.id)}>Continue studying <ArrowRight size={15}/></Link><div className="ec-account-tools">{tools.map(([label,path,Icon])=><Link key={path} href={scopedLink(path,b.org_id,b.id)}><Icon size={16}/>{label}</Link>)}</div></div></article>)}</div>:<div className="ec-surface"><p>{data.unavailable?'Some account records are temporarily unavailable. Refresh to try again.':'You have no active institution enrollments yet.'}</p><Link className="ec-outline" href="/batches">Explore batches</Link></div>}</section>
+ return <section className="ec-student-section p1-enrolled-batches" aria-label="Institution enrolments">
+  <header className="p1-my-batches-heading"><div><span className="p1-eyebrow">YOUR ACTIVE ENROLMENTS</span><h1>My courses</h1><p>Pick up where you left off. Each course opens the workspace provided by your institution.</p></div><Link href="/batches">Explore batches <ArrowUpRight size={16}/></Link></header>
+  {data.batches.length?<div className="p1-enrolled-grid">{data.batches.map((b,index)=><article key={b.org_id+':'+b.id} className="p1-enrolled-card">
+   <div className="p1-enrolled-art"><small>ACTIVE ENROLMENT · {String(index+1).padStart(2,'0')}</small><strong>{b.title}</strong><GraduationCap size={34}/></div>
+   <div className="p1-enrolled-copy"><p>Institution-confirmed enrolment</p><Link className="p1-continue" href={scopedLink('/learning',b.org_id,b.id)}>Continue learning <ArrowRight size={15}/></Link><nav className="p1-enrolled-tools" aria-label={'Learning tools for '+b.title}>{tools.map(([label,path,Icon])=><Link key={path} href={scopedLink(path,b.org_id,b.id)}><Icon size={14}/>{label}</Link>)}</nav></div>
+  </article>)}</div>:<div className="p1-empty-state"><BookOpen size={36}/><h3>No active course enrolments yet</h3><p>When your institution activates a batch for your account, it will appear here. You can also explore currently published programmes.</p><Link href="/batches">Explore published batches <ArrowRight size={14}/></Link></div>}
+ </section>;
 }
 export function AccountLearning({data,notice,study}:{data:StudentData;notice?:string;study?:string}){
  const done=new Set(data.completed);
