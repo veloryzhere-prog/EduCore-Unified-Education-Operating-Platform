@@ -201,7 +201,7 @@ test('recorded lectures, mock tests and live classes contain no demo fallback',(
   assert.ok(live.includes("eq('published',true)"));
   assert.ok(!live.includes('Newton’s laws — sample classroom'));
   assert.ok(livePreview.includes("redirect('/live')"));
-  assert.ok(studentShell.includes("lectures:'marketing'")&&studentShell.includes("video-lectures:'marketing'"),'recorded lessons remain represented by the Marketing workspace');
+  assert.ok(studentShell.includes("lectures:'marketing'")&&studentShell.includes("'video-lectures':'marketing'"),'recorded lessons remain represented by the Marketing workspace');
   assert.ok(studentShell.includes("'mock-tests':'development'")&&studentShell.includes("live:'marketing'"),'mock tests and live classes resolve to their current workspace groups');
   assert.ok(home.includes('data-reference-region="schedule-calendar"'));
   assert.ok(!home.includes('RecentLecture'));
