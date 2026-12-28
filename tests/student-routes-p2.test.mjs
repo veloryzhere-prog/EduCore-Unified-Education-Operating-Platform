@@ -80,18 +80,19 @@ test('P2 live CBT review marks persist per attempt while answers remain server-s
  assert.ok(actions.includes("rpc('ec_submit_exam'")&&actions.includes("eq('user_id',user.id)"));
 });
 
-test('P2 practice and revision destinations keep the Practice navigation item active',()=>{
+test('P2 practice and revision destinations select their exact item inside the Practice group',()=>{
  const navigation=read('src/components/study/student-navigation.ts');
- for(const route of ['question-bank','flashcards','mistakes','saved-questions','formula-sheets','revision','dpp']){
+ const expected=[['question-bank','question-bank'],['flashcards','flashcards'],['mistakes','mistakes'],['saved-questions','saved-questions'],['formula-sheets','formula-sheets'],['revision','revision'],['dpp','dpp']];
+ for(const [route,active] of expected){
   const page=read('src/app/'+route+'/page.tsx');
-  assert.ok(page.includes('active="practice"'),'wrong selected sidebar item for '+route);
+  assert.ok(page.includes('active="'+active+'"'),'wrong selected sidebar item for '+route);
  }
  assert.ok(navigation.includes("flashcards:'flashcards'"));
- assert.ok(navigation.includes("'formula-sheets':'practice'"));
- assert.ok(navigation.includes("'saved-questions':'practice'"));
- assert.ok(navigation.includes("mistakes:'practice'")&&navigation.includes("revision:'practice'"));
+ assert.ok(navigation.includes("'formula-sheets':'formulas'"));
+ assert.ok(navigation.includes("'saved-questions':'savedQuestions'"));
+ assert.ok(navigation.includes("mistakes:'mistakes'")&&navigation.includes("revision:'revision'"));
+ assert.ok(navigation.includes("dpp:'dpp'")&&navigation.includes("pyqs:'previousYear'"));
 });
-
 test('P2 revision tools preserve local learned state and distinguish official NCERT links',()=>{
  const library=read('src/components/study/academic-library.tsx');
  const tools=library.slice(library.indexOf('export function RevisionTools'));
