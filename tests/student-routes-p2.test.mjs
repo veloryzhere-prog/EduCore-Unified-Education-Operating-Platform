@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+
+test('P2 Practice Center is a dedicated route with explicit sample/local data boundaries',()=>{
+ const route=read('src/app/practice/page.tsx');
+ const hub=read('src/components/study/student-practice-hub.tsx');
+ const local=read('src/lib/academic-local.ts');
+ const qa=read('src/app/qa/practice/page.tsx');
+ assert.ok(route.includes('StudentPracticeHub')&&route.includes("active='practice'"));
+ for(const href of ['/question-bank','/dpp','/pyqs','/flashcards','/mistakes','/saved-questions','/formula-sheets','/revision','/ncert','/tests'])assert.ok(hub.includes(href),'missing P2 destination '+href);
+ assert.ok(hub.includes('practiceHistory()')&&hub.includes('savedQuestions()')&&hub.includes('mistakes()'));
+ assert.ok(local.includes('writeLocal(keys.practice')&&local.includes('writeLocal(keys.saved'));
+ assert.ok(hub.includes('On this device')&&hub.includes('NOT PAST PAPERS')===false);
+ assert.ok(qa.includes("process.env.NODE_ENV==='production'")&&qa.includes('preview'));
+});
+
+test('P2 practice sessions check, explain, score, finish and retry missed questions',()=>{
+ const library=read('src/components/study/academic-library.tsx');
+ const start=library.indexOf('type CheckedPracticeResponse');
+ const end=library.indexOf('export function QuestionBank',start);
+ const session=library.slice(start,end);
+ assert.ok(session.includes('recordPractice(question,answer)'));
+ assert.ok(session.includes('toggleSaved(question.id)'));
+ assert.ok(session.includes('isCorrect(question,answer)'));
+ assert.ok(session.includes('question.explanation'));
+ assert.ok(session.includes('const missed=sessionItems.filter'));
+ assert.ok(session.includes('function retryWrong()')&&session.includes('setSessionItems(missed)'));
+ assert.ok(session.includes('function restartSet()')&&session.includes('setSessionItems(items)'));
+ assert.ok(session.includes('setFinished(true)'));
+ assert.ok(session.includes('UNANSWERED')&&session.includes('ACCURACY'));
+ assert.ok(session.includes('not an institution-issued result'));
+ assert.ok(!session.includes('ec_exam_attempts')&&!session.includes('scoreExam'));
+});
+
+test('P2 Question Bank filters sample questions and keeps answer keys out of published-exam reads',()=>{
+ const library=read('src/components/study/academic-library.tsx');
+ const bank=library.slice(library.indexOf('export function QuestionBank'),library.indexOf('export function RevisionTools'));
+ const demo=read('src/lib/academic-demo.ts');
+ const tests=read('src/app/tests/page.tsx');
+ assert.ok(bank.includes('subject')&&bank.includes('difficulty')&&bank.includes('chapter')&&bank.includes('query'));
+ assert.ok(bank.includes('[5,10,20,30]')&&bank.includes('filtered.slice(0,count)'));
+ assert.ok(bank.includes('Original sample academic questions; practice history is stored on this device.'));
+ assert.ok(demo.includes('Original, small front-end demonstration bank'));
+ assert.ok(tests.includes("from('ec_exams')")&&tests.includes(".eq('published',true)"));
+ assert.ok(tests.includes("from('ec_exam_attempts')")&&tests.includes(".eq('user_id',user.id)"));
+ assert.ok(!tests.includes("from('ec_questions')"));
+});
+
+test('P2 Test History is based on the signed-in account and only displays recorded score fields',()=>{
+ const page=read('src/app/test-history/page.tsx');
+ assert.ok(page.includes("from('ec_exam_attempts')"));
+ assert.ok(page.includes(".eq('user_id',user.id)"));
+ assert.ok(page.includes("from('ec_exams')")&&page.includes(".in('id',examIds)"));
+ assert.ok(page.includes('score:number|null')&&page.includes('max_score:number|null'));
+ assert.ok(page.includes('item.score')&&page.includes('item.max_score'));
+ assert.ok(page.includes("href={'/tests/'+item.exam_id+'/result'}"));
+ assert.ok(page.includes('No exam attempts yet'));
+ assert.ok(!page.includes("redirect('/tests?status=Attempted')"));
+ assert.ok(page.includes('no scores have been estimated'));
+});
+
+test('P2 live CBT review marks persist per attempt while answers remain server-saved',()=>{
+ const cbt=read('src/components/academic/cbt.tsx');
+ const actions=read('src/app/tests/actions.ts');
+ assert.ok(cbt.includes("educore:exam-ui:v1:"+"attempt"));
+ assert.ok(cbt.includes('readLocal<')&&cbt.includes('writeLocal(reviewStateKey'));
+ assert.ok(cbt.includes('validIds.has(id)'));
+ assert.ok(cbt.includes('This choice is not saved yet'));
+ assert.ok(cbt.includes('seconds<=300')&&cbt.includes('Time expired'));
+ assert.ok(cbt.includes('saveResponse(attempt,q.id,value)'));
+ assert.ok(actions.includes("rpc('ec_answer_exam'")&&actions.includes("rpc('ec_clear_exam_answer'"));
+ assert.ok(actions.includes("rpc('ec_submit_exam'")&&actions.includes("eq('user_id',user.id)"));
+});
