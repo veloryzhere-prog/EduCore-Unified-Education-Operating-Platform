@@ -155,7 +155,7 @@ export function QuestionPractice({items,title}:{items:Question[];title:string}){
   <footer className="ec-p2-session-footer">
    <button type="button" className="ec-p2-session-nav" disabled={index===0} onClick={()=>go(index-1)}>Previous</button>
    <div><strong>{answered}</strong><span>/{sessionItems.length} checked</span></div>
-   {index===sessionItems.length-1?<button type="button" className="ec-p2-session-nav is-finish" onClick={()=>setFinished(true)}>Finish session <CheckCircle2 size={14}/></button>:<button type="button" className="ec-p2-session-nav" onClick={()=>go(index+1)}>Skip for now <ArrowRight size={14}/></button>}
+   {index===sessionItems.length-1?(checked?null:<button type="button" className="ec-p2-session-nav is-finish" onClick={()=>setFinished(true)}>Finish session <CheckCircle2 size={14}/></button>):<button type="button" className="ec-p2-session-nav" onClick={()=>go(index+1)}>Skip for now <ArrowRight size={14}/></button>}
   </footer>
   <small className="ec-p2-local-disclaimer">Original EduCore sample content · Practice history and saved questions remain on this device.</small>
  </section>;
