@@ -5,7 +5,7 @@ Branch: \`main\`
 
 This is the durable reference register for the student workspace refresh. It records the source screenshot/page selected for each route family and the layout characteristics to translate into original EduCore components.
 
-These references are third-party works. EduCore may adopt general interaction conventions and information architecture, but must not copy third-party brand marks, illustrations, bespoke artwork, proprietary content, or a pixel-identical composition. Use EduCore names, authenticated data, original CSS/illustrations, and its ivory / honey / sage design tokens.
+These references are the visual source of truth. Reproduce the selected page composition, hierarchy, positioning, relative sizing, spacing, component patterns, and interaction flow closely; do not substitute a new dashboard or invent a different layout. Retain EduCore naming, authenticated data, and original or properly licensed artwork rather than reusing third-party logos or proprietary illustrations.
 
 ## Primary reference — Student Overview
 
@@ -36,16 +36,16 @@ EduCore implementation: \`/home\` via \`src/components/study/student-home.tsx\`.
 
 ## Fidelity and data rules
 
-1. Match the visual hierarchy and the user's task flow, not third-party logos, exact assets, text, illustration or a pixel-for-pixel proprietary design.
+1. Treat each selected screenshot as a locked implementation target. Match its page regions, layout grid, alignment, density, spacing, card proportions, visual hierarchy and interaction pattern; do not reinterpret it as a mood board.
 2. Do not invent progress, attendance, streaks, certificates, scores or course completion. Use the field's actual source and disclose local-only/demo records.
 3. Keep the StudentFrame navigation and responsive behavior; route content should use page-specific compositions rather than repeating a dashboard template.
-4. Use the shared warm paper / honey / sage palette and readable EduCore typography.
+4. Match the reference palette and contrast closely while keeping EduCore's own brand name and readable typography. Do not add decorative UI absent from the selected screenshot.
 5. Keep keyboard focus, reduced-motion support, small-screen layouts and semantic landmarks.
 6. A source commit is not a browser audit or deployment. Playwright artifacts and a live Worker check must be reported separately from source-level tests.
 
 ## Implementation state — 28 December 2026
 
-The reference map is now applied as route-specific EduCore styling and composition, not as pasted third-party assets:
+The reference map is now being enforced as a screenshot-led reproduction. Route shells must follow each selected reference's layout rather than use a generic EduCore page template:
 
 - **Overview (/home)** — LearnTube hierarchy: personalized banner, course progress rows, calendar rail, upcoming timetable, study snapshot, activity visual and badges entry. Real student records only.
 - **Study Planner (/study) and Academic Calendar (/calendar)** — AI Study Studio-inspired month view, next/previous month controls, class/deadline markers, task creation and hand-off to FullCalendar at the selected month. Month/week/day/agenda remain available in the full calendar.
@@ -63,4 +63,11 @@ Source changes, CI, browser screenshots, authenticated user-data QA, and Cloudfl
 
 ### Fidelity and limitations
 
-These are third-party reference works. EduCore reproduces the broad page hierarchy, user flow, spacing and interaction patterns with original EduCore design tokens and artwork. It does not copy third-party logos, illustrations, text, proprietary assets or pixel-identical styling. This is deliberate: the target is a closely aligned EduCore student experience, not a counterfeit of another product.
+Fidelity rule: page layout and UI geometry are to be reproduced closely from the chosen reference. Replace only third-party identity marks and proprietary artwork/content where necessary; do not replace the layout with a self-authored alternative. EduCore data, links, accessibility and responsive behavior must remain functional.
+
+
+## Primary Overview correction — 28 December 2026
+
+The earlier implementation diverged from the locked LearnTube Student Dashboard reference by adding a second title/action row, a custom oversized welcome composition, a circular overall progress widget, a course list, announcements, a timetable list and a study snapshot. Those blocks are not in the source screenshot's primary hierarchy. The correction restores the reference sequence: dashboard heading; illustrated welcome banner; lessons progress rows; right-side calendar and certificate panels; lower lessons-learned chart and badges panel. The student shell is reduced to the source's seven-item left navigation, upskill tile, top search and account control. All data remains EduCore-owned; no streak, certificate or progress figures are fabricated.
+
+The browser regression now asserts the actual regions and their relative desktop placement, checks the navigation labels, and confirms the same regions stack on mobile. A successful source commit remains distinct from an executed screenshot audit and production deployment.
