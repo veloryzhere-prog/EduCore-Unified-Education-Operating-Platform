@@ -18,7 +18,7 @@ test('Student home recreates the approved Filko dashboard layout using existing 
  assert.ok(home.includes('<Button'));
  assert.ok(home.includes('activityMetrics'));
  assert.ok(home.includes("scopedLink('/classes'"));
- assert.ok(css.includes('.ec-campusly[data-home-dashboard="filko"]'));
+ assert.ok(css.includes('.ec-campusly[data-student-shell="filko"]'));
  assert.ok(css.includes('22349cda6dda09013a819ac6a4ff24db.png'));
  assert.ok(!home.includes('StudentIllustration'));
  assert.ok(!home.includes('function CompletionChart'));
