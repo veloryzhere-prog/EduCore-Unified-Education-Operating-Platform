@@ -60,7 +60,7 @@ const roleMeta:Record<string,{label:string;icon:typeof GraduationCap}>={
 };
 function IconNav({active,roleWorkspaceLinks,dashboardVariant=false}:{active:string;roleWorkspaceLinks:RoleLink[];dashboardVariant?:boolean}){
  const normalized=aliases[active]||active;
- const links=dashboardVariant?dashboardLinks:groups.flatMap(group=>group.links);
+ const links=dashboardLinks;
  return <nav className="nav" aria-label="Student navigation">
   <section>
    {links.map(({id,href,label,icon:Icon})=><Link key={id} href={href} aria-current={normalized===id?'page':undefined}><Icon className="i"/><span>{label}</span></Link>)}
