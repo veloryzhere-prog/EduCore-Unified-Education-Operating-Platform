@@ -68,7 +68,7 @@ test('Enrolled courses and learning lessons retain scoped student operations',()
  assert.ok(enrolled.includes('studentHomeData()'));
  assert.ok(enrolled.includes('EnrolledBatches'));
  assert.ok(learning.includes('academicContext(q)'));
- assert.ok(learning.includes("s.from('ec_learning_completion')"));
+ assert.ok(learning.includes("supabase.from('ec_learning_completion')"));
  assert.ok(learning.includes(".eq('user_id',user.id)"));
  assert.ok(learning.includes('learningAction'));
  assert.ok(lesson.includes('redirect(\'/learning?org='));
