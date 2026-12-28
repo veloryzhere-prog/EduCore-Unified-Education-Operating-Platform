@@ -14,7 +14,7 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
  const [choice,setChoice]=useState<number|null>(initialAnswers[questions[0]?.id]??null);
  const [review,setReview]=useState<string[]>([]);
  const [visited,setVisited]=useState<string[]>(questions[0]?[questions[0].id]:[]);
- const [reviewStateReady,setReviewStateReady]=useState(false);
+ const [reviewLoadedKey,setReviewLoadedKey]=useState<string|null>(null);
  const reviewStateKey='educore:exam-ui:v1:'+attempt;
  const [seconds,setSeconds]=useState<number|null>(null);
  const [busy,setBusy]=useState(false);
@@ -28,11 +28,11 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
   const validIds=new Set(questions.map(item=>item.id));
   setReview(Array.isArray(stored.review)?stored.review.filter(id=>validIds.has(id)):[]);
   setVisited(Array.isArray(stored.visited)?stored.visited.filter(id=>validIds.has(id)):(questions[0]?[questions[0].id]:[]));
-  setReviewStateReady(true);
+  setReviewLoadedKey(reviewStateKey);
  },[reviewStateKey,questions]);
  useEffect(()=>{
-  if(reviewStateReady)writeLocal(reviewStateKey,{review,visited});
- },[reviewStateKey,review,visited,reviewStateReady]);
+  if(reviewLoadedKey===reviewStateKey)writeLocal(reviewStateKey,{review,visited});
+ },[reviewStateKey,review,visited,reviewLoadedKey]);
  useEffect(()=>{
   const tick=()=>setSeconds(Math.max(0,Math.ceil((Date.parse(deadline)-Date.now())/1000)));
   tick();const timer=window.setInterval(tick,1000);return()=>window.clearInterval(timer);
@@ -53,7 +53,7 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
    if(!result.ok){setError('Response not saved. Check your connection or exam deadline.');return}
    const next={...answers};if(value===null)delete next[q.id];else next[q.id]=value;
    setAnswers(next);setChoice(value);
-   setReview(old=>mark?Array.from(new Set([...old,q.id])):old.filter(id=>id!==q.id));
+   if(mark)setReview(old=>Array.from(new Set([...old,q.id])));
    if(!clear&&index<questions.length-1)go(index+1,next);
   }catch{setError('Unable to save. Try again.')}
   finally{locked.current=false;setBusy(false)}
