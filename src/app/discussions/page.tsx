@@ -1,9 +1,10 @@
-import {DemoCommunity} from '@/components/study/demo-learning';
+import {redirect} from 'next/navigation';
+import {connectQuery} from '@/features/student/connect/contracts.mjs';
 import {WorkspaceFrame} from '@/components/academic/workspace-frame';
 import {StudyFrame} from '@/components/study/studio';
 import {ActionButton} from '@/components/academic/action-button';
 import Link from 'next/link';
-import {Search,MessageCircle,Plus,Filter,ArrowUpRight} from 'lucide-react';
+import {Search,MessageCircle,Plus,Filter,ArrowUpRight,ShieldCheck} from 'lucide-react';
 import {academicContext} from '@/lib/academic/context';
 import {discussionAction} from './actions';
 export const dynamic='force-dynamic';
@@ -12,7 +13,7 @@ function displayDate(value:string){return new Intl.DateTimeFormat('en-IN',{timeZ
 function displayAge(value:string){return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(value))}
 export default async function Discussions({searchParams}:{searchParams:Promise<{org?:string;batch?:string;notice?:string;thread?:string;search?:string;sort?:string;status?:string;compose?:string;mine?:string}>}){
  const q=await searchParams;
- if(process.env.EDUCORE_LIVE_STUDENT_DATA!=='1'&&!q.org&&!q.batch)return <StudyFrame active="community" compact><DemoCommunity/></StudyFrame>;
+ if(!q.org&&!q.batch)redirect('/community');
  const {supabase,user,org,admin,manage,batches,batch,home,name}=await academicContext(q);
  if(!batch)return <WorkspaceFrame name={name} org={org.id} batches={batches} active="/discussions" title="Discussions" description="Choose an authorized batch." home={home} staff={manage} admin={admin}><section className="panel">No authorized batch selected.</section></WorkspaceFrame>;
  const o=org.id,b=batch.id;
@@ -23,8 +24,8 @@ export default async function Discussions({searchParams}:{searchParams:Promise<{
  if(dr.error||rr.error)throw Error('Discussion records unavailable');
  const threads=(dr.data||[]) as Thread[];
  const replies=rr.data||[];
- const search=(q.search||'').trim().toLowerCase();
- const status=q.status||'all';
+ const search=connectQuery(q.search,180).toLowerCase();
+ const status=['unanswered','answered','locked'].includes(q.status||'')?q.status!:'all';
  const mine=q.mine==='1';
  const scopedThreads=mine?threads.filter(thread=>thread.author_id===user.id):threads;
  const sort=q.sort==='active'?'active':'newest';
@@ -37,10 +38,12 @@ export default async function Discussions({searchParams}:{searchParams:Promise<{
  const selected=visible.find(thread=>thread.id===q.thread)||visible[0]||null;
  const selectedReplies=selected?replies.filter(reply=>reply.discussion_id===selected.id):[];
  const counts={all:scopedThreads.length,unanswered:scopedThreads.filter(thread=>!thread.locked&&!replies.some(reply=>reply.discussion_id===thread.id)).length,answered:scopedThreads.filter(thread=>replies.some(reply=>reply.discussion_id===thread.id)).length,locked:scopedThreads.filter(thread=>thread.locked).length};
- const href=(params:Record<string,string|undefined>)=>{const values={org:o,batch:b,sort,status,mine:mine?'1':undefined,...params};const queryString=Object.entries(values).filter((entry):entry is [string,string]=>!!entry[1]).map(([key,value])=>encodeURIComponent(key)+'='+encodeURIComponent(value)).join('&');return '/discussions?'+queryString};
+ const href=(params:Record<string,string|undefined>)=>{const values={org:o,batch:b,sort,status,search:search||undefined,mine:mine?'1':undefined,...params};const queryString=Object.entries(values).filter((entry):entry is [string,string]=>!!entry[1]).map(([key,value])=>encodeURIComponent(key)+'='+encodeURIComponent(value)).join('&');return '/discussions?'+queryString};
  function Fields({op,id}:{op:string;id?:string}){return <><input type="hidden" name="org" value={o}/><input type="hidden" name="batch" value={b}/>{mine&&<input type="hidden" name="mine" value="1"/>}<input type="hidden" name="op" value={op}/>{id&&<input type="hidden" name="id" value={id}/>}</>}
- return <StudyFrame active="community" email={user.email||undefined} compact><div id="discussions-content" className="ed-discussion-reference-page">
+ return <StudyFrame active={mine?"doubts":"community"} email={user.email||undefined} compact><div id="discussions-content" className="ed-discussion-reference-page ec6-discussion">
   <header className="ed-discussion-reference-heading"><div><h1>{mine?'My doubts':'Discussions'}</h1><p>{batch.title} · {mine?'Questions you started in this course':'Course Q&A and student conversations'}</p></div><Link href={home||'/home'}>Back to learning space</Link></header>
+  <p className="ec6-note"><ShieldCheck size={18}/> Course posts can be read by permitted course members and teaching staff. Do not share personal contact details or private records. <Link href={'/account/records?org='+encodeURIComponent(o)+'#support'}>Report a concern</Link>.</p>
+  <p className="ec6-note">Showing up to 100 recent threads and 1,000 recorded replies. Counts and filters apply to the loaded records.</p>
   {q.notice&&<p role="status" className="notice">{q.notice==='saved'?'Your discussion was saved.': 'That action could not be completed.'}</p>}
   <section className="ed-discussion-workspace">
    <aside className="ed-discussion-left">
@@ -59,7 +62,7 @@ export default async function Discussions({searchParams}:{searchParams:Promise<{
     <Link href={href({status:'locked',thread:undefined})} aria-current={status==='locked'?'page':undefined}>Locked <span>{counts.locked}</span></Link>
    </aside>
    <section className="ed-discussion-list" aria-label="Discussion thread list">
-    <form method="get" action="/discussions" className="ed-discussion-search"><Search size={17}/><input type="hidden" name="org" value={o}/><input type="hidden" name="batch" value={b}/><input type="hidden" name="status" value={status}/><input type="hidden" name="sort" value={sort}/>{mine&&<input type="hidden" name="mine" value="1"/>}<input name="search" defaultValue={q.search||''} placeholder="Search discussions…" aria-label="Search discussions"/><button type="submit" aria-label="Search"><Search size={15}/></button></form>
+    <form method="get" action="/discussions" className="ed-discussion-search"><Search size={17}/><input type="hidden" name="org" value={o}/><input type="hidden" name="batch" value={b}/><input type="hidden" name="status" value={status}/><input type="hidden" name="sort" value={sort}/>{mine&&<input type="hidden" name="mine" value="1"/>}<input name="search" maxLength={180} defaultValue={search} placeholder="Search discussions…" aria-label="Search discussions"/><button type="submit" aria-label="Search"><Search size={15}/></button></form>
     <div className="ed-discussion-tabs"><div><Link href={href({sort:'newest',thread:undefined})} aria-current={sort==='newest'?'page':undefined}>Newest</Link><Link href={href({sort:'active',thread:undefined})} aria-current={sort==='active'?'page':undefined}>Active</Link></div><details><summary><Filter size={13}/> Filter</summary><div><Link href={href({status:'all',thread:undefined})}>All threads</Link><Link href={href({status:'unanswered',thread:undefined})}>Unanswered</Link><Link href={href({status:'answered',thread:undefined})}>Answered</Link></div></details></div>
     {visible.length?visible.map((thread,index)=><div key={thread.id}>{(index===0||displayDate(visible[index-1].created_at)!==displayDate(thread.created_at))&&<div className="ed-discussion-date">{displayDate(thread.created_at)}</div>}<Link className="ed-discussion-thread" href={href({thread:thread.id})} aria-current={selected?.id===thread.id?'page':undefined}><strong>{thread.title}</strong><small>{thread.author_id===user.id?'You':'Course member'} · {displayAge(thread.created_at)}</small><span>{replies.filter(reply=>reply.discussion_id===thread.id).length} {replies.filter(reply=>reply.discussion_id===thread.id).length===1?'Answer':'Answers'} · {thread.locked?'Locked':'Open'}</span></Link></div>):<div className="ed-discussion-empty">{mine?'You have not asked a question in this course yet. Start a thread and follow the replies here.':'No discussion threads match this filter. Try another category or start a new thread.'}</div>}
    </section>
@@ -73,3 +76,4 @@ export default async function Discussions({searchParams}:{searchParams:Promise<{
   </section>
  </div></StudyFrame>;
 }
+
