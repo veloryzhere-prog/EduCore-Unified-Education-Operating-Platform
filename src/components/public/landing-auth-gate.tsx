@@ -9,10 +9,11 @@ import {requiresAuthentication} from '@/lib/route-policy.mjs';
 function authMessage(error:string|undefined,notice:string|undefined){
  if(error==='credentials')return 'That mobile number/email and password combination was not recognised.';
  if(error==='phone')return 'Enter a valid Indian mobile number.';
- if(error==='register')return 'We could not create this account. Check the mobile number and password, then try again.';
+ if(error==='register')return 'We could not create this account. Check your name, email and password, then try again.';
  if(error==='confirmation')return 'Your account requires confirmation before you can sign in. Follow the configured verification process or contact EduCore support.';
  if(error==='captcha')return 'Complete the security check and try again.';
- if(notice==='created')return 'Your account is ready. Sign in with your mobile number and password.';
+ if(notice==='confirmation')return 'Check your email for a confirmation link, if available.';
+ if(notice==='created')return 'Your account is ready. Sign in with your linked identifier.';
  return '';
 }
 export function LandingAuthGate({children,signedIn,initialNext='/home',initialMode='login',initialAuthError,initialAuthNotice}:{
@@ -62,23 +63,23 @@ export function LandingAuthGate({children,signedIn,initialNext='/home',initialMo
    <div className="ec-auth-brand"><span><GraduationCap size={22}/></span><b>EduCore</b></div>
    <span className="ec-auth-eyebrow">YOUR LEARNING STARTS HERE</span>
    <h2 id="ec-auth-title">{mode==='register'?'Create your account':'Welcome back'}</h2>
-   <p className="ec-auth-subtitle" id="ec-auth-desc">{mode==='register'?'Create one account with your mobile number and a password. No SMS code is part of registration.':'Use the mobile number and password you registered with. One sign-in works for every role you are authorised to access.'}</p>
+   <p className="ec-auth-subtitle" id="ec-auth-desc">{mode==='register'?'Create one account with your email and a password. Mobile linking requires separate verification.':'Use the email or mobile number and password you registered with. One sign-in works for every role you are authorised to access.'}</p>
    {mode==='register'?<form className="ec-auth-form" action={registerAccount}>
     <input type="hidden" name="next" value={next}/><input type="hidden" name="returnTo" value="landing"/>
-    <label>Full name (optional)<input type="text" name="full_name" autoComplete="name" maxLength={100} placeholder="Your name"/></label>
-    <label>Mobile number<input type="tel" name="phone" inputMode="tel" autoComplete="tel" placeholder="9876543210" pattern="(?:\+91)?[6-9][0-9]{9}" maxLength={13} required/></label>
+    <label>Full name<input type="text" name="full_name" autoComplete="name" maxLength={100} minLength={2} required placeholder="Your name"/></label>
+    <label>Email address<input type="email" name="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required/></label>
     <Password name="password" label="Create password" register/><Password name="confirmation" label="Confirm password" register/>
     <TurnstileField name="captchaToken"/>
     <ActionButton className="ec-auth-submit" pending="Creating account…">Create account <ArrowRight size={16}/></ActionButton>
    </form>:<form className="ec-auth-form" action={passwordSignIn}>
     <input type="hidden" name="next" value={next}/><input type="hidden" name="returnTo" value="landing"/>
-    <label>Mobile number<input type="text" name="identifier" inputMode="tel" autoComplete="username" placeholder="9876543210" maxLength={254} required/></label>
+    <label>Email or mobile number<input type="text" name="identifier" autoComplete="username" placeholder="Email or mobile number" maxLength={254} required/></label>
     <Password name="password" label="Password"/><TurnstileField name="captchaToken"/>
     <div className="ec-auth-form-links"><a href={'/auth?mode=forgot&next='+encodeURIComponent(next)}>Forgot password?</a></div>
     <ActionButton className="ec-auth-submit" pending="Signing in…">Sign in <ArrowRight size={16}/></ActionButton>
    </form>}
    {message&&<p className="ec-auth-status" role="alert">{message}</p>}
-   {mode==='login'&&<><div className="ec-auth-divider"><span>OR</span></div><a className="ec-auth-google" href={'/auth/google?next='+encodeURIComponent(next)}>Continue with Google</a></>}
+   <div className="ec-auth-divider"><span>OR</span></div><a className="ec-auth-google" href={'/auth/google?next='+encodeURIComponent(next)}>Continue with Google</a>
    <div className="ec-auth-footer">
     {mode==='register'?<button type="button" onClick={()=>openAuth(next,'login')}><Mail size={15}/> I already have an account</button>:<button type="button" onClick={()=>openAuth(next,'register')}><Smartphone size={15}/> Create account</button>}
     <span>{mode==='register'?<>Already registered? <a href="#login" onClick={event=>{event.preventDefault();openAuth(next,'login')}}>Sign in</a></>:<>New to EduCore? <a href="#register" onClick={event=>{event.preventDefault();openAuth(next,'register')}}>Create account</a></>}</span>
@@ -88,3 +89,4 @@ export function LandingAuthGate({children,signedIn,initialNext='/home',initialMo
  </div>;
  return <div className="ec-auth-gate-root" onClickCapture={capture}>{children}{open&&!signedIn&&authModal}</div>;
 }
+
