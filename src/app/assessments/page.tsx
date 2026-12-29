@@ -1,3 +1,7 @@
+import {access} from '@/lib/access';
+import {academicOrganization} from '@/lib/os-registry.mjs';
+import {StudyFrame} from '@/components/study/studio';
+import {IndependentScope} from '@/features/student/release/dashboard';
 import {WorkspaceFrame,MetricStrip,Chapter} from '@/components/academic/workspace-frame';
 import {ActionButton} from '@/components/academic/action-button';
 import {ExamPalette} from '@/components/academic/exam-palette';
@@ -11,7 +15,9 @@ import {MathText} from '@/components/academic/lesson-content';
 export const dynamic='force-dynamic';
 type Question={id:string;prompt:string;options:string[];points:number};
 export default async function Assessments({searchParams}:{searchParams:Promise<{org?:string;batch?:string;notice?:string}>}){
- const q=await searchParams,{supabase,user,org,admin,manage,batches,batch,home,name}=await academicContext(q);
+ const q=await searchParams,w=await access();
+ if(!q.org&&!q.batch&&!academicOrganization(w.organizations,undefined))return <StudyFrame active="assessments" email={w.user.email||w.user.phone}><IndependentScope title="Tests & assignments"/></StudyFrame>;
+ const {supabase,user,org,admin,manage,batches,batch,home,name}=await academicContext(q);
  if(!batch)return <WorkspaceFrame name={name} org={org.id} batches={batches} active="/assessments" title="Assessments" description="Choose an authorized batch." home={home} staff={manage} admin={admin}><section className="panel">No authorized batch selected.</section></WorkspaceFrame>;
  const b=batch.id,o=org.id;
  const [qr,er,sr,ar,hr,gr]=await Promise.all([
@@ -33,4 +39,5 @@ export default async function Assessments({searchParams}:{searchParams:Promise<{
  {assignments.map(h=>{const own=submissions.find(s=>s.assignment_id===h.id&&s.user_id===user.id);return <section className="panel" key={h.id}><h2>{h.title}</h2><p style={{whiteSpace:'pre-wrap'}}>{h.instructions}</p><p>Due: {new Date(h.due_at).toISOString()} · {h.max_score} points</p>{manage?<>{!h.published&&<form action={assessmentAction}><Fields op="assignment-publish" id={h.id}/><button className="button">Publish assignment</button></form>}{submissions.filter(s=>s.assignment_id===h.id).map(s=><form className="panel fields" action={assessmentAction} key={s.id}><Fields op="grade" id={s.id}/><strong>{s.user_id}</strong><p style={{whiteSpace:'pre-wrap'}}>{s.body}</p><label>Score<input name="score" type="number" min="0" max={h.max_score} defaultValue={s.score??0} required/></label><label>Feedback<textarea name="feedback" defaultValue={s.feedback||''} maxLength={10000}/></label><button className="button">Save grade</button></form>)}</>:own?<><p>Submitted</p><p>{own.score===null?'Awaiting grade':own.score+' / '+h.max_score}</p><p>{own.feedback}</p></>:<form action={assessmentAction} className="fields"><Fields op="assignment-submit" id={h.id}/><label>Your answer<textarea name="body" maxLength={30000} required rows={5}/></label><button className="button">Submit assignment</button></form>}</section>})}
  </WorkspaceFrame>
 }
+
 
