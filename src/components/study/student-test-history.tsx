@@ -25,7 +25,7 @@ export function StudentTestHistoryView({email,attempts,exams,pageError=false,sea
  const matched=attempts.filter(item=>!query||(examMap.get(item.exam_id)?.title||'Examination no longer available').toLowerCase().includes(query));
  const visible=matched.filter(item=>selected==='All attempts'||selected===attemptStatus(item,now));
  const statusHref=(status:string,term=query)=>historyHref(status,term,preview,previewState);
- return <StudyFrame email={email} active="test-history" preview={preview}><div className="ec-campusly-page ec-p2-history">
+ return <StudyFrame email={email} active="test-history" preview={preview}><div className="ec5-assessment ec-campusly-page ec-p2-history">
   <header className="ec-p2-history-head"><div><span className="ec-p2-history-kicker">ASSESSMENT / YOUR RECORD</span><h1>Test history</h1><p>Review attempts created by your signed-in learner account and open released results.</p></div><Link href="/tests" className="ec-p2-history-back"><ClipboardCheck size={16}/> Test series <ArrowRight size={14}/></Link></header>
   {preview&&<p className="ec-p2-history-preview" role="note">{previewState==='filled'?'Preview mode · fictional examples only; no learner records are loaded.':'Preview mode · no learner records or scores are loaded.'}</p>}
   {pageError&&<p className="ec-p2-history-warning" role="status">Some assessment records could not be loaded. The history below may be incomplete; no scores have been estimated.</p>}
@@ -52,3 +52,4 @@ export function StudentTestHistoryView({email,attempts,exams,pageError=false,sea
   <small className="ec-p2-history-note">Scores and attempt states come from your account-scoped assessment records. This page does not include browser-local practice quizzes or sample question-bank activity.</small>
  </div></StudyFrame>;
 }
+
