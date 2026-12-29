@@ -110,3 +110,5 @@ html[data-ec-reduced-motion] [data-ec-student] .ec2-skeleton{animation:none}
 @media print{[data-ec-student].ec2-shell,.ec2-shell .ec2-workspace,.ec2-shell .ec2-content{height:auto;overflow:visible}}
 
 .ec2-shell .ec2-brand-mark::before{content:'e'}
+
+.ec2-shell .ec2-account-initial::before{content:attr(data-initial)}
