@@ -1,2 +1,3 @@
-import {DemoPage} from '@/components/study/demo-page';import {StudentSupport} from '@/components/study/student-support-ui';
-export default async function Page({params}:{params:Promise<{id:string}>}){const {id}=await params;return <DemoPage active="events"><StudentSupport mode="events" id={id}/></DemoPage>}
+import {EventsPage} from '@/features/student/connect/pages';
+export const dynamic='force-dynamic';
+export default async function Page({params}:{params:Promise<{id:string}>}){return <EventsPage id={(await params).id}/>}
