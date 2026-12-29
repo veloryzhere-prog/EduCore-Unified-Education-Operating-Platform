@@ -25,3 +25,5 @@ test('New original illustration is shared across real student destinations',()=>
  assert.ok(existsSync(new URL('../public/brand/educore-study-kit.webp',import.meta.url)));
  for(const p of ['src/app/profile/page.tsx','src/features/student/release/dashboard.tsx','src/features/student/shell/student-shell.tsx','src/features/student/account/views.tsx'])assert.match(read(p),/educore-study-kit\.webp/);
 });
+
+test('Navigation resets the independent content scroll area on route changes',()=>{const shell=read('src/features/student/shell/student-shell.tsx');assert.match(shell,/main\.current\?\.scrollTo/);assert.match(shell,/focusAfterNavigation/);assert.match(shell,/preventScroll:true/);});

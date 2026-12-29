@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react';
 import { ArrowRight, Bell, BookOpen, ChevronDown, ChevronRight, Ellipsis, GraduationCap, House, LogOut, Menu, MessagesSquare, Search, Target, X, type LucideIcon } from 'lucide-react';
 import { signOut } from '@/app/auth/actions';
 import { studentNavigationItems, resolveStudentNavigation } from '@/components/study/student-navigation';
@@ -31,8 +31,17 @@ export function StudentShell({ children, active, initial, accountName, showWorks
   const [drawerOpen,setDrawerOpen]=useState(false);
   const drawerButton=useRef<HTMLButtonElement>(null);
   const panel=useRef<HTMLElement>(null);
+  const main=useRef<HTMLElement>(null);
+  const priorPath=useRef(pathname);
+  const focusAfterNavigation=useRef(false);
 
   useEffect(()=>{setExpanded(route?.group==='home'?(compactHome?null:'learn'):route?.group??null);setDrawerOpen(false)},[pathname,route?.group,compactHome]);
+  useEffect(()=>{
+    if(priorPath.current===pathname)return;
+    priorPath.current=pathname;
+    main.current?.scrollTo({top:0,left:0,behavior:'instant'});
+    if(focusAfterNavigation.current){focusAfterNavigation.current=false;requestAnimationFrame(()=>main.current?.focus({preventScroll:true}));}
+  },[pathname]);
   useEffect(()=>{
     if(!drawerOpen)return;
     const previousOverflow=document.body.style.overflow;
@@ -55,7 +64,7 @@ export function StudentShell({ children, active, initial, accountName, showWorks
     return()=>{cancelAnimationFrame(raf);document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',key);media.removeEventListener('change',resize)}
   },[drawerOpen]);
   function closeDrawer(restore=true){setDrawerOpen(false);if(restore)requestAnimationFrame(()=>drawerButton.current?.focus())}
-  function followed(){if(drawerOpen)closeDrawer(false)}
+  function followed(event:MouseEvent<HTMLAnchorElement>){if(drawerOpen){const target=new URL(event.currentTarget.href).pathname;if(target===pathname){closeDrawer();return}focusAfterNavigation.current=true;closeDrawer(false)}}
 
   return <div className="ec2-shell" data-ec-student data-student-shell-version="d02" data-ec-ui="study-desk" data-compact-home={compactHome?'true':undefined} data-drawer-open={drawerOpen?'true':'false'}>
     {drawerOpen&&<button type="button" className="ec2-backdrop" tabIndex={-1} aria-hidden="true" onClick={()=>closeDrawer()}/>}
@@ -102,7 +111,7 @@ export function StudentShell({ children, active, initial, accountName, showWorks
         </div>
         {route&&route.id!=='home'&&<nav className="ec2-breadcrumb" aria-label="Breadcrumb"><Link href="/home">Home</Link><ChevronRight size={13} aria-hidden="true"/>{group&&group.path!==route.path&&<><Link href={group.path}>{group.label}</Link><ChevronRight size={13} aria-hidden="true"/></>}<span aria-current="page">{route.label}</span></nav>}
       </header>
-      <main id="main" className="ec2-content" tabIndex={-1}>{children}</main>
+      <main id="main" ref={main} className="ec2-content" tabIndex={-1}>{children}</main>
     </div>
     <nav className="ec2-mobile-dock ec-cp-mobile-links" aria-label="Quick student navigation" inert={drawerOpen||undefined}>
       {studentShellGroups.map(item=>{const Icon=groupIcons[item.id]||BookOpen;return <Link href={item.path} key={item.id} aria-current={route?.group===item.id?'page':undefined}><Icon size={21} aria-hidden="true"/><span>{item.label}</span></Link>})}
