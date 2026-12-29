@@ -52,3 +52,5 @@
 [data-ec-student] .ec7-account-existing :is(.ph,.ec-filko-page-heading) h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em}
 @media(max-width:640px){[data-ec-student] .ec7-split{grid-template-columns:1fr}[data-ec-student] .ec7-art{flex-basis:76px;height:90px;transform:scale(.75)}[data-ec-student] .ec7-heading .ec7-mark{width:48px;height:48px}[data-ec-student] .ec7-tile-art{width:48px;height:48px}[data-ec-student] .ec7-tile-art svg{width:25px}[data-ec-student] .ec7-hero{gap:8px}}
 @media(prefers-reduced-motion:reduce){[data-ec-student] .ec7-tile{transition:none;transform:none}}
+
+[data-ec-student] .ec7-page .ec7-metrics article>span{color:var(--ec-color-text);font-size:14px;font-weight:550}
