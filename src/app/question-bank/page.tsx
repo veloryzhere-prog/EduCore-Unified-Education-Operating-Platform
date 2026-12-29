@@ -1,6 +1,4 @@
-import {DemoPage} from '@/components/study/demo-page';
-import {QuestionBank} from '@/components/study/academic-library';
-export default async function Page({searchParams}:{searchParams:Promise<{mode?:string}>}){
- const {mode}=await searchParams;
- return <DemoPage active="question-bank"><QuestionBank mode={mode==='custom'?'custom':'bank'}/></DemoPage>;
-}
+import {PracticePage} from '@/features/student/practice/page';
+import type {PracticeQuery} from '@/features/student/practice/data';
+export const dynamic='force-dynamic';
+export default function Page({searchParams}:{searchParams:Promise<PracticeQuery>}){return <PracticePage mode="bank" searchParams={searchParams}/>}
