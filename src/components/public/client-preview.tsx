@@ -48,11 +48,11 @@ export function ClientPreview(){
  <div style={{fontSize:13,fontWeight:750,letterSpacing:'.04em'}}>EduCore <span style={{fontWeight:400,color:'#687386'}}> / VÉLORYZ Studio</span></div>
  <ConstructionArt/>
  <div style={{fontSize:12,fontWeight:700,color:'#805b12',marginBottom:8}}>● DEVELOPMENT PREVIEW</div>
- <h2 id="ec-preview-title" style={{fontSize:27,lineHeight:1.15,letterSpacing:'-.04em',margin:'0 0 12px'}}>Welcome to EduCore.</h2>
- <p style={{fontSize:14,lineHeight:1.65,color:'#566176',margin:'0 0 16px'}}>The platform is currently under construction. You are welcome to explore the interactive preview while we continue developing and refining its features.</p>
- <p style={{fontSize:12,lineHeight:1.5,background:'#f3f1f8',padding:12,borderRadius:10,margin:'0 0 18px'}}>Some content, features and integrations may be incomplete. This is not the final production release.</p>
- <motion.button whileTap={{scale:.98}} className="ec-preview-action" onClick={dismiss}>Explore platform <ArrowRight size={18}/></motion.button>
- <p style={{textAlign:'center',fontSize:11,color:'#687386',margin:'12px 0 0'}}>An interactive preview by VÉLORYZ Studio</p>
+ <h2 id="ec-preview-title" style={{fontSize:27,lineHeight:1.15,letterSpacing:'-.04em',margin:'0 0 12px'}}>EduCore — Currently in development</h2>
+ <p style={{fontSize:14,lineHeight:1.65,color:'#566176',margin:'0 0 16px'}}>Welcome to an interactive preview of EduCore. The platform is currently under active development, and you are welcome to explore it.</p>
+ <p style={{fontSize:12,lineHeight:1.5,background:'#f3f1f8',padding:12,borderRadius:10,margin:'0 0 18px'}}>Some pages, features and integrations may be incomplete or may not yet reflect the final experience. Thank you for taking the time to explore our work.</p>
+ <motion.button whileTap={{scale:.98}} className="ec-preview-action" onClick={dismiss}>Explore EduCore <ArrowRight size={18}/></motion.button>
+ <p style={{textAlign:'center',fontSize:11,color:'#687386',margin:'12px 0 0'}}>Powered by VÉLORYZ Studio · <a href="https://veloryz.online" target="_blank" rel="noopener noreferrer" style={{color:'#354a80',textDecoration:'underline'}}>Visit our studio ↗</a></p>
  </motion.div>}
  </dialog>
  {!open&&<motion.button initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} className="ec-preview-pill" onClick={()=>setOpen(true)}><span aria-hidden="true" style={{color:'#b17a13'}}>●</span> Development preview <Info size={15}/></motion.button>}
