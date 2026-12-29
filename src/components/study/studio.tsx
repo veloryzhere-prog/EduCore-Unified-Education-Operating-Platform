@@ -1,52 +1,44 @@
 import Link from 'next/link';
 import {type ReactNode} from 'react';
-import {ArrowUpRight,BookOpen,CheckCircle2,Clock3,Flame,Search,House,GraduationCap,Target,MessagesSquare,Ellipsis} from 'lucide-react';
+import {ArrowUpRight,BookOpen,CheckCircle2} from 'lucide-react';
 import type {LucideIcon} from 'lucide-react';
 import {access} from '@/lib/access';
-import {NotificationShortcut} from './student-support-ui';
-import {StudentSidebar} from './student-sidebar';
-import {StudentMobileDrawer} from './student-mobile-drawer';
-import {studentNavigationLabel,resolveStudentNavigation,resolveStudentNavigationGroup} from './student-navigation';
+import {requiresMfa} from '@/lib/workspaces.mjs';
+import {StudentShell} from '@/features/student/shell/student-shell';
 
 type DashboardStats={lessonsThisWeek:number;streakDays:number;available?:boolean};
+
+/** No new privileges: use the verified organizations and existing RLS. */
+async function headerAnnouncement(workspace:Awaited<ReturnType<typeof access>>|null){
+ if(!workspace)return null;
+ const permitted=workspace.organizations.filter(org=>org.roles.includes('student')&&(!requiresMfa(org.roles)||workspace.aal==='aal2')).map(org=>org.id);
+ if(!permitted.length)return null;
+ try{
+  const {data,error}=await workspace.supabase.from('ec_announcements').select('title,org_id').in('org_id',permitted).eq('published',true).order('created_at',{ascending:false}).limit(1).maybeSingle();
+  if(error||!data||!permitted.includes(data.org_id)||typeof data.title!=='string'||!data.title.trim())return null;
+  return {title:data.title.trim().slice(0,180)};
+ }catch{return null}
+}
+
 export async function StudyFrame({
- children,email,active='home',compact:_compact=false,preview=false,
- fullNavigation:_fullNavigation=false,roleLinks:_roleLinks=[],dashboardVariant,
- dashboardStats
+ children,email,active='home',preview=false,dashboardVariant
 }:{children:ReactNode;email?:string;active?:string;compact?:boolean;preview?:boolean;fullNavigation?:boolean;roleLinks?:{href:string;label:string}[];dashboardVariant?:'filko';dashboardStats?:DashboardStats}){
  const allowPreview=preview&&(process.env.NODE_ENV!=='production'||process.env.EDUCORE_PLAYWRIGHT_PREVIEW==='1');
- const workspace=allowPreview?{organizations:[],aal:undefined}:await access();
- const user='user' in workspace ? workspace.user : undefined;
- const avatarUrl=typeof user?.user_metadata?.avatar_url==='string'?user.user_metadata.avatar_url:'';
- const title=studentNavigationLabel(active);
- const activeDock=resolveStudentNavigation(active)==='home'?'home':resolveStudentNavigationGroup(active);
- const initial=(email||'S').slice(0,1).toUpperCase();
- return <div className="ec-campusly ec-student-reference" data-app="campusly" data-student-reference="true" data-student-shell="filko" data-home-dashboard={dashboardVariant||undefined}>
-  <input className="ec-cp-nav-toggle" id="ec-campusly-nav" type="checkbox" aria-label="Toggle navigation"/>
-  <div className="app">
-   <StudentSidebar active={active}/>
-   <label className="ec-cp-overlay" htmlFor="ec-campusly-nav" aria-label="Close navigation"/>
-   <div className="main">
-    <header className="tb">
-     <StudentMobileDrawer/>
-     <form action="/library" method="get" className="search">
-      <Search className="i"/><label className="sr" htmlFor="ec-student-global-search">Search the study library</label><input id="ec-student-global-search" name="q" type="search" maxLength={100} placeholder="Search the study library"/><kbd className="ec-cp-search-key">↵</kbd>
-     </form>
-     <span className="sp"/>
-     {workspace.organizations.some(org=>org.roles.some(role=>['owner','admin','teacher','parent','finance'].includes(role)))&&<Link href="/workspaces" className="ib" aria-label="Switch workspace">Workspaces</Link>}
-     {dashboardVariant&&<div className="ec-filko-top-stats" aria-label="Learning activity"><span><Flame size={16}/><strong>{dashboardStats?.available===false?'—':dashboardStats?.lessonsThisWeek??0}</strong><small>this week</small></span><span><Clock3 size={16}/><strong>{dashboardStats?.available===false?'—':dashboardStats?.streakDays??0}</strong><small>days</small></span></div>}
-     <NotificationShortcut/>
-     <Link className="av" href="/profile" aria-label="Open profile">{avatarUrl?<img src={avatarUrl} alt="" className="ec-filko-top-avatar"/>:initial}</Link>
-     <div className="ec-cp-top-meta"><span className="email">{email||'Student account'}</span><span className="ec-cp-stat-note">{title}</span></div>
-    </header>
-    <main className="ct" id="main">{children}</main>
-   </div>
+ const workspace=allowPreview?null:await access();
+ const user=workspace?.user;
+ const displayName=typeof user?.user_metadata?.full_name==='string'?user.user_metadata.full_name.trim():'';
+ const accountName=displayName||'My profile';
+ const initial=(displayName||email||'S').slice(0,1).toUpperCase();
+ const announcement=await headerAnnouncement(workspace);
+ const showWorkspaces=!!workspace?.organizations.some(org=>org.roles.some(role=>['owner','admin','teacher','parent','finance'].includes(role)));
+ return <StudentShell active={active} initial={initial} accountName={accountName} showWorkspaces={showWorkspaces} announcement={announcement}>
+  {/* Temporary compatibility island: page body styles will be replaced by D03–D07. */}
+  <div className="ec2-legacy-content ec-campusly ec-student-reference" data-app="campusly" data-student-reference="true" data-student-shell="filko" data-home-dashboard={dashboardVariant||undefined}>
+   <div className="ct">{children}</div>
   </div>
-  <nav className="ec-cp-mobile-links" aria-label="Quick student navigation">
-   {([{id:'home',href:'/home',label:'Home',Icon:House},{id:'learn',href:'/learn',label:'Learn',Icon:GraduationCap},{id:'practice',href:'/practice',label:'Practice',Icon:Target},{id:'ask',href:'/ask',label:'Ask',Icon:MessagesSquare},{id:'more',href:'/more',label:'More',Icon:Ellipsis}] as const).map(item=><Link key={item.id} href={item.href} aria-current={activeDock===item.id?'page':undefined}><item.Icon size={19} aria-hidden="true"/><span>{item.label}</span></Link>)}
-  </nav>
- </div>;
+ </StudentShell>;
 }
+
 export function StudyCard({
  id,subject,title,minutes,completed=false,description,icon:Icon=BookOpen,layout='default'
 }:{id:string;subject:string;title:string;minutes:number;completed?:boolean;description?:string;icon?:LucideIcon;layout?:'default'|'timeline'}){
