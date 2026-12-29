@@ -7,8 +7,9 @@ export type FreeResourceData={batches:FreeBatch[];enrolledIds:string[];preferred
 export type FreeQuery={class?:string;section?:string;q?:string;subject?:string;saved?:string;item?:string;page?:string;notice?:string};
 
 export async function loadFreeResources(s:Awaited<ReturnType<typeof serverClient>>,userId:string,q:FreeQuery):Promise<FreeResourceData>{
+ const now=new Date().toISOString();
  const [batches,enrollments,pref]=await Promise.all([
-  s.from('ec_free_resource_batches').select('id,class_level,title,price_paise').eq('published',true).eq('active',true).eq('price_paise',0).order('class_level'),
+  s.from('ec_free_resource_batches').select('id,class_level,title,price_paise').eq('published',true).eq('active',true).eq('price_paise',0).lte('starts_at',now).or('ends_at.is.null,ends_at.gt.'+now).order('class_level'),
   s.from('ec_free_resource_enrollments').select('batch_id').eq('user_id',userId),
   s.from('ec_learner_preferences').select('class_level').eq('user_id',userId).maybeSingle()
  ]);
@@ -42,3 +43,4 @@ export async function loadFreeResources(s:Awaited<ReturnType<typeof serverClient
  else {view.hasNext=(result.data||[]).length>24;view.items=(result.data||[]).slice(0,24) as FreeItem[];}
  return view;
 }
+
