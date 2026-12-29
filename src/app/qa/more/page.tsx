@@ -1,6 +1,6 @@
 import {notFound} from 'next/navigation';
 import {StudyFrame} from '@/components/study/studio';
-import {StudentMoreHub} from '@/components/study/student-more-hub';
+import {StudentMoreHub} from '@/features/student/account/views';
 export const dynamic='force-dynamic';
 import type {StudentData} from '@/lib/student-home-data';
 export default async function MorePreview({searchParams}:{searchParams:Promise<{state?:string}>}){
@@ -9,3 +9,4 @@ export default async function MorePreview({searchParams}:{searchParams:Promise<{
  const data:StudentData|null=state==='unavailable'?{displayName:'Preview learner',batches:[],classes:[],tasks:[],completed:[],completedActivity:[],goal:'other',announcements:[],announcementsUnavailable:true,roleLinks:[],unavailable:true,sources:{courses:false,classes:false,tasks:false,progress:false}}:null;
  return <StudyFrame preview active="more"><StudentMoreHub data={data}/></StudyFrame>;
 }
+
