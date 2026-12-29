@@ -1,2 +1,3 @@
-import {DemoPage} from '@/components/study/demo-page';import {StoreUI} from '@/components/study/store-ui';
-export default function Page(){return <DemoPage active="orders"><StoreUI mode="orders"/></DemoPage>}
+import {AccountOrders} from '@/features/student/account/orders';
+export const dynamic='force-dynamic';
+export default async function Page(){return <AccountOrders/>;}
