@@ -6,21 +6,7 @@ import {usePathname} from 'next/navigation';
 
 function ConstructionArt(){
  const reduced=useReducedMotion();
- const loop={duration:3,repeat:Infinity,ease:'easeInOut' as const};
- return <svg viewBox="0 0 340 156" width="100%" height="156" aria-hidden="true">
- <rect x="53" y="20" width="234" height="112" rx="8" fill="#fff" stroke="#293449" strokeWidth="4"/>
- <path d="M53 39H287" stroke="#293449" strokeWidth="3"/><circle cx="65" cy="30" r="3" fill="#e8b34c"/><circle cx="76" cy="30" r="3" fill="#a6a0d8"/>
- <rect x="66" y="49" width="105" height="45" rx="4" fill="#e9e5f8"/><rect x="180" y="49" width="93" height="19" rx="4" fill="#f8e5b6"/><rect x="180" y="75" width="93" height="19" rx="4" fill="#e4e9f2"/>
- <path d="M69 107H163M69 116H143" stroke="#b5bed0" strokeWidth="5" strokeLinecap="round"/>
- <path d="M170 132V145M139 146H201" stroke="#293449" strokeWidth="5" strokeLinecap="round"/>
- <motion.g animate={reduced?{}:{rotate:360}} transition={{duration:12,repeat:Infinity,ease:'linear'}} style={{transformOrigin:'86px 100px'}}>
- <circle cx="86" cy="100" r="17" fill="#6579ae"/>{Array.from({length:8},(_,i)=><rect key={i} x="81" y="78" width="10" height="12" rx="2" fill="#6579ae" transform={'rotate('+i*45+' 86 100)'}/>)}<circle cx="86" cy="100" r="8" fill="#f8fafc"/></motion.g>
- <path d="M270 145V73H305V145M270 90H305M270 113H305M270 136H305M270 90L305 113M305 113L270 136" fill="none" stroke="#8893a8" strokeWidth="2"/>
- <motion.g animate={reduced?{}:{y:[0,-3,0]}} transition={loop}><circle cx="283" cy="54" r="7" fill="#d99b77"/><path d="M274 52Q283 39 292 52Z" fill="#eab84d"/><path d="M279 62L291 62L297 83H274Z" fill="#b76b65"/><path d="M279 82L276 101M291 82L296 101" stroke="#293449" strokeWidth="6" strokeLinecap="round"/><motion.path d="M279 65L264 56L256 44" stroke="#d99b77" strokeWidth="5" fill="none" strokeLinecap="round" animate={reduced?{}:{rotate:[0,12,0]}} style={{transformOrigin:'279px 65px'}} transition={loop}/></motion.g>
- <motion.g animate={reduced?{}:{y:[0,-4,0]}} transition={loop}><circle cx="42" cy="99" r="7" fill="#b77d5e"/><path d="M33 97Q42 84 51 97Z" fill="#eab84d"/><path d="M35 107H48L54 127H30Z" fill="#7887b7"/><path d="M36 126L32 145M46 126L51 145" stroke="#293449" strokeWidth="6" strokeLinecap="round"/><path d="M47 110L63 98" stroke="#b77d5e" strokeWidth="5" strokeLinecap="round"/></motion.g>
- <path d="M17 148H323" stroke="#cbd2df" strokeWidth="2"/>
- <motion.g animate={reduced?{}:{opacity:[.45,1,.45]}} transition={loop}><rect x="114" y="4" width="112" height="25" rx="5" fill="#f3c65c"/><text x="170" y="20" textAnchor="middle" fontSize="10" fontWeight="800" fill="#293449">UNDER CONSTRUCTION</text></motion.g>
- </svg>;
+ return <motion.img src="/brand/under-construction.webp" alt="Illustration of workers constructing a website" width={511} height={360} style={{display:'block',width:'100%',height:'auto',maxHeight:230,objectFit:'contain',margin:'12px auto'}} initial={{opacity:0,y:reduced?0:8}} animate={{opacity:1,y:0}} transition={{duration:.45}}/>;
 }
 export function ClientPreview(){
  const path=usePathname();
