@@ -15,14 +15,14 @@ export function RouteFeedback(){
    previousRoute.current=routeKey;
    const hash=window.location.hash;
    if(hash){
-    const id=decodeURIComponent(hash.slice(1));
+    let id=hash.slice(1);try{id=decodeURIComponent(id)}catch{/* preserve safe literal hash */}
     window.requestAnimationFrame(()=>{
      const anchor=document.getElementById(id);
      if(anchor)anchor.scrollIntoView({block:'start'});
     });
    }else{
     window.scrollTo(0,0);
-    document.querySelectorAll<HTMLElement>('.ec-campusly .main,.ec-campusly .ct').forEach(node=>{node.scrollTop=0});
+    document.querySelectorAll<HTMLElement>('.ec2-content,.ec-campusly .main,.ec-campusly .ct').forEach(node=>{node.scrollTop=0});
    }
   }
   setPending(false);
