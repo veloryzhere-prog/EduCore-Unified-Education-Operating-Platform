@@ -21,11 +21,11 @@ test('shadcn Radix primitives are available through the EduCore UI kit',()=>{
 test('the shared UI kit is enabled globally without replacing the EduCore application shell',()=>{
  const layout=read('src/app/layout.tsx');
  const shell=read('src/components/study/studio.tsx');
- const sidebar=read('src/components/study/student-sidebar.tsx');
+ const sidebar=read('src/features/student/shell/student-shell.tsx');
  assert.ok(layout.includes("import './ui-kit.css';"));
  assert.ok(layout.includes('className="ec-ui-kit"'));
- assert.ok(shell.includes('<StudentSidebar active={active}/>'));
- assert.ok(sidebar.includes('<StudentSidebarNav active={active}/>'));
+ assert.ok(shell.includes('<StudentShell active={active}'));
+ assert.ok(sidebar.includes('studentShellGroups.map')&&sidebar.includes('studentShellRoutes.filter'));
  assert.ok(!shell.includes('function IconNav'));
 });
 
@@ -41,7 +41,7 @@ test('learner dashboard, achievements, progress and courses use reusable UI comp
  assert.ok(badges.includes('<Tabs')&&badges.includes('<Badge')&&badges.includes('<Progress')&&badges.includes('<Card'));
  assert.ok(progress.includes('<Card')&&progress.includes('<Progress')&&progress.includes('<Empty'));
  assert.ok(courses.includes('<Badge')&&courses.includes('<Empty')&&courses.includes('<Alert'));
- assert.ok(loading.includes("from '@/components/ui/skeleton'")&&loading.includes('<Skeleton'));
+ assert.ok(loading.includes('StudentContentSkeleton')&&read('src/features/student/shell/student-skeleton.tsx').includes("from '@/features/student/design-system/primitives'")&&read('src/features/student/shell/student-skeleton.tsx').includes('<StudentSkeleton'));
 });
 
 test('tests, notifications, profile and institutional operations use the matching components',()=>{
