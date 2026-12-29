@@ -27,16 +27,16 @@ test('EduCore public homepage uses its original editorial identity and keeps wor
 test('student dashboard keeps its visual reference and shares the canonical sidebar',()=>{
  const home=read('src/components/study/student-home.tsx');
  const shell=read('src/components/study/studio.tsx');
- const sidebar=read('src/components/study/student-sidebar.tsx');
- const nav=read('src/components/study/student-sidebar-nav.tsx');
+ const sidebar=read('src/features/student/shell/student-shell.tsx');
+ const nav=read('src/features/student/shell/student-shell.tsx');
  const css=read('src/app/campusly-student.css');
  const referenceCss=read('src/app/student-reference.css');
  for(const marker of ['ec-filko-dashboard','ec-filko-hero','ec-filko-feature-card','ec-filko-module','ec-filko-scheduled','data-reference-region="welcome"','data-reference-region="lessons-progress"','data-reference-region="schedule-calendar"'])assert.ok(home.includes(marker),'missing '+marker);
  assert.ok(home.includes('StudentOverviewView')&&home.includes('studentHomeData()'));
- assert.ok(shell.includes('ec-campusly')&&shell.includes('ec-cp-nav-toggle')&&shell.includes('dashboardVariant'));
- assert.ok(shell.includes('<StudentSidebar active={active}/>'));
- assert.ok(sidebar.includes('ec-filko-sidebar-promo'));
- assert.ok(nav.includes('ec-student-nav-link-content')&&nav.includes("aria-current={selected?'page':undefined}"));
+ assert.ok(shell.includes('ec-campusly')&&read('src/features/student/shell/student-shell.tsx').includes('ec2-menu-button')&&shell.includes('dashboardVariant'));
+ assert.ok(shell.includes('<StudentShell active={active}'));
+ assert.ok(sidebar.includes('ec2-sidebar-bottom')&&sidebar.includes('href="/help"'));
+ assert.ok(nav.includes('ec2-nav-children')&&nav.includes("aria-current={route?.id===item.id?'page':undefined}"));
   assert.ok(!nav.includes('initial=')&&!nav.includes('animate='));
  assert.ok(css.includes('.ec-campusly .sb'));
  assert.ok(referenceCss.includes('.ec-campusly[data-student-shell="filko"]'));
@@ -55,5 +55,5 @@ test('remaining legacy route inventory exists and Campusly remains isolated to s
  assert.ok(css.includes('.ec-campusly'));
  assert.ok(!css.includes('body > *'));
  assert.ok(shell.includes('ec-campusly'));
- assert.ok(shell.includes('<StudentSidebar active={active}/>'));
+ assert.ok(shell.includes('<StudentShell active={active}'));
 });
