@@ -74,6 +74,6 @@ test('My courses and lesson routes preserve account-scoped learning operations',
  assert.ok(enrolled.includes('EnrolledBatches'));
  assert.ok(account.includes('data.batches'));
  assert.ok(lesson.includes("redirect('/learning?org="));
- assert.ok(lesson.includes('<Check'));
- assert.ok(lesson.includes('ec-v2-reader-paper'));
+ assert.ok(lesson.includes('Lesson not currently published')&&!lesson.includes('<Check '));
+ assert.ok(lesson.includes('/my-batches/free-resources')&&lesson.includes('Existing progress records are preserved'));
 });
