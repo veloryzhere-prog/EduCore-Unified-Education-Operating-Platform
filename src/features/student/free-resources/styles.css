@@ -67,3 +67,4 @@ html[data-ec-reduced-motion] [data-ec-student] .ec4-tile{transition:none;transfo
 [data-ec-student] .ec4-profile-class{display:grid;gap:8px;margin:18px 0;justify-items:start}
 [data-ec-student] .ec4-profile-class select{min-height:44px;width:100%;border:1px solid var(--ec-color-border);border-radius:12px;padding:8px;color:var(--ec-color-text);background:var(--ec-color-surface)}
 [data-ec-student] .ec4-profile-class .ec4-secondary{display:inline-flex;min-height:44px;padding:8px 16px;border:1px solid var(--ec-color-border);border-radius:12px;background:var(--ec-color-surface);color:var(--ec-color-text);font-weight:650;cursor:pointer}
+[data-ec-student] .ec4-entry .ec4-entry-enrolled{display:flex;flex:0 0 100%;gap:8px;flex-wrap:wrap}
