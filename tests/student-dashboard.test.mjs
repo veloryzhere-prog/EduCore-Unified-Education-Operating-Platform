@@ -57,7 +57,7 @@ test('Other student surfaces keep their dedicated routes and existing server ope
  const progressView=read('src/components/study/student-progress.tsx');
  const announcements=read('src/app/announcements/page.tsx');
  const calendar=read('src/app/calendar/page.tsx');
- for(const page of [classes,progress+progressView,calendar]){
+ for(const page of [classes,calendar]){
   assert.ok(page.includes('<StudyFrame')||page.includes('<WorkspaceFrame'));
   assert.ok(page.includes('ec-campusly-page'));
  }
@@ -66,8 +66,9 @@ test('Other student surfaces keep their dedicated routes and existing server ope
  assert.ok(classes.includes('op" value="assign"'));
  assert.ok(classes.includes('op" value="publish"'));
  assert.ok(calendar.includes("eq('published',true)"));
- assert.ok(progress.includes('studentHomeData()'));
- assert.ok(progressView.includes('completedActivity'));
+ assert.ok(progress.includes('AccountPage')&&read('src/features/student/account/pages.tsx').includes('await access()'));
+ assert.ok(read('src/features/student/account/data.ts').includes('studentHomeData()')&&read('src/features/student/account/views.tsx').includes('Historical lesson records'));
  assert.ok(announcements.includes('<StudyFrame')&&announcements.includes('AnnouncementsView'));
  assert.ok(announcements.includes('studentOrganizations(organizations,aal)')&&announcements.includes(".eq('published',true)")&&announcements.includes('error={!!result.error}'));
 });
+
