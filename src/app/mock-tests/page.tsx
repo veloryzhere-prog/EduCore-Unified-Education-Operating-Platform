@@ -15,7 +15,7 @@ export default async function MockTests(){
  ]);
  const error=!!(examResult.error||attemptResult.error),exams=examResult.data||[],attempts=attemptResult.data||[];
  const active=exams.filter(exam=>{const attempt=attempts.find(row=>row.exam_id===exam.id);return ['Available now','Upcoming','In progress','Time elapsed'].includes(examStatus(exam,attempt,now))});
- return <StudyFrame email={user.email} active="mock-tests"><div className="ec-v2-assessment-page">
+ return <StudyFrame email={user.email} active="mock-tests"><div className="ec5-assessment ec-v2-assessment-page">
   <header className="ec-v2-section-head"><div><span className="ec-v2-eyebrow">PRACTICE / ASSESSMENT ROOM</span><h1>Practice tests</h1><p>Published examinations available to your enrolled learning batches.</p></div><Link href="/tests" className="ec-v2-button ec-v2-button-dark">Test series <ArrowUpRight size={15}/></Link></header>
   <section className="ec-v2-assessment-intro"><span><Target size={20}/></span><div><strong>Prepare with intention.</strong><p>Choose an available assessment, review its timing and begin when you are ready. Active attempts can be resumed.</p></div><small>{error?'—':active.length} LISTED</small></section>
   {error?<div className="ec-v2-empty-large"><ClipboardList size={27}/><span>ASSESSMENT UNAVAILABLE</span><h2>Your tests could not be loaded.</h2><p>Refresh the page shortly. No sample exams or demo attempts are displayed.</p></div>:active.length?<div className="ec-v2-assessment-grid">{active.map(exam=>{
@@ -24,3 +24,4 @@ export default async function MockTests(){
   })}</div>:<div className="ec-v2-empty-large"><BookOpen size={27}/><span>NO PUBLISHED PRACTICE TESTS</span><h2>Your next assessment will appear here.</h2><p>When your institution publishes an examination for your enrolled batch, it will be listed here. No sample exams or attempts are shown.</p><Link href="/tests">View all test series <ArrowRight size={14}/></Link></div>}
  </div></StudyFrame>;
 }
+
