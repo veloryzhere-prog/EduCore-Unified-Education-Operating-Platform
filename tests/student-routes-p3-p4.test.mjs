@@ -48,11 +48,11 @@ test('P3 labels local community and source-search tools honestly and retains sco
 
 test('P4 More is a dedicated destination hub with account-derived metrics and CI-only preview',()=>{
  const page=read('src/app/more/page.tsx');
- const hub=read('src/components/study/student-more-hub.tsx');
+ const hub=read('src/features/student/account/views.tsx');
  const qa=read('src/app/qa/more/page.tsx');
- assert.ok(page.includes('StudyFrame')&&page.includes('active="more"')&&page.includes('studentHomeData()'));
+ assert.ok(page.includes('AccountPage')&&page.includes('mode="more"')&&read('src/features/student/account/pages.tsx').includes('await access()'));
  assert.ok(hub.includes('data-student-hub="more"')&&hub.includes('data.batches.length'));
- assert.ok(hub.includes('knownCompletions(data.completed')&&hub.includes('data.tasks.filter(task=>!task.done).length'));
+ assert.ok(hub.includes('stats.tasks-stats.doneTasks')&&read('src/features/student/account/data.ts').includes(".eq('user_id',user.id)"));
  for(const href of ['/progress','/performance','/achievements','/certificates','/calendar','/library','/my-notes','/saved-questions','/downloads','/profile','/settings','/account/security','/orders','/courses','/test-history'])assert.ok(hub.includes(href),'missing More destination '+href);
  assert.ok(hub.includes('data?.roleLinks')&&hub.includes('Switch to an assigned workspace'));
  assert.ok(qa.includes("process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1'")&&qa.includes('StudyFrame preview'));
@@ -132,3 +132,4 @@ test('P3 Study Assistant remains a lesson search unless the server-only AI provi
  assert.ok(action.includes('GEMINI_API_KEY')&&action.includes('ec_claim_ai_study_request'));
  assert.ok(action.includes('The Study Assistant could not reach the AI provider'));
 });
+
