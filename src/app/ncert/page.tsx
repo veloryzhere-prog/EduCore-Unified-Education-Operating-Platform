@@ -1,1 +1,4 @@
-import {DemoPage} from '@/components/study/demo-page';import {RevisionTools} from '@/components/study/academic-library';export default function Page(){return <DemoPage active="ncert"><RevisionTools mode="ncert"/></DemoPage>}
+import {PracticeResourcePage} from '@/features/student/practice/resource-page';
+import type {FreeQuery} from '@/features/student/free-resources/data';
+export const dynamic='force-dynamic';
+export default function Page({searchParams}:{searchParams:Promise<FreeQuery>}){return <PracticeResourcePage active="ncert" section="ncert" searchParams={searchParams}/>}
