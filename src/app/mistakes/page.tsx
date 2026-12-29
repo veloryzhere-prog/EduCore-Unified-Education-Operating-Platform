@@ -1,1 +1,4 @@
-import {DemoPage} from '@/components/study/demo-page';import {QuestionBank} from '@/components/study/academic-library';export default function Page(){return <DemoPage active="mistakes"><QuestionBank mode="mistakes"/></DemoPage>}
+import {PracticePage} from '@/features/student/practice/page';
+import type {PracticeQuery} from '@/features/student/practice/data';
+export const dynamic='force-dynamic';
+export default function Page({searchParams}:{searchParams:Promise<PracticeQuery>}){return <PracticePage mode="mistakes" searchParams={searchParams}/>}
