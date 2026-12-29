@@ -1,3 +1,4 @@
-import {DemoPage} from '@/components/study/demo-page';
-import {StudentPracticeHub} from '@/components/study/student-practice-hub';
-export default function PracticePage(){return <DemoPage active="practice"><StudentPracticeHub/></DemoPage>}
+import {PracticePage} from '@/features/student/practice/page';
+import type {PracticeQuery} from '@/features/student/practice/data';
+export const dynamic='force-dynamic';
+export default function Page({searchParams}:{searchParams:Promise<PracticeQuery>}){return <PracticePage mode="hub" searchParams={searchParams}/>}
