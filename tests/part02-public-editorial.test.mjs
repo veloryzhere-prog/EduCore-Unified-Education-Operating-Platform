@@ -18,7 +18,7 @@ test('editorial home links real published data, not fabricated courses or counts
 });
 test('public route frames maintain authenticated shells and published gates',()=>{
  const courses=read('src/app/courses/page.tsx'),batches=read('src/app/batches/page.tsx');
- assert.match(courses,/session\.signedIn\?<StudyFrame/);
+ assert.match(courses,/if\(!session\.signedIn\)return <PublicCatalogueFrame>{content}<\/PublicCatalogueFrame>;\s*return <StudyFrame/);
  for(const page of [courses,batches,read('src/app/courses/[id]/page.tsx'),read('src/app/batches/[slug]/page.tsx')])assert.match(page,/<PublicCatalogueFrame>{content}<\/PublicCatalogueFrame>/);
  assert.match(courses,/goalHref\(goal,''\)/);
  assert.match(batches,/eq\('published',true\)/);
