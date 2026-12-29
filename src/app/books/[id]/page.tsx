@@ -1,1 +1,3 @@
-import {notFound} from 'next/navigation';import {DemoPage} from '@/components/study/demo-page';import {Books} from '@/components/study/academic-library';import {books,questions} from '@/lib/academic-demo';import {lessons} from '@/lib/study/lessons.mjs';export default async function Page({params}:{params:Promise<{id:string}>}){const {id}=await params;if(!(books.some(x=>x.id===id)))notFound();return <DemoPage active="library"><Books id={id}/></DemoPage>}
+import {redirect} from 'next/navigation';
+import {access} from '@/lib/access';
+export default async function BookDetail(){await access();redirect('/books');}
