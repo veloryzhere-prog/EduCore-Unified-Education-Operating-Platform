@@ -1,1 +1,4 @@
-import {DemoPage} from '@/components/study/demo-page';import {Books} from '@/components/study/academic-library';export default function Page(){return <DemoPage active="books"><Books/></DemoPage>}
+import {AccountResources} from '@/features/student/account/resources';
+import type {FreeQuery} from '@/features/student/free-resources/data';
+export const dynamic='force-dynamic';
+export default async function Page({searchParams}:{searchParams:Promise<FreeQuery>}){return <AccountResources mode="books" searchParams={searchParams}/>;}
