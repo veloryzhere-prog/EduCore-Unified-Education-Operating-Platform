@@ -64,5 +64,7 @@ test('academic pages share server authorization; legacy aliases and auth continu
  assert.match(continuation,/redirect\(next\)/,'verified users return to their requested destination');
  assert.match(readFileSync('src/lib/student-home-data.ts','utf8'),/if\(!session.signedIn\)return null/);
  const studio=readFileSync('src/components/study/studio.tsx','utf8');
- assert.match(studio,/workspace\.organizations\.some\(org=>org\.roles\.some\(role=>\['owner','admin','teacher','parent','finance'\]\.includes\(role\)\)\)\s*&&<Link href="\/workspaces"/);
+ assert.match(studio,/workspace\?\.organizations\.some\(org=>org\.roles\.some\(role=>\['owner','admin','teacher','parent','finance'\]\.includes\(role\)\)\)/);
+ assert.match(studio,/showWorkspaces={showWorkspaces}/);
+ assert.match(readFileSync('src/features/student/shell/student-shell.tsx','utf8'),/showWorkspaces&&<Link href="\/workspaces"/);
 });
