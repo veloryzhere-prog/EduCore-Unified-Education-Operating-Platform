@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {activityMetrics,selectedCourse,scopedUpcomingClasses,priorityTasks,indiaDate,dueLabel} from '@/lib/study/planning.mjs';
+import {selectedCourse,scopedUpcomingClasses,priorityTasks,indiaDate,dueLabel} from '@/lib/study/planning.mjs';
 import {ArrowRight,BookOpen,CalendarDays,ClipboardList,GraduationCap,Target,NotebookPen,Video,ChevronRight} from 'lucide-react';
 import type {StudentData} from '@/lib/student-home-data';
 import type {FreeResourceData} from '@/features/student/free-resources/data';
@@ -24,8 +24,6 @@ export function ClassDashboard({data,resources,query={}}:{data:StudentData|null;
  const {batch:course,invalidScope}=selectedCourse(data?.batches||[],query);
  const classes=scopedUpcomingClasses(data?.classes||[],course).filter(c=>Date.parse(c.ends_at)>Date.now());
  const nextClass=classes[0],today=indiaDate(new Date()),tasks=priorityTasks(data?.tasks||[],today),nextTask=tasks[0];
- const progressReady=accountSourceReady(data,'progress');
- const metrics=activityMetrics(data?.completedActivity||[]);
  const classHref=nextClass?scopedLink('/classes',nextClass.org_id,nextClass.batch_id):course?scopedLink('/classes',course.org_id,course.id):'/classes';
  const courseHref=course?scopedLink('/learning',course.org_id,course.id):'/my-batches';
  return <div className="ec-home-lite" data-ec-overview="class-first" data-dashboard-layout="compact">
@@ -33,15 +31,16 @@ export function ClassDashboard({data,resources,query={}}:{data:StudentData|null;
    <h1>{first?'Hi, '+first+'!':'Welcome to EduCore.'}</h1>
    <Link className="ec-home-class" href="/profile"><GraduationCap aria-hidden="true" size={17}/>{level?'Class '+level:'Choose class'}<ChevronRight aria-hidden="true" size={16}/></Link>
   </header>
-  <section className="ec-home-feature" aria-labelledby="ec-home-resource-title">
+  <div className="ec-home-top-grid"><section className="ec-home-feature" aria-labelledby="ec-home-resource-title">
    <div className="ec-home-feature-copy">
-    <span className="ec-home-free-label">₹0 · No payment required</span>
+    <span className="ec-home-free-label">{enrolled&&!resources.unavailable?'Enrolled · ₹0':'₹0 · No payment required'}</span>
     <h2 id="ec-home-resource-title">{level?'Free Resource':'Choose your class'}</h2>
     <p>{resources.unavailable?'Class resources are temporarily unavailable.':!level?'Find the study material for your class.':!batch?'Your class batch is not currently available.':enrolled?'Notes, solutions and practice for Class '+level+'.':'Enroll free to access published study material.'}</p>
     <Link className="ec-home-primary" href={level?root:'/profile'}>{level?(enrolled?'Open free batch':'Explore free resources'):'Select class'}<ArrowRight aria-hidden="true" size={18}/></Link>
    </div>
    <img className="ec-home-illustration" src="/brand/educore-learning-hero.webp" alt="" width={1200} height={800}/>
-  </section>
+  </section><Link className="ec-home-batch" href={courseHref}><img className="ec-home-batch-art" src="/brand/educore-study-kit.webp" alt="" width={640} height={430}/><div><h2>My batches</h2><p>{!coursesReady?'Course records unavailable.':invalidScope?'Requested course unavailable.':course?course.title:'Explore your enrolled courses.'}</p></div><span className="ec-home-batch-action">{course?'Continue learning':'Open batches'} <ArrowRight size={16}/></span></Link></div>
+  <div className="ec-home-section-head"><h2>Quick access</h2><Link href="/learn">All tools <ArrowRight size={15}/></Link></div>
   <nav className="ec-home-shortcuts" aria-label="Quick study tools">
    {shortcuts.map(({title,href,Icon,tone})=><Link href={href} key={href}><span data-tone={tone}><Icon size={22} strokeWidth={1.8} aria-hidden="true"/></span><strong>{title}</strong><ChevronRight aria-hidden="true" className="ec-home-shortcut-arrow" size={15}/></Link>)}
   </nav>
@@ -57,13 +56,7 @@ export function ClassDashboard({data,resources,query={}}:{data:StudentData|null;
     <div><h3>Study tasks{tasksReady&&tasks.length>0?' · '+tasks.length:''}</h3>{!tasksReady?<p role="status">Study tasks unavailable.</p>:nextTask?<><strong>{nextTask.title}</strong><p>{dueLabel(nextTask,today)}</p></>:<p>Nothing to do yet.</p>}</div>
     <Link href="/study">Planner <ChevronRight aria-hidden="true" size={16}/></Link>
    </div>
-   <div className="ec-home-agenda-row">
-    <span className="ec-home-row-icon"><GraduationCap size={20} aria-hidden="true"/></span>
-    <div><h3>My batches</h3>{!coursesReady?<p role="status">Course records unavailable.</p>:invalidScope?<p role="status">Requested course unavailable.</p>:course?<strong>{course.title}</strong>:<p>No active institution courses yet.</p>}</div>
-    <Link href={courseHref}>{course?'Continue':'My batches'} <ChevronRight aria-hidden="true" size={16}/></Link>
-   </div>
   </section>
-  <div className="ec-home-footer">{progressReady&&metrics.lessonsThisWeek>0&&<p>{metrics.lessonsThisWeek} {metrics.lessonsThisWeek===1?'lesson':'lessons'} completed this week</p>}<Link href="/progress">View progress <ArrowRight aria-hidden="true" size={15}/></Link></div>
  </div>
 }
 

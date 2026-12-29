@@ -121,8 +121,8 @@ test('Phase 1: editable profile saves authenticated metadata and user-scoped lea
  const editor=read('src/app/profile/edit/page.tsx');
  const action=read('src/app/profile/edit/actions.ts');
  assert.ok(profile.includes("redirect('/auth')"));
- assert.ok(editor.includes("redirect('/auth')"));
- assert.ok(editor.includes('updateStudentProfile'));
+ assert.ok(editor.includes("redirect('/profile?edit=1"));
+ assert.ok(profile.includes('updateStudentProfile'));
  assert.ok(action.includes("supabase.auth.updateUser({data:{full_name:name")&&action.includes("avatar_url:avatarUrl"));
  assert.ok(action.includes(".eq('user_id',user.id)"));
  assert.ok(action.includes("validGoal(goal)"));

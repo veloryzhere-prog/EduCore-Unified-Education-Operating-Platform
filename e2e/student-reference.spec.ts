@@ -15,9 +15,9 @@ test('Student dashboard preserves learning content inside the new D02 desktop na
  const desktopNavigation=page.getByRole('navigation',{name:'Student navigation'});
  await expect(desktopNavigation.locator('.ec2-nav-parent')).toHaveText(['Dashboard','Learn','Practice','Ask & Connect','More']);
  await expect(desktopNavigation.getByRole('link',{name:'Dashboard'})).toHaveAttribute('aria-current','page');
- await expect(desktopNavigation.locator('a')).toHaveCount(50);
+ await expect(desktopNavigation.locator('a')).toHaveCount(44);
  await expect(desktopNavigation.getByRole('button',{name:'Collapse Learn navigation'})).toHaveAttribute('aria-expanded','true');
- await expect(page.locator('#ec2-group-learn a')).toContainText(['My courses','Explore courses','Study space','Video Guides','Classes & schedule','Digital library','My notes','Academic curriculum']);
+ await expect(page.locator('#ec2-group-learn a')).toContainText(['My courses','Explore courses','Classes & schedule','Digital library','My notes','Video Guides','Study space','Academic curriculum']);
  await desktopNavigation.getByRole('button',{name:'Expand Practice navigation'}).click();
  await expect(page.locator('#ec2-group-practice a')).toContainText(['Question bank','Daily practice','Previous-year resources','Test series','Assignments','Test history','Flashcards','Mistake notebook','Saved questions','Formula sheets','NCERT resources','Revision','Mock tests']);
  await expect(desktopNavigation.getByRole('button',{name:'Collapse Practice navigation'})).toHaveAttribute('aria-expanded','true');
@@ -68,7 +68,8 @@ test('Student dashboard stacks the Filko modules and schedule cleanly on mobile'
    scrollHeight:content?.scrollHeight||0,clientHeight:content?.clientHeight||0
   };
  });
- expect(mobileMetrics.searchWidth).toBeGreaterThan(140);
+ expect(mobileMetrics.searchWidth).toBe(0);
+ await expect(page.locator('.ec2-compact-search')).toBeVisible();
  expect(mobileMetrics.cardWidth).toBeGreaterThanOrEqual(138);
  expect(mobileMetrics.contentBottom).toBeLessThanOrEqual(mobileMetrics.dockTop+1);
  expect(mobileMetrics.scrollHeight).toBeGreaterThan(mobileMetrics.clientHeight);
@@ -341,15 +342,13 @@ test('P4 More hub connects progress, records and personal account destinations',
  await page.goto('/qa/more');
  const hub=page.locator('[data-student-hub="more"]');
  await expect(hub).toBeVisible();
- await expect(page.getByRole('heading',{name:'Your learning, progress and account.'})).toBeVisible();
- await expect(hub.locator('.ec-student-hub-metrics article')).toHaveCount(3);
- await expect(hub.locator('.ec-student-hub-metrics')).toContainText('—');
- for(const href of ['/progress','/performance','/achievements','/certificates','/calendar','/library','/my-notes','/saved-questions','/downloads','/profile','/settings','/account/security','/orders','/courses','/test-history']){
+ await expect(page.getByRole('heading',{name:'More'})).toBeVisible();
+ await expect(hub.locator('.ec-student-hub-metrics')).toHaveCount(0);
+ for(const href of ['/calendar','/library','/my-notes','/saved-questions','/downloads','/profile','/settings','/account/security','/orders','/courses','/test-history']){
   await expect(hub.locator('.ec-student-hub-card[href="'+href+'"]')).toBeVisible();
  }
- await expect(hub.locator('.ec-student-hub-card[href="/certificates"]')).toContainText('Not an accredited credential');
- await expect(hub.locator('.ec-student-hub-card[href="/my-notes"]')).toContainText('Private notebook');
- await expect(hub.locator('.ec-student-hub-boundary')).toContainText('not official grades, certificates, invoices');
+ for(const path of ['/certificates','/achievements','/performance','/progress'])await expect(hub.locator('a[href="'+path+'"]')).toHaveCount(0);
+ await expect(hub.locator('.ec-student-hub-card[href="/my-notes"]')).toContainText('private notebook');
  const moreNav=page.getByRole('navigation',{name:'Student navigation'});
  await expect(moreNav.getByRole('button',{name:'Collapse More navigation'})).toHaveAttribute('aria-expanded','true');
  await expect(moreNav.locator('a[aria-current="page"]')).toContainText('More');
@@ -415,7 +414,7 @@ test('P3 and P4 student workspaces pass serious WCAG accessibility checks on des
   ['/qa/ask','Ask, share and stay connected.'],
   ['/qa/community','Learn together, course by course.'],
   ['/qa/doubts','Questions, followed through.'],
-  ['/qa/more','Your learning, progress and account.']
+  ['/qa/more','More']
  ] as const;
  for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
   await page.setViewportSize(viewport);
@@ -578,11 +577,11 @@ test('Part 05 security preview exposes truthful verification states and no real 
  await expect(page.getByText('Session actions are disabled in preview.')).toBeVisible();
  await expect(page.getByRole('button',{name:'Sign out everywhere'})).toHaveCount(0);
 });
-test('Part 05 unavailable More summary never displays estimated zeros',async({page})=>{
+test('More remains a usable directory when account activity is unavailable',async({page})=>{
  await page.goto('/qa/more?state=unavailable');
- const metrics=page.getByRole('region',{name:'Account learning summary'});
- await expect(metrics.locator('article strong')).toHaveText(['—','—','—']);
- await expect(metrics).toContainText('Unavailable values are not estimated.');
+ await expect(page.locator('[data-student-hub="more"]')).toBeVisible();
+ await expect(page.locator('.ec-student-hub-card[href="/profile"]')).toBeVisible();
+ await expect(page.getByRole('region',{name:'Account learning summary'})).toHaveCount(0);
 });
 
 

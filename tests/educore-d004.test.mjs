@@ -34,7 +34,8 @@ test('D004 verified source class enrollment and published resource filtering can
  assert.match(data,/!view.enrolledIds.includes\(batch.id\)/);
  assert.match(data,/eq\('batch_id',batch.id\).eq\('kind',section\).eq\('published',true\)/);
  assert.match(actions,/update\(\{class_level:level\}\)/);
- assert.match(read('src/app/profile/page.tsx'),/action=\{saveResourceClass\}/);
+ assert.match(read('src/app/profile/page.tsx'),/action=\{updateStudentProfile\}/);
+ assert.match(read('src/app/profile/edit/actions.ts'),/update\(\{goal,class_level:level\}\)/);
 });
 test('D004 empty and unavailable states are distinct; preview is guarded and production routes use real access',()=>{
  const view=read('src/features/student/free-resources/view.tsx'),qa=read('src/app/qa/free-resources/page.tsx'),page=read('src/app/my-batches/free-resources/page.tsx');

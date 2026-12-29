@@ -386,3 +386,13 @@ export function studentLoadingRoute(pathname){
  if(within(path,'/courses')||within(path,'/batches'))return null;
  return resolveStudentShellRoute(path);
 }
+
+// The registry keeps legacy URLs valid; the visible menu is deliberately smaller.
+const shortcutsByGroup=Object.freeze({
+ home:[],learn:['courses','catalogue','classes','library','notes','videos','study','curriculum'],
+ practice:['questionBank','dpp','previousYear','tests','assignments','testHistory','flashcards','mistakes','savedQuestions','formulas','ncert','revision','mockTests'],
+ ask:['doubts','community','assistant','announcements','events','mentorship','help','records'],
+ more:['profile','preferences','security','calendar','notifications','downloads','bookmarks','books','orders','store']
+});
+/** @param {string} group */
+export function visibleStudentRoutes(group){const ids=shortcutsByGroup[group]||[];return ids.flatMap(id=>studentShellRoutes.filter(route=>route.id===id));}

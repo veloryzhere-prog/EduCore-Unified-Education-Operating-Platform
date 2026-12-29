@@ -46,14 +46,14 @@ test('P3 labels local community and source-search tools honestly and retains sco
  assert.ok(actions.includes("aal==='aal2'")&&actions.includes("op==='resolve'&&support"));
 });
 
-test('P4 More is a dedicated destination hub with account-derived metrics and CI-only preview',()=>{
+test('P4 More is a compact destination hub without vanity metrics and with CI-only preview',()=>{
  const page=read('src/app/more/page.tsx');
  const hub=read('src/features/student/account/views.tsx');
  const qa=read('src/app/qa/more/page.tsx');
  assert.ok(page.includes('AccountPage')&&page.includes('mode="more"')&&read('src/features/student/account/pages.tsx').includes('await access()'));
- assert.ok(hub.includes('data-student-hub="more"')&&hub.includes('data.batches.length'));
- assert.ok(hub.includes('stats.tasks-stats.doneTasks')&&read('src/features/student/account/data.ts').includes(".eq('user_id',user.id)"));
- for(const href of ['/progress','/performance','/achievements','/certificates','/calendar','/library','/my-notes','/saved-questions','/downloads','/profile','/settings','/account/security','/orders','/courses','/test-history'])assert.ok(hub.includes(href),'missing More destination '+href);
+ assert.ok(hub.includes('data-student-hub="more"')&&hub.includes('ec-more-grid'));
+ assert.ok(!hub.includes('Account learning summary')&&read('src/features/student/account/data.ts').includes(".eq('user_id',user.id)"));
+ for(const href of ['/calendar','/library','/my-notes','/saved-questions','/downloads','/profile','/settings','/account/security','/orders','/courses','/test-history'])assert.ok(hub.includes(href),'missing More destination '+href);
  assert.ok(hub.includes('data?.roleLinks')&&hub.includes('Switch to an assigned workspace'));
  assert.ok(qa.includes("process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1'")&&qa.includes('StudyFrame preview'));
 });
