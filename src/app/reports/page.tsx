@@ -1,1 +1,3 @@
-import {DemoPage} from '@/components/study/demo-page';import {Performance} from '@/components/study/performance';export default function Page(){return <DemoPage active="performance"><Performance mode="reports"/></DemoPage>}
+import {AccountPage} from '@/features/student/account/pages';
+export const dynamic='force-dynamic';
+export default function Page(){return <AccountPage mode="reports"/>}
