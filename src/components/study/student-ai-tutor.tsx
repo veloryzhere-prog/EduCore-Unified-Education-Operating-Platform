@@ -16,7 +16,7 @@ export function StudentAiTutor(){
   const next=[...messages,turn].slice(-10);
   setMessages(next);setDraft('');setNotice('');setBusy(true);
   try{
-   const result=await askStudyAssistant(next.map(({role,content})=>({role,content})));
+   const result=await askStudyAssistant(next.map(({role,content})=>({role,content:content.slice(0,2000)})));
    if(result.ok&&result.answer){
     const reply:Turn={id:crypto.randomUUID(),role:'assistant',content:result.answer};
     setMessages(current=>[...current,reply].slice(-10));
@@ -43,6 +43,7 @@ export function StudentAiTutor(){
    <button type="submit" aria-label="Send study question" disabled={busy||!draft.trim()}><ArrowUp size={18}/></button>
    <small>{draft.length.toLocaleString('en-IN')} / 2,000</small>
   </form>
-  <p className="ec-ai-tutor-privacy"><MessageCircle size={14}/> Prompts are sent to Google Gemini in stateless mode; the Interactions API does not persist this conversation. EduCore does not save this chat history. Do not include names, contact details, passwords or private student records; Google’s API terms and data handling apply.</p>
+  <p className="ec-ai-tutor-privacy"><MessageCircle size={14}/> Prompts are sent to Google Gemini when you submit a question. EduCore requests non-stored interactions and does not save this chat history; the provider’s data handling terms still apply. Do not include names, contact details, passwords or private student records; AI explanations can be mistaken; check important answers against your class material.</p>
  </section>;
 }
+
