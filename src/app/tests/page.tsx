@@ -26,7 +26,7 @@ export default async function Tests({searchParams}:{searchParams:Promise<{notice
  const activeAttempt=activeExam?attemptFor(activeExam.id):null;
  const submitted=attempts.filter(attempt=>!!attempt.submitted_at);
  const averageScore=scoreAverage(submitted);
- return <StudyFrame email={user.email} active="tests"><div className="ec-v2-assessment-page ec-edubridge-reference">
+ return <StudyFrame email={user.email} active="tests"><div className="ec5-assessment ec-v2-assessment-page ec-edubridge-reference">
   <header className="ec-edubridge-head"><div><span className="ec-v2-eyebrow">ASSESSMENT / YOUR EXAM HISTORY</span><h1>CBT Dashboard</h1><p>Review scheduled examinations, continue an active attempt and check your saved results.</p></div><Link href="/practice" className="ec-edubridge-practice-link">Practice & revision <ArrowUpRight size={15}/></Link></header>
   {pageError&&<p role="status" className="ec-v2-data-warning">Published tests or attempt records are unavailable. Starting a new attempt is disabled until both load.</p>}
   {params.notice&&<p role="status" className="ec-v2-data-warning">This examination could not be started. Check eligibility and timing.</p>}
@@ -58,3 +58,4 @@ export default async function Tests({searchParams}:{searchParams:Promise<{notice
   </div>
  </div></StudyFrame>;
 }
+
