@@ -64,7 +64,7 @@ test('mobile navigation uses a keyboard-operable disclosure with focus handling'
  assert.match(drawer,/aria-expanded={drawerOpen}/);
  assert.match(drawer,/aria-controls="ec-student-sidebar-panel"/);
  assert.match(drawer,/event.key==='Escape'/);
- assert.match(drawer,/event.key==='Tab'/);
+ assert.match(drawer,/event.key!=='Tab'/);
  assert.match(drawer,/drawerButton.current\?\.focus\(\)/);
  assert.match(css,/prefers-reduced-motion:\s*reduce/);
  assert.match(css,/:focus-visible/);
