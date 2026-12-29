@@ -95,7 +95,7 @@ export function StudentShell({ children, active, initial, accountName, showWorks
           <div className="ec2-quick-actions">
             {showWorkspaces&&<Link href="/workspaces" className="ec2-workspaces" aria-label="Switch workspace">Workspaces</Link>}
             <Link href="/notifications" className="ec2-icon-button" aria-label="Notifications"><Bell size={21} aria-hidden="true"/></Link>
-            <Link href="/profile" className="ec2-account" aria-label={accountName+" — open profile"}><span className="ec2-account-initial" aria-hidden="true">{initial}</span><span className="ec2-account-name">{accountName}</span></Link>
+            <Link href="/profile" className="ec2-account" aria-label={accountName+" — open profile"}><span className="ec2-account-initial" data-initial={initial} aria-hidden="true"/><span className="ec2-account-name">{accountName}</span></Link>
           </div>
         </div>
         {route&&route.id!=='home'&&<nav className="ec2-breadcrumb" aria-label="Breadcrumb"><Link href="/home">Home</Link><ChevronRight size={13} aria-hidden="true"/>{group&&group.path!==route.path&&<><Link href={group.path}>{group.label}</Link><ChevronRight size={13} aria-hidden="true"/></>}<span aria-current="page">{route.label}</span></nav>}
