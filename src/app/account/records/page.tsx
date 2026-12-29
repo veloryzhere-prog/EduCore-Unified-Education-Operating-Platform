@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {IndependentScope} from '@/features/student/release/dashboard';
 import {redirect} from 'next/navigation';
 import {access} from '@/lib/access';
 import {requiresMfa} from '@/lib/workspaces.mjs';
@@ -13,7 +14,7 @@ type Grade={student_id:string;student_name:string|null;batch_id:string;assessmen
 const date=(x:string)=>new Date(x).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'});
 export default async function Records({searchParams}:{searchParams:Promise<{org?:string;notice?:string}>}){
  const q=await searchParams,{supabase:s,user,organizations,aal}=await access();
- const org=q.org?organizations.find(o=>o.id===q.org):organizations[0];if(!org)redirect('/home');
+ const org=q.org?organizations.find(o=>o.id===q.org):organizations[0];if(!org){if(q.org)redirect('/home');return <StudyFrame active="account/records" email={user.email||user.phone}><IndependentScope title="Academic records & support"/></StudyFrame>;}
  if(requiresMfa(org.roles)&&aal!=='aal2')redirect('/security');
  const roles=org.roles,admin=aal==='aal2'&&roles.some(r=>r==='owner'||r==='admin'),finance=admin||aal==='aal2'&&roles.includes('finance'),support=admin||aal==='aal2'&&roles.includes('support');
  const role=admin?'admin':roles.includes('teacher')?'teacher':roles.includes('parent')?'parent':finance?'finance':'student';
@@ -45,4 +46,5 @@ export default async function Records({searchParams}:{searchParams:Promise<{org?
  <Link className="ei-link" href="/home">Return to Home →</Link></div>;
  return role==='student'?<StudyFrame email={user.email} active="records" fullNavigation><div className="ec6-records">{content}</div></StudyFrame>:<InstituteFrame role={role} org={org.id} active="/account/records" name={institution.data.name} email={user.email}>{content}</InstituteFrame>;
 }
+
 
