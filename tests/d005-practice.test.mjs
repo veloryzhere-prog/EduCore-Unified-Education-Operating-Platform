@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {practiceDate,practiceOption,practiceMode,practicePaths,practiceDifficulty} from '../src/features/student/practice/contracts.mjs';
+test('practice submissions accept only explicit option indexes and whitelisted modes',()=>{for(const x of ['','-1','4','01','1.5',1,null])assert.equal(practiceOption(x),null);assert.equal(practiceOption('3'),3);assert.equal(practiceMode('/admin'),'bank');assert.equal(practiceDifficulty('standard'),'standard');assert.equal(practiceDifficulty('other'),'');assert.equal(practicePaths.saved,'/saved-questions')});
+test('daily practice changes at midnight IST',()=>{assert.equal(practiceDate(new Date('2026-12-29T18:29:59Z')),'2026-12-29');assert.equal(practiceDate(new Date('2026-12-29T18:30:00Z')),'2026-12-30')});
+test('production practice uses authenticated data rather than local samples',()=>{for(const route of ['practice','question-bank','dpp','saved-questions','mistakes','flashcards']){const source=readFileSync('src/app/'+route+'/page.tsx','utf8');assert.match(source,/PracticePage/);assert.doesNotMatch(source,/DemoPage|academic-library|academic-demo/)}const sql=readFileSync('supabase/student-practice.sql','utf8');assert.match(sql,/grant insert\(item_id,selected_option\)/);assert.match(sql,/security definer set search_path=''/);assert.match(sql,/primary key\(item_id,user_id\)/);assert.doesNotMatch(sql,/insert into public\.ec_practice_items/i)});
