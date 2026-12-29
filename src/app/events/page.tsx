@@ -1,2 +1,3 @@
-import {DemoPage} from '@/components/study/demo-page';import {StudentSupport} from '@/components/study/student-support-ui';
-export default function Page(){return <DemoPage active="events"><StudentSupport mode="events"/></DemoPage>}
+import {EventsPage} from '@/features/student/connect/pages';
+export const dynamic='force-dynamic';
+export default function Page(){return <EventsPage/>}
