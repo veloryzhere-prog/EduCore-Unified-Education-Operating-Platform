@@ -36,7 +36,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{notice?
  const classesReady=!enrollments.error&&!batches.error&&!classes.error;
  const classRows=classesReady?enrolledRows((classes.data||[]) as ClassNotice[],activeEnrolments).filter(row=>!!indiaDate(row.starts_at)):[];
  const newsRows=news.error?[]:(news.data||[]) as Announcement[];
- return <StudyFrame email={user.email||user.phone} active="notifications"><div className="ec-filko-page ec-filko-notifications">
+ return <StudyFrame email={user.email||user.phone} active="notifications"><div className="ec-filko-page ec-filko-notifications ec7-account-existing">
   <header className="ec-filko-page-heading"><div><span className="ec-planner-section-kicker">STAY IN THE LOOP</span><h1>Notifications</h1><p>Your upcoming classes, institution updates and reminder preferences.</p></div><span className="ec-filko-settings-icon"><Bell size={24}/></span></header>
   {q.notice&&<Alert variant={q.notice==='saved'?'success':'warning'} className="ec-planner-notice">{q.notice==='saved'?'Your notification preferences have been saved.':'Your preferences could not be saved. Please try again.'}</Alert>}
   <section className="ec-filko-notice-summary">
@@ -59,3 +59,4 @@ export default async function Page({searchParams}:{searchParams:Promise<{notice?
   </section></Card>
  </div></StudyFrame>;
 }
+
