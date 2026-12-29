@@ -2,6 +2,7 @@
 import {redirect} from 'next/navigation';
 import {serverClient} from '@/lib/supabase/server';
 import {normalizeIndianMobile,safeNextPath} from '@/lib/auth-redirect';
+import {validRegistrationEmail} from '@/features/student/release/contracts.mjs';
 const origin=process.env.APP_ORIGIN||'https://educore-unified-education-operating-platform.aryanrajsingh12on.workers.dev';
 const nextQuery=(value:string)=>encodeURIComponent(safeNextPath(value));
 const captchaEnabled=!!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -27,20 +28,21 @@ export async function passwordSignIn(form:FormData){
 export async function registerAccount(form:FormData){
  const fullName=String(form.get('full_name')||'').trim().slice(0,100);
  const password=String(form.get('password')||''),confirmation=String(form.get('confirmation')||'');
- const mobile=normalizeIndianMobile(String(form.get('phone')||'')),captchaToken=readCaptcha(form.get('captchaToken'));
+ const email=String(form.get('email')||'').trim(),captchaToken=readCaptcha(form.get('captchaToken'));
  const next=safeNextPath(String(form.get('next')||'/home')),landing=form.get('returnTo')==='landing';
  const fail=(error:string):never=>redirect(authErrorPath(landing,'register',error,next));
- if(!mobile)return fail('phone');
+ if(!validRegistrationEmail(email)||fullName.length<2)return fail('register');
  if(password.length<10||password.length>128||password!==confirmation)return fail('register');
  if(captchaMissing(captchaToken))return fail('captcha');
  const supabase=await serverClient();
  const {data,error}=await supabase.auth.signUp({
-  phone:mobile,password,
-  options:{captchaToken:captchaToken||undefined,data:{full_name:fullName||undefined,phone_number:mobile}}
+  email,password,
+  options:{captchaToken:captchaToken||undefined,emailRedirectTo:origin+'/auth/callback?next='+nextQuery(next),data:{full_name:fullName}}
  });
  if(error)return fail(error.message.toLowerCase().includes('captcha')?'captcha':'register');
- // Do not bypass configured confirmation requirements. Registration is incomplete until a session is established.
- if(!data.session)return fail('confirmation');
+ // Never create a secondary phone identity without separate verification.
+ if(!data.session)return redirect((landing?'/?authMode=register&authNotice=confirmation':'/auth?mode=register&notice=confirmation')+'&next='+nextQuery(next));
+ if(!data.user?.email_confirmed_at){await supabase.auth.signOut({scope:'local'});return fail('confirmation');}
  redirect('/auth/continue?next='+nextQuery(next));
 }
 export async function signOut(form?:FormData){
@@ -71,3 +73,4 @@ export async function updatePassword(form:FormData){
  if(error)redirect('/auth/reset?error=1');
  redirect('/auth/continue?next=%2Fhome%3Fnotice%3Dpassword');
 }
+
