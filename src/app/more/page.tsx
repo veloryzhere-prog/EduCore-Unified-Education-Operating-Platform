@@ -5,5 +5,5 @@ import {uiSession} from '@/lib/ui-session';
 export const dynamic='force-dynamic';
 export default async function MorePage(){
  const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
- return <StudyFrame email={session.email||undefined} active="more"><StudentMoreHub data={data}/></StudyFrame>;
+ return <StudyFrame email={session.email||session.phone||undefined} active="more"><StudentMoreHub data={data}/></StudyFrame>;
 }

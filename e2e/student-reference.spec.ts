@@ -549,3 +549,35 @@ test('Part 04 practice exposes genuine sample assessments and custom sets',async
  await expect(page.getByRole('link',{name:'Open Custom practice'})).toHaveAttribute('href','/question-bank?mode=custom');
  expect(await page.getByRole('link',{name:'View sample test'}).count()).toBeGreaterThan(0);
 });
+
+test('Part 05 help centre supports category search, empty state and reset',async({page},testInfo)=>{
+ await page.goto('/qa/help');
+ await expect(page.getByRole('heading',{name:'Help centre',exact:true})).toBeVisible();
+ await page.getByRole('group',{name:'Filter help articles'}).getByRole('button',{name:'Account',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Account',exact:true})).toHaveAttribute('aria-pressed','true');
+ await page.getByRole('searchbox',{name:'Search help articles'}).fill('password');
+ await expect(page.getByText('How do I recover my password or sign out?',{exact:true})).toBeVisible();
+ await page.getByText('How do I recover my password or sign out?',{exact:true}).click();
+ await expect(page.getByText('Use the recovery link for a verified email account',{exact:false})).toBeVisible();
+ await page.getByRole('searchbox',{name:'Search help articles'}).fill('no-matching-article');
+ await expect(page.getByText('No answers match your search.')).toBeVisible();
+ await page.getByRole('button',{name:'Clear filters'}).click();
+ await expect(page.getByRole('searchbox',{name:'Search help articles'})).toHaveValue('');
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ await page.screenshot({path:testInfo.outputPath('part05-help-mobile.png'),fullPage:true});
+});
+test('Part 05 security preview exposes truthful verification states and no real session action',async({page})=>{
+ await page.goto('/qa/account-security');
+ await expect(page.getByRole('heading',{name:'Account security',exact:true})).toBeVisible();
+ await expect(page.getByText('Verified email address.',{exact:true})).toBeVisible();
+ await expect(page.getByText('No verified factor',{exact:true})).toBeVisible();
+ await expect(page.getByText('Session actions are disabled in preview.')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Sign out everywhere'})).toHaveCount(0);
+});
+test('Part 05 unavailable More summary never displays estimated zeros',async({page})=>{
+ await page.goto('/qa/more?state=unavailable');
+ const metrics=page.getByRole('region',{name:'Account learning summary'});
+ await expect(metrics.locator('article strong')).toHaveText(['—','—','—']);
+ await expect(metrics).toContainText('Unavailable values are not estimated.');
+});

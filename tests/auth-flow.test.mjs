@@ -111,10 +111,10 @@ test('student resources, notifications and profile use only real user-scoped dat
   assert.ok(resources.includes("resources(item.kind)"));
   assert.ok(resources.includes('No resources have been published'));
   assert.ok(resourceLibrary.includes("eq('published',true)"));
-  assert.ok(notifications.includes('const {supabase:s,user,organizations}=await access()'));
+  assert.ok(notifications.includes('const {supabase:s,user,organizations,aal}=await access()')&&notifications.includes('studentOrganizations(organizations,aal)'));
   assert.ok(notifications.includes(".eq('user_id',user.id)"));
   assert.ok(notifications.includes(".in('org_id',orgIds)"));
-  assert.ok(notifications.includes(".in('batch_id',batchIds)"));
+  assert.ok(notifications.includes(".in('batch_id',activeBatchIds)")&&notifications.includes('enrolledRows('));
   assert.ok(profile.includes('user.phone||'));
   assert.ok(profile.includes('user.phone||')&&!profile.includes('phone_confirmed_at'));
 });

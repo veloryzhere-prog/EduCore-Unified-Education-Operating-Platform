@@ -43,13 +43,13 @@ export async function registerAccount(form:FormData){
  if(!data.session)return fail('confirmation');
  redirect('/auth/continue?next='+nextQuery(next));
 }
-export async function signOut(){
+export async function signOut(form?:FormData){
  const supabase=await serverClient(),{error}=await supabase.auth.signOut({scope:'local'});
- if(error)redirect('/home?error=signout');redirect('/auth');
+ if(error)redirect(form?.get('returnTo')==='/account/security'?'/account/security?error=signout':'/home?error=signout');redirect('/auth');
 }
-export async function signOutEverywhere(){
+export async function signOutEverywhere(form?:FormData){
  const supabase=await serverClient(),{error}=await supabase.auth.signOut({scope:'global'});
- if(error)redirect('/profile?error=signout');redirect('/auth');
+ if(error)redirect(form?.get('returnTo')==='/account/security'?'/account/security?error=signout':'/profile?error=signout');redirect('/auth');
 }
 // Legacy email accounts can still request a reset link; mobile accounts do not use phone codes.
 export async function requestPasswordReset(form:FormData){

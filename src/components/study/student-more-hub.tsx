@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import {ArrowRight,Award,BookMarked,BookOpen,CalendarDays,ChartNoAxesCombined,ClipboardList,Download,FileBadge,FileText,GraduationCap,LockKeyhole,Settings,ShoppingBag,Target,UserRound} from 'lucide-react';
+import {accountSourceReady} from '@/lib/study/account-state.mjs';
+import {knownCompletions} from '@/lib/study/progress-metrics.mjs';
+import {lessons} from '@/lib/study/lessons.mjs';
 import type {StudentData} from '@/lib/student-home-data';
 
 const destinations=[
@@ -22,11 +25,12 @@ const destinations=[
 
 export function StudentMoreHub({data}:{data:StudentData|null}){
  const metrics=[
-  {label:'Active courses',value:data?String(data.batches.length):'—'},
-  {label:'Lessons completed',value:data?String(data.completed.length):'—'},
-  {label:'Open study tasks',value:data?String(data.tasks.filter(task=>!task.done).length):'—'}
+  {label:'Active courses',value:data&&accountSourceReady(data,'courses')?String(data.batches.length):'—'},
+  {label:'Lessons completed',value:data&&accountSourceReady(data,'progress')?String(knownCompletions(data.completed,lessons.map(item=>item.id)).size):'—'},
+  {label:'Open study tasks',value:data&&accountSourceReady(data,'tasks')?String(data.tasks.filter(task=>!task.done).length):'—'}
  ];
  const roles=(data?.roleLinks||[]).filter(item=>item.label!=='Academic records & support');
+ const records=(data?.roleLinks||[]).filter(item=>item.label==='Academic records & support');
  return <div className="ec-campusly-page ec-student-hub ec-student-more-hub" data-student-hub="more">
   <header className="ec-student-hub-heading">
    <div><span className="ec-student-hub-kicker">STUDENT SPACE / MORE</span><h1>Your learning, progress and account.</h1><p>Personal records, study tools, preferences and account destinations in one place.</p></div>
@@ -34,14 +38,15 @@ export function StudentMoreHub({data}:{data:StudentData|null}){
   </header>
   <section className="ec-student-hub-metrics" aria-label="Account learning summary">
    {metrics.map(item=><article key={item.label}><span>{item.label}</span><strong>{item.value}</strong></article>)}
-   {data?.unavailable&&<p role="status">Some account records could not be refreshed. Unavailable values are not estimated.</p>}
+   {data&&metrics.some(item=>item.value==='—')&&<p role="status">Some account records could not be refreshed. Unavailable values are not estimated.</p>}
   </section>
   <section className="ec-student-hub-grid" aria-label="More student destinations">
    {destinations.map(({title,description,href,source,Icon})=><Link className="ec-student-hub-card" href={href} key={href}>
     <span className="ec-student-hub-icon"><Icon size={21}/></span><span className="ec-student-hub-card-copy"><strong>{title}</strong><span>{description}</span><small>{source}</small></span><ArrowRight className="ec-student-hub-arrow" size={17}/>
    </Link>)}
   </section>
+  {!!records.length&&<section className="ec-student-hub-updates"><header><div><h2>Institution records and support</h2><p>Open the correct institution to view your permitted academic records or submit a support ticket.</p></div></header><div className="ec-student-hub-role-links">{records.map((item,index)=><Link key={item.href} href={item.href}>{records.length===1?'Academic records & support':'Institution '+(index+1)+' · Records & support'}<ArrowRight size={15}/></Link>)}</div></section>}
   {!!roles.length&&<section className="ec-student-hub-updates"><header><div><span className="ec-student-hub-kicker">YOUR OTHER WORKSPACES</span><h2>Switch to an assigned workspace</h2><p>Only roles returned for your active institution memberships are shown.</p></div></header><div className="ec-student-hub-role-links">{roles.map(item=><Link href={item.href} key={item.href}>{item.label}<ArrowRight size={15}/></Link>)}</div></section>}
-  <p className="ec-student-hub-boundary">Institution-linked progress is shown only when account records are available. Practice history, saved questions, milestones, notes and sample orders may be stored locally; they are not official grades, certificates, invoices or cross-device records.</p>
+  <p className="ec-student-hub-boundary">Institution-linked progress is shown only when account records are available. Independent practice, saved questions, milestones and sample orders are device-local. Private notes can sync when account storage is available. Sample activity is not an official grade, certificate or invoice.</p>
  </div>;
 }

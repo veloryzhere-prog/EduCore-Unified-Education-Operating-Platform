@@ -1,1 +1,13 @@
-import Link from 'next/link';import {DemoPage} from '@/components/study/demo-page';export default function Help(){return <DemoPage active="support"><div className="ec-app-page"><div className="ec-page-heading"><div><h1>Help Centre</h1><p>How can we help you?</p></div><Link href="/contact" className="ec-action">Contact support</Link></div><section className="ec-surface"><h2>Frequently asked questions</h2>{[['How do I find a batch?','Explore the batch catalogue and select an exam category.','/batches','Explore batches'],['How does the demo checkout work?','Choose a payment method and complete a simulated enrollment. No money is collected.','/batches','Browse batches'],['Where are my classes and notes?','Open Study to access the learning resources and sample class materials.','/study','Open Study'],['Where can I see my profile?','Open Profile to review or edit the demonstration account information.','/profile','My profile']].map(([q,a,url,label])=><details key={q}><summary>{q}</summary><p>{a}</p><Link className="ec-outline" href={url}>{label}</Link></details>)}</section><section className="ec-surface" id="access"><h2>Account access</h2><p>The development preview does not grant access to institutional or administrative records.</p><Link href="/contact" className="ec-outline">Get help</Link></section></div></DemoPage>}
+import Link from 'next/link';
+import {StudyFrame} from '@/components/study/studio';
+import {StudentHelp} from '@/components/study/student-help';
+import {uiSession} from '@/lib/ui-session';
+import {studentHomeData} from '@/lib/student-home-data';
+export const dynamic='force-dynamic';
+export default async function Help(){
+ const session=await uiSession(),liveContact=process.env.EDUCORE_LIVE_STUDENT_DATA==='1';
+ if(!session.signedIn)return <main id="main" className="ec-p5-public-help"><nav aria-label="Help navigation"><Link href="/">EduCore home</Link><Link href="/auth">Sign in</Link></nav><StudentHelp liveContact={liveContact}/></main>;
+ const data=await studentHomeData();
+ const recordLinks=(data?.roleLinks||[]).filter(item=>item.label==='Academic records & support');
+ return <StudyFrame email={session.email||session.phone} active="help"><StudentHelp recordLinks={recordLinks} liveContact={liveContact}/></StudyFrame>;
+}

@@ -14,7 +14,7 @@ export default async function EditProfile({searchParams}:{searchParams:Promise<{
  const pref=await s.from('ec_learner_preferences').select('goal').eq('user_id',user.id).maybeSingle(),goal=pref.data?.goal||'other';
  const notice=q.notice==='invalid'?'Enter a valid display name and learning goal.':q.notice==='partial'?'Your name was saved, but the learning preference could not be updated.':q.notice==='photo-invalid'?'Choose a JPG, PNG or WebP image smaller than 3 MB.':q.notice==='photo-failed'?'The profile picture could not be uploaded. Check storage setup.':q.notice==='failed'?'We could not save your profile.':'';
  const avatar=typeof metadata.avatar_url==='string'?metadata.avatar_url:'';
- return <StudyFrame email={user.email} active="profile"><div className="ec-campusly-page ec-student-profile-edit">
+ return <StudyFrame email={user.email||user.phone} active="profile"><div className="ec-campusly-page ec-student-profile-edit">
   <header className="ph"><div><div className="crumb">ACCOUNT / EDIT PROFILE</div><h1>Edit profile</h1><p>Update your picture, display name and academic focus.</p></div><Link className="btn" href="/profile"><ArrowLeft className="i"/> Back to profile</Link></header>
   {notice&&<p className="ec-planner-notice error" role="alert">{notice}</p>}
   <form action={updateStudentProfile} encType="multipart/form-data" className="card ec-profile-edit-form">
@@ -23,7 +23,7 @@ export default async function EditProfile({searchParams}:{searchParams:Promise<{
    <label>Display name<input name="displayName" required minLength={2} maxLength={80} defaultValue={name} autoComplete="name"/></label>
    <label>Learning goal<select name="goal" defaultValue={goal}>{goals.map(item=><option key={item.id} value={item.id}>{item.name} — {item.detail}</option>)}</select></label>
    <div className="ec-profile-readonly"><span>Email address</span><strong>{user.email||'Not available'}</strong></div>
-   <div id="phone" className="ec-profile-readonly"><span>Mobile number</span><strong>{user.phone||'No phone number linked'}</strong><small>Mobile linking needs an email OTP to confirm your registered email and a separate SMS OTP to verify possession of the mobile SIM.</small><a className="ec-filko-phone-action" href="/settings"><Smartphone size={14}/> Contact and security settings</a></div>
+   <div id="phone" className="ec-profile-readonly"><span>Mobile number</span><strong>{user.phone||'No phone number linked'}</strong><small>Mobile linking is not available from this editor. For sign-in issues, use account security or official support.</small><a className="ec-filko-phone-action" href="/account/security"><Smartphone size={14}/> Contact and security settings</a></div>
    <footer><Link className="btn" href="/profile">Cancel</Link><button className="btn pri" type="submit"><Save className="i"/> Save changes</button></footer>
   </form>
  </div></StudyFrame>;

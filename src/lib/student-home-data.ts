@@ -56,7 +56,7 @@ export const studentHomeData=cache(async function():Promise<StudentData|null>{
     view.completed=(lr.data||[]).map(x=>x.lesson);
     view.completedActivity=(lr.data||[]).map(x=>({lesson:x.lesson,completedAt:x.completed_at}));
    }
-  if(mr.error||rr.error||ar.error)return view;
+  if(mr.error||rr.error||ar.error){view.announcementsUnavailable=true;return view;}
 
   const orgs=(mr.data||[]).map(m=>({
    id:m.org_id,
@@ -114,5 +114,5 @@ export const studentHomeData=cache(async function():Promise<StudentData|null>{
   view.sources!.classes=true;
   view.classes=(cr.data||[]).filter(c=>view.batches.some(b=>b.org_id===c.org_id&&b.id===c.batch_id));
   return view;
- }catch{return {...view,unavailable:true}}
+ }catch{return {...view,unavailable:true,announcementsUnavailable:true}}
 });

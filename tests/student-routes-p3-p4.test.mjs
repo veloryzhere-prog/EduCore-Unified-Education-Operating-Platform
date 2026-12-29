@@ -52,7 +52,7 @@ test('P4 More is a dedicated destination hub with account-derived metrics and CI
  const qa=read('src/app/qa/more/page.tsx');
  assert.ok(page.includes('StudyFrame')&&page.includes('active="more"')&&page.includes('studentHomeData()'));
  assert.ok(hub.includes('data-student-hub="more"')&&hub.includes('data.batches.length'));
- assert.ok(hub.includes('data.completed.length')&&hub.includes('data.tasks.filter(task=>!task.done).length'));
+ assert.ok(hub.includes('knownCompletions(data.completed')&&hub.includes('data.tasks.filter(task=>!task.done).length'));
  for(const href of ['/progress','/performance','/achievements','/certificates','/calendar','/library','/my-notes','/saved-questions','/downloads','/profile','/settings','/account/security','/orders','/courses','/test-history'])assert.ok(hub.includes(href),'missing More destination '+href);
  assert.ok(hub.includes('data?.roleLinks')&&hub.includes('Switch to an assigned workspace'));
  assert.ok(qa.includes("process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1'")&&qa.includes('StudyFrame preview'));

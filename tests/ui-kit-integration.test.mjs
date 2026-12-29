@@ -32,7 +32,9 @@ test('the shared UI kit is enabled globally without replacing the EduCore applic
 test('learner dashboard, achievements, progress and courses use reusable UI components',()=>{
  const home=read('src/components/study/student-home.tsx');
  const badges=read('src/components/study/student-badges.tsx');
- const progress=read('src/app/progress/page.tsx');
+ const progressPage=read('src/app/progress/page.tsx');
+ const progress=read('src/components/study/student-progress.tsx');
+ assert.ok(progressPage.includes('<StudentProgressView'));
  const courses=read('src/components/study/account-learning.tsx');
  const loading=read('src/components/study/route-loading.tsx');
  assert.ok(home.includes("from '@/components/ui/select'")&&home.includes("from '@/components/ui/tooltip'")&&home.includes('<Progress'));
