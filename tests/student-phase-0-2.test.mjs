@@ -5,7 +5,7 @@ const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
 test('Phase 0: the Dashboard link list is canonical across all student routes',()=>{
  const shell=read('src/components/study/studio.tsx');
- const sidebar=read('src/components/study/student-sidebar.tsx');
+ const sidebar=read('src/features/student/shell/student-shell.tsx');
  const config=read('src/components/study/student-navigation.ts');
  const css=read('src/app/campusly-student.css');
  const layout=read('src/app/layout.tsx');
@@ -13,25 +13,25 @@ test('Phase 0: the Dashboard link list is canonical across all student routes',(
  assert.ok(css.includes('--accent:#8b672f')&&css.includes('--f-head:')&&css.includes('--f-body:'));
  assert.ok(css.includes('Aptos')&&css.includes('@media(max-width:860px)')&&css.includes('@media(max-width:640px)'));
  assert.ok(css.includes('prefers-reduced-motion'));
- assert.ok(sidebar.includes('href="/courses"'));
+ assert.ok(read('src/features/student/shell/route-manifest.mjs').includes('"path": "/courses"'));
  assert.ok(config.includes("'my-notes':'notes'")&&config.includes("notes:'library'"));
  assert.ok(config.includes("achievements:'achievements'")&&config.includes("assistant:'assistant'"));
  for(const label of ["Dashboard","Learning overview","My courses","Explore courses","Study space","Video Guides","Classes & schedule","Digital library","My notes","Practice center","Question bank","Daily practice","Previous-year resources","Test series","Assignments","Test history","Flashcards","Mistake notebook","Saved questions","Formula sheets","NCERT resources","Revision","Ask & connect","My doubts","Community","Study assistant","Announcements","Events","Mentorship","Help centre","Academic records & support","More","Learning progress","Performance","Achievements","Certificates","Academic calendar","Notifications","Profile","Preferences","Account security","Downloads","Books","Store","Orders","Bookmarks"])assert.ok(config.includes("label:'"+label+"'"));
- assert.ok(shell.includes('<StudentSidebar active={active}/>'));
+ assert.ok(shell.includes('<StudentShell active={active}'));
 });
 
-test('Phase 0: student route loading preserves the dashboard shell without blocking navigation',()=>{
+test('D02: route content loading avoids fabricated chrome and preserves non-blocking feedback',()=>{
  const loading=read('src/app/loading.tsx');
  const fallback=read('src/components/study/route-loading.tsx');
  const route=read('src/components/study/route-feedback.tsx');
  const css=read('src/app/loading.css');
  assert.ok(loading.includes('StudentRouteLoading'));
- assert.ok(fallback.includes('studentRoutePrefixes'));
- assert.ok(fallback.includes('ec-student-route-skeleton'));
- assert.ok(fallback.includes('data-student-shell="filko"'));
- assert.ok(fallback.includes('routeTemplate(pathname)')&&fallback.includes('PageSkeleton template={template}'));
- assert.ok(fallback.includes("return 'courses'")&&fallback.includes("return 'library'")&&fallback.includes("return 'assessment'")&&fallback.includes("return 'schedule'"));
- assert.ok(read('src/app/student-reference.css').includes('.ec-student-skeleton-courses')&&read('src/app/student-reference.css').includes('.ec-student-skeleton-books'));
+ assert.ok(fallback.includes('studentLoadingRoute'));
+ assert.ok(fallback.includes('StudentContentSkeleton'));
+ assert.ok(!fallback.includes('data-student-shell="filko"')&&read('src/features/student/shell/student-skeleton.tsx').includes('data-skeleton-template={template}'));
+ assert.ok(fallback.includes('studentLoadingRoute(usePathname()')&&fallback.includes('StudentContentSkeleton template={route.template}'));
+ assert.ok(['catalogue','reader','assessment','calendar'].every(t=>read('src/features/student/shell/route-manifest.mjs').includes('"template": "'+t+'"')));
+ assert.ok(read('src/features/student/shell/shell.css').includes('.ec2-skeleton-grid')&&read('src/features/student/shell/shell.css').includes('.ec2-skeleton-calendar'));
  assert.ok(route.includes('<div className="ec-route-progress"'));
  assert.ok(route.includes('window.scrollTo(0,0)'));
  assert.ok(route.includes('scrollIntoView'));
