@@ -111,4 +111,4 @@ html[data-ec-reduced-motion] [data-ec-student] .ec2-skeleton{animation:none}
 
 .ec2-shell .ec2-brand-mark::before{content:'e'}
 
-.ec2-shell .ec2-account-initial::before{content:attr(data-initial)}
+.ec2-shell .ec2-account-initial::before{content:attr(data-avatar-letter)}
