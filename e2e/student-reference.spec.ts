@@ -675,3 +675,24 @@ test('D007 real account view differentiates measured accuracy, empty and unavail
  await page.goto('/qa/account-d007?mode=certificates');
  await expect(page.getByRole('heading',{name:'Certificate issuance is not configured'})).toBeVisible();
 });
+
+
+test('D008 class-first dashboard and mandatory preference screen work on desktop and mobile',async({page})=>{
+ for(const width of [1440,390]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/qa/release-d008');
+  await expect(page.getByRole('heading',{name:'Class 11 · Free Resource'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Explore free resources'})).toHaveAttribute('href','/my-batches/free-resources?class=11');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+  await page.goto('/qa/release-d008?state=enrolled');
+  await expect(page.getByRole('link',{name:'Continue learning'})).toBeVisible();
+  await page.goto('/qa/release-d008?state=unavailable');
+  await expect(page.getByRole('region',{name:'Account dashboard summary'}).locator('article strong')).toHaveText(['—','—','—']);
+  await page.goto('/qa/release-d008?mode=onboarding');
+  await expect(page.getByRole('heading',{name:'Make learning yours.'})).toBeVisible();
+  await expect(page.getByRole('radio')).toHaveCount(12);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ }
+ await page.goto('/qa/release-d008?mode=scope');
+ await expect(page.getByRole('heading',{name:'No institution workspace selected'})).toBeVisible();
+});
