@@ -1,0 +1,85 @@
+/* Compact student home only. No changes to public pages or other page layouts. */
+[data-ec-student] .ec-home-lite{box-sizing:border-box;max-width:1000px;margin:0 auto;display:grid;gap:18px;min-width:0;font-family:'Inter Variable',Inter,system-ui,sans-serif;color:#252329;line-height:1.4}
+[data-ec-student] .ec-home-lite *{box-sizing:border-box;min-width:0}
+[data-ec-student] .ec-home-lite :is(h1,h2,h3,p){margin:0;color:inherit}
+[data-ec-student] .ec-home-lite a{text-decoration:none;color:inherit}
+[data-ec-student] .ec-home-lite a:focus-visible{outline:3px solid #6250a8;outline-offset:3px}
+[data-ec-student] .ec-home-greeting{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:2px 0}
+[data-ec-student] .ec-home-greeting h1{font-size:clamp(26px,3.5vw,38px);font-weight:790;letter-spacing:-.055em;line-height:1.15;overflow-wrap:anywhere}
+[data-ec-student] .ec-home-class{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:7px 11px;border:1px solid #d8d1c3;border-radius:999px;background:#fffefa;font-size:13px;font-weight:650;white-space:nowrap}
+[data-ec-student] .ec-home-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);align-items:center;gap:20px;background:#e7def8;border:1.5px solid #292431;border-radius:23px;box-shadow:2px 3px 0 #292431;padding:22px 25px;overflow:hidden}
+[data-ec-student] .ec-home-feature-copy{display:grid;gap:8px;justify-items:start}
+[data-ec-student] .ec-home-free-label{font-size:12px;font-weight:700;color:#3b3157}
+[data-ec-student] .ec-home-feature h2{font-size:clamp(26px,3.4vw,37px);font-weight:790;letter-spacing:-.05em;line-height:1.12}
+[data-ec-student] .ec-home-feature p{font-size:14px;color:#464052;max-width:49ch}
+[data-ec-student] .ec-home-primary{display:inline-flex;align-items:center;gap:13px;justify-content:center;background:#252329;color:#fffefa!important;border:1.5px solid #252329;border-radius:999px;padding:10px 16px;min-height:45px;font-size:14px;font-weight:700;margin-top:5px;transition:background .16s,transform .16s}
+[data-ec-student] .ec-home-primary:hover{background:#514184;transform:translateY(-1px)}
+[data-ec-student] .ec-home-illustration{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;mix-blend-mode:multiply;border-radius:12px;max-height:155px;justify-self:end}
+[data-ec-student] .ec-home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+[data-ec-student] .ec-home-shortcuts a{display:flex;align-items:center;gap:9px;min-height:60px;background:#fffefa;border:1px solid #d9d2c5;border-radius:15px;padding:9px 10px;transition:background .16s,border-color .16s}
+[data-ec-student] .ec-home-shortcuts a:hover{border-color:#4d435d;background:#fbf7ff}
+[data-ec-student] .ec-home-shortcuts a>span{width:37px;height:37px;flex:none;display:grid;place-items:center;border-radius:11px;background:var(--desk-tone,#e7def8);color:#252329}
+[data-ec-student] .ec-home-shortcuts strong{font-size:14px;overflow-wrap:anywhere;line-height:1.25;font-weight:700}
+[data-ec-student] .ec-home-shortcut-arrow{margin-left:auto;flex:none;color:#60596b}
+[data-ec-student] .ec-home-agenda{display:grid;background:#fffefa;border:1px solid #d9d2c5;border-radius:19px;padding:3px 16px 0}
+[data-ec-student] .ec-home-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0 3px}
+[data-ec-student] .ec-home-section-head h2{font-size:20px;letter-spacing:-.035em;font-weight:760}
+[data-ec-student] .ec-home-section-head a,[data-ec-student] .ec-home-agenda-row>a,[data-ec-student] .ec-home-footer a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#514184;font-weight:700;font-size:13px;white-space:nowrap}
+[data-ec-student] .ec-home-agenda-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:11px;padding:10px 0;border-top:1px solid #e7e0d6}
+[data-ec-student] .ec-home-row-icon{display:grid;place-items:center;width:36px;height:36px;background:#f3f0f8;border-radius:10px;color:#514184}
+[data-ec-student] .ec-home-agenda-row h3{font-weight:740;font-size:14px;letter-spacing:-.012em}
+[data-ec-student] .ec-home-agenda-row strong{display:block;font-size:13px;font-weight:650;overflow-wrap:anywhere}
+[data-ec-student] .ec-home-agenda-row p{font-size:12px;color:#5c5662;overflow-wrap:anywhere}
+[data-ec-student] .ec-home-footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;font-size:12px;color:#5c5662}
+[data-ec-student] .ec-home-footer p{margin-right:auto}
+[data-ec-student].ec2-shell[data-compact-home="true"]{background:#faf8f4}
+[data-ec-student].ec2-shell[data-compact-home="true"] .ec2-content{background:#faf8f4}
+[data-ec-student].ec2-shell[data-compact-home="true"] :is(.ec2-sidebar,.ec2-header,.ec2-mobile-dock){background:#fffefa;border-color:#ded8ce;box-shadow:none}
+[data-ec-student].ec2-shell[data-compact-home="true"] .ec2-topbar{min-height:62px;padding-block:6px}
+[data-ec-student].ec2-shell[data-compact-home="true"] .ec2-search{border:1px solid #d8d1c4;box-shadow:none}
+[data-ec-student].ec2-shell[data-compact-home="true"] .ec2-search button{background:transparent}
+[data-ec-student].ec2-shell[data-compact-home="true"] .ec2-icon-button{border:1px solid #d8d1c4;box-shadow:none}
+[data-ec-student].ec2-shell[data-compact-home="true"] .ec2-nav-section[data-active="true"] .ec2-nav-section-head{background:#e7def8;border-color:transparent;box-shadow:none}
+[data-ec-student].ec2-shell[data-compact-home="true"] .ec2-mobile-dock a[aria-current="page"]{background:#e7def8;border-color:transparent}
+[data-ec-student].ec2-shell[data-compact-home="true"] .ec2-compact-search{display:none}
+@media(min-width:1024px){
+ [data-ec-student].ec2-shell[data-compact-home="true"]{grid-template-columns:208px minmax(0,1fr)}
+ [data-ec-student].ec2-shell[data-compact-home="true"] .ec2-sidebar{gap:20px;padding:20px 12px 12px}
+ [data-ec-student].ec2-shell[data-compact-home="true"] .ec2-nav{gap:3px}
+ [data-ec-student].ec2-shell[data-compact-home="true"] .ec2-legacy-content.ec-campusly>.ct{padding:22px clamp(20px,3vw,42px) 24px}
+}
+@media(max-width:1023px){
+ [data-ec-student].ec2-shell[data-compact-home="true"] .ec2-search{display:none}
+ [data-ec-student].ec2-shell[data-compact-home="true"] .ec2-compact-search{display:grid;place-items:center}
+ [data-ec-student].ec2-shell[data-compact-home="true"] .ec2-topbar{gap:5px;padding-inline:10px}
+ [data-ec-student].ec2-shell[data-compact-home="true"] .ec2-account-name{display:none}
+}
+@media(max-width:620px){
+ [data-ec-student] .ec-home-lite{gap:14px}
+ [data-ec-student] .ec-home-feature{grid-template-columns:minmax(0,1fr) minmax(0,100px);padding:17px 15px;gap:9px;border-radius:19px}
+ [data-ec-student] .ec-home-illustration{align-self:center;max-height:105px}
+ [data-ec-student] .ec-home-free-label{font-size:11px}
+ [data-ec-student] .ec-home-feature p{font-size:13px}
+ [data-ec-student] .ec-home-primary{font-size:13px;gap:6px;padding:9px 11px}
+ [data-ec-student] .ec-home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ [data-ec-student] .ec-home-shortcuts a{min-height:54px;padding:7px 9px}
+ [data-ec-student] .ec-home-shortcuts strong{font-size:13px}
+ [data-ec-student] .ec-home-agenda{padding:2px 12px 0}
+ [data-ec-student] .ec-home-agenda-row{gap:8px;padding:8px 0}
+}
+@media(max-width:350px){
+ [data-ec-student] .ec-home-feature{grid-template-columns:1fr}
+ [data-ec-student] .ec-home-illustration{display:none}
+ [data-ec-student] .ec-home-shortcut-arrow{display:none}
+ [data-ec-student].ec2-shell[data-compact-home="true"] .ec2-topbar{padding-inline:6px;gap:3px}
+ [data-ec-student].ec2-shell[data-compact-home="true"] .ec2-workspaces{padding:0 4px}
+}
+@media(prefers-reduced-motion:reduce){[data-ec-student] .ec-home-lite a{transition:none;transform:none}}
+html[data-ec-reduced-motion] [data-ec-student] .ec-home-lite a{transition:none;transform:none}
+
+[data-ec-student].ec2-loading[data-skeleton-template="dashboard"]{max-width:1040px}
+[data-ec-student].ec2-loading[data-skeleton-template="dashboard"] .ec2-loading-body{gap:14px}
+[data-ec-student].ec2-loading[data-skeleton-template="dashboard"] .ec2-skeleton-panel{border:1px solid #d9d2c5;box-shadow:none}
+[data-ec-student] .ec-home-loading-feature{min-height:150px;background:#e7def8}
+[data-ec-student] .ec-home-loading-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:620px){[data-ec-student] .ec-home-loading-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}

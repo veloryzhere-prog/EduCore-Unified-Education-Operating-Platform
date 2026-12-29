@@ -481,7 +481,7 @@ test('Learn destination works with and without active institution enrolment',asy
  await expect(hub.getByRole('heading',{name:'Make time to learn.'})).toBeVisible();
  await expect(hub.getByRole('link',{name:'Continue course'})).toHaveAttribute('href',/org=qa-institute.*batch=qa-batch/);
  await expect(hub.getByRole('link',{name:/Study planner/i})).toHaveAttribute('href','/study');
- await expect(hub.getByRole('heading',{name:'Pick your learning tool'})).toBeVisible();
+ await expect(hub.getByRole('heading',{name:'Independent study tools'})).toBeVisible();
  await page.screenshot({path:testInfo.outputPath('part03-learn-desktop.png'),fullPage:true});
  await page.goto('/qa/learn?state=empty');
  await expect(hub.getByRole('heading',{name:'No active courses yet'})).toBeVisible();
@@ -681,15 +681,20 @@ test('D008 class-first dashboard and mandatory preference screen work on desktop
  for(const width of [1440,390]){
   await page.setViewportSize({width,height:900});
   await page.goto('/qa/release-d008');
-  await expect(page.getByRole('heading',{name:'Learn at your pace.'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Free Resource',exact:true})).toBeVisible();
   await expect(page.getByRole('link',{name:'Class 11'})).toHaveAttribute('href','/profile');
   await expect(page.getByRole('link',{name:'Explore free resources'})).toHaveAttribute('href','/my-batches/free-resources?class=11');
+  await expect(page.locator('[data-dashboard-layout="compact"]')).toBeVisible();
+  await expect(page.getByRole('navigation',{name:'Quick study tools'}).getByRole('link')).toHaveCount(4);
+  await expect(page.locator('#ec2-group-learn')).toBeHidden();
+  if(width===390){await expect(page.locator('.ec2-compact-search')).toBeVisible();await expect(page.locator('.ec2-search')).toBeHidden();}
+  const bounds=await page.locator('.ec-home-feature').boundingBox();expect(bounds?.height||0).toBeLessThan(260);
   const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();expect(axe.violations.filter(v=>v.impact==='critical'||v.impact==='serious').map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
   await page.goto('/qa/release-d008?state=enrolled');
   await expect(page.getByRole('link',{name:'Open free batch'})).toBeVisible();
   await page.goto('/qa/release-d008?state=unavailable');
-  await expect(page.locator('.ec-play-agenda-total strong')).toHaveText('—');
+  await expect(page.getByText('Study tasks unavailable.',{exact:true})).toBeVisible();
   await expect(page.getByText('Class schedule unavailable.',{exact:true})).toBeVisible();
   await expect(page.getByText('Course records unavailable.',{exact:true})).toBeVisible();
   await page.goto('/qa/release-d008?mode=onboarding');

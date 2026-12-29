@@ -15,23 +15,24 @@ type ShellProps = {
   accountName: string;
   showWorkspaces: boolean;
   announcement?: { title: string } | null;
+  compactHome?: boolean;
 };
 const groupIcons:Record<string,LucideIcon>={home:House,learn:GraduationCap,practice:Target,ask:MessagesSquare,more:Ellipsis};
 const routeIcons:Record<string,LucideIcon>=Object.fromEntries(studentNavigationItems.map(item=>[item.id,item.icon]));
 const focusable='a[href], button:not([disabled]), input:not([disabled]), summary, [tabindex="0"]';
 
-export function StudentShell({ children, active, initial, accountName, showWorkspaces, announcement }: ShellProps){
+export function StudentShell({ children, active, initial, accountName, showWorkspaces, announcement, compactHome=false }: ShellProps){
   const pathname=usePathname()||'';
   const resolved=resolveStudentShellRoute(pathname);
   const fallback=studentShellRoutes.find(r=>r.id===resolveStudentNavigation(active));
   const route=resolved??fallback;
   const group=studentShellGroups.find(g=>g.id===route?.group);
-  const [expanded,setExpanded]=useState<string|null>(route?.group==='home'?'learn':route?.group??null);
+  const [expanded,setExpanded]=useState<string|null>(route?.group==='home'?(compactHome?null:'learn'):route?.group??null);
   const [drawerOpen,setDrawerOpen]=useState(false);
   const drawerButton=useRef<HTMLButtonElement>(null);
   const panel=useRef<HTMLElement>(null);
 
-  useEffect(()=>{setExpanded(route?.group==='home'?'learn':route?.group??null);setDrawerOpen(false)},[pathname,route?.group]);
+  useEffect(()=>{setExpanded(route?.group==='home'?(compactHome?null:'learn'):route?.group??null);setDrawerOpen(false)},[pathname,route?.group,compactHome]);
   useEffect(()=>{
     if(!drawerOpen)return;
     const previousOverflow=document.body.style.overflow;
@@ -56,7 +57,7 @@ export function StudentShell({ children, active, initial, accountName, showWorks
   function closeDrawer(restore=true){setDrawerOpen(false);if(restore)requestAnimationFrame(()=>drawerButton.current?.focus())}
   function followed(){if(drawerOpen)closeDrawer()}
 
-  return <div className="ec2-shell" data-ec-student data-student-shell-version="d02" data-ec-ui="study-desk" data-drawer-open={drawerOpen?'true':'false'}>
+  return <div className="ec2-shell" data-ec-student data-student-shell-version="d02" data-ec-ui="study-desk" data-compact-home={compactHome?'true':undefined} data-drawer-open={drawerOpen?'true':'false'}>
     {drawerOpen&&<button type="button" className="ec2-backdrop" tabIndex={-1} aria-hidden="true" onClick={()=>closeDrawer()}/>}
     <aside id="ec-student-sidebar-panel" ref={panel} className="ec2-sidebar" data-student-sidebar="true" aria-label="Main navigation" role={drawerOpen?'dialog':undefined} aria-modal={drawerOpen||undefined}>
       <div className="ec2-brand-row">
@@ -93,6 +94,7 @@ export function StudentShell({ children, active, initial, accountName, showWorks
           <div className="ec2-top-title"><strong>{route?.label||'EduCore'}</strong></div>
           <form action="/library" method="get" role="search" className="ec2-search"><Search size={19} aria-hidden="true"/><label className="ec2-sr" htmlFor="ec-student-global-search">Search the study library</label><input id="ec-student-global-search" name="q" type="search" placeholder="Search the study library" maxLength={100}/><button type="submit" aria-label="Search library"><ArrowRight size={18} aria-hidden="true"/></button></form>
           <div className="ec2-quick-actions">
+            {compactHome&&<Link href="/library" className="ec2-icon-button ec2-compact-search" aria-label="Search library"><Search size={20} aria-hidden="true"/></Link>}
             {showWorkspaces&&<Link href="/workspaces" className="ec2-workspaces" aria-label="Switch workspace">Workspaces</Link>}
             <Link href="/notifications" className="ec2-icon-button" aria-label="Notifications"><Bell size={21} aria-hidden="true"/></Link>
             <Link href="/profile" className="ec2-account" aria-label={accountName+" — open profile"}><span className="ec2-account-initial" data-avatar-letter={initial} aria-hidden="true"/><span className="ec2-account-name">{accountName}</span></Link>

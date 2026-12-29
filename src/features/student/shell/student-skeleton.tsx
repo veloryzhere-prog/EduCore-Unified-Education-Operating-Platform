@@ -11,7 +11,7 @@ export function StudentContentSkeleton({template,label}:{template:string;label:s
   <p className="ec2-sr" role="status">Loading {label}</p>
   <div aria-hidden="true" className="ec2-loading-body">
    <div className="ec2-skeleton-title"><StudentSkeleton width="min(180px,55%)" height={12}/><StudentSkeleton width="min(360px,85%)" height={34}/><StudentSkeleton width="min(490px,95%)" height={14}/></div>
-   {template==='dashboard'?<><div className="ec-desk-loading-top"><div className="ec2-skeleton-panel ec2-skeleton-hero"><StudentSkeleton width="78%" height={30}/><Lines/><StudentSkeleton width={130} height={44}/></div><div className="ec2-skeleton-panel"><StudentSkeleton width="65%" height={30}/><Lines count={4}/><StudentSkeleton height={44}/></div></div><Cards count={4} shortcuts/><Rows count={3}/></>:
+   {template==='dashboard'?<><div className="ec2-skeleton-panel ec-home-loading-feature"><StudentSkeleton width="62%" height={28}/><Lines count={2}/><StudentSkeleton width={150} height={44}/></div><div className="ec-home-loading-shortcuts">{shapes(4).map(i=><StudentSkeleton key={i} height={60}/>)}</div><Rows count={3}/></>:
     template==='catalogue'||template==='directory'?<><StudentSkeleton height={44}/><Cards count={template==='directory'?6:4}/></>:
     template==='calendar'?<><div className="ec2-skeleton-panel ec2-skeleton-calendar">{shapes(7).map(i=><StudentSkeleton key={i} height={62}/>)}</div><Rows/></>:
     template==='thread'?<><div className="ec2-skeleton-panel"><Lines count={2}/></div><Rows count={4}/><StudentSkeleton height={60}/></>:

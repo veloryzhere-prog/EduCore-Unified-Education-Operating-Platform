@@ -21,7 +21,7 @@ async function headerAnnouncement(workspace:Awaited<ReturnType<typeof access>>|n
 }
 
 export async function StudyFrame({
- children,email,active='home',preview=false,dashboardVariant
+ children,email,active='home',preview=false,dashboardVariant,compact=false
 }:{children:ReactNode;email?:string;active?:string;compact?:boolean;preview?:boolean;fullNavigation?:boolean;roleLinks?:{href:string;label:string}[];dashboardVariant?:'filko';dashboardStats?:DashboardStats}){
  const allowPreview=preview&&(process.env.NODE_ENV!=='production'||process.env.EDUCORE_PLAYWRIGHT_PREVIEW==='1');
  const workspace=allowPreview?null:await access();
@@ -31,7 +31,7 @@ export async function StudyFrame({
  const initial=(displayName||email||'S').slice(0,1).toUpperCase();
  const announcement=await headerAnnouncement(workspace);
  const showWorkspaces=!!workspace?.organizations.some(org=>org.roles.some(role=>['owner','admin','teacher','parent','finance'].includes(role)));
- return <StudentShell active={active} initial={initial} accountName={accountName} showWorkspaces={showWorkspaces} announcement={announcement}>
+ return <StudentShell active={active} initial={initial} accountName={accountName} showWorkspaces={showWorkspaces} announcement={announcement} compactHome={compact&&active==='home'}>
   {/* Temporary compatibility island: page body styles will be replaced by D03–D07. */}
   <div className="ec2-legacy-content ec-campusly ec-student-reference" data-app="campusly" data-student-reference="true" data-student-shell="filko" data-home-dashboard={dashboardVariant||undefined}>
    <div className="ct">{children}</div>

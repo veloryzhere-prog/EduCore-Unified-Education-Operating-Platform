@@ -13,7 +13,7 @@ test('Study Desk scoped stylesheet is installed after legacy CSS and covers redu
 test('Recreated dashboard and learning hub use actual records instead of the archived sample lesson array',()=>{
  const home=read('src/features/student/release/dashboard.tsx'),learn=read('src/components/study/student-learn-hub.tsx');
  assert.match(home,/resources.preferredClass/);assert.match(home,/resources.enrolledIds/);assert.match(home,/accountSourceReady/);
- assert.match(home,/ec-play-dashboard-top/);assert.match(learn,/ec-play-tool-grid/);
+ assert.match(home,/data-dashboard-layout="compact"/);assert.match(learn,/ec-play-tool-grid/);
  assert.doesNotMatch(learn,/study\/lessons|nextLesson|studyLessons/);
  assert.match(read('src/app/learn/page.tsx'),/freeResource=\{<FreeResourceEntry\/>\}/);
 });
