@@ -10,7 +10,7 @@ export default async function SettingsPage({searchParams}:{searchParams:Promise<
  const q=await searchParams,{supabase:s,user}=await access();
  const pref=await s.from('ec_notification_preferences').select('email_class_reminders').eq('user_id',user.id).maybeSingle();
  const notice=q.notice==='saved'?'Account preferences saved.':q.notice==='failed'?'Some preferences could not be saved.':'';
- return <StudyFrame email={user.email||user.phone} active="settings"><div className="ec-filko-page ec-filko-settings">
+ return <StudyFrame email={user.email||user.phone} active="settings"><div className="ec-filko-page ec-filko-settings ec7-account-existing">
   <header className="ec-filko-page-heading"><div><span className="ec-planner-section-kicker">YOUR ACCOUNT</span><h1>Settings</h1><p>Control your account, communication, appearance and security.</p></div><span className="ec-filko-settings-icon"><Settings2 size={24}/></span></header>
   {notice&&<p className="ec-planner-notice" role="status">{notice}</p>}
   <div className="ec-filko-settings-grid">
@@ -26,3 +26,4 @@ export default async function SettingsPage({searchParams}:{searchParams:Promise<
   <section className="card ec-filko-settings-security"><div><span className="ec-planner-section-kicker">ACCOUNT CONTROL</span><h2>Manage active sessions</h2><p>Review account security and confirm whether to sign out from this device or every session.</p></div><Link href="/account/security" className="btn"><ShieldCheck size={15}/> Manage sessions</Link></section>
  </div></StudyFrame>;
 }
+
