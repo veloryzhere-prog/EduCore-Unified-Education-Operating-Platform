@@ -1,3 +1,7 @@
+import {access} from '@/lib/access';
+import {academicOrganization} from '@/lib/os-registry.mjs';
+import {StudyFrame} from '@/components/study/studio';
+import {IndependentScope} from '@/features/student/release/dashboard';
 import Link from 'next/link';
 import {ArrowRight,ArrowUpRight,BookOpen,CalendarDays,CheckCircle2,ClipboardList,MessageCircle,Target} from 'lucide-react';
 import {WorkspaceFrame,Chapter} from '@/components/academic/workspace-frame';
@@ -11,7 +15,9 @@ import {SectionOrder} from '@/components/academic/section-order';
 export const dynamic='force-dynamic';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export default async function Learning({searchParams}:{searchParams:Promise<{org?:string;batch?:string;notice?:string}>}){
- const q=await searchParams,{supabase,user,org,admin,batches,batch,manage,home,name}=await academicContext(q);
+ const q=await searchParams,w=await access();
+ if(!q.org&&!q.batch&&!academicOrganization(w.organizations,undefined))return <StudyFrame active="learning" email={w.user.email||w.user.phone}><IndependentScope title="Academic curriculum"/></StudyFrame>;
+ const {supabase,user,org,admin,batches,batch,manage,home,name}=await academicContext(q);
  const results=batch?await Promise.all([
   supabase.from('ec_learning_sections').select('*').eq('org_id',org.id).eq('batch_id',batch.id).order('position').order('id').limit(200),
   supabase.from('ec_learning_activities').select('*').eq('org_id',org.id).eq('batch_id',batch.id).order('position').order('id').limit(1000),
@@ -72,3 +78,4 @@ export default async function Learning({searchParams}:{searchParams:Promise<{org
 }
 function Hidden({org,batch,op,id}:{org:string;batch:string;op:string;id?:string}){return <><input type="hidden" name="org" value={org}/><input type="hidden" name="batch" value={batch}/><input type="hidden" name="op" value={op}/>{id&&<input type="hidden" name="id" value={id}/>}</>}
 function Visibility({org,batch,op,id,visible}:{org:string;batch:string;op:string;id:string;visible:boolean}){return <form action={learningAction} className="fields"><Hidden org={org} batch={batch} op={op} id={id}/><input type="hidden" name="visible" value={String(!visible)}/><button className="button secondary">{visible?'Hide from learners':'Publish / request review'}</button></form>}
+
