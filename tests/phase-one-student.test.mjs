@@ -16,7 +16,7 @@ test('Student home is rebuilt with the approved Filko dashboard hierarchy',()=>{
  assert.ok(home.includes('studentHomeData()'));
  assert.ok(shell.includes('ec-campusly'));
  assert.ok(shell.includes('<StudentShell active={active}'));
- assert.ok(sidebar.includes('studentShellGroups.map')&&sidebar.includes('studentShellRoutes.filter'));
+ assert.ok(sidebar.includes('studentShellGroups.map')&&sidebar.includes('visibleStudentRoutes(section.id)')&&read('src/features/student/shell/route-manifest.mjs').includes('studentShellRoutes.filter'));
  assert.ok(sidebar.includes('ec2-sidebar-bottom')&&sidebar.includes('href="/help"'));
  assert.ok(nav.includes('ec2-nav-children')&&nav.includes("aria-current={route?.id===item.id?'page':undefined}"));
   assert.ok(!nav.includes('initial=')&&!nav.includes('animate='));

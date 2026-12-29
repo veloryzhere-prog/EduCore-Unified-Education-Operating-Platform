@@ -11,7 +11,7 @@ test('student routes use one shared Dashboard sidebar component',()=>{
  assert.ok(shell.includes('<StudentShell active={active}'));
  assert.ok(sidebar.includes('className="ec2-header"')&&shell.includes('className="ct"'));
  assert.ok(sidebar.includes('className="ec2-sidebar"'));
- assert.ok(sidebar.includes('studentShellGroups.map')&&sidebar.includes('studentShellRoutes.filter'));
+ assert.ok(sidebar.includes('studentShellGroups.map')&&sidebar.includes('visibleStudentRoutes(section.id)')&&read('src/features/student/shell/route-manifest.mjs').includes('studentShellRoutes.filter'));
  assert.ok(sidebar.includes('action={signOut}'));
  assert.ok(!shell.includes('YOUR WORKSPACES'));
  assert.ok(nav.includes("aria-current={route?.id===item.id?'page':undefined}"));

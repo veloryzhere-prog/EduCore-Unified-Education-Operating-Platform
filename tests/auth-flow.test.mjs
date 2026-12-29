@@ -90,7 +90,7 @@ test('student pages share one canonical Dashboard sidebar with responsive motion
   const portalCss=read('src/app/campusly-student.css');
  for(const label of ["Dashboard","Learning overview","My courses","Explore courses","Study space","Video Guides","Classes & schedule","Digital library","My notes","Practice center","Question bank","Daily practice","Previous-year resources","Test series","Assignments","Test history","Flashcards","Mistake notebook","Saved questions","Formula sheets","NCERT resources","Revision","Ask & connect","My doubts","Community","Study assistant","Announcements","Events","Mentorship","Help centre","Academic records & support","More","Learning progress","Performance","Achievements","Certificates","Academic calendar","Notifications","Profile","Preferences","Account security","Downloads","Books","Store","Orders","Bookmarks"])assert.ok(config.includes("label:'"+label+"'"));
   assert.ok(shell.includes('<StudentShell active={active}'));
-  assert.ok(sidebar.includes('studentShellGroups.map')&&sidebar.includes('studentShellRoutes.filter'));
+  assert.ok(sidebar.includes('studentShellGroups.map')&&sidebar.includes('visibleStudentRoutes(section.id)')&&read('src/features/student/shell/route-manifest.mjs').includes('studentShellRoutes.filter'));
   assert.ok(sidebar.includes('ec2-sidebar-bottom')&&sidebar.includes('href="/help"')&&sidebar.includes('action={signOut}'));
   assert.ok(!shell.includes('YOUR WORKSPACES')&&!shell.includes('workspaceEntries(organizations,aal)'));
   assert.ok(config.includes("study:'study'")&&config.includes("whiteboard:'study'")&&config.includes("bookmarks:'bookmarks'"));
@@ -148,7 +148,10 @@ test('account profile displays the mobile sign-in identifier and session control
   assert.ok(actions.includes("signOut({scope:'local'})")&&actions.includes("signOut({scope:'global'})"));
   assert.ok(profile.includes('user.phone||')&&!profile.includes('phone_confirmed_at'));
   assert.ok(!profile.includes('Mobile verification'));
-  assert.ok(profile.includes('Security & sessions')&&profile.includes('signOutEverywhere'));
+  const securityPage=read('src/app/account/security/page.tsx'),securityView=read('src/components/study/student-security.tsx');
+  assert.ok(profile.includes('Security & sessions')&&profile.includes('href="/account/security"'));
+  assert.ok(securityPage.includes('<StudentSecurityView')&&securityView.includes('action={signOut}')&&securityView.includes('action={signOutEverywhere}'));
+  assert.ok(securityView.includes('<Dialog')&&securityView.includes('Sign out of every session?'));
 });
 test('all roles share one login and protected routes check only authenticated sessions',()=>{
   const home=read('src/app/page.tsx'),gate=read('src/components/public/landing-auth-gate.tsx');

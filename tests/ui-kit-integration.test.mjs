@@ -25,7 +25,7 @@ test('the shared UI kit is enabled globally without replacing the EduCore applic
  assert.ok(layout.includes("import './ui-kit.css';"));
  assert.ok(layout.includes('className="ec-ui-kit"'));
  assert.ok(shell.includes('<StudentShell active={active}'));
- assert.ok(sidebar.includes('studentShellGroups.map')&&sidebar.includes('studentShellRoutes.filter'));
+ assert.ok(sidebar.includes('studentShellGroups.map')&&sidebar.includes('visibleStudentRoutes(section.id)')&&read('src/features/student/shell/route-manifest.mjs').includes('studentShellRoutes.filter'));
  assert.ok(!shell.includes('function IconNav'));
 });
 
@@ -52,7 +52,9 @@ test('tests, notifications, profile and institutional operations use the matchin
  const academic=read('src/components/academic/workspace-frame.tsx');
  assert.ok(tests.includes('<Badge')&&tests.includes('<Empty')&&tests.includes('<Card'));
  assert.ok(notifications.includes('<Switch')&&notifications.includes('<Popover')&&notifications.includes('<Alert')&&notifications.includes('<Card'));
- assert.ok(profile.includes('<Avatar')&&profile.includes('<DropdownMenu')&&profile.includes('<Dialog')&&profile.includes('<Separator'));
+ assert.ok(profile.includes('ec-pn-avatar')&&profile.includes('alt="Profile picture"')&&profile.includes('action={updateStudentProfile}')&&profile.includes('name="class"'));
+ const security=read('src/components/study/student-security.tsx');
+ assert.ok(profile.includes('href="/account/security"')&&security.includes('<Dialog')&&security.includes('<DialogTrigger')&&security.includes('<Button'));
  assert.ok(admin.includes('<Table')&&admin.includes('<TableRow')&&admin.includes('<Input')&&admin.includes('<Badge'));
  assert.ok(academic.includes('<Accordion')&&academic.includes('<AccordionTrigger'));
 });
