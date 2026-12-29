@@ -394,5 +394,11 @@ const shortcutsByGroup=Object.freeze({
  ask:['doubts','community','assistant','announcements','events','mentorship','help','records'],
  more:['profile','preferences','security','calendar','notifications','downloads','bookmarks','books','orders','store']
 });
-/** @param {string} group */
-export function visibleStudentRoutes(group){const ids=shortcutsByGroup[group]||[];return ids.flatMap(id=>studentShellRoutes.filter(route=>route.id===id));}
+/**
+ * @param {string} group
+ * @returns {Array<(typeof studentShellRoutes)[number]>}
+ */
+export function visibleStudentRoutes(group){
+ const ids=Object.entries(shortcutsByGroup).find(([key])=>key===group)?.[1]??[];
+ return ids.flatMap(id=>studentShellRoutes.filter(route=>route.id===id));
+}
