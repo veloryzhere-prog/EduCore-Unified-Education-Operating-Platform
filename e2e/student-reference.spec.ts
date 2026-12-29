@@ -683,6 +683,7 @@ test('D008 class-first dashboard and mandatory preference screen work on desktop
   await page.goto('/qa/release-d008');
   await expect(page.getByRole('heading',{name:'Class 11 · Free Resource'})).toBeVisible();
   await expect(page.getByRole('link',{name:'Explore free resources'})).toHaveAttribute('href','/my-batches/free-resources?class=11');
+  const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();expect(axe.violations.filter(v=>v.impact==='critical'||v.impact==='serious').map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
   await page.goto('/qa/release-d008?state=enrolled');
   await expect(page.getByRole('link',{name:'Continue learning'})).toBeVisible();
