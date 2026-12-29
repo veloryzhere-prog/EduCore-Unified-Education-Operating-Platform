@@ -614,3 +614,26 @@ test('D004 resource tiles and filters are accessible and fit narrow screens',asy
   expect(violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
  }
 });
+
+test('D005 class practice differentiates enrolled, locked and unavailable states',async({page})=>{
+ await page.goto('/qa/practice-d005?state=locked');
+ await expect(page.getByRole('heading',{name:'Unlock your free practice'})).toBeVisible();
+ await page.goto('/qa/practice-d005?state=error');
+ await expect(page.getByRole('heading',{name:'Practice is temporarily unavailable'})).toBeVisible();
+ await page.goto('/qa/practice-d005?state=filled');
+ await expect(page.getByRole('heading',{name:'1. What is 7 + 5?'})).toBeVisible();
+ await page.getByRole('radio').nth(2).check();
+ await expect(page.getByRole('radio').nth(2)).toBeChecked();
+ await expect(page.getByRole('button',{name:'Check answer'})).toBeDisabled();
+});
+test('D005 practice hub and flashcards fit mobile',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/practice-d005?mode=hub');
+ await expect(page.getByRole('heading',{name:'Make practice your superpower.'})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+ await page.goto('/qa/practice-d005?mode=flashcards&state=filled');
+ await page.getByText('Reveal answer',{exact:true}).click();
+ await expect(page.locator('.ec5-reveal p')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Mark as learned'})).toBeDisabled();
+});
+
