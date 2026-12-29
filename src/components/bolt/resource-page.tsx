@@ -12,6 +12,8 @@ export async function ResourcePage({kind}:{kind:Kind}){
  return <StudyFrame email={user?.email} active={active}><div className="ec-campusly-page ec-cp-resource-page">
   <header className="ph"><div><div className="crumb">STUDY <span aria-hidden="true">/</span> RESOURCES</div><h1>{title}</h1><p>{description}</p></div><Link className="btn" href="/library">Digital library <ArrowUpRight className="i"/></Link></header>
   <nav aria-label="Resource types" className="ec-cp-resource-tabs">{(['video-lectures','notes','pyqs'] as const).map(k=><Link key={k} href={'/'+k} aria-current={kind===k?'page':undefined}>{info[k].title}</Link>)}</nav>
+  {kind==='pyqs'&&<p className="mb-5"><Link className="btn" href="/my-batches/free-resources?section=pyqs">Class-wise Free Resources <ArrowUpRight className="i"/></Link></p>}
   <ResourceGrid kind={kind} rows={rows} error={error}/>
  </div></StudyFrame>;
 }
+
