@@ -584,3 +584,33 @@ test('Part 05 unavailable More summary never displays estimated zeros',async({pa
  await expect(metrics.locator('article strong')).toHaveText(['—','—','—']);
  await expect(metrics).toContainText('Unavailable values are not estimated.');
 });
+
+
+test('D004 class batches present a real zero-cost enrollment entry and eight resource sections',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/qa/free-resources?class=11');
+ await expect(page.getByRole('heading',{name:'Free Resource.'})).toBeVisible();
+ await expect(page.getByRole('navigation',{name:'Class selection'}).locator('a')).toHaveCount(12);
+ await expect(page.getByRole('button',{name:'Enroll for free'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Enroll for free'})).toBeDisabled();
+ await page.goto('/qa/free-resources?class=11&state=enrolled');
+ await expect(page.getByText('Enrolled · Class 11')).toBeVisible();
+ await expect(page.locator('.ec4-tile')).toHaveCount(8);
+ await page.locator('.ec4-tile').filter({hasText:'NCERT Solutions'}).click();
+ await expect(page.getByRole('heading',{name:'NCERT Solutions',exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'No resources published yet'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Search',exact:true})).toBeVisible();
+ await page.goto('/qa/free-resources?class=11&state=unavailable');
+ await expect(page.getByRole('heading',{name:'Resources temporarily unavailable'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Enroll for free'})).toHaveCount(0);
+});
+test('D004 resource tiles and filters are accessible and fit narrow screens',async({page})=>{
+ for(const width of [390,1440]){
+  await page.setViewportSize({width,height:844});
+  await page.goto('/qa/free-resources?class=11&state=enrolled');
+  await expect(page.locator('.ec4-tile')).toHaveCount(8);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+  const violations=(await new AxeBuilder({page}).include('.ec4-page').analyze()).violations.filter(v=>v.impact==='serious'||v.impact==='critical');
+  expect(violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
+ }
+});
