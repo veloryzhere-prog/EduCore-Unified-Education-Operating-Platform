@@ -58,9 +58,9 @@ test('student progress distinguishes records unavailable from empty and uses acc
  assert.ok(view.includes('monthlyLessonCompletions'));
  assert.ok(!view.includes('<main'));
 });
-test('practice sample assessments stay separate, custom route works, storage failure does not claim save',()=>{
+test('legacy sample storage is preserved but production practice uses the authenticated bank',()=>{
  const hub=read('src/components/study/student-practice-hub.tsx'),bank=read('src/app/question-bank/page.tsx'),local=read('src/lib/academic-local.ts');
- assert.ok(hub.includes('/question-bank?mode=custom'));assert.ok(hub.includes('Timed sample assessments'));assert.ok(bank.includes("mode==='custom'?'custom':'bank'"));assert.ok(local.includes('writeLocal(keys.saved,next)?next:old'));assert.ok(local.includes('correct:isCorrect(q,r.answer)'));
+ assert.ok(hub.includes('/question-bank?mode=custom'));assert.ok(hub.includes('Timed sample assessments'));assert.ok(bank.includes('PracticePage')&&bank.includes('mode="bank"'));assert.ok(!bank.includes('DemoPage'));assert.ok(local.includes('writeLocal(keys.saved,next)?next:old'));assert.ok(local.includes('correct:isCorrect(q,r.answer)'));
 });
 test('preview fixtures are gated in production',()=>{
  for(const path of ['src/app/qa/test-history/page.tsx','src/app/qa/student-progress/page.tsx'])assert.ok(read(path).includes("process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1'"));
