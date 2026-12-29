@@ -657,3 +657,21 @@ test('D006 mentorship does not present fake bookings and available support is sc
  await expect(page.getByRole('heading',{name:'Announcements temporarily unavailable'})).toBeVisible();
 });
 
+
+test('D007 real account view differentiates measured accuracy, empty and unavailable activity',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/account-d007');
+ await expect(page.getByRole('heading',{name:'My Progress'})).toBeVisible();
+ await expect(page.getByRole('progressbar',{name:'Practice accuracy'})).toHaveAttribute('aria-valuenow','75');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ await page.goto('/qa/account-d007?state=empty');
+ await expect(page.getByText('No answered questions yet.')).toBeVisible();
+ await expect(page.getByRole('progressbar',{name:'Practice accuracy'})).toHaveCount(0);
+ await page.goto('/qa/account-d007?state=unavailable');
+ await expect(page.getByText('Practice records unavailable.')).toBeVisible();
+ await page.goto('/qa/account-d007?mode=achievements');
+ await expect(page.getByRole('heading',{name:'Achievements',exact:true})).toBeVisible();
+ await expect(page.getByText('Completed',{exact:true}).first()).toBeVisible();
+ await page.goto('/qa/account-d007?mode=certificates');
+ await expect(page.getByRole('heading',{name:'Certificate issuance is not configured'})).toBeVisible();
+});
