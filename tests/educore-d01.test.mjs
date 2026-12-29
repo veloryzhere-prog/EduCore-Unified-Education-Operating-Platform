@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const inventory=JSON.parse(read('docs/student-experience/route-inventory.json'));
+const css=read('src/features/student/design-system/tokens.css');
+const primitive=Object.fromEntries([...css.matchAll(/--ec-p-([\w-]+):\s*(#[0-9a-f]{6});/gi)].map(m=>[m[1],m[2]]));
+const alias=Object.fromEntries([...css.matchAll(/--ec-color-([\w-]+):\s*var\(--ec-p-([\w-]+)\);/g)].map(m=>[m[1],m[2]]));
+const color=k=>primitive[alias[k]];
+const luminance=h=>{const c=h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722};
+const contrast=(a,b)=>{const s=[luminance(a),luminance(b)].sort((a,b)=>b-a);return (s[0]+.05)/(s[1]+.05)};
+test('D00 inventory preserves all 50 unique primary student routes',()=>{assert.equal(new Set(inventory.primaryFamilies).size,50);assert.equal(inventory.primaryFamilies.length,50);assert.ok(inventory.primaryFamilies.every(p=>p!=='/'));assert.ok(inventory.verifiedPageFiles.includes('/'));assert.ok(inventory.verifiedRouteHandlers.includes('/auth/google'));});
+test('D01 semantic aliases resolve and token inventory matches design file',()=>{assert.equal(Object.keys(primitive).length,18);assert.equal(Object.keys(alias).length,18);for(const key of Object.keys(alias))assert.ok(color(key),key);assert.equal([...css.matchAll(/--ec-(?:space|radius|type)-\d+:\s*\d+px;/g)].length,24);});
+test('D01 text pairs meet contrast ratio 4.5:1',()=>{for(const [fg,bg] of [['text','canvas'],['text','surface'],['muted','surface'],['on-action','action'],['on-action','action-hover'],['text','lavender'],['text','sunshine'],['text','mint'],['danger','surface'],['muted','skeleton']])assert.ok(contrast(color(fg),color(bg))>=4.5,fg+'/'+bg+': '+contrast(color(fg),color(bg)));});
+test('D01 styles are opt-in and preserve motion preference',()=>{assert.ok(css.includes('[data-ec-student]'));assert.ok(!/(^|\n)\s*(?:html|body|:root)\s*\{/.test(css));assert.ok(css.includes('prefers-reduced-motion:reduce'));});
