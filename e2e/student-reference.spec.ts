@@ -138,7 +138,7 @@ test('Digital Library renders the photographed bookshelf and honest sample-conte
  await page.screenshot({path:testInfo.outputPath('filko-student-library-desktop.png'),fullPage:true});
  const search=page.getByRole('searchbox',{name:'Search library resources'});
  await search.fill('Physics');
- await page.getByRole('button',{name:'Search'}).click();
+ await page.getByRole('button',{name:'Search',exact:true}).click();
  await expect(page).toHaveURL(/q=Physics/);
  await expect(page.locator('.ec-pw-library-book')).toHaveCount(1);
  await expect(page.locator('.ec-pw-library-book-info')).toContainText('Physics');
