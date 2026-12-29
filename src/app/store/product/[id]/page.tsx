@@ -1,2 +1,3 @@
-import {DemoPage} from '@/components/study/demo-page';import {StoreUI} from '@/components/study/store-ui';
-export default async function Page({params}:{params:Promise<{id:string}>}){const {id}=await params;return <DemoPage active="store"><StoreUI mode="product" id={id}/></DemoPage>}
+import {redirect} from 'next/navigation';
+import {access} from '@/lib/access';
+export default async function Page(){await access();redirect('/store');}
