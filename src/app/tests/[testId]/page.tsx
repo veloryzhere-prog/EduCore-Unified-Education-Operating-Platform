@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ArrowLeft,ArrowRight,CalendarDays,Clock3,ClipboardCheck,ShieldCheck} from 'lucide-react';
-import {getExam} from '@/lib/academic-demo';
-import {DemoPage} from '@/components/study/demo-page';
-import {ExamDetails} from '@/components/study/exam-catalogue';
+
+
+
 import {access} from '@/lib/access';
 import {uuid} from '@/lib/academic/batch-catalog';
 import {StudyFrame} from '@/components/study/studio';
@@ -14,8 +14,7 @@ import {examStatus} from '@/lib/study/assessment-state.mjs';
 function when(value:string){if(!Number.isFinite(Date.parse(value)))return 'Timing unavailable';return new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(new Date(value))+' IST'}
 export default async function TestDetail({params}:{params:Promise<{testId:string}>}){
  const {testId}=await params;
- const demo=getExam(testId);
- if(demo)return <DemoPage active="tests"><ExamDetails exam={demo}/></DemoPage>;
+ 
  if(!uuid.test(testId))notFound();
  const {supabase,user}=await access();
  const [examResult,attemptResult]=await Promise.all([
@@ -27,7 +26,7 @@ export default async function TestDetail({params}:{params:Promise<{testId:string
  if(!exam)notFound();
  const attempt=attemptResult.data;
  const status=examStatus(exam,attempt,Date.now());
- return <StudyFrame email={user.email} active="tests"><div className="ec-campusly-page ec-live-test-page">
+ return <StudyFrame email={user.email} active="tests"><div className="ec5-assessment ec-campusly-page ec-live-test-page">
   <header className="ph"><div><div className="crumb">ASSESSMENTS <span aria-hidden="true">/</span> TEST DETAILS</div><h1>{exam.title}</h1><p>Review the published examination window and timing before you begin.</p></div><Link className="btn" href="/tests"><ArrowLeft className="i"/> All tests</Link></header>
   <section className="card ec-live-test-summary"><div><span className="ec-planner-section-kicker">PUBLISHED EXAMINATION</span><h2>{exam.title}</h2><p>This examination is published by your institution. Your eligibility and the test window are verified by the server when you start.</p></div><span className={'pill '+(status==='Available now'?'p-good':status==='In progress'?'p-info':'p-mute')}>{status}</span></section>
   <section className="ec-live-test-facts">
@@ -42,3 +41,4 @@ export default async function TestDetail({params}:{params:Promise<{testId:string
   </section>
  </div></StudyFrame>;
 }
+
