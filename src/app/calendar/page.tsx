@@ -1,3 +1,4 @@
+import {access} from '@/lib/access';
 import {uiSession} from '@/lib/ui-session';
 import {studentHomeData} from '@/lib/student-home-data';
 import {StudentAcademicCalendar} from '@/components/study/student-academic-calendar';
@@ -12,6 +13,7 @@ export default async function CalendarPage({searchParams}:{searchParams:Promise<
  const [session,studentData]=await Promise.all([uiSession(),studentHomeData()]);
  const enrolledBatch=studentData?.batches.find(item=>(!q.org||item.org_id===q.org)&&(!q.batch||item.id===q.batch));
  if(session.signedIn&&studentData?.batches.length&&(!q.org&&!q.batch||!!enrolledBatch))return <StudentAcademicCalendar query={{batch:q.batch,org:q.org,month:q.month}}/>;
+ if(session.signedIn&&!q.org&&!q.batch){const w=await access();if(!w.organizations.some(o=>o.roles.some(r=>['owner','admin','teacher','finance'].includes(r))))return <StudentAcademicCalendar query={{month:q.month}}/>;}
  const {supabase,org,admin,manage,batches,batch,home,name}=await academicContext(q);
  if(!batch)return <WorkspaceFrame name={name} org={org.id} batches={batches} active="/calendar" title="Academic calendar" description="Choose an authorised course to view its published timetable." home={home} staff={manage} admin={admin}><div className="ec-campusly-page"><header className="ph"><div><div className="crumb">STUDY <span aria-hidden="true">/</span> CALENDAR</div><h1>Academic calendar</h1><p>Choose an authorised course to see its published classes, examinations and deadlines.</p></div></header><section className="card ec-cp-empty"><strong>No authorised course selected.</strong><p>Your academic calendar is connected to your active course enrolments.</p><Link className="btn pri" href="/my-batches">View my courses <ArrowRight className="i"/></Link></section></div></WorkspaceFrame>;
  const [exams,assignments,classes]=await Promise.all([
@@ -37,3 +39,4 @@ export default async function CalendarPage({searchParams}:{searchParams:Promise<
   <AcademicCalendar events={events} initialDate={/^\d{4}-\d{2}$/.test(q.month||'')?q.month+'-01':undefined}/>
  </div></WorkspaceFrame>;
 }
+
