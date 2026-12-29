@@ -1,1 +1,3 @@
-import {notFound} from 'next/navigation';import {DemoPage} from '@/components/study/demo-page';import {QuestionBank} from '@/components/study/academic-library';import {books,questions} from '@/lib/academic-demo';import {lessons} from '@/lib/study/lessons.mjs';export default async function Page({params}:{params:Promise<{id:string}>}){const {id}=await params;if(!(questions.some(x=>x.id===id||x.lesson===id)))notFound();return <DemoPage active="pyqs"><QuestionBank mode="py" id={id}/></DemoPage>}
+import {access} from '@/lib/access';
+import {redirect} from 'next/navigation';
+export default async function Page(){await access();redirect('/pyqs');}
