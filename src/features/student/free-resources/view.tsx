@@ -2,13 +2,19 @@ import Link from 'next/link';
 import {ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,BookOpenCheck,Bookmark,Calculator,ClipboardList,FileText,GraduationCap,History,Layers,LockKeyhole,Search,Video,CheckCircle2,type LucideIcon} from 'lucide-react';
 import {enrollFreeResource,saveResourceClass,toggleFreeBookmark} from '@/app/my-batches/free-resources/actions';
 import {resourceSections,classLevels,safeResourceUrl} from './contracts.mjs';
-import type {FreeResourceData,FreeItem} from './data';
+import {loadFreeResources,type FreeResourceData,type FreeItem} from './data';
+import {access} from '@/lib/access';
 
 const icons:Record<string,LucideIcon>={ncert:BookOpenCheck,notes:FileText,questions:ClipboardList,formulas:Calculator,revision:Layers,pyqs:History,'sample-papers':BookOpen,videos:Video};
 const root='/my-batches/free-resources';
 const messages:Record<string,string>={'class-saved':'Your learning class has been saved. Previous enrollments are unchanged.',enrolled:'You are enrolled for free. Choose a resource section.',bookmarked:'Resource saved.', 'bookmark-removed':'Resource removed from saved items.',failed:'We could not complete that action. Please try again.',unavailable:'This batch or resource is currently unavailable.','invalid-class':'Choose a class from 1 to 12.'};
 function href(level:number|null,section?:string|null,extra?:Record<string,string>){const q=new URLSearchParams();if(level)q.set('class',String(level));if(section)q.set('section',section);for(const [k,v] of Object.entries(extra||{}))if(v)q.set(k,v);return root+(q.size?'?'+q.toString():'');}
-export function FreeResourceEntry(){return <section className="ec4-entry" aria-label="Free Resource batches"><div className="ec4-entry-art" aria-hidden="true"><BookOpenCheck size={34}/></div><div><h2>Free Resource</h2><p>Find your class, enroll for ₹0 and explore study materials.</p></div><Link className="ec4-primary" href={root}>Explore free resources <ArrowRight size={17} aria-hidden="true"/></Link></section>;}
+export async function FreeResourceEntry(){
+ const {supabase,user}=await access();
+ const data=await loadFreeResources(supabase,user.id,{});
+ const enrolled=data.batches.filter(batch=>data.enrolledIds.includes(batch.id)).sort((a,b)=>Number(b.class_level===data.preferredClass)-Number(a.class_level===data.preferredClass)||a.class_level-b.class_level);
+ return <section className="ec4-entry" aria-label="Free Resource batches"><div className="ec4-entry-art" aria-hidden="true"><BookOpenCheck size={34}/></div><div><h2>Free Resource</h2><p>{data.unavailable?'Your free batch records could not be refreshed.':enrolled.length?'Your enrolled free batches. Continue learning for ₹0.':'Find your class, enroll for ₹0 and explore study materials.'}</p></div><Link className="ec4-primary" href={href(data.preferredClass)}>Explore free resources <ArrowRight size={17} aria-hidden="true"/></Link>{!data.unavailable&&enrolled.length>0&&<div className="ec4-entry-enrolled">{enrolled.map(batch=><Link className="ec4-secondary" key={batch.id} href={href(batch.class_level)}>Continue Class {batch.class_level} <ArrowRight size={16} aria-hidden="true"/></Link>)}</div>}</section>;
+}
 function Illustration({kind,tone}:{kind:string;tone:string}){const Icon=icons[kind]||BookOpen;return <div className="ec4-illustration" data-tone={tone} aria-hidden="true"><span className="ec4-art-orbit"/><span className="ec4-art-spark">✦</span><span className="ec4-art-sheet"><Icon size={51} strokeWidth={1.5}/><i/><i/></span><span className="ec4-art-dot"/></div>;}
 function BookmarkForm({item,level,section,saved,preview}:{item:FreeItem;level:number;section:string;saved:boolean;preview:boolean}){
  return <form action={toggleFreeBookmark}><input type="hidden" name="class" value={level}/><input type="hidden" name="section" value={section}/><input type="hidden" name="item" value={item.id}/><input type="hidden" name="mode" value={saved?'remove':'save'}/><button className="ec4-secondary" disabled={preview} type="submit"><Bookmark size={17} fill={saved?'currentColor':'none'} aria-hidden="true"/>{saved?'Remove saved resource':'Save resource'}</button></form>;
