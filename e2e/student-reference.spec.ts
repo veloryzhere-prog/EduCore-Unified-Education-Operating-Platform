@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('Student dashboard follows the Filko reference layout with live EduCore content on desktop',async({page},testInfo)=>{
+test('Student dashboard preserves learning content inside the new D02 desktop navigation',async({page},testInfo)=>{
  await page.setViewportSize({width:1440,height:1000});
  await page.goto('/qa/student-overview');
  const shell=page.locator('.ec-campusly[data-student-reference="true"]:not(.ec-student-route-skeleton)');
@@ -9,16 +9,18 @@ test('Student dashboard follows the Filko reference layout with live EduCore con
  await expect(shell).toBeVisible();
  await expect(shell).toHaveAttribute('data-home-dashboard','filko');
  await expect(shell).toHaveAttribute('data-student-shell','filko');
- await expect(page.locator('.sb .ec-filko-sidebar-promo')).toBeVisible();
- await expect(page.locator('.tb input[type="search"]')).toHaveAttribute('placeholder','Search the study library');
- const desktopNavigation=page.locator('.sb .ec-student-sidebar-nav');
- await expect(desktopNavigation.locator('.ec-student-nav-start a')).toContainText('Dashboard');
- await expect(desktopNavigation.locator('.ec-student-nav-group>summary')).toHaveText(['Learn','Practice','Ask & Connect','More']);
- await expect(desktopNavigation.locator('.ec-student-nav-group[open]')).toHaveCount(1);
- await expect(desktopNavigation.locator('.ec-student-nav-group').nth(0)).toHaveAttribute('open','');
- await expect(desktopNavigation.locator('.ec-student-nav-group').nth(0).locator('a')).toContainText(['Learning overview','My courses','Explore courses','Study space','Video Guides','Classes & schedule','Digital library','My notes']);
- await desktopNavigation.locator('.ec-student-nav-group').nth(1).locator('summary').click();
- await expect(desktopNavigation.locator('.ec-student-nav-group').nth(1).locator('a')).toContainText(['Practice center','Question bank','Daily practice','Previous-year resources','Test series','Assignments','Test history','Flashcards','Mistake notebook','Saved questions','Formula sheets','NCERT resources','Revision']);
+ await expect(page.locator('[data-student-shell-version="d02"]')).toBeVisible();
+ await expect(page.getByRole('main')).toHaveCount(1);
+ await expect(page.locator('.ec2-search input[type="search"]')).toHaveAttribute('placeholder','Search the study library');
+ const desktopNavigation=page.getByRole('navigation',{name:'Student navigation'});
+ await expect(desktopNavigation.locator('.ec2-nav-parent')).toHaveText(['Dashboard','Learn','Practice','Ask & Connect','More']);
+ await expect(desktopNavigation.getByRole('link',{name:'Dashboard'})).toHaveAttribute('aria-current','page');
+ await expect(desktopNavigation.locator('a')).toHaveCount(50);
+ await expect(desktopNavigation.getByRole('button',{name:'Collapse Learn navigation'})).toHaveAttribute('aria-expanded','true');
+ await expect(page.locator('#ec2-group-learn a')).toContainText(['My courses','Explore courses','Study space','Video Guides','Classes & schedule','Digital library','My notes','Academic curriculum']);
+ await desktopNavigation.getByRole('button',{name:'Expand Practice navigation'}).click();
+ await expect(page.locator('#ec2-group-practice a')).toContainText(['Question bank','Daily practice','Previous-year resources','Test series','Assignments','Test history','Flashcards','Mistake notebook','Saved questions','Formula sheets','NCERT resources','Revision','Mock tests']);
+ await expect(desktopNavigation.getByRole('button',{name:'Collapse Practice navigation'})).toHaveAttribute('aria-expanded','true');
  await expect(page.locator('[data-reference-region="welcome"]')).toBeVisible();
  await expect(page.getByRole('link',{name:/View Progress/})).toBeVisible();
  await expect(page.locator('.ec-filko-feature-card')).toHaveCount(3);
@@ -55,9 +57,9 @@ test('Student dashboard stacks the Filko modules and schedule cleanly on mobile'
  await expect(page.locator('.ec-filko-feature-art svg')).toHaveCount(3);
  await page.locator('.ec-filko-feature-card').evaluateAll(cards=>cards.forEach(card=>card.getAnimations().forEach(animation=>animation.finish())));
  const mobileMetrics=await page.evaluate(()=>{
-  const search=document.querySelector('.tb .search')?.getBoundingClientRect();
+  const search=document.querySelector('.ec2-search')?.getBoundingClientRect();
   const card=document.querySelector('.ec-filko-feature-card')?.getBoundingClientRect();
-  const content=document.querySelector('.main .ct') as HTMLElement|null;
+  const content=document.querySelector('.ec2-content') as HTMLElement|null;
   const dock=document.querySelector('.ec-cp-mobile-links')?.getBoundingClientRect();
   const contentRect=content?.getBoundingClientRect();
   return {
@@ -104,7 +106,7 @@ test('My Courses cards fit mobile and the bottom dock does not cover the workspa
  await expect(cards.first()).toBeVisible();
  await expect(page.getByRole('heading',{name:'My courses'})).toBeVisible();
  const metrics=await page.evaluate(()=>{
-  const content=document.querySelector('.main .ct') as HTMLElement|null;
+  const content=document.querySelector('.ec2-content') as HTMLElement|null;
   const dock=document.querySelector('.ec-cp-mobile-links')?.getBoundingClientRect();
   const contentRect=content?.getBoundingClientRect();
   const cards=[...document.querySelectorAll('.ec-filko-course-card')].map(el=>el.getBoundingClientRect());
@@ -149,7 +151,7 @@ test('Digital Library filters and book cards fit the mobile student workspace',a
  await expect(page.getByRole('heading',{name:'Digital Library'})).toBeVisible();
  await expect(page.locator('.ec-pw-library-book')).toHaveCount(5);
  const metrics=await page.evaluate(()=>{
-  const content=document.querySelector('.main .ct') as HTMLElement|null;
+  const content=document.querySelector('.ec2-content') as HTMLElement|null;
   const dock=document.querySelector('.ec-cp-mobile-links')?.getBoundingClientRect();
   const contentRect=content?.getBoundingClientRect();
   const firstBook=document.querySelector('.ec-pw-library-book')?.getBoundingClientRect();
@@ -192,7 +194,7 @@ test('Practice Center cards and scroll area fit the mobile student shell',async(
  await expect(page.getByRole('heading',{name:'Practice & revision'})).toBeVisible();
  await expect(page.locator('.ec-p2-practice-card')).toHaveCount(10);
  const metrics=await page.evaluate(()=>{
-  const content=document.querySelector('.main .ct') as HTMLElement|null;
+  const content=document.querySelector('.ec2-content') as HTMLElement|null;
   const dock=document.querySelector('.ec-cp-mobile-links')?.getBoundingClientRect();
   const contentRect=content?.getBoundingClientRect();
   return {
@@ -263,7 +265,7 @@ test('Flashcards uses accessible active recall and saves learned state locally',
  await expect(page.getByRole('heading',{name:'Flashcards'})).toBeVisible();
  await expect(page.locator('.ec-p2-flashcard-workspace')).toBeVisible();
  await expect(page.locator('.ec-p2-revision-tools[data-p2-ready="true"]')).toBeVisible();
- const practiceNav=page.locator('.sb .nav a[aria-current="page"]');
+ const practiceNav=page.locator('.ec2-nav a[aria-current="page"]');
  await expect(practiceNav).toContainText('Flashcards');
  const card=page.locator('.ec-p2-flashcard');
  await expect(card).toHaveAttribute('aria-expanded','false');
@@ -284,7 +286,7 @@ test('Flashcards remains usable inside the mobile scroll viewport',async({page},
  await expect(page.getByRole('heading',{name:'Flashcards'})).toBeVisible();
  await expect(page.locator('.ec-p2-flashcard-workspace')).toBeVisible();
  const metrics=await page.evaluate(()=>{
-  const content=document.querySelector('.main .ct') as HTMLElement|null;
+  const content=document.querySelector('.ec2-content') as HTMLElement|null;
   const dock=document.querySelector('.ec-cp-mobile-links')?.getBoundingClientRect();
   const rect=content?.getBoundingClientRect();
   return {width:document.documentElement.scrollWidth,viewport:window.innerWidth,contentBottom:rect?.bottom||0,dockTop:dock?.top||0,scrollHeight:content?.scrollHeight||0,clientHeight:content?.clientHeight||0,cardWidth:document.querySelector('.ec-p2-flashcard')?.getBoundingClientRect().width||0};
@@ -322,9 +324,9 @@ test('P3 Ask & Connect hub covers support, discussion and institution update des
  await expect(hub.locator('.ec-student-hub-card[href="/ai"]')).toContainText('EduCore lesson library');
  await expect(hub.locator('.ec-student-hub-updates')).toContainText('No published institution announcements');
  await expect(hub.locator('.ec-student-hub-boundary')).toContainText('not sample records');
- const askGroup=page.locator('.ec-student-nav-group').filter({has:page.locator('summary', {hasText:'Ask & Connect'})});
- await expect(askGroup).toHaveAttribute('open','');
- await expect(askGroup.locator('a[aria-current="page"]')).toContainText('Ask & connect');
+ const askNav=page.getByRole('navigation',{name:'Student navigation'});
+ await expect(askNav.getByRole('button',{name:'Collapse Ask navigation'})).toHaveAttribute('aria-expanded','true');
+ await expect(askNav.locator('a[aria-current="page"]')).toContainText('Ask & Connect');
  await page.screenshot({path:testInfo.outputPath('p3-ask-connect-desktop.png'),fullPage:true});
  await page.setViewportSize({width:390,height:844});
  await page.goto('/qa/ask');
@@ -348,9 +350,9 @@ test('P4 More hub connects progress, records and personal account destinations',
  await expect(hub.locator('.ec-student-hub-card[href="/certificates"]')).toContainText('Not an accredited credential');
  await expect(hub.locator('.ec-student-hub-card[href="/my-notes"]')).toContainText('Private notebook');
  await expect(hub.locator('.ec-student-hub-boundary')).toContainText('not official grades, certificates, invoices');
- const moreGroup=page.locator('.ec-student-nav-group').filter({has:page.locator('summary', {hasText:'More'})});
- await expect(moreGroup).toHaveAttribute('open','');
- await expect(moreGroup.locator('a[aria-current="page"]')).toContainText('More');
+ const moreNav=page.getByRole('navigation',{name:'Student navigation'});
+ await expect(moreNav.getByRole('button',{name:'Collapse More navigation'})).toHaveAttribute('aria-expanded','true');
+ await expect(moreNav.locator('a[aria-current="page"]')).toContainText('More');
  await page.screenshot({path:testInfo.outputPath('p4-more-desktop.png'),fullPage:true});
  await page.setViewportSize({width:390,height:844});
  await page.goto('/qa/more');
@@ -492,11 +494,12 @@ test('Learn destination works with and without active institution enrolment',asy
 test('mobile learner drawer supports keyboard opening, Escape, and active Learn dock',async({page},testInfo)=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto('/qa/learn?state=empty');
- const drawer=page.getByRole('button',{name:'Open navigation'});
+ const drawer=page.locator('#ec2-menu-button');
  await expect(drawer).toBeVisible();
  await expect(page.locator('.ec-cp-mobile-links').getByRole('link',{name:'Learn'})).toHaveAttribute('aria-current','page');
  await drawer.focus();await drawer.press('Enter');
- await expect(page.getByRole('button',{name:'Close navigation'})).toHaveAttribute('aria-expanded','true');
+ await expect(drawer).toHaveAttribute('aria-expanded','true');
+ await expect(page.getByRole('dialog',{name:'Main navigation'})).toBeVisible();
  await expect(page.locator('#ec-student-sidebar-panel a').first()).toBeFocused();
  await page.keyboard.press('Escape');
  await expect(drawer).toHaveAttribute('aria-expanded','false');
