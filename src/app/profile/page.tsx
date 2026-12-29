@@ -32,7 +32,7 @@ export default async function Profile({searchParams}:{searchParams:Promise<{noti
  const selectedClass=parseClass(pref.data?.class_level);
  const goal=pref.error?'Unavailable':goalName(pref.data?.goal||'other');
  const avatar=typeof metadata.avatar_url==='string'?metadata.avatar_url:'';
- return <StudyFrame email={user.email||user.phone} active="profile"><div className="ec-campusly-page ec-student-profile">
+ return <StudyFrame email={user.email||user.phone} active="profile"><div className="ec-campusly-page ec-student-profile ec7-account-existing">
   <header className="ph"><div><div className="crumb">ACCOUNT <span aria-hidden="true">/</span> PROFILE</div><h1>Your profile</h1><p>Personal details and learning preferences connected to your EduCore account.</p></div><div className="ec-profile-header-actions"><Link className="btn pri" href="/profile/edit"><Edit3 className="i"/> Edit profile</Link><DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline" size="icon" aria-label="More account actions"><MoreHorizontal size={17}/></Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuLabel>Account</DropdownMenuLabel><DropdownMenuItem asChild><Link href="/profile/edit">Edit personal details</Link></DropdownMenuItem><DropdownMenuItem asChild><Link href="/settings">Preferences</Link></DropdownMenuItem><DropdownMenuSeparator/><DropdownMenuItem asChild><Link href="/account/security">Security settings</Link></DropdownMenuItem></DropdownMenuContent></DropdownMenu></div></header>
   {q.error==='signout'&&<p className="ec-planner-notice error" role="alert">Unable to sign out everywhere. Try again.</p>}
   {q.notice==='class-saved'&&<p className="ec-planner-notice" role="status">Your learning class has been updated.</p>}
@@ -58,4 +58,5 @@ export default async function Profile({searchParams}:{searchParams:Promise<{noti
    </Dialog></div></section>
  </div></StudyFrame>;
 }
+
 
