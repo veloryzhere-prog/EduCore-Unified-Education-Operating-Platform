@@ -32,7 +32,7 @@ export function StudentClassSchedule({data,email,batchId,orgId,dateKey}:{data:St
   date?'date='+encodeURIComponent(date):''
  ].filter(Boolean).join('&');
 
- return <StudyFrame email={email} active="classes"><div className="ec-campusly-page ec-student-class-schedule">
+ return <StudyFrame email={email} active="classes"><div className="ec-campusly-page ec-student-class-schedule ec-desk-learn">
   <header className="ph"><div><div className="crumb">LEARNING <span aria-hidden="true">/</span> CLASS SCHEDULE</div><h1>Class schedule</h1><p>Your upcoming published lessons, class times and meeting links.</p></div><div className="row"><Link href={batch?"/calendar?org="+encodeURIComponent(batch.org_id)+"&batch="+encodeURIComponent(batch.id):"/calendar"} className="btn"><CalendarDays className="i"/> Academic calendar</Link><Link href="/my-batches" className="btn"><ArrowUpRight className="i"/> My courses</Link></div></header>
   {scoped.length>1&&<form action="/classes" method="get" className="ec-cp-batch-select"><label htmlFor="student-class-batch">Course</label><input type="hidden" name="org" value={batch?.org_id||""}/><select name="batch" id="student-class-batch" defaultValue={batch?.id||''}>{scoped.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><button className="btn" type="submit">Show schedule</button></form>}
   {data.unavailable&&<p className="ec-cp-warning" role="status">Some course records could not be refreshed.</p>}

@@ -23,7 +23,7 @@ export default async function Course({params}:{params:Promise<{id:string}>}){
   {title:'Submit an admission request',detail:'The institution receives your request for review.'},
   {title:'Wait for an institution decision',detail:'Course access is granted only after the institution confirms eligibility.'}
  ];
- const content=<div className="ec-campusly-page ec-course-detail ec-v2-detail-page">
+ const content=<div className="ec-campusly-page ec-course-detail ec-v2-detail-page ec-desk-learn">
   <div className="ec-v2-public-breadcrumb"><Link href="/">HOME</Link><span>/</span><Link href="/courses">COURSES</Link><span>/</span><span>{c.title.toUpperCase()}</span></div>
   <header className="ec-v2-detail-intro"><div><span className="ec-v2-eyebrow">PROGRAMME OVERVIEW / {goalName(c.goal).toUpperCase()}</span><h1>A clear path<br/><em>starts with context.</em></h1><p>Review the published information, understand the admission process and decide whether this programme fits your next milestone.</p></div><div className="ec-v2-detail-stamp"><ShieldCheck size={20}/><strong>Institution reviewed</strong><span>Admission and classroom access are confirmed by the institution.</span></div></header>
   <div className="ec-v2-detail-layout">

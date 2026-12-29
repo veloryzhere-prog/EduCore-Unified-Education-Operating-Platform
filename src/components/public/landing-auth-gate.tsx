@@ -58,10 +58,9 @@ export function LandingAuthGate({children,signedIn,initialNext='/home',initialMo
   const destination=url.pathname+url.search+url.hash;event.preventDefault();openAuth(destination,'login');
  }
  const authModal=<div className="ec-auth-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setOpen(false)}}>
-  <section ref={dialogRef} className="ec-auth-modal" role="dialog" aria-modal="true" aria-labelledby="ec-auth-title" aria-describedby="ec-auth-desc">
+  <section ref={dialogRef} className="ec-auth-modal ec-desk-modal" role="dialog" aria-modal="true" aria-labelledby="ec-auth-title" aria-describedby="ec-auth-desc">
    <button type="button" className="ec-auth-close" onClick={()=>setOpen(false)} aria-label="Close sign in"><X size={19}/></button>
    <div className="ec-auth-brand"><span><GraduationCap size={22}/></span><b>EduCore</b></div>
-   <span className="ec-auth-eyebrow">YOUR LEARNING STARTS HERE</span>
    <h2 id="ec-auth-title">{mode==='register'?'Create your account':'Welcome back'}</h2>
    <p className="ec-auth-subtitle" id="ec-auth-desc">{mode==='register'?'Create one account with your email and a password. Mobile linking requires separate verification.':'Use the email or mobile number and password you registered with. One sign-in works for every role you are authorised to access.'}</p>
    {mode==='register'?<form className="ec-auth-form" action={registerAccount}>

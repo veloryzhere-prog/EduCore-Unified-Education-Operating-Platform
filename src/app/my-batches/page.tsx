@@ -1,16 +1,19 @@
 import Link from 'next/link';
 import {FreeResourceEntry} from '@/features/student/free-resources/view';
-import {EnrolledBatches,EnrolledCoursesEmpty} from '@/components/study/account-learning';
 import {studentHomeData} from '@/lib/student-home-data';
 import {uiSession} from '@/lib/ui-session';
 import {StudyFrame} from '@/components/study/studio';
-import {ArrowRight,BookOpen,ShieldCheck} from 'lucide-react';
+import {ArrowRight,BookOpen,GraduationCap,CalendarDays} from 'lucide-react';
+import {scopedLink} from '@/lib/os-registry.mjs';
 export const dynamic='force-dynamic';
 export default async function Page(){
  const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
- return <StudyFrame email={session.email||undefined} active="my-batches">
+ const ready=!!data&&(data.sources?.courses??!data.unavailable);
+ return <StudyFrame email={session.email||undefined} active="my-batches"><div className="ec-play-page">
+  <header className="ec-play-welcome"><div><h1>My batches</h1><p>Pick up your course, or discover your free class resources.</p></div><Link className="ec-play-button outline" href="/courses">Discover courses <ArrowRight size={18}/></Link></header>
   {session.signedIn&&<FreeResourceEntry/>}
-  {!session.signedIn?<div className="ec-campusly-page"><section className="card ec-cp-private-state"><div><span className="l">YOUR LEARNING / ACCOUNT ACCESS</span><h1>My courses</h1><p>Sign in to see institution-linked courses, active enrolments and the lessons you can continue.</p><Link href="/auth" className="btn pri">Sign in to view courses <ArrowRight className="i"/></Link></div><div className="ec-cp-private-art"><ShieldCheck className="i"/><strong>Your learning records stay connected to your account.</strong></div></section></div>:data?.batches.length?<EnrolledBatches data={data}/>:<EnrolledCoursesEmpty unavailable={!data||(data.sources?.courses===false)||(data.sources===undefined&&data.unavailable)}/>}
- </StudyFrame>;
+  <section><div className="ec-play-section-title"><h2>Institution courses</h2>{ready&&<span>{data?.batches.length} active</span>}</div>
+   {!ready?<div className="ec-play-panel ec-play-empty"><BookOpen size={30}/><p>{session.signedIn?'Course records temporarily unavailable.':'Sign in to view your courses.'}</p></div>:data?.batches.length?<div className="ec-play-course-grid">{data.batches.map((batch,index)=><article key={batch.org_id+':'+batch.id} className="ec-play-course-card"><div className="ec-play-course-art" data-tone={['lavender','coral','blue','mint'][index%4]}><GraduationCap size={58} strokeWidth={1.5}/></div><h3>{batch.title}</h3><Link className="ec-play-button dark" href={scopedLink('/learning',batch.org_id,batch.id)}>Open course <ArrowRight size={17}/></Link><Link className="ec-play-button outline" href={scopedLink('/classes',batch.org_id,batch.id)}><CalendarDays size={17}/> Schedule</Link></article>)}</div>:<div className="ec-play-panel ec-play-empty"><GraduationCap size={35}/><h3>No active institution courses yet</h3><p>You can explore Free Resource independently while waiting for a confirmed enrolment.</p><Link className="ec-play-button outline" href="/courses">Browse courses <ArrowRight size={16}/></Link></div>}
+  </section>
+ </div></StudyFrame>;
 }
-

@@ -56,11 +56,11 @@ export function StudentShell({ children, active, initial, accountName, showWorks
   function closeDrawer(restore=true){setDrawerOpen(false);if(restore)requestAnimationFrame(()=>drawerButton.current?.focus())}
   function followed(){if(drawerOpen)closeDrawer()}
 
-  return <div className="ec2-shell" data-ec-student data-student-shell-version="d02" data-drawer-open={drawerOpen?'true':'false'}>
+  return <div className="ec2-shell" data-ec-student data-student-shell-version="d02" data-ec-ui="study-desk" data-drawer-open={drawerOpen?'true':'false'}>
     {drawerOpen&&<button type="button" className="ec2-backdrop" tabIndex={-1} aria-hidden="true" onClick={()=>closeDrawer()}/>}
     <aside id="ec-student-sidebar-panel" ref={panel} className="ec2-sidebar" data-student-sidebar="true" aria-label="Main navigation" role={drawerOpen?'dialog':undefined} aria-modal={drawerOpen||undefined}>
       <div className="ec2-brand-row">
-        <Link href="/home" className="ec2-brand" onClick={followed} aria-label="EduCore. home"><span className="ec2-brand-mark" aria-hidden="true"/><span>EduCore<span className="ec2-brand-period">.</span></span></Link>
+        <Link href="/home" className="ec2-brand" onClick={followed} aria-label="EduCore. home"><span className="ec2-brand-mark" aria-hidden="true">e</span><span>EduCore<span className="ec2-brand-period">.</span></span></Link>
         <button type="button" className="ec2-icon-button ec2-close-drawer" onClick={()=>closeDrawer()} aria-label="Close navigation"><X size={22} aria-hidden="true"/></button>
       </div>
       <nav className="ec2-nav" aria-label="Student navigation">
@@ -87,15 +87,15 @@ export function StudentShell({ children, active, initial, accountName, showWorks
     </aside>
     <div className="ec2-workspace" inert={drawerOpen||undefined}>
       <header className="ec2-header">
-        {announcement&&<div className="ec2-announcement"><Bell size={18} aria-hidden="true"/><div><strong>Latest announcement</strong><span>{announcement.title}</span></div><Link href="/announcements">View updates <ArrowRight size={16} aria-hidden="true"/></Link></div>}
+        {announcement&&<div className="ec2-announcement"><Bell size={18} aria-hidden="true"/><div><strong>Announcement</strong><span>{announcement.title}</span></div><Link href="/announcements">View updates <ArrowRight size={16} aria-hidden="true"/></Link></div>}
         <div className="ec2-topbar">
           <button ref={drawerButton} type="button" id="ec2-menu-button" className="ec2-icon-button ec2-menu-button" onClick={()=>setDrawerOpen(true)} aria-label="Open navigation" aria-expanded={drawerOpen} aria-controls="ec-student-sidebar-panel"><Menu size={23} aria-hidden="true"/></button>
-          <div className="ec2-top-title"><span>Student workspace</span><strong>{route?.label||'EduCore'}</strong></div>
+          <div className="ec2-top-title"><strong>{route?.label||'EduCore'}</strong></div>
           <form action="/library" method="get" role="search" className="ec2-search"><Search size={19} aria-hidden="true"/><label className="ec2-sr" htmlFor="ec-student-global-search">Search the study library</label><input id="ec-student-global-search" name="q" type="search" placeholder="Search the study library" maxLength={100}/><button type="submit" aria-label="Search library"><ArrowRight size={18} aria-hidden="true"/></button></form>
           <div className="ec2-quick-actions">
             {showWorkspaces&&<Link href="/workspaces" className="ec2-workspaces" aria-label="Switch workspace">Workspaces</Link>}
             <Link href="/notifications" className="ec2-icon-button" aria-label="Notifications"><Bell size={21} aria-hidden="true"/></Link>
-            <Link href="/profile" className="ec2-account" aria-label={accountName+" — open profile"}><span className="ec2-account-initial" data-avatar-letter={initial} aria-hidden="true"/><span className="ec2-account-name">{accountName}</span></Link>
+            <Link href="/profile" className="ec2-account" aria-label={accountName+" — open profile"}><span className="ec2-account-initial" aria-hidden="true">{initial}</span><span className="ec2-account-name">{accountName}</span></Link>
           </div>
         </div>
         {route&&route.id!=='home'&&<nav className="ec2-breadcrumb" aria-label="Breadcrumb"><Link href="/home">Home</Link><ChevronRight size={13} aria-hidden="true"/>{group&&group.path!==route.path&&<><Link href={group.path}>{group.label}</Link><ChevronRight size={13} aria-hidden="true"/></>}<span aria-current="page">{route.label}</span></nav>}

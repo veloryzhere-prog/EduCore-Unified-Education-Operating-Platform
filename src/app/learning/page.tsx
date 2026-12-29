@@ -33,7 +33,7 @@ export default async function Learning({searchParams}:{searchParams:Promise<{org
  const roster=admin&&batch?await supabase.from('ec_enrollments').select('user_id,status').eq('org_id',org.id).eq('batch_id',batch.id).limit(200):null;
  if(roster?.error)throw Error('Unable to load enrollment register');
  return <WorkspaceFrame name={name} org={org.id} batch={batch?.id} batches={batches} active="/learning" title={manage?"Course studio":"My courses"} description={manage?"Organize chapters, publish lessons and manage study material.":"Continue your lessons, open resources and track your progress."} staff={manage} admin={admin} home={home}>
-  <div className="ec-campusly-page ec-v2-course-workspace ec-codelingo-workspace">
+  <div data-ec-student={!manage&&org.roles.includes("student")?true:undefined} className={"ec-campusly-page ec-v2-course-workspace ec-codelingo-workspace"+(!manage&&org.roles.includes("student")?" ec-desk-learn":"")}>
    {q.notice&&<p role="status" className="notice">{q.notice==='saved'?'Saved.':'Operation failed. Check access and supplied details.'}</p>}
    {!batch&&<section className="panel ec-codelingo-empty"><span className="ec-codelingo-kicker">YOUR LEARNING SPACES</span><h1>Choose a course</h1><p>Select an authorized course to open its curriculum and learning activities.</p><div className="course-list">{batches.map(item=><div key={item.id}><Link href={'/learning?org='+org.id+'&batch='+item.id}>{item.title}</Link><span>{item.status}</span></div>)}</div>{!batches.length&&<p>No active course enrolments are available on this account.</p>}</section>}
    {batch&&<>
@@ -48,7 +48,7 @@ export default async function Learning({searchParams}:{searchParams:Promise<{org
      <Link href={'/assessments?org='+org.id+'&batch='+batch.id}>Assignments & tests</Link>
     </nav>
     <div className="ec-codelingo-layout">
-     <main className="ec-codelingo-main">
+     <section className="ec-codelingo-main" aria-label="Course curriculum">
       <section className="ec-codelingo-course-banner">
        <div><span>YOUR ACTIVE ENROLMENT</span><h2>{batch.title}</h2><p>{sections.length} chapters · {activities.length} learning activities · {completed.size} completed on this account</p></div>
        <span className="ec-codelingo-course-banner-mark"><BookOpen size={31}/></span>
@@ -64,7 +64,7 @@ export default async function Learning({searchParams}:{searchParams:Promise<{org
        {!sections.length&&<div className="ec-cp-empty"><BookOpen className="i"/><strong>No published chapters yet.</strong><p>Your instructor or institute administrator will publish the course material here.</p></div>}
       </section>
       {admin&&<section className="panel ec-codelingo-admin"><h2>Academic access</h2>{['enroll','assign','revoke'].map(operation=><form action={learningAction} className="admin-form fields" key={operation}><Hidden org={org.id} batch={batch.id} op={operation}/><label>Account UUID<input name="id" required pattern={uuid.source} maxLength={36}/></label><button className="button">{operation==='enroll'?'Enroll existing student':operation==='assign'?'Assign existing teacher':'Revoke enrollment'}</button></form>)}</section>}
-     </main>
+     </section>
      <aside className="ec-codelingo-rail">
       <section className="card ec-codelingo-rail-card"><span className="ec-codelingo-kicker">THE GOAL</span><h2>Complete your course</h2><p>Move through the published chapters in order. Your completed activities are saved to your account.</p><div className="ec-codelingo-progress"><i style={{width:completionPercent+'%'}}/></div><strong>{completedPublished} of {publishedActivities.length} published activities completed</strong></section>
       <section className="card ec-codelingo-rail-card"><span className="ec-codelingo-kicker">COURSE GUIDANCE</span><h2>How to learn</h2><ul><li>Read each lesson before marking it complete.</li><li>Use the PDF reader for published course materials.</li><li>Return to a chapter whenever you need to revise.</li></ul></section>

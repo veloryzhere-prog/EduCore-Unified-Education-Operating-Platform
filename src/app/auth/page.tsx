@@ -1,7 +1,6 @@
 import {redirect} from 'next/navigation';
 import {uiSession} from '@/lib/ui-session';
 import Link from 'next/link';
-import {GraduationCap} from 'lucide-react';
 import {passwordSignIn,registerAccount,requestPasswordReset} from './actions';
 import {Password} from '@/components/bolt/password';
 import {ActionButton} from '@/components/academic/action-button';
@@ -13,9 +12,9 @@ export default async function Auth({searchParams}:{searchParams:Promise<{mode?:s
  const mode=q.mode==='register'?'register':q.mode==='forgot'?'forgot':'login';
  const ready=!!(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
  const errorText=q.error==='credentials'?'That mobile number/email and password combination was not recognised.':q.error==='phone'?'Enter a valid Indian mobile number.':q.error==='register'?'We could not create the account. Check your name, email and password.':q.error==='confirmation'?'Your account requires confirmation before you can sign in. Follow the configured verification process or contact EduCore support.':q.error==='captcha'?'Complete the security check and try again.':q.error==='reset'?'Unable to send the reset link. Please try again.':'';
- return <main className="pw-reference pw-login" id="main"><div className="pw-login-container">
-  <div className="please-1"><Link href="/" aria-label="EduCore homepage" className="pw-login-badge"><GraduationCap size={65} strokeWidth={1.5}/><strong>EduCore</strong></Link></div>
-  <div className="please-2">
+ return <main className="ec-desk-auth" id="main"><div className="ec-desk-auth-card">
+  <div className="ec-desk-auth-art"><Link href="/" aria-label="EduCore homepage">EduCore.</Link><img src="/brand/educore-learning-hero.webp" alt="" width={1200} height={800}/></div>
+  <div className="ec-desk-auth-copy">
    <h1 className="enter1">{mode==='register'?'Create your account':mode==='forgot'?'Reset your password':'Sign in to EduCore'}</h1>
    {errorText&&<p role="alert" className="pw-login-message">{errorText}</p>}
    {q.notice==='confirmation'&&<p role="status" className="pw-login-message">Check your email for a confirmation link, if available.</p>}

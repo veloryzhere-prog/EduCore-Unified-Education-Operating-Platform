@@ -50,7 +50,7 @@ export async function StudentPlanner({query}:{query:Query}){
   <div className="ec-planner-task-copy"><strong>{task.title}</strong><small>{task.done?'Completed':task.due_on?'Due '+day(task.due_on+'T12:00:00+05:30'):'No due date'}</small></div>
   <form action={studyAction}><input type="hidden" name="op" value="delete"/><input type="hidden" name="id" value={task.id}/><input type="hidden" name="returnTo" value={returnTo}/><button className="ec-planner-remove" aria-label={'Remove '+task.title}><Trash2 size={15}/></button></form>
  </article>;
- return <StudyFrame email={session.email||undefined} active="study"><div className="ec-campusly-page ec-study-planner ec-study-planner-reference">
+ return <StudyFrame email={session.email||undefined} active="study"><div className="ec-campusly-page ec-study-planner ec-study-planner-reference ec-desk-learn">
   <header className="ph"><div><div className="crumb">MY LEARNING <span aria-hidden="true">/</span> PLANNER</div><h1>Study Planner</h1><p>Plan your study sessions and keep track of what you have completed.</p></div>
    <div className="row">{batches.length>1&&<form action="/study" method="get" className="ec-planner-batch"><label htmlFor="planner-batch">Course</label><select name="batch" id="planner-batch" defaultValue={batch?.id||''}>{batches.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><input type="hidden" name="month" value={selectedMonth}/><input type="hidden" name="date" value={selectedDate}/><button className="btn">Show</button></form>}<Link href={batch?scopedLink("/calendar",batch.org_id,batch.id):"/calendar"} className="btn"><CalendarDays className="i"/> Full calendar</Link></div>
   </header>
