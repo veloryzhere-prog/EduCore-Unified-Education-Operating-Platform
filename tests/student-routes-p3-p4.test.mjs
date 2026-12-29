@@ -5,18 +5,18 @@ const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
 test('P3 Ask and Connect has a dedicated authenticated route and CI-only preview',()=>{
  const page=read('src/app/ask/page.tsx');
- const hub=read('src/components/study/student-ask-hub.tsx');
+ const hub=read('src/features/student/connect/view.tsx');
  const qa=read('src/app/qa/ask/page.tsx');
  assert.ok(page.includes('StudyFrame')&&page.includes('active="ask"')&&page.includes('studentHomeData()'));
  assert.ok(hub.includes('data-student-hub="ask"'));
  for(const href of ['/doubts','/community','/ai','/announcements','/notifications','/events','/mentorship','/help'])assert.ok(hub.includes(href),'missing Ask & Connect destination '+href);
  assert.ok(hub.includes('data?.announcements')&&hub.includes('announcementsUnavailable'));
- assert.ok(hub.includes('signed-in accounts without an active course see an enrolment-required state, not sample records')&&hub.includes("courseDestination&&signedIn?'Course enrolment required'"));
+ assert.ok(hub.includes('Course enrollment required')&&hub.includes('not sample records')&&hub.includes("accountSourceReady(data,'courses')"));
  const community=read('src/app/community/[[...thread]]/page.tsx');
- const communityHub=read('src/components/study/student-community-hub.tsx');
- assert.ok(community.includes('if(session.signedIn)')&&community.includes('StudentCommunityHub'));
- assert.ok(communityHub.includes('data?.unavailable')&&communityHub.includes('No active course discussion boards'));
- assert.ok(communityHub.includes("href={'/discussions?org='+encodeURIComponent(batch.org_id)+'&batch='+encodeURIComponent(batch.id)}"));
+ const communityHub=read('src/features/student/connect/view.tsx');
+ assert.ok(community.includes('await access()')&&community.includes('StudentCommunityHub'));
+ assert.ok(communityHub.includes('Course records unavailable')&&communityHub.includes('No active course boards'));
+ assert.ok(communityHub.includes('boardHref(batch,mine)')&&read('src/features/student/connect/contracts.mjs').includes('org:batch.org_id,batch:batch.id'));
  assert.ok(qa.includes("process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1'")&&qa.includes('StudyFrame preview'));
 });
 
@@ -27,7 +27,7 @@ test('P3 institution updates stay scoped to active authorized memberships',()=>{
  assert.ok(data.includes("from('ec_memberships')")&&data.includes(".eq('active',true)"));
  assert.ok(data.includes("roles.includes('student')"));
  assert.ok(data.includes('.in(\'org_id\',permittedOrgIds)')&&data.includes(".eq('published',true)"));
- assert.ok(announcements.includes('studentHomeData()')&&announcements.includes('data?.announcements'));
+ assert.ok(announcements.includes('studentOrganizations(organizations,aal)')&&announcements.includes(".in('org_id',permitted)")&&announcements.includes(".eq('published',true)"));
  assert.ok(notify.includes("from('ec_announcements')")&&notify.includes(".eq('published',true)"));
  assert.ok(notify.includes("from('ec_enrollments')")&&notify.includes(".eq('user_id',user.id)"));
 });
@@ -39,8 +39,8 @@ test('P3 labels local community and source-search tools honestly and retains sco
  const ai=read('src/app/ai/page.tsx');
  assert.ok(engagement.includes('Posts are not sent to teachers or other students'));
  assert.ok(engagement.includes('Sample discussion'));
- assert.ok(ai.includes('EduCore lesson-library search')&&ai.includes('No question is sent to an external model from this page'));
- assert.ok(ai.includes("process.env.EDUCORE_AI_ENABLED==='enabled'")&&ai.includes('StudentAiTutor'));
+ const aiView=read('src/features/student/connect/assistant.tsx');assert.ok(ai.includes('loadFreeResources')&&aiView.includes('AI tutor unavailable')&&aiView.includes('Class resource search is independent'));
+ assert.ok(ai.includes("process.env.EDUCORE_AI_ENABLED==='enabled'")&&aiView.includes('configured?<StudentAiTutor/>'));
  assert.ok(support.includes("hidden('ticket')")&&actions.includes("rpc('ec_open_ticket'"));
  assert.ok(actions.includes("rpc('ec_open_ticket'")&&actions.includes("rpc('ec_resolve_ticket'"));
  assert.ok(actions.includes("aal==='aal2'")&&actions.includes("op==='resolve'&&support"));
@@ -86,16 +86,16 @@ test('P3 and P4 route destinations are organised into the five student workspace
 
 test('P3 My Doubts uses institution-scoped discussion data for signed-in students',()=>{
  const route=read('src/app/doubts/[[...thread]]/page.tsx');
- const hub=read('src/components/study/student-doubts-hub.tsx');
+ const hub=read('src/features/student/connect/view.tsx');
  const discussions=read('src/app/discussions/page.tsx');
  const action=read('src/app/discussions/actions.ts');
- assert.ok(route.includes('if(session.signedIn)')&&route.includes('StudentDoubtsHub'));
- assert.ok(hub.includes('/discussions?org=')&&hub.includes('&mine=1'));
+ assert.ok(route.includes('await access()')&&route.includes('StudentDoubtsHub'));
+ assert.ok(hub.includes('boardHref(batch,mine)')&&read('src/features/student/connect/contracts.mjs').includes("if(mine)q.set('mine','1')"));
  assert.ok(discussions.includes("mine=q.mine==='1'")&&discussions.includes('thread.author_id===user.id'));
  assert.ok(discussions.includes('My doubts')&&discussions.includes('Questions you started in this course'));
  assert.ok(action.includes("from('ec_discussions').insert")&&action.includes("from('ec_discussion_replies').insert"));
  assert.ok(action.includes('ec_discussions')&&action.includes("op==='lock'"));
- assert.ok(hub.includes('No active course')&&hub.includes('do not post personal or sensitive details'));
+ assert.ok(hub.includes('No active course')&&hub.includes('Avoid sharing contact details'));
 });
 
 
@@ -109,7 +109,7 @@ test('P3 My Doubts actions preserve author-only filtering through create and rep
  assert.ok(actions.includes("+batch+mine+'&notice='"));
  assert.ok(page.includes('name="mine" value="1"'));
  assert.ok(page.includes('name="mine" value="1"'));
- assert.ok(hub.includes("&mine=1&compose=1#new-thread"));
+ assert.ok(hub.includes('boardHref(batch,mine,true)')&&read('src/features/student/connect/contracts.mjs').includes("if(compose)q.set('compose','1')"));
 });
 
 test('P4 personal notebook uses RLS-scoped account sync with a local fallback',()=>{
@@ -127,7 +127,7 @@ test('P3 Study Assistant remains a lesson search unless the server-only AI provi
  const page=read('src/app/ai/page.tsx');
  const tutor=read('src/components/study/student-ai-tutor.tsx');
  const action=read('src/app/ai/actions.ts');
- assert.ok(page.includes("process.env.EDUCORE_AI_ENABLED==='enabled'")&&page.includes('StudentAiTutor'));
+ assert.ok(page.includes("process.env.EDUCORE_AI_ENABLED==='enabled'")&&read('src/features/student/connect/assistant.tsx').includes('configured?<StudentAiTutor/>'));
  assert.ok(tutor.includes('data-ai-tutor="true"')&&tutor.includes('role="alert"'));
  assert.ok(action.includes('GEMINI_API_KEY')&&action.includes('ec_claim_ai_study_request'));
  assert.ok(action.includes('The Study Assistant could not reach the AI provider'));
