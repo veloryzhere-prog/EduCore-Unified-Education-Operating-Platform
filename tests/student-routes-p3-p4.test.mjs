@@ -79,8 +79,8 @@ test('P3 and P4 route destinations are organised into the five student workspace
  for(const item of ["items.ask","items.doubts","items.community","items.assistant","items.announcements","items.events","items.mentorship","items.help","items.records","items.more","items.progress","items.performance","items.achievements","items.certificates","items.profile","items.preferences","items.security"])assert.ok(nav.includes(item));
  assert.ok(nav.includes("replace(/^\\\\/+|\\\\/+$/g,'')")===false);
  assert.ok(nav.includes("replace(/^\\/+|\\/+$/g,'')"));
- assert.ok(sidebar.includes('studentNavigationGroups.map')&&sidebar.includes('aria-current={selected?\'page\':undefined}'));
- assert.ok(shell.includes("id:'ask',href:'/ask',label:'Ask'")&&shell.includes("id:'more',href:'/more',label:'More'")&&shell.includes("activeDock===item.id?'page':undefined"));
+ assert.ok(sidebar.includes('studentShellGroups.map')&&sidebar.includes("aria-current={route?.id===item.id?'page':undefined}"));
+ assert.ok(read('src/features/student/shell/route-manifest.mjs').includes("id:'ask',label:'Ask',path:'/ask'")&&read('src/features/student/shell/route-manifest.mjs').includes("id:'more',label:'More',path:'/more'")&&sidebar.includes("route?.group===item.id?'page':undefined"));
 });
 
 
