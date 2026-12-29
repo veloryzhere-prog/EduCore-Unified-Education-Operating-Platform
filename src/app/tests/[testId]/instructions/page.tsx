@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ArrowLeft,ArrowRight,CalendarDays,Clock3,ShieldCheck} from 'lucide-react';
-import {getExam} from '@/lib/academic-demo';
-import {DemoPage} from '@/components/study/demo-page';
-import {ExamDetails} from '@/components/study/exam-catalogue';
+
+
+
 import {access} from '@/lib/access';
 import {uuid} from '@/lib/academic/batch-catalog';
 import {StudyFrame} from '@/components/study/studio';
@@ -14,8 +14,7 @@ function when(value:string){if(!Number.isFinite(Date.parse(value)))return 'Timin
 export const dynamic='force-dynamic';
 export default async function TestInstructions({params}:{params:Promise<{testId:string}>}){
  const {testId}=await params;
- const demo=getExam(testId);
- if(demo)return <DemoPage active="tests"><ExamDetails exam={demo} instructions/></DemoPage>;
+ 
  if(!uuid.test(testId))notFound();
  const {supabase,user}=await access();
  const [examResult,attemptResult]=await Promise.all([
@@ -26,7 +25,7 @@ export default async function TestInstructions({params}:{params:Promise<{testId:
  const exam=examResult.data;if(!exam)notFound();
  const attempt=attemptResult.data,now=Date.now();
  const status=examStatus(exam,attempt,now),available=status==='Available now';
- return <StudyFrame email={user.email} active="tests"><div className="ec-campusly-page ec-live-test-page">
+ return <StudyFrame email={user.email} active="tests"><div className="ec5-assessment ec-campusly-page ec-live-test-page">
   <header className="ph"><div><div className="crumb">ASSESSMENTS <span aria-hidden="true">/</span> INSTRUCTIONS</div><h1>Before you begin</h1><p>{exam.title} · Examination rules and timing.</p></div><Link className="btn" href={'/tests/'+testId}><ArrowLeft className="i"/> Back to details</Link></header>
   <section className="card ec-live-test-instruction-head"><ShieldCheck className="i"/><div><span className="ec-planner-section-kicker">PLEASE READ</span><h2>Make sure you are ready.</h2><p>These instructions explain the assessment controls. The server remains authoritative for eligibility, timing and final submission.</p></div></section>
   <section className="card ec-live-test-instructions"><ol>
@@ -41,3 +40,4 @@ export default async function TestInstructions({params}:{params:Promise<{testId:
   </section>
  </div></StudyFrame>;
 }
+
