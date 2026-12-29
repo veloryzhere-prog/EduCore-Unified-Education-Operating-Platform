@@ -2,14 +2,18 @@
 import {redirect} from 'next/navigation';
 import {revalidatePath} from 'next/cache';
 import {access} from '@/lib/access';
+import {safeNextPath} from '@/lib/auth-redirect';
+import {onboardingHref} from '@/features/student/release/contracts.mjs';
 import {parseClass,parseSection,isResourceId} from '@/features/student/free-resources/contracts.mjs';
 const root='/my-batches/free-resources';
 function destination(level:number|null,section:string|null=null,notice?:string){const q=new URLSearchParams();if(level)q.set('class',String(level));if(section)q.set('section',section);if(notice)q.set('notice',notice);return root+(q.size?'?'+q:'');}
 export async function saveResourceClass(form:FormData){
- const fromProfile=form.get('returnTo')==='profile';
- const level=parseClass(form.get('class'));if(!level)redirect(fromProfile?'/profile?notice=class-failed':destination(null,null,'invalid-class'));
+ const fromProfile=form.get('returnTo')==='profile',onboarding=form.get('returnTo')==='onboarding';
+ const next=safeNextPath(String(form.get('next')||'/home'));
+ const onboardingError=onboardingHref(next)+'&error=save';
+ const level=parseClass(form.get('class'));if(!level)redirect(onboarding?onboardingError:fromProfile?'/profile?notice=class-failed':destination(null,null,'invalid-class'));
  const {supabase,user}=await access();
- const fail=()=>redirect(fromProfile?'/profile?notice=class-failed':destination(level,null,'failed'));
+ const fail=()=>redirect(onboarding?onboardingError:fromProfile?'/profile?notice=class-failed':destination(level,null,'failed'));
  // Update only class_level; never reset the user's existing learning goal.
  const changed=await supabase.from('ec_learner_preferences').update({class_level:level}).eq('user_id',user.id).select('user_id').maybeSingle();
  if(changed.error)fail();
@@ -21,7 +25,7 @@ export async function saveResourceClass(form:FormData){
    if(retry.error||!retry.data)fail();
   }
  }
- revalidatePath('/profile');revalidatePath(root);redirect(fromProfile?'/profile?notice=class-saved':destination(level,null,'class-saved'));
+ revalidatePath('/profile');revalidatePath('/home');revalidatePath(root);redirect(onboarding?'/auth/continue?next='+encodeURIComponent(next):fromProfile?'/profile?notice=class-saved':destination(level,null,'class-saved'));
 }
 export async function enrollFreeResource(form:FormData){
  const level=parseClass(form.get('class'));if(!level)redirect(destination(null,null,'invalid-class'));
@@ -48,3 +52,4 @@ export async function toggleFreeBookmark(form:FormData){
  if(result.error&&result.error.code!=='23505')redirect(destination(level,section,'failed'));
  revalidatePath(root);redirect(destination(level,section,mode==='save'?'bookmarked':'bookmark-removed'));
 }
+
