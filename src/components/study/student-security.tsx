@@ -6,7 +6,7 @@ import {Button} from '@/components/ui/button';
 
 export type SecuritySummary={email?:string;phone?:string;emailVerified:boolean;level:string|null;factorCount:number|null};
 export function StudentSecurityView({summary,failed=false,preview=false}:{summary:SecuritySummary;failed?:boolean;preview?:boolean}){
- return <div className="ec-campusly-page ec-p5-security">
+ return <div className="ec-campusly-page ec-p5-security ec7-account-existing">
   <header className="ph"><div><h1>Account security</h1><p>Review your account sign-in methods and control EduCore sessions.</p></div><Link href="/settings" className="ec-p3-text-link">Settings <ArrowRight size={16}/></Link></header>
   {failed&&<p className="ec-planner-notice" role="alert">Unable to end your session. Try again.</p>}
   <section className="ec-p5-security-grid" aria-label="Authentication status">
@@ -21,3 +21,4 @@ export function StudentSecurityView({summary,failed=false,preview=false}:{summar
   <section className="card ec-p5-security-panel"><ShieldCheck size={24}/><div><h2>Privacy on shared devices</h2><p>Practice records and some settings stay in browser storage after sign-out. Avoid entering personal information into sample tools on a public device.</p></div><Link href="/privacy" className="ec-p3-text-link">Privacy notice <ArrowRight size={15}/></Link></section>
  </div>;
 }
+
