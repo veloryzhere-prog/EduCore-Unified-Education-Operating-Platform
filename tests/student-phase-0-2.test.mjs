@@ -156,7 +156,7 @@ test('Phase 2: assessment history, badges and exam review avoid fake synced clai
  const assistant=read('src/app/ai/page.tsx');
  const badgePage=read('src/app/achievements/page.tsx');
  const tests=read('src/app/tests/page.tsx');
- assert.ok(badgePage.includes('StudentBadges'));
+ assert.ok(badgePage.includes('AccountPage')&&badgePage.includes('mode="achievements"'));
  assert.ok(badges.includes('history()'));
  assert.ok(badges.includes('practiceHistory()'));
  assert.ok(badges.includes('savedQuestions()'));
@@ -170,3 +170,4 @@ test('Phase 2: assessment history, badges and exam review avoid fake synced clai
  assert.ok(cbt.includes('submitTest'));
  assert.ok(read('src/app/campusly-student.css').includes('.ed-cbt-page .ed-cbt-nav'));
 });
+
