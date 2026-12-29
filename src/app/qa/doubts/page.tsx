@@ -1,6 +1,6 @@
 import {notFound} from 'next/navigation';
 import {StudyFrame} from '@/components/study/studio';
-import {StudentDoubtsHub} from '@/components/study/student-doubts-hub';
+import {StudentDoubtsHub} from '@/features/student/connect/view';
 import type {StudentData} from '@/lib/student-home-data';
 export const dynamic='force-dynamic';
 const preview:StudentData={
@@ -12,3 +12,4 @@ export default function DoubtsPreview(){
  if(process.env.NODE_ENV==='production'&&process.env.EDUCORE_PLAYWRIGHT_PREVIEW!=='1')notFound();
  return <StudyFrame preview active="doubts"><StudentDoubtsHub data={preview}/></StudyFrame>;
 }
+
