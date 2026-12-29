@@ -7,7 +7,7 @@ export const protectedRoots=Object.freeze([
  '/ncert','/revision','/saved-questions','/mistakes','/practice','/doubts','/community','/ai','/ask','/more','/progress',
  '/library','/my-batches','/live','/bookmarks','/downloads','/profile','/events','/admissions',
  '/mentorship','/announcements','/notifications','/achievements','/settings','/store','/cart',
- '/wishlist','/orders','/subscriptions','/test-pass','/performance','/dpp','/resources',
+ '/wishlist','/orders','/subscriptions','/test-pass','/performance','/analysis','/reports','/dpp','/resources',
  '/certificates','/account','/teacher','/parent','/admin','/finance','/institution-workspaces','/workspaces',
  '/learn','/learning','/classes','/assessments','/discussions','/whiteboard','/calendar','/commerce','/security','/checkout','/search'
 ]);

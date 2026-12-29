@@ -64,7 +64,7 @@ test('P4 distinguishes account records from browser-local progress, notes and pr
  const notebook=read('src/components/study/student-notebook.tsx');
  const certificates=read('src/components/study/student-support-ui.tsx');
  const profile=read('src/app/profile/page.tsx');
- assert.ok(performance.includes('Your actual demo learning activity on this device'));
+ assert.ok(performance.includes('Your original sample assessment and practice activity on this device')&&performance.includes('account test history'));
  assert.ok(badges.includes('stored locally on this device')&&badges.includes('not official certificates'));
  assert.ok(notebook.includes('saved in this browser on this device'));
  assert.ok(certificates.includes('not official qualifications'));

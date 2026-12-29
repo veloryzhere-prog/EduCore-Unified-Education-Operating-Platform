@@ -5,10 +5,10 @@ export type PracticeRecord={id:string;answer:string;correct:boolean;at:number};
 export type Attempt={id:string;examId:string;answers:Record<string,string>;marked:string[];started:number;deadline:number;submitted:number;seconds:Record<string,number>};
 export type Draft=Omit<Attempt,'submitted'>&{index:number;visited:string[]};
 function array<T>(key:string){const v=readLocal<unknown>(key,[]);return Array.isArray(v)?v as T[]:[]}
-export function savedQuestions(){return array<string>(keys.saved).filter(id=>!!getQuestion(id))}
-export function toggleSaved(id:string){const old=savedQuestions();const next=old.includes(id)?old.filter(x=>x!==id):[...old,id];writeLocal(keys.saved,next);return next}
-export function practiceHistory(){return array<PracticeRecord>(keys.practice).filter(r=>r&&typeof r.answer==='string'&&!!getQuestion(r.id)&&Number.isFinite(r.at))}
-export function recordPractice(q:Question,answer:string){const next=[...practiceHistory(),{id:q.id,answer,correct:isCorrect(q,answer),at:Date.now()}].slice(-2000);return writeLocal(keys.practice,next)}
+export function savedQuestions(){return [...new Set(array<string>(keys.saved).filter(id=>typeof id==='string'&&!!getQuestion(id)))]}
+export function toggleSaved(id:string){const old=savedQuestions();if(!getQuestion(id))return old;const next=old.includes(id)?old.filter(x=>x!==id):[...old,id];return writeLocal(keys.saved,next)?next:old}
+export function practiceHistory(){return array<PracticeRecord>(keys.practice).flatMap(r=>{const q=r&&typeof r.id==='string'?getQuestion(r.id):undefined;if(!q||!hasAnswer(r.answer)||!Number.isFinite(r.at)||r.at<0||r.at>Date.now())return [];return [{...r,correct:isCorrect(q,r.answer)}]})}
+export function recordPractice(q:Question,answer:string){if(!getQuestion(q.id)||!hasAnswer(answer))return false;const next=[...practiceHistory(),{id:q.id,answer,correct:isCorrect(q,answer),at:Date.now()}].slice(-2000);return writeLocal(keys.practice,next)}
 function record(value:unknown):value is Record<string,unknown>{return !!value&&typeof value==='object'&&!Array.isArray(value)}
 function validBase(r:unknown):r is Omit<Attempt,'submitted'>{
  if(!record(r)||typeof r.id!=='string'||typeof r.examId!=='string'||!getExam(r.examId)||typeof r.started!=='number'||typeof r.deadline!=='number'||!Number.isFinite(r.started)||!Number.isFinite(r.deadline)||r.deadline<r.started||!record(r.answers)||!record(r.seconds)||!Array.isArray(r.marked))return false;

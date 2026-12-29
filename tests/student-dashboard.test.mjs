@@ -54,9 +54,10 @@ test('Overview progress and scheduled sessions use authenticated EduCore records
 test('Other student surfaces keep their dedicated routes and existing server operations',()=>{
  const classes=read('src/app/classes/page.tsx');
  const progress=read('src/app/progress/page.tsx');
+ const progressView=read('src/components/study/student-progress.tsx');
  const announcements=read('src/app/announcements/page.tsx');
  const calendar=read('src/app/calendar/page.tsx');
- for(const page of [classes,progress,announcements,calendar]){
+ for(const page of [classes,progress+progressView,announcements,calendar]){
   assert.ok(page.includes('<StudyFrame')||page.includes('<WorkspaceFrame'));
   assert.ok(page.includes('ec-campusly-page'));
  }
@@ -66,7 +67,7 @@ test('Other student surfaces keep their dedicated routes and existing server ope
  assert.ok(classes.includes('op" value="publish"'));
  assert.ok(calendar.includes("eq('published',true)"));
  assert.ok(progress.includes('studentHomeData()'));
- assert.ok(progress.includes('completedActivity'));
+ assert.ok(progressView.includes('completedActivity'));
  assert.ok(announcements.includes('studentHomeData()'));
  assert.ok(announcements.includes('data?.announcementsUnavailable'));
 });

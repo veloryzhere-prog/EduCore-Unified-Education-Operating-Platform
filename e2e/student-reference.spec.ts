@@ -513,3 +513,39 @@ test('independent study lessons and institution course are distinct dashboard re
  await expect(focus.getByRole('heading',{name:'Priority tasks'})).toBeVisible();
  await expect(page.getByRole('main')).toHaveCount(1);
 });
+
+test('Part 04 assessment history retains query and separates elapsed attempts from active',async({page})=>{
+ await page.goto('/qa/test-history?state=filled');
+ await expect(page.getByRole('heading',{name:'Test history'})).toBeVisible();
+ await expect(page.locator('.ec-p2-history-stats article').nth(2)).toContainText('1');
+ await expect(page.locator('.ec-p2-history-stats article').nth(3)).toContainText('-10%');
+ await page.getByRole('searchbox',{name:'Search test history'}).fill('Physics');
+ await page.getByRole('button',{name:'Search',exact:true}).click();
+ await expect(page.locator('.ec-p2-history-row')).toHaveCount(2);
+ await page.getByRole('link',{name:/Time elapsed/}).click();
+ await expect(page.locator('.ec-p2-history-row')).toHaveCount(1);
+ await expect(page.getByRole('searchbox',{name:'Search test history'})).toHaveValue('physics');
+ await expect(page.locator('.ec-p2-history-row')).toContainText('Time elapsed');
+});
+test('Part 04 progress shows empty and unavailable data independently',async({page},testInfo)=>{
+ await page.goto('/qa/student-progress');
+ await expect(page.getByRole('heading',{name:'My Progress'})).toBeVisible();
+ await expect(page.locator('.ec-progress-total')).toContainText('3');
+ await expect(page.getByRole('main')).toHaveCount(1);
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+ await page.screenshot({path:testInfo.outputPath('part04-progress-mobile.png'),fullPage:true});
+ await page.goto('/qa/student-progress?state=unavailable');
+ await expect(page.getByText('Self-study progress unavailable.',{exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Planner records unavailable'})).toBeVisible();
+ await expect(page.getByText('Course records unavailable.',{exact:true})).toBeVisible();
+ await page.goto('/qa/student-progress?state=empty');
+ await expect(page.getByText('No active course spaces.',{exact:true})).toBeVisible();
+ await expect(page.locator('.ec-progress-total')).toContainText('0');
+});
+test('Part 04 practice exposes genuine sample assessments and custom sets',async({page})=>{
+ await page.goto('/qa/practice');
+ await expect(page.getByRole('heading',{name:'Timed sample assessments'})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Open Custom practice'})).toHaveAttribute('href','/question-bank?mode=custom');
+ expect(await page.getByRole('link',{name:'View sample test'}).count()).toBeGreaterThan(0);
+});

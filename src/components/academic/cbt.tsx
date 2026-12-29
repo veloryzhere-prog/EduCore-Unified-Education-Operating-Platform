@@ -35,18 +35,20 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
   if(reviewLoadedKey===reviewStateKey)writeLocal(reviewStateKey,{review,visited});
  },[reviewStateKey,review,visited,reviewLoadedKey]);
  useEffect(()=>{
-  const tick=()=>setSeconds(Math.max(0,Math.ceil((Date.parse(deadline)-Date.now())/1000)));
+  const stamp=Date.parse(deadline);if(!Number.isFinite(stamp)){setSeconds(null);return;}
+  const tick=()=>setSeconds(Math.max(0,Math.ceil((stamp-Date.now())/1000)));
   tick();const timer=window.setInterval(tick,1000);return()=>window.clearInterval(timer);
  },[deadline]);
- const expired=seconds===0;
+ const timingUnavailable=!Number.isFinite(Date.parse(deadline));
+ const expired=seconds===0||timingUnavailable;
  const urgent=seconds!==null&&seconds>0&&seconds<=300;
  const unsaved=!!q&&choice!==(answers[q.id]??null);
  function go(i:number,current=answers){
   const next=questions[i];if(!next)return;
-  setIndex(i);setChoice(current[next.id]??draftChoices[next.id]??null);setVisited(v=>v.includes(next.id)?v:[...v,next.id]);setError('');
+  setIndex(i);setChoice(draftChoices[next.id]??current[next.id]??null);setVisited(v=>v.includes(next.id)?v:[...v,next.id]);setError('');
  }
  async function save(mark=false,clear=false){
-  if(!q||locked.current||expired)return;
+  if(!q||locked.current||expired||Date.parse(deadline)<=Date.now())return;
   if(choice===null&&!clear){setError('Select an answer or use Clear response.');return}
   locked.current=true;setBusy(true);setError('');
   try{
@@ -90,11 +92,11 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
   </section>
   <main id="main" className="ed-cbt-grid">
    <section className="ed-cbt-paper">
-    <div className="ed-cbt-question-top"><span className="ed-cbt-q-pill">Question: {index+1}</span><button type="button" className="ed-cbt-bookmark" aria-pressed={review.includes(q.id)} aria-label={review.includes(q.id)?'Remove bookmark':'Bookmark question'} onClick={toggleReview}><Bookmark size={19} fill={review.includes(q.id)?'currentColor':'none'}/></button></div>
+    <div className="ed-cbt-question-top"><span className="ed-cbt-q-pill">Question: {index+1}</span><button type="button" className="ed-cbt-bookmark" disabled={busy} aria-pressed={review.includes(q.id)} aria-label={review.includes(q.id)?'Remove bookmark':'Bookmark question'} onClick={toggleReview}><Bookmark size={19} fill={review.includes(q.id)?'currentColor':'none'}/></button></div>
     <h2><MathText text={q.prompt}/></h2>
     <div className="ed-cbt-options">{q.options.map((option,i)=><label key={i} className={choice===i?'chosen':''}><span>{String.fromCharCode(65+i)}</span><span><MathText text={option}/></span><input type="radio" name="response" checked={choice===i} disabled={busy||expired} onChange={()=>{setChoice(i);setDraftChoices(current=>({...current,[q.id]:i}))}}/></label>)}</div>
     {error&&<p role="alert" className="ed-cbt-error">{error}</p>}
-    {expired&&<p role="status" className="ed-cbt-error">Time is up. Saved answers will be graded. Submit to finish your attempt.</p>}
+    {expired&&<p role="status" className="ed-cbt-error">{timingUnavailable?'Exam timing is unavailable. Answer changes are disabled. Refresh or contact support.':'Time is up. Saved answers will be graded. Submit to finish your attempt.'}</p>}
     {unsaved&&!expired&&<p role="status" className="ed-cbt-unsaved">This choice is not saved yet. Save answer before leaving this question.</p>}
     <div className="ed-cbt-bottom-nav">
      <button type="button" disabled={busy||index===0} onClick={()=>go(0)}>First</button>
@@ -106,17 +108,17 @@ export function Cbt({exam,attempt,title,questions,initialAnswers,deadline,negati
     <div className="ed-cbt-bottom-nav">
      <button type="button" disabled={busy||expired||choice===null} onClick={()=>void save()}>{busy?'Saving…':'Save answer'}</button>
      <button type="button" disabled={busy||expired} onClick={()=>void save(false,true)}>Clear response</button>
-     <button type="button" disabled={busy||expired} onClick={()=>{setReview(old=>old.includes(q.id)?old:[...old,q.id]);if(index<questions.length-1)go(index+1)}}>Save for revision</button>
+     <button type="button" disabled={busy||expired} onClick={()=>{setReview(old=>old.includes(q.id)?old:[...old,q.id]);if(index<questions.length-1)go(index+1)}}>Mark for revision</button>
     </div>
     <small className="ed-cbt-small-note">Only saved responses count towards your result. Unsaved choices are not submitted. Marks for review and visited states are saved in this browser on this device.</small>
    </section>
    <aside className="ed-cbt-side">
-    <section className={'ed-cbt-timer-card'+(urgent?' urgent':'')+(expired?' expired':'')}><div className="ed-cbt-clock" role="timer" aria-label={'Time remaining '+timerText}><strong>{timerText}</strong></div><p>{expired?'Time expired':urgent?'Less than five minutes':'Time remaining'}</p></section>
+    <section className={'ed-cbt-timer-card'+(urgent?' urgent':'')+(expired?' expired':'')}><div className="ed-cbt-clock" role="timer" aria-label={'Time remaining '+timerText}><strong>{timerText}</strong></div><p>{timingUnavailable?'Timing unavailable':expired?'Time expired':urgent?'Less than five minutes':'Time remaining'}</p></section>
     <section className="ed-cbt-tools-card">
-     <button type="button" className={paletteFilter==='review'?'active':''} onClick={()=>firstMatching('review')}>View Bookmarked ({review.length})</button>
-     <button type="button" className={paletteFilter==='unanswered'?'active':''} onClick={()=>firstMatching('unanswered')}>View Unanswered ({questions.length-answered})</button>
-     <button type="button" className={paletteFilter==='all'?'active':''} onClick={()=>firstMatching('all')}>All Questions</button>
-     <div className="ed-cbt-palette">{visible.map(({item,i})=><button type="button" key={item.id} aria-current={index===i?'step':undefined} aria-label={'Question '+(i+1)} className={review.includes(item.id)?'review':item.id===q.id&&unsaved?'unsaved':Object.hasOwn(answers,item.id)?'answered':visited.includes(item.id)?'visited':''} onClick={()=>go(i)}>{i+1}</button>)}</div>
+     <button type="button" disabled={busy} className={paletteFilter==='review'?'active':''} onClick={()=>firstMatching('review')}>View Bookmarked ({review.length})</button>
+     <button type="button" disabled={busy} className={paletteFilter==='unanswered'?'active':''} onClick={()=>firstMatching('unanswered')}>View Unanswered ({questions.length-answered})</button>
+     <button type="button" disabled={busy} className={paletteFilter==='all'?'active':''} onClick={()=>firstMatching('all')}>All Questions</button>
+     <div className="ed-cbt-palette">{visible.map(({item,i})=><button type="button" key={item.id} disabled={busy} aria-current={index===i?'step':undefined} aria-label={'Question '+(i+1)} className={review.includes(item.id)?'review':item.id===q.id&&unsaved?'unsaved':Object.hasOwn(answers,item.id)?'answered':visited.includes(item.id)?'visited':''} onClick={()=>go(i)}>{i+1}</button>)}</div>
      <div className="ed-cbt-legend"><span>Green · Answered</span><span>Purple · Bookmarked</span><span>Amber · Visited</span><span>White · Not visited</span></div>
      {confirm?<form action={submitTest} className="ed-cbt-confirm"><p>Submit {answered} saved responses? Any unsaved choices will not be counted.</p><input type="hidden" name="exam" value={exam}/><input type="hidden" name="attempt" value={attempt}/><ActionButton className="ed-cbt-submit" pending="Submitting…">Confirm submission</ActionButton><button type="button" onClick={()=>setConfirm(false)}>Continue test</button></form>:<button type="button" onClick={()=>setConfirm(true)}>Submit test</button>}
     </section>

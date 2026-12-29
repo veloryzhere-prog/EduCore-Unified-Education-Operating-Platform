@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {examStatus} from '../src/lib/study/assessment-state.mjs';
 import {requiresAuthentication,legacyDestination} from '../src/lib/route-policy.mjs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
@@ -216,8 +217,8 @@ test('landing popup protects workspace and institutional URLs',()=>{
 
 test('published practice tests cannot be started before their scheduled opening time',()=>{
   const mock=read('src/app/mock-tests/page.tsx');
-  assert.ok(mock.includes("Date.parse(exam.opens_at)>now"));
-  assert.ok(mock.includes("upcoming?'Upcoming':'Available'"));
+  assert.equal(examStatus({opens_at:'2027-01-01T09:00:00Z',closes_at:'2027-01-01T10:00:00Z'},null,Date.parse('2027-01-01T08:59:59Z')),'Upcoming');
+  assert.ok(mock.includes('examStatus(exam,attempt,now)')&&mock.includes("upcoming=status==='Upcoming'"));
   assert.ok(mock.includes('upcoming?<p>'));
   assert.ok(mock.includes('Opens {when(exam.opens_at)}'));
 });

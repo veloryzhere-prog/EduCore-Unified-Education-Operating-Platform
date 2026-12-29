@@ -7,7 +7,7 @@ import {
  ClipboardList,FileText,Layers,Lightbulb,RotateCcw,Search,Target,TrendingUp
 } from 'lucide-react';
 import {lessons} from '@/lib/study/lessons.mjs';
-import {questions,subjects} from '@/lib/academic-demo';
+import {questions,subjects,exams} from '@/lib/academic-demo';
 import {mistakes,practiceHistory,savedQuestions} from '@/lib/academic-local';
 
 type Module={
@@ -24,7 +24,7 @@ const modules:Module[]=[
  {title:'Question bank',description:'Build a focused set by subject, chapter and difficulty.',href:'/question-bank',group:'Practice',tag:'BUILD A SET',icon:Search,count:'FILTERABLE QUESTIONS'},
  {title:'Daily practice',description:'Work through chapter-sized practice sets at your own pace.',href:'/dpp',group:'Practice',tag:'CHAPTER BASED',icon:ClipboardList,count:'CHAPTER PRACTICE'},
  {title:'Previous-year papers',description:'Find institution-published papers and exam resources when your batch has access to them.',href:'/pyqs',group:'Practice',tag:'PUBLISHED RESOURCES',icon:FileText,count:'INSTITUTION UPLOADS'},
- {title:'Custom practice',description:'Choose how many questions to attempt and start a focused session.',href:'/question-bank',group:'Practice',tag:'YOUR SESSION',icon:Target,count:'5 · 10 · 20 · 30 QUESTIONS'},
+ {title:'Custom practice',description:'Choose how many questions to attempt and start a focused session.',href:'/question-bank?mode=custom',group:'Practice',tag:'YOUR SESSION',icon:Target,count:'5 · 10 · 20 · 30 QUESTIONS'},
  {title:'Flashcards',description:'Recall a concept, reveal the answer and mark what you know.',href:'/flashcards',group:'Revision',tag:'ACTIVE RECALL',icon:BrainCircuit,count:'SAMPLE DECKS'},
  {title:'Mistake notebook',description:'Revisit questions you most recently answered incorrectly.',href:'/mistakes',group:'Revision',tag:'REVIEW QUEUE',icon:RotateCcw,count:'YOUR RECENT MISTAKES'},
  {title:'Saved questions',description:'Keep useful questions together for a later review session.',href:'/saved-questions',group:'Revision',tag:'BOOKMARKS',icon:Bookmark,count:'SAVED ON THIS DEVICE'},
@@ -87,7 +87,7 @@ export function StudentPracticeHub(){
     <span className="ec-p2-float-card ec-p2-float-one"><CheckCircle2 size={15}/> Check understanding</span>
     <span className="ec-p2-float-card ec-p2-float-two"><RotateCcw size={15}/> Review & repeat</span>
    </div>
-   <span className="ec-p2-hero-number">01 / PRACTICE</span>
+   
   </section>
 
   <section className="ec-p2-practice-stats" aria-label="Your practice activity">
@@ -105,8 +105,8 @@ export function StudentPracticeHub(){
     <div className="ec-p2-practice-filters" role="group" aria-label="Filter practice tools">{(['All','Practice','Revision','Reference'] as const).map(item=><button type="button" key={item} aria-pressed={group===item} className={group===item?'active':''} onClick={()=>setGroup(item)}>{item}</button>)}</div>
    </div>
    <div className="ec-p2-practice-grid">
-    {filtered.map((item,index)=>{const Icon=item.icon;return <article className={'ec-p2-practice-card group-'+item.group.toLowerCase()} key={item.title}>
-     <div className="ec-p2-practice-card-top"><span className="ec-p2-practice-card-icon"><Icon size={19}/></span><span className="ec-p2-practice-card-index">{String(index+1).padStart(2,'0')}</span></div>
+    {filtered.map(item=>{const Icon=item.icon;return <article className={'ec-p2-practice-card group-'+item.group.toLowerCase()} key={item.title}>
+     <div className="ec-p2-practice-card-top"><span className="ec-p2-practice-card-icon"><Icon size={19}/></span></div>
      <span className="ec-p2-practice-tag">{item.tag}</span>
      <h3>{item.title}</h3><p>{item.description}</p>
      <div className="ec-p2-practice-card-foot"><small>{item.count}</small><Link href={item.href} aria-label={'Open '+item.title}><ArrowRight size={17}/></Link></div>
@@ -115,6 +115,7 @@ export function StudentPracticeHub(){
    {filtered.length===0&&<div className="ec-p2-practice-empty" role="status"><Search size={23}/><strong>No tools match this search.</strong><p>Try a different term or clear your filters.</p><button type="button" onClick={()=>{setQuery('');setGroup('All')}}>Clear filters</button></div>}
   </section>
 
+  <section className="ec-p4-sample-tests" aria-labelledby="sample-tests-title"><div className="ec-p2-practice-section-head"><div><h2 id="sample-tests-title">Timed sample assessments</h2><p>Original self-study tests. Results and unfinished attempts are saved on this device, not in your institution record.</p></div><Link href="/performance" className="ec-p2-head-link">Device performance <ArrowRight size={15}/></Link></div><div className="ec-p4-sample-grid">{exams.map(exam=><article key={exam.id}><ClipboardList size={24}/><h3>{exam.title}</h3><p>{exam.minutes} min · {exam.questionIds.length} questions</p><Link href={'/tests/'+exam.id} className="ec-p3-action">View sample test <ArrowRight size={15}/></Link></article>)}</div></section>
   <section className="ec-p2-practice-bottom">
    <div><span className="ec-p2-kicker">SAMPLE CONTENT NOTE</span><h2>Practice honestly. Improve steadily.</h2><p>The current question sets are original EduCore samples. They are not official previous-year papers or publisher-synced institutional question banks. Your saved questions, flashcard progress and practice history are stored in this browser on this device.</p></div>
    <div className="ec-p2-subject-summary"><span>QUESTION DISTRIBUTION</span>{subjectCounts.map(item=><div key={item.name}><span>{item.name}</span><strong>{item.count}</strong></div>)}</div>

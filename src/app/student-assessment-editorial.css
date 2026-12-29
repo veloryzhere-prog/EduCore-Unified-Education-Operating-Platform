@@ -1,0 +1,10 @@
+/* Part 04: original EduCore assessment and practice components. */
+.ec-campusly .ec-p4-record-links{display:flex;align-items:center;gap:16px;padding:19px 22px;margin:18px 0;border:1px solid #d7cfc2;border-radius:16px;background:#fbf9f2;flex-wrap:wrap}
+.ec-campusly .ec-p4-record-links>div{flex:1 1 250px}.ec-campusly .ec-p4-record-links h2{font-size:19px;margin:0 0 5px}.ec-campusly .ec-p4-record-links p{font-size:13px;line-height:1.5;margin:0;color:#4c4b45}
+.ec-campusly .ec-p4-sample-tests{margin:22px 0}.ec-campusly .ec-p4-sample-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ec-campusly .ec-p4-sample-grid article{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border:1px solid #d7cfc2;background:#f9f7f0;border-radius:15px;padding:18px;min-width:0}
+.ec-campusly .ec-p4-sample-grid article:nth-child(3n+2){background:#ecdaf7}.ec-campusly .ec-p4-sample-grid article:nth-child(3n+3){background:#fbe4a3}
+.ec-campusly .ec-p4-sample-grid h3{font-size:18px;line-height:1.25;margin:0;color:#252821}.ec-campusly .ec-p4-sample-grid p{font-size:13px;color:#45443f;margin:0 0 4px}.ec-campusly .ec-p4-sample-grid a{margin-top:auto}
+.ec-campusly .ec-progress-bars small{font-size:10px;white-space:nowrap}.ec-campusly .ec-edubridge-status.time-elapsed{background:#ffecbb;color:#69420b}
+@media(max-width:900px){.ec-campusly .ec-p4-sample-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.ec-campusly .ec-p4-sample-grid{grid-template-columns:1fr}.ec-campusly .ec-p4-record-links{padding:15px}.ec-campusly .ec-progress-bars small{font-size:9px;writing-mode:vertical-rl;transform:rotate(180deg)}.ec-campusly .ec-progress-bars{padding-bottom:38px}}
