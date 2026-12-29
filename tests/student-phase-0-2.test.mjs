@@ -162,8 +162,8 @@ test('Phase 2: assessment history, badges and exam review avoid fake synced clai
  assert.ok(badges.includes('savedQuestions()'));
  assert.ok(badges.includes('do not yet sync across devices'));
  assert.ok(tests.includes("eq('user_id',user.id)"));
- assert.ok(assistant.includes('Search the verified EduCore study library'));
- assert.ok(assistant.includes("process.env.EDUCORE_AI_ENABLED==='enabled'")&&assistant.includes('The optional Gemini tutor remains off'));
+ const assistantView=read('src/features/student/connect/assistant.tsx');assert.ok(assistant.includes('loadFreeResources')&&assistantView.includes('Search published resources'));
+ assert.ok(assistant.includes("process.env.EDUCORE_AI_ENABLED==='enabled'")&&assistantView.includes('AI tutor unavailable'));
  assert.ok(assistant.includes('StudyFrame'));
  const cbt=read('src/components/academic/cbt.tsx');
  assert.ok(cbt.includes('saveResponse'));
