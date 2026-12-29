@@ -5,18 +5,18 @@ const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
 test('student routes use one shared Dashboard sidebar component',()=>{
  const shell=read('src/components/study/studio.tsx');
- const sidebar=read('src/components/study/student-sidebar.tsx');
- const nav=read('src/components/study/student-sidebar-nav.tsx');
- assert.ok(shell.includes('ec-campusly')&&shell.includes('className="app"'));
- assert.ok(shell.includes('<StudentSidebar active={active}/>'));
- assert.ok(shell.includes('className="tb"')&&shell.includes('className="ct"'));
- assert.ok(sidebar.includes('className="sb"'));
- assert.ok(sidebar.includes('<StudentSidebarNav active={active}/>'));
+ const sidebar=read('src/features/student/shell/student-shell.tsx');
+ const nav=read('src/features/student/shell/student-shell.tsx');
+ assert.ok(shell.includes('ec-campusly')&&sidebar.includes('data-ec-student'));
+ assert.ok(shell.includes('<StudentShell active={active}'));
+ assert.ok(sidebar.includes('className="ec2-header"')&&shell.includes('className="ct"'));
+ assert.ok(sidebar.includes('className="ec2-sidebar"'));
+ assert.ok(sidebar.includes('studentShellGroups.map')&&sidebar.includes('studentShellRoutes.filter'));
  assert.ok(sidebar.includes('action={signOut}'));
  assert.ok(!shell.includes('YOUR WORKSPACES'));
- assert.ok(nav.includes('aria-current={selected?\'page\':undefined}'));
- assert.ok(nav.includes('ec-student-nav-link-content')&&!nav.includes('initial=')&&!nav.includes('animate='));
- assert.ok(shell.includes('ec-cp-nav-toggle')&&shell.includes('ec-cp-mobile-links'));
+ assert.ok(nav.includes("aria-current={route?.id===item.id?'page':undefined}"));
+ assert.ok(nav.includes('ec2-nav-children')&&!nav.includes('initial=')&&!nav.includes('animate='));
+ assert.ok(read('src/features/student/shell/student-shell.tsx').includes('ec2-menu-button')&&read('src/features/student/shell/student-shell.tsx').includes('ec2-mobile-dock'));
 });
 
 test('Campusly portal styling is scoped, branded and accessible',()=>{
