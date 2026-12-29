@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-test('P2 Practice Center is a dedicated route with explicit sample/local data boundaries',()=>{
+test('D005 Practice Center uses authenticated data while retaining isolated legacy QA',()=>{
  const route=read('src/app/practice/page.tsx');
  const hub=read('src/components/study/student-practice-hub.tsx');
  const local=read('src/lib/academic-local.ts');
  const shell=read('src/components/study/studio.tsx');
  assert.ok(shell.includes("process.env.EDUCORE_PLAYWRIGHT_PREVIEW==='1'")&&shell.includes('const workspace=allowPreview?'));
  const qa=read('src/app/qa/practice/page.tsx');
- assert.ok(route.includes('StudentPracticeHub')&&route.includes('active="practice"'));
+ assert.ok(route.includes('PracticePage')&&route.includes('mode="hub"'));assert.ok(read('src/features/student/practice/page.tsx').includes('await Promise.all([access(),searchParams])'));assert.ok(read('src/features/student/practice/data.ts').includes("from('ec_practice_items')"));
  for(const href of ['/question-bank','/dpp','/pyqs','/flashcards','/mistakes','/saved-questions','/formula-sheets','/revision','/ncert','/tests'])assert.ok(hub.includes(href),'missing P2 destination '+href);
  assert.ok(hub.includes('practiceHistory()')&&hub.includes('savedQuestions()')&&hub.includes('mistakes()'));
  assert.ok(local.includes('writeLocal(keys.practice')&&local.includes('writeLocal(keys.saved'));
@@ -85,7 +85,8 @@ test('P2 practice and revision destinations select their exact item inside the P
  const expected=[['question-bank','question-bank'],['flashcards','flashcards'],['mistakes','mistakes'],['saved-questions','saved-questions'],['formula-sheets','formula-sheets'],['revision','revision'],['dpp','dpp']];
  for(const [route,active] of expected){
   const page=read('src/app/'+route+'/page.tsx');
-  assert.ok(page.includes('active="'+active+'"'),'wrong selected sidebar item for '+route);
+  const modes={'question-bank':'bank',flashcards:'flashcards',mistakes:'mistakes','saved-questions':'saved',dpp:'dpp'};
+  if(modes[route]){assert.ok(page.includes('mode="'+modes[route]+'"'));const contracts=read('src/features/student/practice/contracts.mjs');assert.ok(contracts.includes(modes[route]+":'/"+active+"'"));assert.ok(read('src/features/student/practice/page.tsx').includes('practicePaths[mode'));}else assert.ok(page.includes('active="'+active+'"'));
  }
  assert.ok(navigation.includes("flashcards:'flashcards'"));
  assert.ok(navigation.includes("'formula-sheets':'formulas'"));
