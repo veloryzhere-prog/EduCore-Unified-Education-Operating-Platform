@@ -14,9 +14,9 @@ test('student page transitions use a non-blocking progress line and dashboard-ma
 
   assert.ok(layout.includes("import './loading.css';"));
   assert.ok(loading.includes('StudentRouteLoading'));
-  assert.ok(fallback.includes('studentRoutePrefixes'));
-  assert.ok(fallback.includes('ec-student-route-skeleton'));
-  assert.ok(fallback.includes('data-student-shell="filko"'));
+  assert.ok(fallback.includes('studentLoadingRoute'));
+  assert.ok(fallback.includes('StudentContentSkeleton'));
+  assert.ok(!fallback.includes('data-student-shell="filko"')&&read('src/features/student/shell/student-skeleton.tsx').includes('data-skeleton-template={template}'));
   assert.ok(layout.includes('<RouteFeedback/>'));
   assert.ok(loader.includes('LoadingPill'));
   assert.ok(loader.includes("label = 'Loading your workspace'"));
