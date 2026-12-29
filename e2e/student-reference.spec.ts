@@ -320,7 +320,7 @@ test('P3 Ask & Connect hub covers support, discussion and institution update des
  for(const href of ['/doubts','/community','/ai','/announcements','/notifications','/events','/mentorship','/help']){
   await expect(hub.locator('.ec-student-hub-card[href="'+href+'"]')).toBeVisible();
  }
- await expect(hub.locator('.ec-student-hub-card[href="/doubts"]')).toContainText('Preview only');
+ await expect(hub.locator('.ec-student-hub-card[href="/doubts"]')).toContainText('Course enrollment required');
  await expect(hub.locator('.ec-student-hub-card[href="/ai"]')).toContainText('EduCore lesson library');
  await expect(hub.locator('.ec-student-hub-updates')).toContainText('No published institution announcements');
  await expect(hub.locator('.ec-student-hub-boundary')).toContainText('not sample records');
@@ -635,5 +635,25 @@ test('D005 practice hub and flashcards fit mobile',async({page})=>{
  await page.getByText('Reveal answer',{exact:true}).click();
  await expect(page.locator('.ec5-reveal p')).toBeVisible();
  await expect(page.getByRole('button',{name:'Mark as learned'})).toBeDisabled();
+});
+
+
+test('D006 upcoming sessions are real-record only with explicit expired and empty states',async({page})=>{
+ await page.goto('/qa/connect-d006?view=events');
+ await expect(page.getByRole('heading',{name:'No upcoming sessions'})).toBeVisible();
+ await page.goto('/qa/connect-d006?view=events&state=filled');
+ await expect(page.getByRole('heading',{name:'QA revision session'})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Class schedule'}).last()).toHaveAttribute('href',/\/classes\?org=.*&batch=/);
+ await page.goto('/qa/connect-d006?view=events&state=expired');
+ await expect(page.getByRole('heading',{name:'No upcoming sessions'})).toBeVisible();
+});
+test('D006 mentorship does not present fake bookings and available support is scoped',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/qa/connect-d006?view=mentorship&state=filled');
+ await expect(page.getByRole('heading',{name:'Mentorship',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Open institution support'})).toHaveAttribute('href',/\/account\/records\?org=.*#support/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+ await page.goto('/qa/connect-d006?view=announcements&state=error');
+ await expect(page.getByRole('heading',{name:'Announcements temporarily unavailable'})).toBeVisible();
 });
 
