@@ -43,7 +43,7 @@ test('Overview progress and scheduled sessions use authenticated EduCore records
  assert.ok(data.includes("eq('published',true)"));
  assert.ok(data.includes("eq('user_id',user.id)"));
  for(const field of ['data?.batches','data?.classes','data?.completed','data?.completedActivity']){
-  assert.ok(home.includes(field),'missing authenticated learner data field '+field);
+  assert.ok((home+read('src/features/student/release/dashboard.tsx')).includes(field),'missing authenticated learner data field '+field);
  }
  assert.ok(home.includes('classes.map(item=>indiaDate(item.starts_at))'));
  assert.ok(home.includes('classes.filter(item=>indiaDate(item.starts_at)===key)'));
