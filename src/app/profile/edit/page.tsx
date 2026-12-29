@@ -14,7 +14,7 @@ export default async function EditProfile({searchParams}:{searchParams:Promise<{
  const pref=await s.from('ec_learner_preferences').select('goal').eq('user_id',user.id).maybeSingle(),goal=pref.data?.goal||'other';
  const notice=q.notice==='invalid'?'Enter a valid display name and learning goal.':q.notice==='partial'?'Your name was saved, but the learning preference could not be updated.':q.notice==='photo-invalid'?'Choose a JPG, PNG or WebP image smaller than 3 MB.':q.notice==='photo-failed'?'The profile picture could not be uploaded. Check storage setup.':q.notice==='failed'?'We could not save your profile.':'';
  const avatar=typeof metadata.avatar_url==='string'?metadata.avatar_url:'';
- return <StudyFrame email={user.email||user.phone} active="profile"><div className="ec-campusly-page ec-student-profile-edit">
+ return <StudyFrame email={user.email||user.phone} active="profile"><div className="ec-campusly-page ec-student-profile-edit ec7-account-existing">
   <header className="ph"><div><div className="crumb">ACCOUNT / EDIT PROFILE</div><h1>Edit profile</h1><p>Update your picture, display name and academic focus.</p></div><Link className="btn" href="/profile"><ArrowLeft className="i"/> Back to profile</Link></header>
   {notice&&<p className="ec-planner-notice error" role="alert">{notice}</p>}
   <form action={updateStudentProfile} encType="multipart/form-data" className="card ec-profile-edit-form">
@@ -28,3 +28,4 @@ export default async function EditProfile({searchParams}:{searchParams:Promise<{
   </form>
  </div></StudyFrame>;
 }
+
