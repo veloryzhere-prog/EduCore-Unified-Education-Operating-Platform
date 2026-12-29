@@ -1,4 +1,9 @@
 import Link from 'next/link';
+import {redirect} from 'next/navigation';
+import {access} from '@/lib/access';
+import {loadFreeResources} from '@/features/student/free-resources/data';
+import {ClassDashboard} from '@/features/student/release/dashboard';
+import {onboardingApplies,onboardingHref} from '@/features/student/release/contracts.mjs';
 import {
  ArrowRight,ArrowUpRight,Award,BriefcaseBusiness,CalendarDays,FileText,Folder,Mic,MessageSquareText
 } from 'lucide-react';
@@ -179,9 +184,8 @@ export function StudentOverviewView({data,query,stats}:{data:StudentData|null;qu
 }
 
 export async function StudentHome({active='home',query={}}:{active:'home'|'study';query?:{demo?:string;notice?:string;study?:string;batch?:string;org?:string;month?:string}}){
- const [session,data]=await Promise.all([uiSession(),studentHomeData()]);
- const stats={...activityMetrics(data?.completedActivity||[]),available:!!data&&(data.sources?.progress??!data.unavailable)};
- return <StudyFrame active={active} email={session.email||session.phone||undefined} compact dashboardVariant="filko" dashboardStats={stats}>
-  <StudentOverviewView data={data} query={query} stats={stats}/>
- </StudyFrame>;
+ const w=await access();
+ const [data,resources]=await Promise.all([studentHomeData(),loadFreeResources(w.supabase,w.user.id,{})]);
+ if(!resources.unavailable&&!resources.preferredClass&&onboardingApplies(w.organizations,'/home'))redirect(onboardingHref('/home'));
+ return <StudyFrame active={active} email={w.user.email||w.user.phone} compact><ClassDashboard data={data} resources={resources}/></StudyFrame>;
 }
