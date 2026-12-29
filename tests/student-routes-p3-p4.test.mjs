@@ -73,7 +73,7 @@ test('P4 distinguishes account records from browser-local progress, notes and pr
 
 test('P3 and P4 route destinations are organised into the five student workspaces',()=>{
  const nav=read('src/components/study/student-navigation.ts');
- const sidebar=read('src/components/study/student-sidebar-nav.tsx');
+ const sidebar=read('src/features/student/shell/student-shell.tsx');
  const shell=read('src/components/study/studio.tsx');
  for(const group of ['Learn','Practice','Ask & Connect','More'])assert.ok(nav.includes("label:'"+group+"'"));
  for(const item of ["items.ask","items.doubts","items.community","items.assistant","items.announcements","items.events","items.mentorship","items.help","items.records","items.more","items.progress","items.performance","items.achievements","items.certificates","items.profile","items.preferences","items.security"])assert.ok(nav.includes(item));
