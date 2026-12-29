@@ -478,18 +478,18 @@ test('Learn destination works with and without active institution enrolment',asy
  await page.goto('/qa/learn');
  const hub=page.locator('[data-student-hub="learn"]');
  await expect(hub).toBeVisible();
- await expect(hub.getByRole('heading',{name:'Your learning space.'})).toBeVisible();
+ await expect(hub.getByRole('heading',{name:'Make time to learn.'})).toBeVisible();
  await expect(hub.getByRole('link',{name:'Continue course'})).toHaveAttribute('href',/org=qa-institute.*batch=qa-batch/);
- await expect(hub.getByRole('link',{name:/Review practice notes/})).toContainText('Overdue');
- await expect(hub.getByRole('heading',{name:'Independent study tools'})).toBeVisible();
+ await expect(hub.getByRole('link',{name:/Study planner/i})).toHaveAttribute('href','/study');
+ await expect(hub.getByRole('heading',{name:'Pick your learning tool'})).toBeVisible();
  await page.screenshot({path:testInfo.outputPath('part03-learn-desktop.png'),fullPage:true});
  await page.goto('/qa/learn?state=empty');
  await expect(hub.getByRole('heading',{name:'No active courses yet'})).toBeVisible();
  await expect(hub.getByRole('link',{name:'Continue course'})).toHaveCount(0);
- await expect(hub.getByRole('link',{name:/Study Planner/})).toBeVisible();
+ await expect(hub.getByRole('link',{name:/Study planner/i})).toBeVisible();
  await page.goto('/qa/learn?state=unavailable');
  await expect(hub.getByRole('heading',{name:'Enrolment records unavailable'})).toBeVisible();
- await expect(hub).toContainText('Task records could not be loaded.');
+ await expect(hub).toContainText('No enrolment change has been made.');
 });
 test('mobile learner drawer supports keyboard opening, Escape, and active Learn dock',async({page},testInfo)=>{
  await page.setViewportSize({width:390,height:844});
@@ -681,14 +681,17 @@ test('D008 class-first dashboard and mandatory preference screen work on desktop
  for(const width of [1440,390]){
   await page.setViewportSize({width,height:900});
   await page.goto('/qa/release-d008');
-  await expect(page.getByRole('heading',{name:'Class 11 · Free Resource'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Learn at your pace.'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Class 11'})).toHaveAttribute('href','/profile');
   await expect(page.getByRole('link',{name:'Explore free resources'})).toHaveAttribute('href','/my-batches/free-resources?class=11');
   const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();expect(axe.violations.filter(v=>v.impact==='critical'||v.impact==='serious').map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
   await page.goto('/qa/release-d008?state=enrolled');
-  await expect(page.getByRole('link',{name:'Continue learning'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Open free batch'})).toBeVisible();
   await page.goto('/qa/release-d008?state=unavailable');
-  await expect(page.getByRole('region',{name:'Account dashboard summary'}).locator('article strong')).toHaveText(['—','—','—']);
+  await expect(page.locator('.ec-play-agenda-total strong')).toHaveText('—');
+  await expect(page.getByText('Class schedule unavailable.',{exact:true})).toBeVisible();
+  await expect(page.getByText('Course records unavailable.',{exact:true})).toBeVisible();
   await page.goto('/qa/release-d008?mode=onboarding');
   await expect(page.getByRole('heading',{name:'Make learning yours.'})).toBeVisible();
   await expect(page.getByRole('radio')).toHaveCount(12);

@@ -60,7 +60,7 @@ export function StudentShell({ children, active, initial, accountName, showWorks
     {drawerOpen&&<button type="button" className="ec2-backdrop" tabIndex={-1} aria-hidden="true" onClick={()=>closeDrawer()}/>}
     <aside id="ec-student-sidebar-panel" ref={panel} className="ec2-sidebar" data-student-sidebar="true" aria-label="Main navigation" role={drawerOpen?'dialog':undefined} aria-modal={drawerOpen||undefined}>
       <div className="ec2-brand-row">
-        <Link href="/home" className="ec2-brand" onClick={followed} aria-label="EduCore. home"><span className="ec2-brand-mark" aria-hidden="true">e</span><span>EduCore<span className="ec2-brand-period">.</span></span></Link>
+        <Link href="/home" className="ec2-brand" onClick={followed} aria-label="EduCore. home"><span className="ec2-brand-mark" aria-hidden="true"/><span>EduCore<span className="ec2-brand-period">.</span></span></Link>
         <button type="button" className="ec2-icon-button ec2-close-drawer" onClick={()=>closeDrawer()} aria-label="Close navigation"><X size={22} aria-hidden="true"/></button>
       </div>
       <nav className="ec2-nav" aria-label="Student navigation">
@@ -95,7 +95,7 @@ export function StudentShell({ children, active, initial, accountName, showWorks
           <div className="ec2-quick-actions">
             {showWorkspaces&&<Link href="/workspaces" className="ec2-workspaces" aria-label="Switch workspace">Workspaces</Link>}
             <Link href="/notifications" className="ec2-icon-button" aria-label="Notifications"><Bell size={21} aria-hidden="true"/></Link>
-            <Link href="/profile" className="ec2-account" aria-label={accountName+" — open profile"}><span className="ec2-account-initial" aria-hidden="true">{initial}</span><span className="ec2-account-name">{accountName}</span></Link>
+            <Link href="/profile" className="ec2-account" aria-label={accountName+" — open profile"}><span className="ec2-account-initial" data-avatar-letter={initial} aria-hidden="true"/><span className="ec2-account-name">{accountName}</span></Link>
           </div>
         </div>
         {route&&route.id!=='home'&&<nav className="ec2-breadcrumb" aria-label="Breadcrumb"><Link href="/home">Home</Link><ChevronRight size={13} aria-hidden="true"/>{group&&group.path!==route.path&&<><Link href={group.path}>{group.label}</Link><ChevronRight size={13} aria-hidden="true"/></>}<span aria-current="page">{route.label}</span></nav>}

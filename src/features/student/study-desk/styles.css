@@ -22,7 +22,6 @@
 [data-ec-student].ec2-shell .ec2-sidebar{background:var(--desk-paper);border-right:2px solid var(--desk-ink);gap:24px;padding:23px 14px 14px}
 [data-ec-student].ec2-shell .ec2-brand{font-weight:850;font-size:25px;letter-spacing:-.06em}
 [data-ec-student].ec2-shell .ec2-brand-mark{background:var(--desk-mint);color:var(--desk-ink);border:var(--desk-border);box-shadow:3px 3px 0 var(--desk-ink);border-radius:12px;position:relative}
-[data-ec-student].ec2-shell .ec2-brand-mark::before,[data-ec-student].ec2-shell .ec2-account-initial::before{content:none}
 [data-ec-student].ec2-shell .ec2-brand-period{color:var(--desk-purple)}
 [data-ec-student].ec2-shell .ec2-nav{gap:8px}
 [data-ec-student].ec2-shell .ec2-nav-section-head{border:2px solid transparent;border-radius:16px}
