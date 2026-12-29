@@ -24,14 +24,14 @@ test('landing navigation opens authentication only for protected destinations',(
   assert.ok(!home.includes('session.preview'));
 });
 
-test('mobile + password registration and sign-in are the primary authentication workflow',()=>{
+test('email registration and existing mobile or email password sign-in share one account workflow',()=>{
   const actions=read('src/app/auth/actions.ts'),auth=read('src/app/auth/page.tsx'),helper=read('src/lib/auth-redirect.ts');
   const callback=read('src/app/auth/callback/route.ts'),cont=read('src/app/auth/continue/page.tsx');
   assert.ok(actions.includes('signInWithPassword({phone:phone!,password,options}'));
-  assert.ok(actions.includes('phone:mobile')&&actions.includes('password!==confirmation'));
-  assert.ok(actions.includes("normalizeIndianMobile(String(form.get('phone')||''))"));
+  assert.ok(actions.includes('email,password,')&&actions.includes('password!==confirmation')&&actions.includes('emailRedirectTo:origin'));
+  assert.ok(actions.includes('normalizeIndianMobile(identifier)')&&!actions.includes('phone_number:mobile'));
   assert.ok(!actions.includes('signInWithOtp')&&!actions.includes("verifyOtp({phone"));
-  assert.ok(auth.includes('name="identifier"')&&auth.includes('Mobile number'));
+  assert.ok(auth.includes('name="identifier"')&&auth.includes('Email or mobile number'));
   assert.ok(auth.includes('Confirm password')&&auth.includes('Continue with Google'));
   assert.ok(callback.includes('token_hash')&&callback.includes('verifyOtp({token_hash:tokenHash,type:emailType})'));
   assert.ok(!callback.includes('phone_confirmed_at')&&!cont.includes('phone_confirmed_at'));
@@ -44,7 +44,7 @@ test('student routes require an authenticated session, not phone verification',(
   assert.ok(proxy.includes('supabase.auth.getUser()'));
   assert.ok(!proxy.includes('phone_confirmed_at')&&!session.includes('phoneVerified'));
   assert.ok(!session.includes('phone_confirmed_at')&&!access.includes('phone_confirmed_at'));
-  assert.ok(complete.includes("redirect('/auth/continue?next='")&&cont.includes('redirect(next)'));
+  assert.ok(complete.includes('await access()')&&complete.includes('classState(')&&cont.includes('redirect(next)')&&cont.includes('onboardingApplies'));
   assert.ok(!cont.includes('verifyMobile'));
 });
 test('development demo student entry and mock catalog fallbacks are removed',()=>{
