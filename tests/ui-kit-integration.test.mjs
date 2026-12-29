@@ -34,7 +34,7 @@ test('learner dashboard, achievements, progress and courses use reusable UI comp
  const badges=read('src/components/study/student-badges.tsx');
  const progressPage=read('src/app/progress/page.tsx');
  const progress=read('src/components/study/student-progress.tsx');
- assert.ok(progressPage.includes('<StudentProgressView'));
+ assert.ok(progressPage.includes('<AccountPage'));const account=read('src/features/student/account/views.tsx');assert.ok(account.includes('AccountHeading')&&account.includes('Metrics')&&account.includes('AccountEmpty'));
  const courses=read('src/components/study/account-learning.tsx');
  const loading=read('src/components/study/route-loading.tsx');
  assert.ok(home.includes("from '@/components/ui/select'")&&home.includes("from '@/components/ui/tooltip'")&&home.includes('<Progress'));
