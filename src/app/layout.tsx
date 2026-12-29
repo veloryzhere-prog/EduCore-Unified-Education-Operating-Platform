@@ -34,8 +34,10 @@ import './student-account-editorial.css';
 import '@/features/student/design-system/tokens.css';
 import '@/features/student/shell/shell.css';
 import '@/features/student/free-resources/styles.css';
+import '@/features/student/practice/styles.css';
 import {MotionPreference} from '@/components/study/motion-preference';
 import {ClientPreview} from '@/components/public/client-preview';
 export const metadata:Metadata={title:{default:'EduCore — Learn with direction',template:'%s | EduCore'},description:'A connected learning space for classes, practice and study resources.'};
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body className="ec-ui-kit"><a className="skip" href="#main">Skip to content</a><MotionPreference/><Suspense fallback={null}><RouteFeedback/></Suspense>{children}<ClientPreview/></body></html>}
+
 
