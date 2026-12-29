@@ -1,3 +1,7 @@
+import {access} from '@/lib/access';
+import {academicOrganization} from '@/lib/os-registry.mjs';
+import {StudyFrame} from '@/components/study/studio';
+import {IndependentScope} from '@/features/student/release/dashboard';
 import Link from 'next/link';
 import {ArrowRight,ArrowUpRight,CalendarDays,Clock3,ExternalLink,Plus,Video,Users} from 'lucide-react';
 import {academicContext} from '@/lib/academic/context';
@@ -28,6 +32,7 @@ export default async function Classes({searchParams}:{searchParams:Promise<{org?
  const [session,studentData]=await Promise.all([uiSession(),studentHomeData()]);
  const enrolledBatch=studentData?.batches.find(item=>(!q.org||item.org_id===q.org)&&(!q.batch||item.id===q.batch));
  if(session.signedIn&&studentData?.batches.length&&(!q.org&&!q.batch||!!enrolledBatch))return <StudentClassSchedule data={studentData} email={session.email||undefined} batchId={q.batch||undefined} orgId={q.org||undefined} dateKey={q.date||undefined}/>;
+ const w=await access();if(!q.org&&!q.batch&&!academicOrganization(w.organizations,undefined))return <StudyFrame active="classes" email={w.user.email||w.user.phone}><IndependentScope title="Class schedule"/></StudyFrame>;
  const {supabase:s,org,admin,manage,batches,batch,home,name}=await academicContext(q);
  let sessions=s.from('ec_class_sessions').select('*').eq('org_id',org.id).order('starts_at').limit(200);
  if(batch)sessions=sessions.eq('batch_id',batch.id);
@@ -100,3 +105,4 @@ export default async function Classes({searchParams}:{searchParams:Promise<{org?
   </div>
  </WorkspaceFrame>;
 }
+
