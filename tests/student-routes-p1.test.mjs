@@ -22,7 +22,7 @@ test('P1 Digital Library supports real search/filter behaviour and labels previe
  const page=read('src/app/library/page.tsx');
  const view=read('src/components/study/student-library-page.tsx');
  const css=read('src/app/student-page-refinements.css');
- assert.ok(page.includes('StudentLibraryView'));
+ assert.ok(page.includes('AccountResources')); const live=read('src/features/student/account/resources.tsx'); assert.ok(live.includes('loadFreeResources')&&live.includes('name="q"')&&live.includes('name="subject"')); assert.ok(read('src/features/student/free-resources/data.ts').includes("eq('published',true)"));
  assert.ok(view.includes('books.filter')&&view.includes('lessons.filter'));
  assert.ok(view.includes('name="q"')&&view.includes('subject='));
  assert.ok(view.includes('Sample collection'));
