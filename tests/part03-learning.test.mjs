@@ -42,7 +42,7 @@ test('Learn hub is protected and institutional curriculum remains separately sco
  assert.equal(requiresAuthentication('/learn'),true);
  assert.ok(crawlerDisallow.includes('/learn'));
  assert.match(nav,/learning:\{id:'learning',href:'\/learn'/);
- assert.match(shell,/id:'learn',href:'\/learn'/);
+ assert.match(read('src/features/student/shell/route-manifest.mjs'),/id:'learn',label:'Learn',path:'\/learn'/);
  assert.match(page,/studentHomeData\(\)/);
  assert.match(hub,/scopedLink\('\/learning',batch.org_id,batch.id\)/);
  assert.match(hub,/No active courses yet/);
@@ -60,12 +60,12 @@ test('data source failure is distinguished from a confirmed empty result',()=>{
  assert.match(home,/scopedLink\('\/learning',batch.org_id,batch.id\)/);
 });
 test('mobile navigation uses a keyboard-operable disclosure with focus handling',()=>{
- const drawer=read('src/components/study/student-mobile-drawer.tsx'),css=read('src/app/student-learning-editorial.css');
- assert.match(drawer,/aria-expanded={open}/);
+ const drawer=read('src/features/student/shell/student-shell.tsx'),css=read('src/features/student/shell/shell.css');
+ assert.match(drawer,/aria-expanded={drawerOpen}/);
  assert.match(drawer,/aria-controls="ec-student-sidebar-panel"/);
  assert.match(drawer,/event.key==='Escape'/);
  assert.match(drawer,/event.key==='Tab'/);
- assert.match(drawer,/button.current\?\.focus\(\)/);
- assert.match(css,/prefers-reduced-motion:reduce/);
+ assert.match(drawer,/drawerButton.current\?\.focus\(\)/);
+ assert.match(css,/prefers-reduced-motion:\s*reduce/);
  assert.match(css,/:focus-visible/);
 });
