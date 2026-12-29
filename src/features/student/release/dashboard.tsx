@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {activityMetrics,selectedCourse,scopedUpcomingClasses} from '@/lib/study/planning.mjs';
 import {ArrowRight,BookOpen,CalendarDays,ClipboardList,GraduationCap,Target,NotebookPen,Video} from 'lucide-react';
 import type {StudentData} from '@/lib/student-home-data';
 import type {FreeResourceData} from '@/features/student/free-resources/data';
@@ -12,11 +13,15 @@ const shortcuts=[
  {title:'My notebook',href:'/my-notes',Icon:NotebookPen,tone:'pink',copy:'Keep your own study notes'},
  {title:'Recorded lessons',href:'/video-lectures',Icon:Video,tone:'blue',copy:'Find published lectures'}
 ] as const;
-export function ClassDashboard({data,resources}:{data:StudentData|null;resources:FreeResourceData}){
+export function ClassDashboard({data,resources,query={}}:{data:StudentData|null;resources:FreeResourceData;query?:{org?:string;batch?:string;month?:string}}){
  const level=resources.preferredClass,batch=resources.batches.find(b=>b.class_level===level),enrolled=!!batch&&resources.enrolledIds.includes(batch.id);
  const root='/my-batches/free-resources'+(level?'?class='+level:'');
  const first=data?.displayName.trim().split(/\s+/)[0]||'';
  const coursesReady=accountSourceReady(data,'courses'),classesReady=accountSourceReady(data,'classes'),tasksReady=accountSourceReady(data,'tasks');
+ const {batch:course,invalidScope}=selectedCourse(data?.batches||[],query);
+ const classes=scopedUpcomingClasses(data?.classes||[],course);
+ const progressReady=accountSourceReady(data,'progress');
+ const metrics=activityMetrics(data?.completedActivity||[]);
  const openTasks=(data?.tasks||[]).filter(t=>!t.done);
  return <div className="ec-play-page ec-play-dashboard" data-ec-overview="class-first">
   <header className="ec-play-welcome">
@@ -35,8 +40,8 @@ export function ClassDashboard({data,resources}:{data:StudentData|null;resources
   </div>
   <section><div className="ec-play-section-title"><h2>Study your way</h2><Link href="/learn">All learning tools <ArrowRight size={16}/></Link></div><div className="ec-play-shortcuts">{shortcuts.map(({title,href,Icon,tone,copy})=><Link key={href} href={href} className="ec-play-shortcut" data-tone={tone}><Icon size={36} strokeWidth={1.8} aria-hidden="true"/><div><h3>{title}</h3><p>{copy}</p></div><ArrowRight className="ec-play-tile-arrow" size={20} aria-hidden="true"/></Link>)}</div></section>
   <div className="ec-play-dashboard-bottom">
-   <section className="ec-play-panel"><div className="ec-play-section-title"><h2>Upcoming classes</h2><Link href="/classes">Schedule <ArrowRight size={16}/></Link></div>{!classesReady?<p role="status">Class schedule unavailable.</p>:data?.classes.length?<div className="ec-play-rows">{data.classes.slice(0,4).map(c=><Link key={c.id} className="ec-play-row" href={scopedLink('/classes',c.org_id,c.batch_id)}><span data-tone="lavender"><CalendarDays size={21}/></span><div><h3>{c.title}</h3><p>{connectDate(c.starts_at)}</p></div><ArrowRight size={18}/></Link>)}</div>:<div className="ec-play-empty"><CalendarDays size={28}/><p>No upcoming published classes.</p><Link href="/calendar">Open calendar <ArrowRight size={16}/></Link></div>}</section>
-   <section className="ec-play-panel"><div className="ec-play-section-title"><h2>My courses</h2><Link href="/my-batches">View all <ArrowRight size={16}/></Link></div>{!coursesReady?<p role="status">Course records unavailable.</p>:data?.batches.length?<div className="ec-play-rows">{data.batches.slice(0,4).map(b=><Link className="ec-play-row" href={scopedLink('/learning',b.org_id,b.id)} key={b.org_id+':'+b.id}><span data-tone="coral"><GraduationCap size={23}/></span><div><h3>{b.title}</h3><p>Continue course</p></div><ArrowRight size={18}/></Link>)}</div>:<div className="ec-play-empty"><BookOpen size={28}/><p>No active institution courses yet.</p><Link href="/courses">Browse courses <ArrowRight size={16}/></Link></div>}<Link className="ec-play-button outline" href="/progress"><ClipboardList size={17}/>View learning progress</Link></section>
+   <section className="ec-play-panel"><div className="ec-play-section-title"><h2>Upcoming classes</h2><Link href="/classes">Schedule <ArrowRight size={16}/></Link></div>{!classesReady?<p role="status">Class schedule unavailable.</p>:invalidScope?<p role="status">Requested course unavailable.</p>:classes.length?<div className="ec-play-rows">{classes.slice(0,4).map(c=><Link key={c.id} className="ec-play-row" href={scopedLink('/classes',c.org_id,c.batch_id)}><span data-tone="lavender"><CalendarDays size={21}/></span><div><h3>{c.title}</h3><p>{connectDate(c.starts_at)}</p></div><ArrowRight size={18}/></Link>)}</div>:<div className="ec-play-empty"><CalendarDays size={28}/><p>No upcoming published classes.</p><Link href="/calendar">Open calendar <ArrowRight size={16}/></Link></div>}</section>
+   <section className="ec-play-panel"><div className="ec-play-section-title"><h2>My courses</h2><Link href="/my-batches">View all <ArrowRight size={16}/></Link></div>{!coursesReady?<p role="status">Course records unavailable.</p>:data?.batches.length?<div className="ec-play-rows">{data.batches.slice(0,4).map(b=><Link className="ec-play-row" href={scopedLink('/learning',b.org_id,b.id)} key={b.org_id+':'+b.id}><span data-tone="coral"><GraduationCap size={23}/></span><div><h3>{b.title}</h3><p>Continue course</p></div><ArrowRight size={18}/></Link>)}</div>:<div className="ec-play-empty"><BookOpen size={28}/><p>No active institution courses yet.</p><Link href="/courses">Browse courses <ArrowRight size={16}/></Link></div>}<Link className="ec-play-button outline" href="/progress"><ClipboardList size={17}/>View learning progress</Link><p>{progressReady?metrics.lessonsThisWeek+' independent lessons completed this week':'Progress records unavailable'}</p></section>
   </div>
  </div>
 }

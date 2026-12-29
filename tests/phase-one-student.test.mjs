@@ -71,7 +71,7 @@ test('My courses and lesson routes preserve account-scoped learning operations',
  const account=read('src/components/study/account-learning.tsx');
  const lesson=read('src/app/study/[lesson]/page.tsx');
  assert.ok(enrolled.includes('studentHomeData()'));
- assert.ok(enrolled.includes('EnrolledBatches'));
+ assert.ok(enrolled.includes('data.batches.map')&&enrolled.includes("scopedLink('/learning',batch.org_id,batch.id)")&&enrolled.includes('FreeResourceEntry'));
  assert.ok(account.includes('data.batches'));
  assert.ok(lesson.includes("redirect('/learning?org="));
  assert.ok(lesson.includes('Lesson not currently published')&&!lesson.includes('<Check '));

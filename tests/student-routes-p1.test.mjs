@@ -8,7 +8,8 @@ test('P1 My Courses is an enrolment workspace built only from account-scoped rec
  const component=read('src/components/study/account-learning.tsx');
  const css=read('src/app/student-page-refinements.css');
  assert.ok(route.includes('studentHomeData()')&&route.includes('data?.batches.length'));
- assert.ok(route.includes('<EnrolledBatches data={data}/>'));
+ assert.ok(route.includes('data.batches.map')&&route.includes('data.sources?.courses')&&route.includes('FreeResourceEntry'));
+ assert.ok(route.includes("scopedLink('/learning',batch.org_id,batch.id)")&&route.includes("scopedLink('/classes',batch.org_id,batch.id)")&&route.includes("scopedLink('/calendar',batch.org_id,batch.id)"));
  assert.ok(component.includes('ec-filko-course-grid')&&component.includes('data.classes.filter'));
  assert.ok(component.includes('export function EnrolledCoursesEmpty')&&component.includes('Course records are unavailable'));
  assert.ok(component.includes("scopedLink('/learning'")&&component.includes("scopedLink('/classes'")&&component.includes("scopedLink('/calendar'"));
