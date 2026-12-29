@@ -1,1 +1,4 @@
-import {DemoPage} from '@/components/study/demo-page';import {PageHeading,Surface} from '@/components/study/design';import {lessons} from '@/lib/study/lessons.mjs';import {FileText,Download} from 'lucide-react';export default function Page(){return <DemoPage active="downloads"><div className="ec-app-page"><PageHeading title="Downloads" description="Download original sample chapter notes as PDF files."/><Surface>{lessons.map(l=><div className="ec-lesson-row" key={l.id}><FileText size={22}/><div><strong>{l.title}</strong><p>{l.subject} · PDF notes</p></div><a className="ec-outline" href={'/sample-notes/'+l.id}><Download size={16}/> Download PDF</a></div>)}</Surface></div></DemoPage>}
+import {AccountResources} from '@/features/student/account/resources';
+import type {FreeQuery} from '@/features/student/free-resources/data';
+export const dynamic='force-dynamic';
+export default async function Page({searchParams}:{searchParams:Promise<FreeQuery>}){return <AccountResources mode="downloads" searchParams={searchParams}/>;}
