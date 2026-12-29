@@ -9,7 +9,7 @@ test('AI tutor is optional, server-side and quota-gated per authenticated accoun
  const tutor=read('src/components/study/student-ai-tutor.tsx');
  const sql=read('supabase/ai-study-assistant.sql');
  assert.ok(page.includes("process.env.EDUCORE_AI_ENABLED==='enabled'")&&page.includes('process.env.GEMINI_API_KEY'));
- assert.ok(page.includes('StudentAiTutor')&&page.includes('verified EduCore study library'));
+ const view=read('src/features/student/connect/assistant.tsx');assert.ok(page.includes('loadFreeResources')&&view.includes('configured?<StudentAiTutor/>')&&view.includes('published resources'));
  assert.ok(action.includes("https://aiplatform.googleapis.com/v1/projects/")&&action.includes("'/locations/'"));
  assert.ok(action.includes("'x-goog-api-key':key")&&action.includes("supabase.rpc('ec_claim_ai_study_request')"));
  assert.ok(action.includes('store:false')&&action.includes("GEMINI_PROJECT_ID")&&action.includes("GOOGLE_CLOUD_PROJECT"));
@@ -18,7 +18,7 @@ test('AI tutor is optional, server-side and quota-gated per authenticated accoun
  assert.ok(action.includes('value.length>10')&&action.includes('body.length>2000'));
  assert.ok(!action.includes('NEXT_PUBLIC_GEMINI_API_KEY')&&!action.includes('Authorization')&&!action.includes('generativelanguage.googleapis.com'));
  assert.ok(!action.includes("from('ec_ai_study_usage').insert")&&!action.includes('prompt_text'));
- assert.ok(tutor.includes('Prompts are sent to Google Gemini in stateless mode')&&tutor.includes('the Interactions API does not persist this conversation'));
+ assert.ok(tutor.includes('Prompts are sent to Google Gemini when you submit a question')&&tutor.includes('requests non-stored interactions')&&tutor.includes('provider’s data handling terms still apply'));
  assert.ok(sql.includes('enable row level security')&&sql.includes('revoke all on public.ec_ai_study_usage'));
  assert.ok(sql.includes('coalesce(v_minutely,0)>=4')&&sql.includes('coalesce(v_daily,0)>=60')&&sql.includes('auth.uid()'));
  assert.ok(sql.includes('pg_advisory_xact_lock')&&sql.includes('if coalesce(v_daily,0)>=60 or coalesce(v_minutely,0)>=4 then return false; end if;'));
