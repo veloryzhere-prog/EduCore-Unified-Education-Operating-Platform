@@ -187,5 +187,5 @@ export async function StudentHome({active='home',query={}}:{active:'home'|'study
  const w=await access();
  const [data,resources]=await Promise.all([studentHomeData(),loadFreeResources(w.supabase,w.user.id,{})]);
  if(!resources.unavailable&&!resources.preferredClass&&onboardingApplies(w.organizations,'/home'))redirect(onboardingHref('/home'));
- return <StudyFrame active={active} email={w.user.email||w.user.phone} compact><ClassDashboard data={data} resources={resources}/></StudyFrame>;
+ return <StudyFrame active={active} email={w.user.email||w.user.phone} compact><ClassDashboard data={data} resources={resources} query={query}/></StudyFrame>;
 }
