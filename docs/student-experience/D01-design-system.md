@@ -9,3 +9,6 @@ Button: primary/secondary; disabled/pending independent visual states; native bu
 Route templates: dashboard, catalogue, lesson reader/player, resource list, test info/runner, schedule, chat, report, account forms, profile, help and purchase surfaces. Each template needs actual responsive Figma page compositions, interaction prototypes, accessibility and code parity QA during D02–D07; the design library is not yet published and full Code Connect is pending.
 ## Verification
 Semantic text contrast tests and route manifest invariants included in tests/educore-d01.test.mjs. The source code is isolated from production entrypoints, so this commit does not change runtime or claim a deployed UI. Validate full repository CI before merge and complete D00 visual baseline and Figma component mapping as implementation gates.
+
+## Reference compositions created
+Five editable Figma reference layouts are present: sign-in, sign-up, class onboarding, profile and desktop Free Resource content area, plus an original six-spot illustrated asset sheet. These are reference frames, not working UI. Design QA of initial foundation and example class/resource screens completed by screenshot; D02–D07 require complete responsive screens, interactive prototypes and code integration. The Figma file is a draft, not a published component library. No live UI or student data changed.
