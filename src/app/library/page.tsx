@@ -1,5 +1,4 @@
-import {StudentLibraryView} from '@/components/study/student-library-page';
+import {AccountResources} from '@/features/student/account/resources';
+import type {FreeQuery} from '@/features/student/free-resources/data';
 export const dynamic='force-dynamic';
-export default async function Library({searchParams}:{searchParams:Promise<{q?:string;subject?:string}>}){
- return StudentLibraryView({searchParams});
-}
+export default async function Page({searchParams}:{searchParams:Promise<FreeQuery>}){return <AccountResources mode="library" searchParams={searchParams}/>;}
