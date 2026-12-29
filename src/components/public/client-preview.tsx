@@ -10,7 +10,7 @@ export function ClientPreview(){
  const [ready,setReady]=useState(false);
  const [open,setOpen]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null);
- const eligible=path==='/' || !/^\/(admin|auth|api|staff|teacher|institute)(\/|$)/.test(path);
+ const eligible=path==='/' || !/^\/(admin|auth|api|staff|teacher|institute|qa)(\/|$)/.test(path);
  useEffect(()=>{setReady(true);try{setOpen(!sessionStorage.getItem('ec-preview-v2'));}catch{setOpen(true);}},[]);
  useEffect(()=>{const el=dialog.current;if(!el)return;if(open&&eligible&&!el.open)el.showModal();else if((!open||!eligible)&&el.open)el.close();},[open,eligible,ready]);
  function dismiss(){try{sessionStorage.setItem('ec-preview-v2','1');}catch{}setOpen(false);}
