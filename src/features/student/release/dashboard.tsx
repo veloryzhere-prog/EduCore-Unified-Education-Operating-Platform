@@ -40,7 +40,7 @@ export function ClassDashboard({data,resources,query={}}:{data:StudentData|null;
    </div>
    <img className="ec-home-illustration" src="/brand/educore-learning-hero.webp" alt="" width={1200} height={800}/>
   </section><Link className="ec-home-batch" href={courseHref}><img className="ec-home-batch-art" src="/brand/educore-study-kit.webp" alt="" width={640} height={430}/><div><h2>My batches</h2><p>{!coursesReady?'Course records unavailable.':invalidScope?'Requested course unavailable.':course?course.title:'Explore your enrolled courses.'}</p></div><span className="ec-home-batch-action">{course?'Continue learning':'Open batches'} <ArrowRight size={16}/></span></Link></div>
-  <div className="ec-home-section-head"><h2>Quick access</h2><Link href="/learn">All tools <ArrowRight size={15}/></Link></div>
+  <div className="ec-home-section-head"><h2>Quick access</h2><Link href="/bookmarks">Favorites <ArrowRight size={15}/></Link></div>
   <nav className="ec-home-shortcuts" aria-label="Quick study tools">
    {shortcuts.map(({title,href,Icon,tone})=><Link href={href} key={href}><span data-tone={tone}><Icon size={22} strokeWidth={1.8} aria-hidden="true"/></span><strong>{title}</strong><ChevronRight aria-hidden="true" className="ec-home-shortcut-arrow" size={15}/></Link>)}
   </nav>

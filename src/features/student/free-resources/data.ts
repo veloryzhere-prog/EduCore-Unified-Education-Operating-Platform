@@ -4,7 +4,7 @@ import {parseClass,parseSection,cleanFilter,isResourceId} from './contracts.mjs'
 export type FreeBatch={id:string;class_level:number;title:string;price_paise:number};
 export type FreeItem={id:string;kind:string;subject:string;chapter:string;title:string;description:string;resource_url:string};
 export type FreeResourceData={batches:FreeBatch[];enrolledIds:string[];preferredClass:number|null;selectedClass:number|null;section:string|null;items:FreeItem[];subjects:string[];savedIds:string[];unavailable:boolean;itemsUnavailable:boolean;query:string;subject:string;savedOnly:boolean;detail:FreeItem|null;page:number;hasNext:boolean};
-export type FreeQuery={class?:string;section?:string;q?:string;subject?:string;saved?:string;item?:string;page?:string;notice?:string};
+export type FreeQuery={class?:string;section?:string;q?:string;subject?:string;saved?:string;item?:string;page?:string;notice?:string;filter?:string};
 
 export async function loadFreeResources(s:Awaited<ReturnType<typeof serverClient>>,userId:string,q:FreeQuery):Promise<FreeResourceData>{
  const now=new Date().toISOString();

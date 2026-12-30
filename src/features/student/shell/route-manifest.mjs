@@ -332,7 +332,7 @@ export const studentShellRoutes = Object.freeze([
   {
     "id": "bookmarks",
     "path": "/bookmarks",
-    "label": "Bookmarks",
+    "label": "Favorites",
     "group": "more",
     "template": "catalogue"
   },
@@ -359,6 +359,7 @@ export const studentShellGroups=Object.freeze([
  {id:'more',label:'More',path:'/more'}
 ].map(route=>Object.freeze(route)));
 const aliases=Object.freeze([
+ {path:'/favorites',id:'bookmarks'},
  {path:'/qa/student-overview',id:'home'},{path:'/student',id:'home'},
  {path:'/batch',id:'courses'},{path:'/batches',id:'catalogue'},{path:'/lectures',id:'videos'},{path:'/lecture',id:'study'},{path:'/notes',id:'library'},
  {path:'/resources',id:'library'},{path:'/whiteboard',id:'study'},{path:'/live',id:'classes'},{path:'/py',id:'previousYear'},{path:'/test-pass',id:'tests'},
@@ -402,3 +403,4 @@ export function visibleStudentRoutes(group){
  const ids=Object.entries(shortcutsByGroup).find(([key])=>key===group)?.[1]??[];
  return ids.flatMap(id=>studentShellRoutes.filter(route=>route.id===id));
 }
+

@@ -1,3 +1,5 @@
+import {FavoriteButton} from '@/features/student/favorites/button';
+import {favoriteIds} from '@/features/student/favorites/data';
 import Link from 'next/link';
 import {ArrowRight,ArrowUpRight,BookOpen,GraduationCap,Search,SlidersHorizontal} from 'lucide-react';
 import {goals,validGoal,goalName} from '@/lib/consumer/goals';
@@ -24,6 +26,7 @@ export default async function Courses({searchParams}:{searchParams:Promise<{goal
   <section className="card ec-course-batch-link"><div><span className="ec-planner-section-kicker">LOOKING FOR A TIMETABLED COHORT?</span><h2>Explore published batches</h2><p>Review class start dates, validity, fees and available admission details.</p></div><Link className="btn pri" href="/batches">Explore batches <ArrowRight className="i"/></Link></section>
  </div>;
  if(!session.signedIn)return <PublicCatalogueFrame>{content}</PublicCatalogueFrame>;
+ const saved=await favoriteIds('course');
  return <StudyFrame email={session.email||undefined} active="courses"><div className="ec-play-page">
   <header className="ec-play-welcome"><div><h1>Find your next course.</h1><p>Discover published programmes from institutions.</p></div><Link className="ec-play-button outline" href="/my-batches">My batches <ArrowRight size={18}/></Link></header>
   <div className="ec-play-catalogue">
@@ -31,7 +34,7 @@ export default async function Courses({searchParams}:{searchParams:Promise<{goal
    <section className="ec-play-catalogue-results"><form className="ec-play-catalogue-search" action="/courses" method="get" role="search"><Search size={19}/><input name="q" type="search" maxLength={100} defaultValue={query} placeholder="Search published courses" aria-label="Search courses"/><input type="hidden" name="goal" value={goal}/><button className="ec-play-button dark" type="submit">Search</button></form>
     <div className="ec-play-section-title"><h2>{goal==='other'?'All courses':goalName(goal)}</h2>{query&&<Link href={goalHref(goal,'')}>Clear search <ArrowRight size={16}/></Link>}</div>
     <p role="status">{catalog.unavailable?'Course catalogue could not be refreshed.':filtered.length+' published programmes'}</p>
-    {filtered.length?<div className="ec-play-course-grid">{filtered.map((item,index)=><article className="ec-play-course-card" key={item.id}><div className="ec-play-course-art" data-tone={['lavender','yellow','mint','blue'][index%4]}><GraduationCap size={52} strokeWidth={1.6}/><span className="ec-play-pill">{goalName(item.goal)}</span></div><h3>{item.title}</h3><p>{item.description||'View the published programme details.'}</p><Link className="ec-play-button dark" href={'/courses/'+item.id}>Course details <ArrowRight size={17}/></Link></article>)}</div>:<div className="ec-play-panel ec-play-empty"><BookOpen size={34}/><h3>{catalog.unavailable?'Courses temporarily unavailable':query?'No courses match this search':'No courses published yet'}</h3><p>{catalog.unavailable?'Try again shortly.':query?'Try another search or learning goal.':'Published programmes appear here when an institution makes them available.'}</p><Link className="ec-play-button outline" href={goalHref(goal,'')}>{catalog.unavailable?'Retry':'Clear filters'}</Link></div>}
+    {filtered.length?<div className="ec-play-course-grid">{filtered.map((item,index)=><article className="ec-play-course-card" key={item.id}><div className="ec-play-course-art" data-tone={['lavender','yellow','mint','blue'][index%4]}><GraduationCap size={52} strokeWidth={1.6}/><span className="ec-play-pill">{goalName(item.goal)}</span></div><h3>{item.title}</h3><p>{item.description||'View the published programme details.'}</p><Link className="ec-play-button dark" href={'/courses/'+item.id}>Course details <ArrowRight size={17}/></Link><FavoriteButton kind="course" id={item.id} saved={saved?.includes(item.id)??false} disabled={saved===null} label={item.title}/></article>)}</div>:<div className="ec-play-panel ec-play-empty"><BookOpen size={34}/><h3>{catalog.unavailable?'Courses temporarily unavailable':query?'No courses match this search':'No courses published yet'}</h3><p>{catalog.unavailable?'Try again shortly.':query?'Try another search or learning goal.':'Published programmes appear here when an institution makes them available.'}</p><Link className="ec-play-button outline" href={goalHref(goal,'')}>{catalog.unavailable?'Retry':'Clear filters'}</Link></div>}
     <Link className="ec-play-button outline" href="/batches">Explore published batches <ArrowRight size={16}/></Link>
    </section>
   </div>

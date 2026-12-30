@@ -1,3 +1,5 @@
+import {FavoriteButton} from '@/features/student/favorites/button';
+import {favoriteIds} from '@/features/student/favorites/data';
 import Link from 'next/link';
 import {BoltShell} from '@/components/bolt/shell';
 import {PublicCatalogueFrame} from '@/components/public/catalogue-frame';
@@ -9,6 +11,7 @@ export const dynamic='force-dynamic';
 function formatDate(value:string){const d=new Date(value);return Number.isNaN(d.getTime())?value:new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(d)}
 export default async function Batches({searchParams}:{searchParams:Promise<{category?:string;q?:string;price?:string;real?:string}>}){
  const [p,session]=await Promise.all([searchParams,uiSession()]);
+ const saved=session.signedIn?await favoriteIds('batch'):null;
  const category=categories.some(c=>c.id===p.category)?p.category||'':'';
  const query=typeof p.q==='string'?p.q.trim().slice(0,120):'';
  const fee=p.price==='free'||p.price==='paid'?p.price:'';
@@ -32,7 +35,7 @@ export default async function Batches({searchParams}:{searchParams:Promise<{cate
    <header className="ec-v2-section-head"><div><span className="ec-v2-eyebrow">PUBLISHED COHORTS / 02</span><h2>{category?categories.find(c=>c.id===category)?.label+' batches':'All available batches'}</h2><p role="status">{r.error?'The batch catalogue is unavailable.':rows.length+' published '+(rows.length===1?'batch':'batches')}</p></div>{(query||fee||category)&&<Link className="ec-v2-inline-link" href="/batches">Clear filters <ArrowRight size={14}/></Link>}</header>
    {rows.length?<div className="ec-v2-batch-grid">{rows.map((b,index)=><article className="ec-v2-batch-card" key={b.id}>
     <div className={'ec-v2-batch-art ec-v2-batch-tone-'+(index%4)}><span>{categories.find(c=>c.id===b.category)?.label||'EDUCORE PROGRAMME'}</span><GraduationCap size={35}/><strong>{String(index+1).padStart(2,'0')}</strong><i/></div>
-    <div className="ec-v2-batch-card-body"><div className="ec-v2-card-meta"><span>INSTITUTION-PUBLISHED</span><span>{b.price_paise===0?'NO BATCH FEE':'FEE LISTED'}</span></div><h3>{b.title}</h3><p>{b.description||'Open the cohort overview for syllabus, dates and admission information.'}</p><div className="ec-v2-batch-dates"><span><CalendarDays size={14}/> Starts {formatDate(b.starts_on)}</span><span><Clock3 size={14}/> Until {formatDate(b.valid_until)}</span></div><div className="ec-v2-batch-card-foot"><strong>{price(b.price_paise)}</strong><Link href={'/batches/'+b.slug}>View batch <ArrowUpRight size={15}/></Link></div></div>
+    <div className="ec-v2-batch-card-body"><div className="ec-v2-card-meta"><span>INSTITUTION-PUBLISHED</span><span>{b.price_paise===0?'NO BATCH FEE':'FEE LISTED'}</span></div><h3>{b.title}</h3>{session.signedIn&&<FavoriteButton kind="batch" id={b.id} saved={saved?.includes(b.id)??false} disabled={saved===null} label={b.title}/>}<p>{b.description||'Open the cohort overview for syllabus, dates and admission information.'}</p><div className="ec-v2-batch-dates"><span><CalendarDays size={14}/> Starts {formatDate(b.starts_on)}</span><span><Clock3 size={14}/> Until {formatDate(b.valid_until)}</span></div><div className="ec-v2-batch-card-foot"><strong>{price(b.price_paise)}</strong><Link href={'/batches/'+b.slug}>View batch <ArrowUpRight size={15}/></Link></div></div>
    </article>)}</div>:<div className="ec-v2-empty-large"><BookOpen size={25}/><span>{r.error?'BATCH LIST UNAVAILABLE':query||fee||category?'NO MATCHING BATCHES':'NO PUBLISHED BATCHES'}</span><h2>{r.error?'We could not load the batch catalogue.':query||fee||category?'Adjust the filters and try again.':'New cohorts will appear here.'}</h2><p>{r.error?'Refresh this page in a moment.':query||fee||category?'Clear a filter or choose another programme.':'Institutions publish their cohorts here when enrolment is ready.'}</p><Link href="/batches">View all batches <ArrowRight size={14}/></Link></div>}
   </section>
  </div>;

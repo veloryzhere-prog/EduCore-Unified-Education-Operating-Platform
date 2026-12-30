@@ -1,4 +1,5 @@
 'use client';
+import {FavoriteButton} from '@/features/student/favorites/button';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import Link from 'next/link';
 import {FilePlus2,FileText,Plus,Search,Trash2,Cloud,CloudOff,Check} from 'lucide-react';
@@ -6,7 +7,7 @@ import {readLocal,writeLocal} from '@/lib/student-local';
 import {deletePersonalNote,syncPersonalNotes} from '@/app/my-notes/actions';
 type Note={id:string;title:string;subject:string;body:string;createdAt:number;updatedAt:number};
 type SyncState='local'|'loading'|'pending'|'syncing'|'synced'|'error';
-const key='educore:private-notebook:v1';
+const legacyKey='educore:private-notebook:v1';
 const subjects=['General','Physics','Chemistry','Mathematics','Biology','Exam preparation'];
 function safeNotes(value:unknown):Note[]{
  if(!Array.isArray(value))return [];
@@ -21,7 +22,10 @@ function mergeNotes(...groups:Note[][]):Note[]{
  return [...map.values()].sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,200);
 }
 function stamp(value:number){return new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(value))}
-export function StudentNotebook({cloudAvailable=false,initialNotes=[]}:{cloudAvailable?:boolean;initialNotes?:Note[]}){
+export function StudentNotebook({cloudAvailable=false,initialNotes=[],accountId,initialNoteId,favoriteNoteIds=null}:{cloudAvailable?:boolean;initialNotes?:Note[];accountId?:string;initialNoteId?:string;favoriteNoteIds?:string[]|null}){
+ const key=accountId?legacyKey+':'+accountId:legacyKey;
+ const [legacyAvailable,setLegacyAvailable]=useState(false);
+ const [noteFavorites,setNoteFavorites]=useState(favoriteNoteIds??[]);
  const [notes,setNotes]=useState<Note[]>([]);
  const [selected,setSelected]=useState('');
  const [mobileEditor,setMobileEditor]=useState(false);
@@ -33,10 +37,12 @@ export function StudentNotebook({cloudAvailable=false,initialNotes=[]}:{cloudAva
  useEffect(()=>{
   const local=safeNotes(readLocal<unknown>(key,[])),remote=safeNotes(initialNotes);
   const combined=mergeNotes(local,remote);
-  setNotes(combined);setSelected(combined[0]?.id||'');setReady(true);
+  setNotes(combined);setSelected(selected=>combined.some(n=>n.id===initialNoteId)?initialNoteId!:combined.some(n=>n.id===selected)?selected:combined[0]?.id||'');setReady(true);
+  if(initialNoteId&&combined.some(n=>n.id===initialNoteId))setMobileEditor(true);
+  setLegacyAvailable(!!accountId&&safeNotes(readLocal<unknown>(legacyKey,[])).length>0);
   setSync(cloudAvailable?'pending':'local');
- },[cloudAvailable,initialNotes]);
- useEffect(()=>{if(ready)setSaved(writeLocal(key,notes))},[ready,notes]);
+ },[cloudAvailable,initialNotes,key,initialNoteId,accountId]);
+ useEffect(()=>{if(ready)setSaved(writeLocal(key,notes))},[ready,notes,key]);
  useEffect(()=>{
   if(!ready||!cloudAvailable)return;
   const revision=++syncRevision.current;
@@ -72,6 +78,7 @@ export function StudentNotebook({cloudAvailable=false,initialNotes=[]}:{cloudAva
    <p>{cloudAvailable?'Your notes are private to your EduCore account. A backup is also kept in this browser; teachers and institution staff cannot view this personal notebook.':'Private notes are saved in this browser on this device. Account sync is not enabled for this installation yet. Institution-published notes are in'} {!cloudAvailable&&<Link href="/notes">Published notes</Link>}</p>
    <span className="ec-notebook-sync-status" role="status">{cloudAvailable?<Cloud size={15}/>:<CloudOff size={15}/>} {syncLabel}</span>
   </div>
+  {legacyAvailable&&<div className="ec-notebook-disclosure"><p>Older notes are stored on this device, outside your account. Import only if these notes belong to you.</p><button type="button" className="btn" onClick={()=>{if(!window.confirm('Import older browser notes into this private account? Confirm only if they are yours.'))return;setNotes(current=>mergeNotes(current,safeNotes(readLocal<unknown>(legacyKey,[]))));setLegacyAvailable(false)}}>Import older notes</button></div>}
   <section className="ec-notebook-layout">
    <aside className="card ec-notebook-sidebar">
     <form className="ec-notebook-search" onSubmit={e=>e.preventDefault()}><Search size={16}/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search your notes" aria-label="Search notes"/></form>
@@ -80,7 +87,7 @@ export function StudentNotebook({cloudAvailable=false,initialNotes=[]}:{cloudAva
     <button type="button" className="ec-notebook-new" onClick={create}><FilePlus2 size={16}/> Create a note</button>
    </aside>
    <section className="card ec-notebook-editor" aria-label="Note editor"><button type="button" className="btn ec-notebook-back" onClick={()=>setMobileEditor(false)}>Back to notes</button>
-    {current?<><header><div><span className="ec-planner-section-kicker">PERSONAL STUDY NOTE</span><span className="ec-notebook-save" role="status"><Check size={13}/> {syncLabel}</span></div><button type="button" className="ec-notebook-delete" onClick={()=>void remove()} aria-label="Delete note"><Trash2 size={17}/> Delete</button></header>
+    {current?<><header><div><span className="ec-planner-section-kicker">PERSONAL STUDY NOTE</span><span className="ec-notebook-save" role="status"><Check size={13}/> {syncLabel}</span></div><FavoriteButton key={current.id} kind="note" id={current.id} saved={noteFavorites.includes(current.id)} label={current.title||'Untitled note'} disabled={!cloudAvailable||sync!=='synced'||favoriteNoteIds===null} refresh={false} onSaved={value=>setNoteFavorites(ids=>value?[...new Set([...ids,current.id])]:ids.filter(id=>id!==current.id))}/><button type="button" className="ec-notebook-delete" onClick={()=>void remove()} aria-label="Delete note"><Trash2 size={17}/> Delete</button></header>
      <input className="ec-notebook-title" value={current.title} onChange={e=>patch(current.id,{title:e.target.value.slice(0,120)})} aria-label="Note title" maxLength={120}/>
      <div className="ec-notebook-meta"><label>Subject<select value={current.subject} onChange={e=>patch(current.id,{subject:e.target.value})}>{subjects.map(subject=><option key={subject}>{subject}</option>)}</select></label><small>Last edited {stamp(current.updatedAt)}</small></div>
      <textarea className="ec-notebook-body" value={current.body} onChange={e=>patch(current.id,{body:e.target.value.slice(0,30000)})} placeholder="Start writing your notes here…&#10;&#10;You can add definitions, solved examples, formulas, doubts and revision reminders." aria-label="Note content"/>

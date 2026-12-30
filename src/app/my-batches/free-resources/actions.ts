@@ -50,6 +50,6 @@ export async function toggleFreeBookmark(form:FormData){
  if(item.error||!item.data)redirect(destination(level,section,'unavailable'));
  const result=mode==='save'?await supabase.from('ec_free_resource_bookmarks').insert({item_id:id}):await supabase.from('ec_free_resource_bookmarks').delete().eq('user_id',user.id).eq('item_id',id);
  if(result.error&&result.error.code!=='23505')redirect(destination(level,section,'failed'));
- revalidatePath(root);redirect(destination(level,section,mode==='save'?'bookmarked':'bookmark-removed'));
+ revalidatePath('/bookmarks');revalidatePath(root);redirect(destination(level,section,mode==='save'?'bookmarked':'bookmark-removed'));
 }
 

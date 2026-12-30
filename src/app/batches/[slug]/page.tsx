@@ -1,3 +1,5 @@
+import {FavoriteButton} from '@/features/student/favorites/button';
+import {favoriteIds} from '@/features/student/favorites/data';
 import Link from 'next/link';
 import {checkoutConfig} from '@/lib/payments/checkout';
 import {beginPayment} from '@/app/account/payments/actions';
@@ -18,6 +20,7 @@ export default async function Batch({params}:{params:Promise<{slug:string}>}){
  if(!r.data)notFound();
  const b=r.data as BatchListing;
  const {data:{user}}=await s.auth.getUser();
+ const saved=user?await favoriteIds('batch'):null;
  const now=new Date().toISOString();
  const enrolled=user?await s.from('ec_enrollments').select('batch_id').eq('user_id',user.id).eq('org_id',b.org_id).eq('batch_id',b.batch_id).eq('status','active').lte('starts_at',now).or('ends_at.is.null,ends_at.gt.'+now).maybeSingle():null;
  const category=categories.find(c=>c.id===b.category)?.label||'EduCore';
@@ -28,7 +31,7 @@ export default async function Batch({params}:{params:Promise<{slug:string}>}){
   <header className="ec-v2-detail-intro"><div><span className="ec-v2-eyebrow">COHORT OVERVIEW / {category.toUpperCase()}</span><h1>A stronger routine.<br/><em>A shared schedule.</em></h1><p>Check the published dates, syllabus and fee. Your individual enrolment is verified separately by the institution.</p></div><div className="ec-v2-detail-stamp"><ShieldCheck size={20}/><strong>Verified access</strong><span>Only institution-confirmed enrolments unlock the classroom.</span></div></header>
   <div className="ec-v2-detail-layout">
    <section className="ec-v2-detail-main" aria-label="Batch details">
-    <section className="ec-v2-cohort-banner"><div className="ec-v2-cohort-top"><span>{category.toUpperCase()}</span><span><i/> PUBLISHED COHORT</span></div><div className="ec-v2-cohort-symbol"><GraduationCap size={32}/></div><h2>{b.title}</h2><p>{b.description||'The institution has not published a batch description yet. Contact the academic team for additional information.'}</p><div className="ec-v2-cohort-facts"><div><CalendarDays size={16}/><span>START DATE</span><strong>{date(b.starts_on)}</strong></div><div><Clock size={16}/><span>VALID UNTIL</span><strong>{date(b.valid_until)}</strong></div><div><BookOpen size={16}/><span>PROGRAMME</span><strong>{category}</strong></div></div></section>
+    <section className="ec-v2-cohort-banner"><div className="ec-v2-cohort-top"><span>{category.toUpperCase()}</span><span><i/> PUBLISHED COHORT</span></div><div className="ec-v2-cohort-symbol"><GraduationCap size={32}/></div><h2>{b.title}</h2>{user&&<FavoriteButton kind="batch" id={b.id} saved={saved?.includes(b.id)??false} disabled={saved===null} label={b.title}/>}<p>{b.description||'The institution has not published a batch description yet. Contact the academic team for additional information.'}</p><div className="ec-v2-cohort-facts"><div><CalendarDays size={16}/><span>START DATE</span><strong>{date(b.starts_on)}</strong></div><div><Clock size={16}/><span>VALID UNTIL</span><strong>{date(b.valid_until)}</strong></div><div><BookOpen size={16}/><span>PROGRAMME</span><strong>{category}</strong></div></div></section>
     <nav className="ec-v2-detail-tabs" aria-label="Batch information"><a href="#overview">Overview</a><a href="#syllabus">Syllabus</a><a href="#faq">Questions</a></nav>
     <section className="ec-v2-detail-section" id="overview"><header><span>01 / COHORT INFORMATION</span><h2>About this batch</h2></header><p>{b.description||'Batch information will be provided by the institution.'}</p></section>
     <section className="ec-v2-detail-section" id="syllabus"><header><span>02 / WHAT YOU WILL STUDY</span><h2>Syllabus</h2></header>{b.syllabus?<p>{b.syllabus}</p>:<p className="ec-v2-muted-block">The academic team has not published the syllabus yet.</p>}</section>

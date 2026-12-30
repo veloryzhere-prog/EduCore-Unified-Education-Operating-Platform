@@ -24,12 +24,12 @@ export async function practiceAction(form:FormData){
   if(result.error&&result.error.code!=='23505')return finish('failed');
   const verified=await s.from('ec_practice_responses').select('item_id').eq('item_id',item).eq('user_id',user.id).maybeSingle();
   if(verified.error||!verified.data)return finish('failed');
- }else if((op==='save'||op==='unsave')&&record.data.kind==='question'){
+ }else if((op==='save'||op==='unsave')&&['question','flashcard'].includes(record.data.kind)){
   const result=op==='save'?await s.from('ec_practice_saved').insert({item_id:item}):await s.from('ec_practice_saved').delete().eq('item_id',item).eq('user_id',user.id);
   if(result.error&&result.error.code!=='23505')return finish('failed');
  }else if((op==='review'||op==='unreview')&&record.data.kind==='flashcard'){
   const result=op==='review'?await s.from('ec_practice_reviewed').insert({item_id:item}):await s.from('ec_practice_reviewed').delete().eq('item_id',item).eq('user_id',user.id);
   if(result.error&&result.error.code!=='23505')return finish('failed');
  }else return finish('failed');
- revalidatePath(root);return finish('saved');
+ revalidatePath('/bookmarks');revalidatePath(root);return finish('saved');
 }

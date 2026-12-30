@@ -23,6 +23,7 @@ import './reference-recreation.css';
 import './loading.css';
 import './educore-v2.css';
 import './campusly-student.css';
+import '@/features/student/favorites/styles.css';
 import './student-reference.css';
 import './student-page-refinements.css';
 import './student-practice.css';

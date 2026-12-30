@@ -5,7 +5,7 @@ export const protectedRoots=Object.freeze([
  '/home','/student','/study','/batch','/batches','/courses','/lectures','/lecture','/notes','/my-notes','/pyqs','/py',
  '/video-lectures','/mock-tests','/tests','/test-history','/books','/question-bank','/formula-sheets','/flashcards',
  '/ncert','/revision','/saved-questions','/mistakes','/practice','/doubts','/community','/ai','/ask','/more','/progress',
- '/library','/my-batches','/live','/bookmarks','/downloads','/profile','/events','/admissions',
+ '/library','/my-batches','/live','/bookmarks','/favorites','/downloads','/profile','/events','/admissions',
  '/mentorship','/announcements','/notifications','/achievements','/settings','/store','/cart',
  '/wishlist','/orders','/order/success','/subscriptions','/test-pass','/performance','/analysis','/reports','/dpp','/resources',
  '/certificates','/account','/teacher','/parent','/admin','/finance','/institution-workspaces','/workspaces',
