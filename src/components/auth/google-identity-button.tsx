@@ -84,6 +84,7 @@ export function GoogleIdentityButton({next,fallback}:{next:string;fallback:React
   {!canStart&&<p role="status">Complete the security check to continue with Google.</p>}
   {state==='busy'&&<p role="status" aria-live="polite">Signing in securely…</p>}
   {state==='error'&&<><p role="alert">{message}</p><button className="ec-google-identity-retry" type="button" onClick={retry}>Retry Google sign-in</button></>}
-  {state!=='busy'&&(state==='ready'&&canStart?<a className="ec-google-identity-alternate" href={'/auth/google?next='+encodeURIComponent(next)}>Use alternate Google sign-in</a>:fallback)}
+  {state==='ready'&&canStart&&<a className="ec-google-identity-alternate" href={'/auth/google?next='+encodeURIComponent(next)}>Use legacy Google redirect (Supabase)</a>}
+  {state==='error'&&<details><summary className="ec-google-identity-alternate">Use legacy Google redirect (Supabase)</summary>{fallback}</details>}
  </div>;
 }
