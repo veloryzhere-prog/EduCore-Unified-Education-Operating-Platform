@@ -7,10 +7,12 @@ import {TurnstileField} from '@/components/auth/turnstile-field';
 import {passwordSignIn,registerAccount} from '@/app/auth/actions';
 import {requiresAuthentication} from '@/lib/route-policy.mjs';
 function authMessage(error:string|undefined,notice:string|undefined){
- if(error==='credentials')return 'That mobile number/email and password combination was not recognised.';
+ if(error==='credentials')return 'That email or mobile number and password were not recognised. If you signed up with Google, continue with Google instead, or reset your password.';
  if(error==='phone')return 'Enter a valid Indian mobile number.';
  if(error==='register')return 'We could not create this account. Check your name, email and password, then try again.';
  if(error==='confirmation')return 'Your account requires confirmation before you can sign in. Follow the configured verification process or contact EduCore support.';
+ if(error==='rate-limit')return 'Too many sign-in attempts. Wait a moment before trying again.';
+ if(error==='unavailable')return 'Authentication is temporarily unavailable. Try again shortly.';
  if(error==='captcha')return 'Complete the security check and try again.';
  if(notice==='confirmation')return 'Check your email for a confirmation link, if available.';
  if(notice==='created')return 'Your account is ready. Sign in with your linked identifier.';

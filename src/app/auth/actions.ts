@@ -1,9 +1,16 @@
 'use server';
 import {redirect} from 'next/navigation';
+import {headers} from 'next/headers';
+import {EDUCORE_ORIGIN,resolveAuthOrigin} from '@/lib/auth-origin.mjs';
 import {serverClient} from '@/lib/supabase/server';
 import {normalizeIndianMobile,safeNextPath} from '@/lib/auth-redirect';
 import {validRegistrationEmail} from '@/features/student/release/contracts.mjs';
-const origin=process.env.APP_ORIGIN||'https://educore-unified-education-operating-platform.aryanrajsingh12on.workers.dev';
+const configuredOrigin=process.env.APP_ORIGIN;
+async function requestAuthOrigin(){
+ const requestHeaders=await headers();
+ const local=process.env.NODE_ENV!=='production';
+ return resolveAuthOrigin(requestHeaders.get('origin'),configuredOrigin,local)||EDUCORE_ORIGIN;
+}
 const nextQuery=(value:string)=>encodeURIComponent(safeNextPath(value));
 const captchaEnabled=!!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 function readCaptcha(value:FormDataEntryValue|null){const token=typeof value==='string'?value.trim():'';return token.length>0&&token.length<=2048?token:''}
@@ -22,7 +29,12 @@ export async function passwordSignIn(form:FormData){
  const {error}=emailLogin
   ?await supabase.auth.signInWithPassword({email:identifier,password,options})
   :await supabase.auth.signInWithPassword({phone:phone!,password,options});
- if(error)return fail(error.message.toLowerCase().includes('captcha')?'captcha':'credentials');
+ if(error){
+  if(error.message.toLowerCase().includes('captcha'))return fail('captcha');
+  if(error.status===429)return fail('rate-limit');
+  if(error.status&&error.status>=500)return fail('unavailable');
+  return fail('credentials');
+ }
  redirect('/auth/continue?next='+nextQuery(next));
 }
 export async function registerAccount(form:FormData){
@@ -35,6 +47,7 @@ export async function registerAccount(form:FormData){
  if(password.length<10||password.length>128||password!==confirmation)return fail('register');
  if(captchaMissing(captchaToken))return fail('captcha');
  const supabase=await serverClient();
+ const origin=await requestAuthOrigin();
  const {data,error}=await supabase.auth.signUp({
   email,password,
   options:{captchaToken:captchaToken||undefined,emailRedirectTo:origin+'/auth/callback?next='+nextQuery(next),data:{full_name:fullName}}
@@ -60,6 +73,7 @@ export async function requestPasswordReset(form:FormData){
  if(!email||email.length>254)redirect('/auth?mode=forgot&error=reset&next='+nextQuery(next));
  if(captchaMissing(captchaToken))redirect('/auth?mode=forgot&error=captcha&next='+nextQuery(next));
  const supabase=await serverClient();
+ const origin=await requestAuthOrigin();
  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:origin+'/auth/callback?flow=recovery',captchaToken:captchaToken||undefined});
  if(error)redirect('/auth?mode=forgot&error='+(error.message.toLowerCase().includes('captcha')?'captcha':'reset')+'&next='+nextQuery(next));
  redirect('/auth?mode=forgot&notice=reset&next='+nextQuery(next));
