@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createGoogleNonce,hashGoogleNonce,readGoogleChallenge,hasGoogleNonce} from '../src/lib/google-identity.mjs';
+const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+test('native Google challenge is random, short-lived, and hash-bound',async()=>{
+ const raw=createGoogleNonce(),now=Date.now();
+ assert.match(raw,/^[0-9a-f]{64}$/);
+ assert.notEqual(raw,createGoogleNonce());
+ const hash=await hashGoogleNonce(raw);assert.match(hash,/^[0-9a-f]{64}$/);assert.notEqual(raw,hash);
+ assert.equal(readGoogleChallenge(now+'.'+raw,now),raw);
+ assert.equal(readGoogleChallenge(now+'.'+raw,now+600001),null);
+ assert.equal(readGoogleChallenge((now+1)+'.'+raw,now),null);
+ assert.equal(readGoogleChallenge(now+'.invalid',now),null);
+ const token=nonce=>'e30.'+Buffer.from(JSON.stringify({nonce})).toString('base64url')+'.test';
+ assert.equal(hasGoogleNonce(token(hash),hash),true);
+ assert.equal(hasGoogleNonce(token(raw),hash),false);
+ assert.equal(hasGoogleNonce('broken',hash),false);
+ assert.equal(hasGoogleNonce(token(undefined),hash),false);
+});
+test('Google identity uses server token exchange, captcha, validated destination and legacy fallback',()=>{
+ const action=read('src/app/auth/google-identity-actions.ts'),button=read('src/components/auth/google-identity-button.tsx');
+ assert.match(action,/httpOnly:true/);
+ assert.match(action,/store.delete\(cookieName\)/);
+ assert.match(action,/hasGoogleNonce\(token,await hashGoogleNonce\(raw\)\)/);
+ assert.match(action,/auth.signInWithIdToken\(\{provider:'google'/);
+ assert.match(action,/captchaEnabled&&!captchaToken/);
+ assert.match(action,/safeNextPath/);
+ assert.match(button,/https:\/\/accounts.google.com\/gsi\/client/);
+ assert.match(button,/auto_select:false/);
+ assert.match(button,/renderButton/);
+ assert.match(button,/auth\/google\?next=/);
+ for(const path of ['src/components/public/landing-auth-gate.tsx','src/app/auth/page.tsx'])assert.match(read(path),/<GoogleIdentityButton/);
+});

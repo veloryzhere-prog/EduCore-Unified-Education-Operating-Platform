@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {passwordSignIn,registerAccount,requestPasswordReset} from './actions';
 import {Password} from '@/components/bolt/password';
 import {ActionButton} from '@/components/academic/action-button';
+import {GoogleIdentityButton} from '@/components/auth/google-identity-button';
 import {TurnstileField} from '@/components/auth/turnstile-field';
 import {safeNextPath} from '@/lib/auth-redirect';
 export default async function Auth({searchParams}:{searchParams:Promise<{mode?:string;error?:string;notice?:string;next?:string}>}){
@@ -40,7 +41,7 @@ export default async function Auth({searchParams}:{searchParams:Promise<{mode?:s
     {ready?<ActionButton className="pw-login-submit" pending="Sending reset link…">Send reset link</ActionButton>:<button disabled className="pw-login-submit">Authentication unavailable</button>}
    </form>}
    <div className="pw-login-links">{mode!=='login'&&<Link href={'/auth?next='+encodeURIComponent(next)}>Sign in</Link>}{mode!=='register'&&<Link href={'/auth?mode=register&next='+encodeURIComponent(next)}>Create account</Link>}{mode!=='forgot'&&<Link href={'/auth?mode=forgot&next='+encodeURIComponent(next)}>Forgot password?</Link>}</div>
-   {mode!=='forgot'&&ready&&<a className="pw-login-google" href={'/auth/google?next='+encodeURIComponent(next)}>Continue with Google</a>}
+   {mode!=='forgot'&&ready&&<GoogleIdentityButton next={next} fallback={<a className="pw-login-google" href={'/auth/google?next='+encodeURIComponent(next)}>Continue with Google</a>}/>}
    <div className="pw-login-links"><Link href="/">Back to home</Link></div>
   </div>
  </div></main>;

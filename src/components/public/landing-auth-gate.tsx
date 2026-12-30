@@ -3,6 +3,7 @@ import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {X,GraduationCap,ArrowRight,Mail,Smartphone} from 'lucide-react';
 import {Password} from '@/components/bolt/password';
 import {ActionButton} from '@/components/academic/action-button';
+import {GoogleIdentityButton} from '@/components/auth/google-identity-button';
 import {TurnstileField} from '@/components/auth/turnstile-field';
 import {passwordSignIn,registerAccount} from '@/app/auth/actions';
 import {requiresAuthentication} from '@/lib/route-policy.mjs';
@@ -80,7 +81,7 @@ export function LandingAuthGate({children,signedIn,initialNext='/home',initialMo
     <ActionButton className="ec-auth-submit" pending="Signing in…">Sign in <ArrowRight size={16}/></ActionButton>
    </form>}
    {message&&<p className="ec-auth-status" role="alert">{message}</p>}
-   <div className="ec-auth-divider"><span>OR</span></div><a className="ec-auth-google" href={'/auth/google?next='+encodeURIComponent(next)}>Continue with Google</a>
+   <div className="ec-auth-divider"><span>OR</span></div><GoogleIdentityButton next={next} fallback={<a className="ec-auth-google" href={'/auth/google?next='+encodeURIComponent(next)}>Continue with Google</a>}/>
    <div className="ec-auth-footer">
     {mode==='register'?<button type="button" onClick={()=>openAuth(next,'login')}><Mail size={15}/> I already have an account</button>:<button type="button" onClick={()=>openAuth(next,'register')}><Smartphone size={15}/> Create account</button>}
     <span>{mode==='register'?<>Already registered? <a href="#login" onClick={event=>{event.preventDefault();openAuth(next,'login')}}>Sign in</a></>:<>New to EduCore? <a href="#register" onClick={event=>{event.preventDefault();openAuth(next,'register')}}>Create account</a></>}</span>

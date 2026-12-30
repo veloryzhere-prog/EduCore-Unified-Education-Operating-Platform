@@ -17,6 +17,7 @@ import './institute-operations.css';
 import './trust-quality.css';
 import './design-refresh.css';
 import './landing-page.css';
+import '@/components/auth/google-identity.css';
 import './student-os.css';
 import './student-dashboard.css';
 import './reference-recreation.css';

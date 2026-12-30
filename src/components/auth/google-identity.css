@@ -1,0 +1,8 @@
+.ec-google-identity{display:grid;gap:8px;width:100%;min-width:0;justify-items:stretch;text-align:center}
+.ec-google-identity-mount{display:flex;justify-content:center;width:100%;min-height:44px}
+.ec-google-identity-mount[hidden]{display:none}
+.ec-google-identity p{margin:0;font-size:12px;line-height:1.4;color:#605b67}
+.ec-google-identity p[role=alert]{color:#9f3029}
+.ec-google-identity-alternate,.ec-google-identity-retry{font:inherit;font-size:12px;color:#514184;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;justify-content:center;align-items:center}
+.ec-google-identity-retry{border:0;background:none;cursor:pointer}
+.ec-google-identity :is(a,button):focus-visible{outline:3px solid #6250a8;outline-offset:3px}
